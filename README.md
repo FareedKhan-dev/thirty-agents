@@ -316,7 +316,7 @@ Problem reports describe a bug in words, and words are easy to misread. Reproduc
 
 ![Agentic RAG With a Sufficiency Check: the simplest design across the top, the agent design below, run on a real item](assets/agents/17-rag.gif)
 
-Chatbots that answer from documents usually search first, a setup called retrieval-augmented generation, or RAG. In **agentic RAG**, a model plans our searches and checks what came back, then searches again for anything missing.
+Chatbots that answer from documents usually search first, a setup called retrieval-augmented generation, or RAG. In **agentic RAG**, a model plans its searches and checks what came back, then searches again for anything missing.
 
 - **Simplest design:** One search with the question's words.
 - **Result:** One search right 5 of 10, agent 4.
@@ -349,7 +349,7 @@ Plenty of questions are really fifty small ones, one for each name on a list. Wi
 
 ![Fact-First Ambient Scribe: the simplest design across the top, the agent design below, run on a real item](assets/agents/20-scribe.gif)
 
-Turning a long conversation into a short note is easy to get wrong. Fact-first writing pulls the facts out of the source first, and each sentence must point to one of them.
+Turning a long conversation into a short note is easy to get wrong. Fact-first writing pulls the facts out of the source, and each sentence must point to one of them.
 
 - **Simplest design:** The note written in one call.
 - **Result:** Fewer unsupported, but more facts left out.
@@ -408,7 +408,7 @@ Chat assistants forget everything when a conversation ends, unless we give them 
 
 ![Executor With an Advisor Model: the simplest design across the top, the agent design below, run on a real item](assets/agents/25-advisor.gif)
 
-Cheap models handle most steps of a task well and stumble on the few hard ones. Our cheap executor does the work and consults an **advisor**, a stronger model, only at those hard steps.
+Cheap models handle most steps of a task well and stumble on the few hard ones. A cheap executor does the work and consults an **advisor**, a stronger model, only at those hard steps.
 
 - **Simplest design:** Haiku alone with a medical code search.
 - **Result:** 24 against 29 exact, 29.6 times the cost.
