@@ -246,7 +246,7 @@ Language models read a question well but guess when the answer needs an exact se
 
 ![Computer Use That Repairs Scripts: the simplest design across the top, the agent design below, run on a real item](assets/agents/11-computer.gif)
 
-Many apps still offer only a screen, with nothing for our code to call. **Computer use** lets a model work that screen as we do, stepping in only where a recorded script breaks.
+Many apps still have only a screen, with nothing for our code to call. **Computer use** lets a model work that screen as we do, stepping in only where a recorded script breaks.
 
 - **Simplest design:** The recorded script, replayed as it is.
 - **Result:** Saved 15 of 15 against 5.
