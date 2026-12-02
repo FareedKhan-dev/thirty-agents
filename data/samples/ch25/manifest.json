@@ -1,0 +1,100 @@
+{
+ "files": {
+  "README_codiesp.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/README.txt",
+   "bytes": 2509,
+   "sha256": "0fd23b4be0203b398548a5bb0ce71a6c173b749c1aeb42ebf775368f92a70be5",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:46:16+00:00",
+   "note": "CodiEsp v1.4 (Zenodo 3837305): README and test diagnosis codes"
+  },
+  "testD.tsv": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/testD.tsv",
+   "bytes": 91408,
+   "sha256": "8e1766defb958a56d774af586432790ba5e644f8839559a7e70dad3987bf0690",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:46:19+00:00",
+   "note": "CodiEsp v1.4 (Zenodo 3837305): README and test diagnosis codes"
+  },
+  "notes_en/S0004-06142007000500017-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0004-06142007000500017-1.txt",
+   "bytes": 781,
+   "sha256": "08be556229f72d02bd1b7e37c41001c038d9b4a44b515131dc022373c0fb6e8a",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S0211-57352013000300012-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0211-57352013000300012-1.txt",
+   "bytes": 6020,
+   "sha256": "7c87af4fddeacec11accc3425c8f201821c8d9a955afd91844a2d0987931f9e8",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S0212-71992007000100007-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0212-71992007000100007-1.txt",
+   "bytes": 2919,
+   "sha256": "6d9af486ba8d79d5731e4c82bad7107fd914d12208149931d5315a9a08adc251",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S0365-66912004000800009-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0365-66912004000800009-1.txt",
+   "bytes": 1333,
+   "sha256": "cdcb9a0e2e82a04963c81f85b017c4c311d7bb27961eaa19821ece265d32030a",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S0365-66912009000100008-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0365-66912009000100008-1.txt",
+   "bytes": 1598,
+   "sha256": "7264f1bbd25f7282aea294f7e8d0a7fe8db8b3cb41a5a2dc034e790142447c1b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S0365-66912011001000003-2.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S0365-66912011001000003-2.txt",
+   "bytes": 1162,
+   "sha256": "5eab66e92548f7a81a50ac92b7ec734d14b4950b9f898c45f5549c4bc836816b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S1130-14732005000500006-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S1130-14732005000500006-1.txt",
+   "bytes": 2999,
+   "sha256": "6ccc150cdcb5c5b7811d7401ac5365d52e7bb29f625977a3f04a35a745000f46",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S1137-66272011000300023-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S1137-66272011000300023-1.txt",
+   "bytes": 4741,
+   "sha256": "85e31ada4782c5760f4e4563b68e77c1ffc900d81ce589719afd6c191f2c6a15",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S1139-76322009000700016-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S1139-76322009000700016-1.txt",
+   "bytes": 1978,
+   "sha256": "7827feb7d15c761ae978008ec475a8e7be1b0adbdce0c4e81e642c5e48142de8",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  },
+  "notes_en/S1888-75462016000400180-1.txt": {
+   "url": "https://zenodo.org/api/records/3837305/files/codiesp.zip/content#final_dataset_v4_to_publish/test/text_files_en/S1888-75462016000400180-1.txt",
+   "bytes": 1626,
+   "sha256": "babb2d6eb450389ee798ac9c6b31483eece954380ca8d1fbf86d99320c7590f6",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-12-01T03:55:55+00:00",
+   "note": "CodiEsp v1.4 test note, machine-translated English"
+  }
+ }
+}

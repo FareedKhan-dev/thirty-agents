@@ -1,0 +1,2137 @@
+{
+ "rows": [
+  {
+   "id": "demand-increase-1",
+   "type": "demand-increase",
+   "direct": {
+    "status": "optimal",
+    "cost": 2868,
+    "explanation": "Cafe3 demand rises from 40 to 49.6 light (rounded up to 50 whole units) and from 100 to 124 dark. Total demand becomes 264 units against 300 units of supplier capacity, so it stays feasible. The cheapest plan keeps the same bean-sourcing pattern: supplier3 (cap 100) feeds roastery1 for cafe1/cafe2 demand and 10 light units to cafe3, supplier2 (cap 50) feeds roastery2 for 50 units of cafe3 demand, and supplier1 supplies the remaining 114 units, mostly through roastery2 to cafe3. The original plan costs 2470 by the same method, which confirms the cost basis. The new total is 2868.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1077,
+    "output_tokens": 7014,
+    "usd": 0.0036146999999999998,
+    "seconds": 33.15,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2868.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = 40 * 1.24; dark_coffee_needed_for_cafe['cafe3'] = 100 * 1.24",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2486,
+    "output_tokens": 675,
+    "usd": 0.0005861,
+    "seconds": 4.74,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2868.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "both",
+      "factor": 1.24
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 114,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 124
+    },
+    "explanation": "The question scaled demand at cafe3 for both roasts by 24% (factor 1.24). Total cost rises from 2470 today to 2868 after the edits, an increase of 398. The flows that moved are supplier1 to roastery2 (80 to 114), light roast from roastery2 to cafe3 (30 to 40), and dark roast from roastery2 to cafe3 (100 to 124).",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2557,
+    "output_tokens": 360,
+    "usd": 0.0004357,
+    "seconds": 6.39,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-2",
+   "type": "demand-increase",
+   "direct": {
+    "status": "optimal",
+    "cost": 2529,
+    "explanation": "cafe2 demand rises from 30 light and 20 dark to 32.7 and 21.8, which must be served in whole units, so 33 light and 22 dark (3 extra light, 2 extra dark). Supplier1 has 70 units of spare capacity, so the extra beans come from supplier1 to roastery1 at 5 per unit. Extra light costs 5+3+3=11 per unit and extra dark costs 5+5+3=13 per unit, giving 3\u00d711+2\u00d713=59 more than the 2470 baseline, for a total of 2529. Serving the fractional 32.7/21.8 exactly would give 2523.1.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1079,
+    "output_tokens": 2626,
+    "usd": 0.0014209000000000001,
+    "seconds": 14.41,
+    "right": false,
+    "rel_error": 0.0059665871121718375,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2514.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe2'] = 30 * 1.09; dark_coffee_needed_for_cafe['cafe2'] = 20 * 1.09",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2488,
+    "output_tokens": 638,
+    "usd": 0.0005677999999999999,
+    "seconds": 6.0,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2514.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe2",
+      "roast": "both",
+      "factor": 1.09
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 85,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 33,
+     "y_light[roastery1,cafe3]": 5,
+     "y_light[roastery2,cafe3]": 35,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 22,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "A 9% demand increase at cafe2 for both roasts was applied, and the network re-optimized to a total cost of 2514, up from today's 2470. The change shifted flows toward cafe2: supplier1-to-roastery2 rose from 80 to 85, roastery1-to-cafe2 light rose from 30 to 33 and dark from 20 to 22. To compensate, light flow from roastery1 to cafe3 fell from 10 to 5 and roastery2 to cafe3 light rose from 30 to 35.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2561,
+    "output_tokens": 397,
+    "usd": 0.00045460000000000005,
+    "seconds": 4.11,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-3",
+   "type": "demand-increase",
+   "direct": {
+    "status": "optimal",
+    "cost": 2622,
+    "explanation": "Cafe3 demand rises from 40 to 44 light (9% of 40 is 3.6, rounded up to a whole unit) and from 100 to 109 dark. Supplier1 has 70 units of spare capacity, and the cheapest added route is supplier1 to roastery2 (4), then roasting (light 5, dark 6), then roastery2 to cafe3 (2). That gives 11 per extra light unit and 12 per extra dark unit, so the added cost is 4x11 + 9x12 = 152. Total cost rises from 2470 to 2622. Supplier1 ships 93 units to roastery2 instead of 80, and every other flow stays the same.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1077,
+    "output_tokens": 3354,
+    "usd": 0.0017847,
+    "seconds": 16.41,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2622.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = 40 * 1.09; dark_coffee_needed_for_cafe['cafe3'] = 100 * 1.09",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2486,
+    "output_tokens": 658,
+    "usd": 0.0005776,
+    "seconds": 4.38,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2622.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "both",
+      "factor": 1.09
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 93,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 34,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 109
+    },
+    "explanation": "Raising cafe3's demand for both roasts by 9% changes the question from today's supply plan to a higher-volume one, and the optimal total cost rises from 2470 to 2622. The increase is absorbed mainly by roastery2: supplier1's flow to roastery2 grows from 80 to 93, light roast shipped from roastery2 to cafe3 grows from 30 to 34, and dark roast from roastery2 to cafe3 grows from 100 to 109. The other flows stay unchanged.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2557,
+    "output_tokens": 514,
+    "usd": 0.0005127,
+    "seconds": 5.14,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-4",
+   "type": "demand-increase",
+   "direct": {
+    "status": "optimal",
+    "cost": 2617,
+    "explanation": "cafe2 demand rises 29%: light 30 to 38.7 and dark 20 to 25.8. Whole units must still cover demand, so I rounded up to light 39 and dark 26, a total demand of 245 units. Cheapest plan: roastery1 takes 105 units (100 from supplier3 at 2 and 5 from supplier1 at 5) and roastery2 takes 140 units (50 from supplier2 at 3 and 90 from supplier1 at 4). Roastery1 roasts and ships light cafe1 20, cafe2 39 and dark cafe1 20, cafe2 26. Roastery2 roasts and ships light cafe3 40 and dark cafe3 100. Supplier capacities hold. Roasting, shipping and inbound costs total 2617.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1083,
+    "output_tokens": 6640,
+    "usd": 0.0034283,
+    "seconds": 30.98,
+    "right": false,
+    "rel_error": 0.0019142419601837673,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2612.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe2'] = light_coffee_needed_for_cafe['cafe2'] * 1.29; dark_coffee_needed_for_cafe['cafe2'] = dark_coffee_needed_for_cafe['cafe2'] * 1.29",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2492,
+    "output_tokens": 658,
+    "usd": 0.0005782000000000001,
+    "seconds": 3.99,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2612.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe2",
+      "roast": "both",
+      "factor": 1.29
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 95,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 39,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 15,
+     "y_dark[roastery1,cafe2]": 26,
+     "y_dark[roastery2,cafe1]": 5,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Raising cafe2's demand by 29% for both roasts moved the optimal total cost from 2470 to 2612, an increase of 142. The extra supply shifted toward cafe2 and added a new dark-roast flow from roastery2 to cafe1, with supplier1 to roastery2 rising from 80 to 95. Light-roast flows to cafe2 from roastery1 grew from 30 to 39, and dark-roast flows from roastery1 to cafe2 grew from 20 to 26.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2570,
+    "output_tokens": 384,
+    "usd": 0.00044899999999999996,
+    "seconds": 3.81,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-5",
+   "type": "demand-increase",
+   "direct": {
+    "status": "optimal",
+    "cost": 2692,
+    "explanation": "Cafe3's demand rises 13%: light from 40 to 45.2 and dark from 100 to 113. Whole-unit flows must cover this, so light rounds up to 46 (6 extra units) and dark is 13 extra units. Spare capacity at supplier1 (70 units left) can ship to roastery2 at 4 per unit, which is the cheapest source. Extra light then costs 4+5+2=11 per unit and extra dark costs 4+6+2=12 per unit, giving 6\u00d711+13\u00d712=66+156=222. Total cost is 2470+222=2692. The network remains feasible because total supply capacity (300) exceeds total demand (about 249).",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1079,
+    "output_tokens": 2037,
+    "usd": 0.0011264,
+    "seconds": 10.99,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2692.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = round(light_coffee_needed_for_cafe['cafe3'] * 1.13, 6); dark_coffee_needed_for_cafe['cafe3'] = round(dark_coffee_needed_for_cafe['cafe3'] * 1.13, 6)",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2488,
+    "output_tokens": 824,
+    "usd": 0.0006607999999999999,
+    "seconds": 4.81,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2692.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "both",
+      "factor": 1.13
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 99,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 36,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 113
+    },
+    "explanation": "Scaling Cafe3's demand for both roasts by 13% raises the optimal total cost from 2470 to 2692. The change flows through roastery2 to cafe3: y_light[roastery2,cafe3] rises from 30 to 36, y_dark[roastery2,cafe3] rises from 100 to 113, and x[supplier1,roastery2] rises from 80 to 99 to cover the extra supply. Other flows are unchanged.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2561,
+    "output_tokens": 369,
+    "usd": 0.0004406,
+    "seconds": 3.36,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-light-1",
+   "type": "demand-increase-light",
+   "direct": {
+    "status": "infeasible",
+    "cost": null,
+    "explanation": "A 24% increase raises light-roast demand at cafe3 from 40 to 49.6 units. Every route carries whole units, and the light flows into cafe3 are whole-unit shipments, so they cannot sum to exactly 49.6. No plan can meet that demand exactly under the whole-unit rule, so the scenario is infeasible.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1079,
+    "output_tokens": 690,
+    "usd": 0.0004529,
+    "seconds": 4.47,
+    "right": false,
+    "rel_error": null,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2580.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = 40 * 1.24",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2488,
+    "output_tokens": 447,
+    "usd": 0.0004723,
+    "seconds": 3.23,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2580.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "light",
+      "factor": 1.24
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 90,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The what-if raised light-roast demand at cafe3 by 24%, and the plan re-optimized to a total cost of 2580, up from today's 2470 (an increase of 110). The extra light coffee moved through roastery2, with the flow y_light[roastery2,cafe3] rising from 30 to 40 and supplier1's shipment to roastery2 (x[supplier1,roastery2]) rising from 80 to 90. All other flows stayed the same.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2561,
+    "output_tokens": 330,
+    "usd": 0.00042110000000000004,
+    "seconds": 3.69,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-light-2",
+   "type": "demand-increase-light",
+   "direct": {
+    "status": "infeasible",
+    "cost": null,
+    "explanation": "A 9% increase in light demand at cafe2 raises it from 30 to 32.7 units. Every route must carry whole units, so the cafe2 light demand cannot be met exactly and no whole-unit plan satisfies all demands. If fractional units were allowed, the added 2.7 units would cost about 11 each via roastery1 (supplier1 to roastery1 5, light roasting 3, roastery1 to cafe2 3), giving roughly 2499.7, but that is not a whole-unit plan.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1080,
+    "output_tokens": 1195,
+    "usd": 0.0007055,
+    "seconds": 6.86,
+    "right": false,
+    "rel_error": null,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2494.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe2'] = 30 * 1.09",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2489,
+    "output_tokens": 391,
+    "usd": 0.00044439999999999996,
+    "seconds": 2.51,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2494.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe2",
+      "roast": "light",
+      "factor": 1.09
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 83,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 33,
+     "y_light[roastery1,cafe3]": 7,
+     "y_light[roastery2,cafe3]": 33,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "This what-if raised light coffee demand at cafe2 by 9%, so the optimizer now has to ship more light roast to that cafe. Total cost rises from 2470 today to 2494 after the edits, an increase of 24. The flows that moved are supplier1 to roastery2 (80 to 83), light roast from roastery1 to cafe2 (30 to 33), and light roast from roastery1 to cafe3 (10 to 7), with light roast from roastery2 to cafe3 rising from 30 to 33.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2563,
+    "output_tokens": 369,
+    "usd": 0.0004408,
+    "seconds": 3.88,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-light-3",
+   "type": "demand-increase-light",
+   "direct": {
+    "status": "infeasible",
+    "cost": null,
+    "explanation": "A 9% increase in light demand at cafe3 takes it from 40 to 43.6 units. Every route flow must be a whole number, so the flows into cafe3 for light roast can only sum to a whole number, and 43.6 cannot be met exactly. No whole-unit plan can satisfy that demand, so the plan is infeasible.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1079,
+    "output_tokens": 591,
+    "usd": 0.0004034,
+    "seconds": 3.95,
+    "right": false,
+    "rel_error": null,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2514.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = 40 * 1.09",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2488,
+    "output_tokens": 382,
+    "usd": 0.0004398,
+    "seconds": 2.95,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2514.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "light",
+      "factor": 1.09
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 84,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 34,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The what-if raised light coffee demand at cafe3 by 9%, lifting total supply chain cost from 2470 to 2514. The increase flowed through roastery2, with supplier1-to-roastery2 rising from 80 to 84 and roastery2-to-cafe3 light coffee rising from 30 to 34. All other flows stayed unchanged.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2561,
+    "output_tokens": 280,
+    "usd": 0.00039610000000000003,
+    "seconds": 3.84,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-light-4",
+   "type": "demand-increase-light",
+   "direct": {
+    "status": "optimal",
+    "cost": 2569,
+    "explanation": "A 29% rise on cafe2's light demand (30 to 38.7) must be met in whole units, so it becomes 39, adding 9 light units. Supplier3 (100) and supplier2 (50) are already fully used, but supplier1 has 70 units spare. The cheapest way to add the 9 units is supplier1 to roastery1 (5), light roasting at roastery1 (3), and roastery1 to cafe2 (3), for 11 per unit. That adds 9 x 11 = 99 to the original 2470, giving 2569. Roastery1 then takes in 109 beans and ships out 109 units, and all demands are met.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1082,
+    "output_tokens": 2604,
+    "usd": 0.0014102000000000001,
+    "seconds": 13.61,
+    "right": false,
+    "rel_error": 0.010621557828481511,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2542.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe2'] = 30 * 1.29",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2491,
+    "output_tokens": 376,
+    "usd": 0.0004371,
+    "seconds": 2.9,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2542.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe2",
+      "roast": "light",
+      "factor": 1.29
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 89,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 39,
+     "y_light[roastery1,cafe3]": 1,
+     "y_light[roastery2,cafe3]": 39,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "A 29% increase in cafe2's light coffee demand (scaled by 1.29) raises total cost from 2470 to 2542, an increase of 72. The main flow changes are that supplier1 to roastery2 rises from 80 to 89, roastery1 to cafe2 for light coffee rises from 30 to 39, and roastery2 to cafe3 for light coffee rises from 30 to 39, while roastery1 to cafe3 for light coffee drops from 10 to 1.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2567,
+    "output_tokens": 450,
+    "usd": 0.00048170000000000005,
+    "seconds": 3.94,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "demand-increase-light-5",
+   "type": "demand-increase-light",
+   "direct": {
+    "status": "optimal",
+    "cost": 2536,
+    "explanation": "Cafe3's light demand rises from 40 to 45.2, which must be met in whole units, so it becomes 46 (an increase of 6). The cheapest added light unit goes supplier1 to roastery2 (4), roasting light at roastery2 (5), then roastery2 to cafe3 (2), for 11 per unit. Supplier1 has 70 units of spare capacity, so the extra 6 units cost 66 more, raising the total from 2470 to 2536. Cafe3's existing flows stay the same, and no other cafe's demand changes.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1086,
+    "output_tokens": 2370,
+    "usd": 0.0012936,
+    "seconds": 12.4,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2536.0,
+    "error": "",
+    "code": {
+     "data_code": "light_coffee_needed_for_cafe['cafe3'] = 40 * 1.13",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2495,
+    "output_tokens": 420,
+    "usd": 0.0004595,
+    "seconds": 2.89,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2536.0,
+    "ops": [
+     {
+      "op": "scale_demand",
+      "cafe": "cafe3",
+      "roast": "light",
+      "factor": 1.13
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 86,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 36,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked how cafe3 would be affected if its light coffee demand grew by 13%. Total supply cost rose from 2470 to 2536, an increase of 66. The flows that moved were x[supplier1,roastery2] from 80 to 86 and y_light[roastery2,cafe3] from 30 to 36, while all other flows stayed the same.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2575,
+    "output_tokens": 298,
+    "usd": 0.00040650000000000007,
+    "seconds": 3.38,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-1",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2450,
+    "explanation": "Lowering supplier3 to roastery2 from 7 to 2 makes that route the cheapest inbound source for roastery2, so the plan shifts supply. Supplier3 sends 90 units to roastery1 and 10 to roastery2, supplier2 sends 50 to roastery2 at 3, and supplier1 sends 80 to roastery2 at 4. Roastery2 then carries light cafe3 (40) and dark cafe3 (100), and roastery1 carries light cafe1, light cafe2 and dark cafe1 and dark cafe2 (90 units). Inbound cost is 670, and routing and roasting cost is 1780, for a total of 2450. This is 20 less than today's 2470.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1096,
+    "output_tokens": 8458,
+    "usd": 0.004338600000000001,
+    "seconds": 38.91,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2450.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier3', 'roastery2')] = 2",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2505,
+    "output_tokens": 258,
+    "usd": 0.0003795,
+    "seconds": 2.39,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2450.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier3",
+      "roastery": "roastery2",
+      "value": 2
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 70,
+     "x[supplier3,roastery2]": 30,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Setting the per-unit cost from supplier3 to roastery2 to 2 changes the question to whether supplier3 should now ship to roastery2. The new optimal total cost is 2450, down from today's 2470, a saving of 20. The flows that moved are supplier3 now sending 30 units to roastery2 and 70 to roastery1 (previously 100 to roastery1), and several roastery-to-cafe flows were rerouted, including light-roast shipments from roastery2 to cafe3 rising to 40 and dark-roast flows now going from roastery2 to cafe1 and from roastery1 to cafe2.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2596,
+    "output_tokens": 484,
+    "usd": 0.0005016,
+    "seconds": 4.34,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-2",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2710,
+    "explanation": "Raising supplier1 to roastery2 from 4 to 7 makes that route dearer. Re-optimizing, the cheapest plan keeps the same roastery split as before: roastery2 takes 100 units of dark roast for cafe3, and roastery1 handles the rest. Beans: supplier3 to roastery1 100 at 2, supplier1 to roastery1 30 at 5, supplier2 to roastery2 50 at 3, supplier1 to roastery2 50 at 7. Roasting and shipping add 1860. Total = 850 + 1860 = 2710. This is 240 above today's 2470, the same as the naive 3 x 80 increase, so no cheaper rerouting exists.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1096,
+    "output_tokens": 5979,
+    "usd": 0.0030991,
+    "seconds": 28.05,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2710.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier1', 'roastery2')] = 7",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2505,
+    "output_tokens": 311,
+    "usd": 0.000406,
+    "seconds": 2.4,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2710.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier1",
+      "roastery": "roastery2",
+      "value": 7
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Raising the supplier1-to-roastery2 unit cost to 7 increases the total cost from 2470 to 2710, an increase of 240. The optimal flows are unchanged: supplier1 still ships 80 units to roastery2, and no other flows moved. The plan keeps using the same supplier1 route because the alternatives in the model were not given, so the cost rise is absorbed entirely by that existing flow.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2598,
+    "output_tokens": 412,
+    "usd": 0.00046580000000000005,
+    "seconds": 4.15,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-3",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2420,
+    "explanation": "Cutting supplier3 to roastery2 from 7 to 1 lowers the optimal total cost from 2470 to 2420, a saving of 50. Supplier3 now delivers its full 100 units at a lower delivered cost, and supplier2 covers 50 units that are cheaper than supplier1's delivered cost on those cafe-roast pairs. The best plan is supplier3 100 units (dark cafe3 via roastery2), supplier2 50 units, and supplier1 80 units, all at the cheapest routes per demand. Total cost is 2420.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1092,
+    "output_tokens": 4523,
+    "usd": 0.0023707,
+    "seconds": 20.18,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2420.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier3', 'roastery2')] = 1",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2501,
+    "output_tokens": 360,
+    "usd": 0.00043010000000000005,
+    "seconds": 2.61,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2420.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier3",
+      "roastery": "roastery2",
+      "value": 1
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 50,
+     "x[supplier3,roastery2]": 50,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Lowering the per-unit cost of supplier3 to roastery2 to 1 changes the optimal plan, and total cost falls from 2470 to 2420, a saving of 50. Supplier3 now ships 50 units to roastery2 (new flow) and 50 units to roastery1 (down from 100), while roastery2 takes on more light-roast distribution (20 to cafe1 and 40 to cafe3) and roastery1 shifts its light and dark roast deliveries toward cafe2 only.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2588,
+    "output_tokens": 424,
+    "usd": 0.00047080000000000006,
+    "seconds": 3.92,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-4",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2630,
+    "explanation": "Raising supplier1 to roastery2 from 4 to 6 adds 2 per unit on the 80 units it ships, so the old plan costs 2470 + 160 = 2630. Re-optimizing does not beat this. Shifting supplier1's beans to roastery1 (cost 5) would save 1 per unit on inbound shipping, but roastery1 then serves dark cafe3 at a higher total cost, which more than offsets the saving. The best alternative I checked costs 2790, so the existing plan with cost 2630 stays optimal.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1088,
+    "output_tokens": 6786,
+    "usd": 0.0035018000000000002,
+    "seconds": 31.77,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2630.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier1', 'roastery2')] = 6",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2497,
+    "output_tokens": 288,
+    "usd": 0.00039370000000000003,
+    "seconds": 1.85,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2630.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier1",
+      "roastery": "roastery2",
+      "value": 6
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Raising the per-unit cost from supplier1 to roastery2 to 6 increases the total cost from 2470 to 2630, an increase of 160. None of the shipment flows changed, since the optimal plan still sends 80 units from supplier1 to roastery2 and the rest of the network is unchanged, so the higher cost is paid on the same volumes.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2582,
+    "output_tokens": 356,
+    "usd": 0.0004362,
+    "seconds": 3.93,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-5",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2520,
+    "explanation": "Raising supplier2 to roastery2 from 3 to 7 makes that route unattractive, so supplier2 drops out of the plan. Supplier3 to roastery1 (cost 2) carries 90 units: light cafe1 20, light cafe2 30, dark cafe1 20, dark cafe2 20. Supplier1 to roastery2 (cost 4) carries 140 units: light cafe3 40 and dark cafe3 100. Supplier1 stays within its 150 capacity, so supplier2 is not needed. Total cost = 880 (supplier3 flows) + 1640 (supplier1 flows) = 2520, up 50 from today's 2470. Each unit's cheapest path was checked against the capacity limits, so no cheaper plan exists.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1091,
+    "output_tokens": 4746,
+    "usd": 0.0024821,
+    "seconds": 21.89,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2520.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier2', 'roastery2')] = 7",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2500,
+    "output_tokens": 237,
+    "usd": 0.0003685,
+    "seconds": 1.9,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2520.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier2",
+      "roastery": "roastery2",
+      "value": 7
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 130,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question raised the per-unit cost of shipping from supplier2 to roastery2 to 7. The total cost rises from 2470 today to 2520 after the change. The flow from supplier2 to roastery2 (50 units) drops to zero, and supplier1 to roastery2 rises from 80 to 130 units to cover the demand instead.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2571,
+    "output_tokens": 309,
+    "usd": 0.00041160000000000003,
+    "seconds": 3.69,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-roastery-shipping-6",
+   "type": "supplier-roastery-shipping",
+   "direct": {
+    "status": "optimal",
+    "cost": 2780,
+    "explanation": "Raising supplier3 to roastery1 from 2 to 7 makes that route expensive, so supplier3 is used only for the 30 units needed beyond the cheaper supplier1 and supplier2 capacity. The new optimum routes supplier2 50 and supplier1 110 to roastery2, and supplier1 40 and supplier3 30 to roastery1 (bean cost 1000). Dark cafe1 and all of cafe3's demand move to roastery2. Serving costs (roasting, shipping to cafes) total 1780, so the total cost is 2780, up 310 from 2470.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1087,
+    "output_tokens": 6894,
+    "usd": 0.0035556999999999997,
+    "seconds": 31.71,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2780.0,
+    "error": "",
+    "code": {
+     "data_code": "shipping_cost_from_supplier_to_roastery[('supplier3', 'roastery1')] = 7",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2496,
+    "output_tokens": 6454,
+    "usd": 0.0034766,
+    "seconds": 28.98,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2780.0,
+    "ops": [
+     {
+      "op": "set_supply_cost",
+      "supplier": "supplier3",
+      "roastery": "roastery1",
+      "value": 7
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 20,
+     "x[supplier1,roastery2]": 130,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 30,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Raising the supplier3-to-roastery1 unit cost to 7 changed the plan, and total cost rose from 2470 today to 2780 after the edit. Flow on supplier3 to roastery1 dropped from 100 to 30, while supplier1 began shipping 20 to roastery1 and 130 to roastery2 instead. The roastery1 and roastery2 cafe flows were also rebalanced, with roastery2 now serving cafe1 and cafe3 more heavily.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2578,
+    "output_tokens": 454,
+    "usd": 0.0004848,
+    "seconds": 4.26,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "exclusive-roastery-cafe-1",
+   "type": "exclusive-roastery-cafe",
+   "direct": {
+    "status": "optimal",
+    "cost": 2750,
+    "explanation": "The plan uses roastery1 to cafe2 (30 light, 20 dark). Forbidding that route raises the best total cost from 2470 to 2750, so the route saves 280. Without it, cafe2 must be served by roastery2 at higher roasting and shipping cost, and roastery2 also takes more dark-roast work. The best alternative plan: supplier3 sends 40 to roastery1 and supplier2 sends 50 to roastery2 (fully used), with supplier1 sending 140 to roastery2. Roastery1 roasts 20 light and 20 dark for cafe1, and roastery2 serves cafe2 and cafe3 entirely. Beans cost 790, roasting 1230, and shipping 730, totaling 2750.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1083,
+    "output_tokens": 5887,
+    "usd": 0.0030518000000000003,
+    "seconds": 35.43,
+    "right": false,
+    "rel_error": 0.07003891050583658,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2750.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.add((\"y_light\", (\"roastery1\", \"cafe2\"))); closed.add((\"y_dark\", (\"roastery1\", \"cafe2\")))"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2492,
+    "output_tokens": 504,
+    "usd": 0.0005012,
+    "seconds": 3.74,
+    "right": false,
+    "rel_error": 0.07003891050583658,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2750.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe2",
+      "roast": "both"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 100,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 80,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe3]": 40,
+     "y_light[roastery2,cafe2]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery2,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The edit closed the roastery1-to-cafe2 delivery lane for both roasts, so cafe2 had to be served through roastery2 instead, which the question asks about in terms of exclusivity. Total cost rose from 2470 today to 2750 after the edits, an increase of 280. The flows that moved were the light and dark roasts to cafe2 (now from roastery2), the light flow from roastery1 to cafe3 (up from 10 to 40), and supplier1-to-roastery2 and supplier3-to-roastery1 shifts (100 and 80, up from 80 and down from 100).",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2553,
+    "output_tokens": 439,
+    "usd": 0.0004748,
+    "seconds": 4.26,
+    "right": false,
+    "rel_error": 0.07003891050583658,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "exclusive-roastery-cafe-2",
+   "type": "exclusive-roastery-cafe",
+   "direct": {
+    "status": "optimal",
+    "cost": 2950,
+    "explanation": "Under the exclusivity rule, cafe1 is served only by roastery2 (20 light and 20 dark), and roastery2 ships only to cafe1, so roastery2 handles 40 units. Roastery1 must then cover cafe2 and cafe3 (190 units: 70 light, 120 dark). Cheapest sourcing is supplier2 to roastery2 (40 units at 3), supplier3 to roastery1 (100 units at 2), and supplier1 to roastery1 (90 units at 5). Costs: beans 770, roasting 1030 (roastery1 light 70 at 3, dark 120 at 5; roastery2 light 20 at 5, dark 20 at 6), roastery2 to cafe1 160, roastery1 to cafes 990. Total 2950, up 480 from today's 2470 because today's plan ships roastery2 coffee to cafe3, which is cheaper than the forced exclusive arrangement.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1115,
+    "output_tokens": 2820,
+    "usd": 0.0015215,
+    "seconds": 13.21,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2950.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.update({('y_light', ('roastery1', 'cafe1')), ('y_dark', ('roastery1', 'cafe1')), ('y_light', ('roastery2', 'cafe2')), ('y_light', ('roastery2', 'cafe3')), ('y_dark', ('roastery2', 'cafe2')), ('y_dark', ('roastery2', 'cafe3'))})"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2524,
+    "output_tokens": 1188,
+    "usd": 0.0008464,
+    "seconds": 5.66,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2950.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe1",
+      "roast": "both"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe2",
+      "roast": "both"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe3",
+      "roast": "both"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 90,
+     "x[supplier2,roastery2]": 40,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 40,
+     "y_light[roastery2,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery1,cafe3]": 100,
+     "y_dark[roastery2,cafe1]": 20
+    },
+    "explanation": "The question asks how the exclusive cafe1-roastery2 link shapes the outcome, and the edits close the roastery1-cafe1 delivery lane for both roasts while also closing roastery2-cafe2 and roastery2-cafe3 for both roasts. Total cost rises from 2470 today to 2950 after the edits. Flows moved: supplier1 now sends 90 to roastery1 instead of 80 to roastery2, roastery2 now serves only cafe1 (light 20, dark 20) instead of cafe3, and cafe1's light and dark supply from roastery1 is replaced accordingly.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2701,
+    "output_tokens": 1310,
+    "usd": 0.0009251000000000001,
+    "seconds": 7.68,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "exclusive-roastery-cafe-3",
+   "type": "exclusive-roastery-cafe",
+   "direct": {
+    "status": "optimal",
+    "cost": 2470,
+    "explanation": "Today's optimal plan already sends no coffee from roastery2 to cafe2 (both light and dark flows on that route are 0), so restricting that route is not binding. Cafe2 is served only by roastery1 (light 30, dark 20), and the cost stays at 2470 because removing an unused route cannot change the optimum.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1109,
+    "output_tokens": 3891,
+    "usd": 0.0020564,
+    "seconds": 17.6,
+    "right": false,
+    "rel_error": 0.20064724919093851,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 3090.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed = set(closed) | {('y_light', ('roastery1', 'cafe2')), ('y_dark', ('roastery1', 'cafe2')), ('y_light', ('roastery2', 'cafe1')), ('y_dark', ('roastery2', 'cafe1')), ('y_light', ('roastery2', 'cafe3')), ('y_dark', ('roastery2', 'cafe3'))}"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2518,
+    "output_tokens": 1312,
+    "usd": 0.0009078,
+    "seconds": 6.41,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2470.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe2",
+      "roast": "both"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked how the exclusive link between cafe2 and roastery2 affects results, and the edit closed the roastery2-to-cafe2 delivery lane for both roasts. The total cost stays at 2470, the same as today, and every flow is unchanged, so no volume moved off that lane. This indicates the optimal plan never used roastery2 to supply cafe2, so the exclusivity does not constrain the result.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2624,
+    "output_tokens": 639,
+    "usd": 0.0005819,
+    "seconds": 4.99,
+    "right": false,
+    "rel_error": 0.20064724919093851,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "exclusive-roastery-cafe-4",
+   "type": "exclusive-roastery-cafe",
+   "direct": {
+    "status": "optimal",
+    "cost": 2470,
+    "explanation": "Removing the roastery1-to-cafe3 route does not raise cost. Cafe3's full demand (40 light, 100 dark) must then come from roastery2, and roastery1 serves cafe1 and cafe2 (90 units) using supplier3. Supplier2 (50 units) and part of supplier1 feed roastery2. This plan meets all demand and totals 2470, the same as today's optimum, so the roastery1-to-cafe3 route is not needed to reach the minimum cost.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1101,
+    "output_tokens": 4707,
+    "usd": 0.0024636,
+    "seconds": 21.96,
+    "right": false,
+    "rel_error": 0.19543973941368079,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2950.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed = set(closed) | {(\"y_light\", (\"roastery2\", \"cafe3\")), (\"y_dark\", (\"roastery2\", \"cafe3\"))}"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2510,
+    "output_tokens": 723,
+    "usd": 0.0006125,
+    "seconds": 3.74,
+    "right": false,
+    "rel_error": 0.03908794788273615,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2470.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe3",
+      "roast": "both"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 90,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 90,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked how cafe3's exclusive supply from roastery1 and roastery1's restricted sales to cafe3 affect the situation, and the edit closes the roastery1-to-cafe3 delivery route for both light and dark roasts. The total cost stays at 2470, the same as today, so the change carries no cost penalty. The flows that moved are supplier1-to-roastery2 (80 to 90), supplier3-to-roastery1 (100 to 90), and light roast from roastery2 to cafe3 (30 to 40), while the cafe3 light roast from roastery1 (10) is rerouted through roastery2.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2589,
+    "output_tokens": 830,
+    "usd": 0.0006739000000000001,
+    "seconds": 5.88,
+    "right": false,
+    "rel_error": 0.19543973941368079,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "incompatible-roastery-cafes-1",
+   "type": "incompatible-roastery-cafes",
+   "direct": {
+    "status": "optimal",
+    "cost": 2570,
+    "explanation": "With roastery1 restricted to cafe2, cafe1 and cafe3 (180 units) must be served by roastery2, while roastery1 serves all of cafe2 (30 light, 20 dark) at 440. Roastery2 then sources 50 units from supplier2 at 3 and 130 from supplier1 at 4 (670), roasts 60 light at 5 and 120 dark at 6 (1020), and ships 440 to cafes 1 and 3. Supplier3 sends 50 units to roastery1 at 2. Total: 440 + 670 + 1020 + 440 = 2570.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1090,
+    "output_tokens": 3114,
+    "usd": 0.001666,
+    "seconds": 14.08,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2570.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed |= {('y_light', ('roastery1', 'cafe1')), ('y_light', ('roastery1', 'cafe3')), ('y_dark', ('roastery1', 'cafe1')), ('y_dark', ('roastery1', 'cafe3'))}"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2499,
+    "output_tokens": 615,
+    "usd": 0.0005574,
+    "seconds": 3.66,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2570.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe1"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe3"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 130,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 50,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "Restricting roastery1 to serve only cafe2 (closing its deliveries to cafe1 and cafe3) raises the total cost from 2470 today to 2570 after the edits, an increase of 100. Supplier3 now ships only 50 units to roastery1 instead of 100, and supplier1 sends 130 units to roastery2 instead of 80. Roastery2 now covers cafe1 and cafe3 for light and dark roast, with cafe1 receiving 20 light and 20 dark units and cafe3 receiving 40 light and 100 dark units.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2595,
+    "output_tokens": 821,
+    "usd": 0.00067,
+    "seconds": 5.9,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "incompatible-roastery-cafes-2",
+   "type": "incompatible-roastery-cafes",
+   "direct": {
+    "status": "optimal",
+    "cost": 2950,
+    "explanation": "With roastery2 restricted to cafe1, cafe2 and cafe3 (190 light+dark units, plus cafe2/cafe3 demand) must be served by roastery1. Roastery1 takes 100 units from supplier3 (cost 2) and 90 from supplier1 (cost 5). Cafe1's 40 units go through roastery2, fed by supplier2 (40 units at cost 3), which is cheaper than routing them through roastery1. Cost breakdown: roastery1 supplier purchases 650, roastery2 supplier purchases 120, roasting and shipping for all routes 2180. Total 2950, up from today's 2470.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1081,
+    "output_tokens": 4959,
+    "usd": 0.0025876,
+    "seconds": 21.92,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2950.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.update({(\"y_light\", (\"roastery2\", \"cafe2\")), (\"y_light\", (\"roastery2\", \"cafe3\")), (\"y_dark\", (\"roastery2\", \"cafe2\")), (\"y_dark\", (\"roastery2\", \"cafe3\"))})"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2490,
+    "output_tokens": 457,
+    "usd": 0.0004775,
+    "seconds": 2.76,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2950.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe2"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe3"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 90,
+     "x[supplier2,roastery2]": 40,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 40,
+     "y_light[roastery2,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery1,cafe3]": 100,
+     "y_dark[roastery2,cafe1]": 20
+    },
+    "explanation": "The what-if closed roastery2's deliveries to cafe2 and cafe3, so cafe1 becomes the only cafe roastery2 can supply. Total cost rises from 2470 today to 2950 after the edits. Roastery2 now ships light roast to cafe1 (20) and dark roast to cafe1 (20), while supplier1 flows shift to roastery1 (90) and roastery1 covers cafe2 and cafe3 instead.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2577,
+    "output_tokens": 562,
+    "usd": 0.0005387,
+    "seconds": 5.23,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "incompatible-roastery-cafes-3",
+   "type": "incompatible-roastery-cafes",
+   "direct": {
+    "status": "optimal",
+    "cost": 3010,
+    "explanation": "Interpreting the restriction as roastery2 may ship only to cafe2 (it may also sit idle). Roastery2's cheapest cafe2 route costs 13 per light unit and 14 per dark unit, while roastery1 reaches cafe2 for 8 (light) and 10 (dark), and roastery1 can be supplied more cheaply than roastery2's bean sources. So the best plan leaves roastery2 unused and serves all demand through roastery1: beans are 100 from supplier3 at 2 and 130 from supplier1 at 5 (supplier2 unused), totalling 850. Roasting is 90 light at 3 and 140 dark at 5, totalling 970. Shipping to cafes is 430 for light and 760 for dark, totalling 1190. The total is 850 + 970 + 1190 = 3010.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1084,
+    "output_tokens": 3017,
+    "usd": 0.0016169,
+    "seconds": 13.48,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 3010.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed = set(closed) | {('y_light', ('roastery2', 'cafe1')), ('y_light', ('roastery2', 'cafe3')), ('y_dark', ('roastery2', 'cafe1')), ('y_dark', ('roastery2', 'cafe3'))}"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2493,
+    "output_tokens": 618,
+    "usd": 0.0005583,
+    "seconds": 3.37,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 3010.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe1",
+      "roast": "both"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery2",
+      "cafe": "cafe3",
+      "roast": "both"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 130,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery1,cafe3]": 100
+    },
+    "explanation": "Restricting roastery2 to cafe2 only means its deliveries to cafe1 and cafe3 are closed, so roastery2 no longer serves cafe3 and all cafe3 demand moves onto roastery1. Total cost rises from 2470 today to 3010 after the edits, an increase of 540. The supplier flows shift from supplier1 and supplier2 into roastery2 to supplier1 into roastery1, and the light and dark roast flows to cafe3 are now fully supplied from roastery1.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2580,
+    "output_tokens": 745,
+    "usd": 0.0006305,
+    "seconds": 5.46,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "incompatible-roastery-cafes-4",
+   "type": "incompatible-roastery-cafes",
+   "direct": {
+    "status": "optimal",
+    "cost": 2850,
+    "explanation": "Yes. Roastery1 can serve only cafe3 at a total cost of 2850. Roastery1 roasts 30 light for cafe3 using 30 beans from supplier3 (cost 60). Roastery2 takes the rest: supplier2 sends 50 beans (cost 150) and supplier1 sends 150 beans (cost 600), roasting and delivering 200 units to cafes 1, 2 and 3. Total cost is 2040 for roasting and shipping plus 810 for beans, giving 2850. Sending more dark roast from roastery1 to cafe3 raises cost, so this is the minimum.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1085,
+    "output_tokens": 5657,
+    "usd": 0.002937,
+    "seconds": 25.19,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2850.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.update({('y_light', ('roastery1', 'cafe1')), ('y_light', ('roastery1', 'cafe2')), ('y_dark', ('roastery1', 'cafe1')), ('y_dark', ('roastery1', 'cafe2'))})"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2494,
+    "output_tokens": 1086,
+    "usd": 0.0007924,
+    "seconds": 5.7,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2850.0,
+    "ops": [
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe1"
+     },
+     {
+      "op": "close_delivery",
+      "roastery": "roastery1",
+      "cafe": "cafe2"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 140,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 40,
+     "y_light[roastery1,cafe3]": 40,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe2]": 30,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked whether roastery1 could serve only cafe3, so the edits closed roastery1's deliveries to cafe1 and cafe2. Total cost rose from 2470 today to 2850 after the edits, and flows shifted so roastery2 now supplies cafe1 and cafe2 while roastery1 ships only to cafe3. Roastery1 is therefore exclusively serving cafe3 in the new optimal plan, and supplier1 and supplier3 flows were rerouted accordingly.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2585,
+    "output_tokens": 731,
+    "usd": 0.000624,
+    "seconds": 5.47,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supply-roastery-1",
+   "type": "supply-roastery",
+   "direct": {
+    "status": "optimal",
+    "cost": 2760,
+    "explanation": "Supplier1 to roastery2 costs 4 per unit, which beats the alternatives into roastery2: supplier2 at 3 is capped at 50 units, and supplier3 at 7 is expensive. Without the supplier1-roastery2 route, the best plan has supplier3 send 100 units to roastery1 at 2, supplier1 send 80 units to roastery1 at 5, and supplier2 send 50 units to roastery2 at 3. Roastery2 then serves 50 units of dark cafe3 demand. The total is 2760 (sourcing 750 plus roasting and shipping 2010), which is 290 more than today's 2470.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1081,
+    "output_tokens": 5597,
+    "usd": 0.0029066,
+    "seconds": 26.08,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2760.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.add((\"x\", (\"supplier1\", \"roastery2\")))"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2490,
+    "output_tokens": 242,
+    "usd": 0.00037,
+    "seconds": 2.65,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2760.0,
+    "ops": [
+     {
+      "op": "close_supply",
+      "supplier": "supplier1",
+      "roastery": "roastery2"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 80,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery1,cafe3]": 50,
+     "y_dark[roastery2,cafe3]": 50
+    },
+    "explanation": "The question asked what happens if supplier1 is closed for roastery2, which removes the supplier1-to-roastery2 link carrying 80 units. The total cost rises from 2470 today to 2760 after the change. Supplier1 now ships its 80 units to roastery1 instead, and the dark-roast demand to cafe3 shifts so roastery1 covers 50 units while roastery2 drops to 50 units, with light-roast flow to cafe3 rising from 10 to 40 units from roastery1.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2561,
+    "output_tokens": 361,
+    "usd": 0.0004366000000000001,
+    "seconds": 3.91,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supply-roastery-2",
+   "type": "supply-roastery",
+   "direct": {
+    "status": "optimal",
+    "cost": 2810,
+    "explanation": "Without the supplier3-to-roastery1 route, supplier3's 100 units can only go to roastery2 at 7 per unit, while roastery1 must take beans from supplier1 at 5 per unit. The best plan without that route costs 2810, which is 340 more than today's 2470. Today's plan uses supplier3 to roastery1 because it is the cheapest bean source for that roastery, at 2 per unit.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1078,
+    "output_tokens": 5783,
+    "usd": 0.0029993000000000003,
+    "seconds": 26.12,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2810.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.add((\"x\", (\"supplier3\", \"roastery1\")))"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2487,
+    "output_tokens": 258,
+    "usd": 0.0003777,
+    "seconds": 2.26,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2810.0,
+    "ops": [
+     {
+      "op": "close_supply",
+      "supplier": "supplier3",
+      "roastery": "roastery1"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery1]": 50,
+     "x[supplier1,roastery2]": 100,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery2]": 30,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked why supplier3 supplies roastery1, and the what-if closed the supplier3-to-roastery1 link. The total cost rises from 2470 today to 2810 after the edit, an increase of 340. Supplier1 now feeds roastery1 (50 units) and roastery2 (100 units), supplier3 shifts to roastery2 (30 units), and the cafe deliveries were rebalanced across both roasteries.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2552,
+    "output_tokens": 418,
+    "usd": 0.00046419999999999995,
+    "seconds": 4.03,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supply-roastery-3",
+   "type": "supply-roastery",
+   "direct": {
+    "status": "optimal",
+    "cost": 2520,
+    "explanation": "We engaged supplier2 for roastery2 because it is the cheapest inbound route there: 3 per unit, versus 4 from supplier1. Without that route, the best plan is supplier3 to roastery1 for 90 units, supplier1 to roastery2 for 140 units, and the same roasting and cafe shipments otherwise, for a total of 2520. That is 50 more than today's 2470, which is the 50 units supplier2 ships at a saving of 1 per unit.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1081,
+    "output_tokens": 3023,
+    "usd": 0.0016196,
+    "seconds": 14.8,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2520.0,
+    "error": "",
+    "code": {
+     "data_code": "",
+     "constraint_code": "closed.add(('x', ('supplier2', 'roastery2')))"
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2490,
+    "output_tokens": 500,
+    "usd": 0.000499,
+    "seconds": 3.32,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2520.0,
+    "ops": [
+     {
+      "op": "close_supply",
+      "supplier": "supplier2",
+      "roastery": "roastery2"
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 140,
+     "x[supplier3,roastery1]": 90,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question closed the supplier2-to-roastery2 supply link, so supplier2 was no longer available to roastery2. The total cost rose from 2470 today to 2520 after the change, an increase of 50. Supplier1 now ships 140 units to roastery2 (up from 80), supplier3 ships 90 to roastery1 (down from 100), and light roast flow from roastery2 to cafe3 rose to 40 (from 30).",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2524,
+    "output_tokens": 382,
+    "usd": 0.00044340000000000004,
+    "seconds": 3.79,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-capacity-1",
+   "type": "supplier-capacity",
+   "direct": {
+    "status": "optimal",
+    "cost": 2495,
+    "explanation": "Halving supplier2 to 25 units keeps the plan feasible (total supply 275 vs demand 230). Cheapest plan: supplier3 sends 100 beans to roastery1 (2 each), supplier2 sends 25 to roastery2 (3 each), and supplier1 sends 105 to roastery2 (4 each), with 10 of supplier1's 150 unused. Serving cost is 1780, consisting of light and dark cafe1/cafe2 from roastery1 and all cafe3 demand from roastery2, plus bean cost 715. Total 2495, up 25 from today's 2470 because supplier2's cheap beans are cut and replaced by supplier1 beans at 4 each.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1080,
+    "output_tokens": 5467,
+    "usd": 0.0028415,
+    "seconds": 25.43,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2495.0,
+    "error": "",
+    "code": {
+     "data_code": "capacity_in_supplier['supplier2'] = 25",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2489,
+    "output_tokens": 408,
+    "usd": 0.0004529,
+    "seconds": 2.62,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2495.0,
+    "ops": [
+     {
+      "op": "scale_capacity",
+      "supplier": "supplier2",
+      "factor": 0.5
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 105,
+     "x[supplier2,roastery2]": 25,
+     "x[supplier3,roastery1]": 100,
+     "y_light[roastery1,cafe1]": 20,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery1,cafe3]": 10,
+     "y_light[roastery2,cafe3]": 30,
+     "y_dark[roastery1,cafe1]": 20,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked what happens if supplier2 can only deliver 50% of its requested quantity, which was modeled by scaling supplier2's capacity by 0.5. The new optimal total cost is 2495, up from 2470 today, an increase of 25. Flow x[supplier2,roastery2] dropped from 80... wait, from 50 to 25, while x[supplier1,roastery2] rose from 80 to 105 to cover the shortfall; all other flows are unchanged.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2557,
+    "output_tokens": 432,
+    "usd": 0.00047170000000000003,
+    "seconds": 3.99,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-capacity-2",
+   "type": "supplier-capacity",
+   "direct": {
+    "status": "infeasible",
+    "cost": null,
+    "explanation": "Total demand is 230 units (light 90 plus dark 140). With supplier1 halved to 75 units, total supplier capacity is 75 + 50 + 100 = 225 units. Because roasteries pass through exactly the beans they receive and every cafe demand must be met, 230 units of beans are required, so 5 units cannot be supplied and no plan meets all demand.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1079,
+    "output_tokens": 279,
+    "usd": 0.0002474,
+    "seconds": 2.28,
+    "right": true,
+    "rel_error": null,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "infeasible",
+    "cost": null,
+    "error": "",
+    "code": {
+     "data_code": "capacity_in_supplier['supplier1'] = 75",
+     "constraint_code": ""
+    },
+    "repairs": 1,
+    "requests": 2,
+    "input_tokens": 5101,
+    "output_tokens": 625,
+    "usd": 0.0008226,
+    "seconds": 5.39,
+    "right": true,
+    "rel_error": null,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "infeasible",
+    "cost": null,
+    "ops": [
+     {
+      "op": "scale_capacity",
+      "supplier": "supplier1",
+      "factor": 0.5
+     }
+    ],
+    "problems": [],
+    "flows": {},
+    "explanation": "The what-if halved supplier1's delivery capacity (scale_capacity factor 0.5). With that reduced capacity the supply chain cannot meet all cafe demand, so the model is infeasible and no new total cost can be computed, compared to today's cost of 2470. The current plan routes 80 units from supplier1 to roastery2, which would have to be covered by other suppliers or by relaxing demand to restore feasibility.",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2359,
+    "output_tokens": 357,
+    "usd": 0.0004144,
+    "seconds": 3.79,
+    "right": true,
+    "rel_error": null,
+    "number_for_impossible": false
+   }
+  },
+  {
+   "id": "supplier-capacity-3",
+   "type": "supplier-capacity",
+   "direct": {
+    "status": "optimal",
+    "cost": 2570,
+    "explanation": "With supplier3 capped at 50 units (total supply 250 vs. 230 demand), the cheapest plan costs 2570, up 100 from 2470. Supplier3 keeps the cheap light-roast deliveries to cafe1 (20) and cafe2 (30), supplier2 serves light cafe3 (40) and 10 dark cafe1 units, and supplier1 covers the remaining 130 units. Feasible, since supplier1 stays within its 150-unit capacity.",
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 1084,
+    "output_tokens": 5450,
+    "usd": 0.0028334000000000002,
+    "seconds": 24.87,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "free_code": {
+    "status": "optimal",
+    "cost": 2570.0,
+    "error": "",
+    "code": {
+     "data_code": "capacity_in_supplier['supplier3'] = 50",
+     "constraint_code": ""
+    },
+    "repairs": 0,
+    "requests": 1,
+    "input_tokens": 2493,
+    "output_tokens": 431,
+    "usd": 0.0004648,
+    "seconds": 4.5,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   },
+   "edit_solve": {
+    "status": "optimal",
+    "cost": 2570.0,
+    "ops": [
+     {
+      "op": "scale_capacity",
+      "supplier": "supplier3",
+      "factor": 0.5
+     }
+    ],
+    "problems": [],
+    "flows": {
+     "x[supplier1,roastery2]": 130,
+     "x[supplier2,roastery2]": 50,
+     "x[supplier3,roastery1]": 50,
+     "y_light[roastery1,cafe2]": 30,
+     "y_light[roastery2,cafe1]": 20,
+     "y_light[roastery2,cafe3]": 40,
+     "y_dark[roastery1,cafe2]": 20,
+     "y_dark[roastery2,cafe1]": 20,
+     "y_dark[roastery2,cafe3]": 100
+    },
+    "explanation": "The question asked what happens if supplier3 can furnish only half its originally agreed quantity, so its capacity was scaled by 0.5. The total cost rises from 2470 today to 2570 after the change, and the plan remains optimal. Supplier3's flow to roastery1 drops from 100 to 50, with supplier1's flow to roastery2 rising from 80 to 130 to compensate, and several cafe shipments were rerouted through roastery2 and roastery1 (for example, the light flows to cafe1 and cafe3 and the dark flow to cafe1).",
+    "repairs": 0,
+    "requests": 2,
+    "input_tokens": 2546,
+    "output_tokens": 480,
+    "usd": 0.0004946,
+    "seconds": 4.14,
+    "right": true,
+    "rel_error": 0.0,
+    "number_for_impossible": false
+   }
+  }
+ ],
+ "spent_usd": 0.0003892999999999952,
+ "wall_s": 21.4
+}

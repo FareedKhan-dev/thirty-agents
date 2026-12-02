@@ -1,0 +1,44 @@
+{
+ "files": {
+  "coffee.benchmark.json": {
+   "url": "https://raw.githubusercontent.com/microsoft/OptiGuide/3da334a48c68af9f82035d6dece9e952a46626a9/what-if/benchmark/QAs/coffee.benchmark.json",
+   "bytes": 174852,
+   "sha256": "2269e05c10e6a453f418ff15ab3d49011dc37ac2c9a8587576ff55155944f335",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T12:55:14+00:00",
+   "note": "microsoft/OptiGuide commit 3da334a48c68af9f82035d6dece9e952a46626a9; README prohibits scraping for training, evaluation only"
+  },
+  "coffee_source.py.txt": {
+   "url": "https://raw.githubusercontent.com/microsoft/OptiGuide/3da334a48c68af9f82035d6dece9e952a46626a9/what-if/benchmark/application/coffee.py",
+   "bytes": 3569,
+   "sha256": "a7cac04bc2c02fab95e37f4d4af55f854871c2ab9367bdd89a3dbe986ff208da",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T12:55:15+00:00",
+   "note": "microsoft/OptiGuide commit 3da334a48c68af9f82035d6dece9e952a46626a9; README prohibits scraping for training, evaluation only"
+  },
+  "coffee_macro.md": {
+   "url": "https://raw.githubusercontent.com/microsoft/OptiGuide/3da334a48c68af9f82035d6dece9e952a46626a9/what-if/benchmark/macro/coffee.md",
+   "bytes": 4466,
+   "sha256": "eb4593434527f27b2ecd50d714eb862a4d88cda808d6e27e3e1dcc252d0db504",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T12:55:16+00:00",
+   "note": "microsoft/OptiGuide commit 3da334a48c68af9f82035d6dece9e952a46626a9; README prohibits scraping for training, evaluation only"
+  },
+  "LICENSE.txt": {
+   "url": "https://raw.githubusercontent.com/microsoft/OptiGuide/3da334a48c68af9f82035d6dece9e952a46626a9/what-if/LICENSE",
+   "bytes": 1141,
+   "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T12:55:16+00:00",
+   "note": "microsoft/OptiGuide commit 3da334a48c68af9f82035d6dece9e952a46626a9; README prohibits scraping for training, evaluation only"
+  },
+  "questions.json": {
+   "url": "https://raw.githubusercontent.com/microsoft/OptiGuide/3da334a48c68af9f82035d6dece9e952a46626a9/what-if/benchmark/QAs/coffee.benchmark.json",
+   "bytes": 11420,
+   "sha256": "d7d697d070bb915d96504780038ad3d77d5a81cd7e834ce6fe04aeda2e70b36c",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T13:03:38+00:00",
+   "note": "30 distinct gold edits, seed 0 within each type; commit 3da334a48c68af9f82035d6dece9e952a46626a9; OptiGuide's README prohibits scraping the repository to train models; these questions evaluate only."
+  }
+ }
+}

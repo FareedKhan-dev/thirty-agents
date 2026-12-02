@@ -1,0 +1,358 @@
+%% md
+## 6 · Text-to-SQL analyst: plain questions over tables whose names and stored values do not match how people talk
+
+**Theory.** Most company data sits in tables that only a few people know how to query. Uber's data platform "handles
+approximately 1.2 million interactive queries each month", and "each query can take around 10 minutes to author", so
+Uber built QueryGPT to write them from plain questions. Its first version put schemas and sample queries into one
+prompt, and the lessons were blunt: "the LLM would generate a query with tables that don’t exist or with columns that
+don’t exist on those tables." The production design splits the work: "Every incoming prompt from the user now first
+runs through an “intent” agent", then a "Table Agent that would pick the right tables" and a "Column Prune" agent
+([Uber, September 2024](https://www.uber.com/blog/query-gpt/)). LinkedIn's version adds the company's past queries:
+it indexes "database metadata, historical query logs, wikis, and code", and its agent "writes a query, and
+automatically corrects hallucinations and syntax errors". Even so, "Expert review shows that 53% of its responses are
+correct or close to correct on an internal benchmark set"
+([Chen and others, July 2025](https://arxiv.org/abs/2507.14372)). An analyst that grounds its query fits when the
+people asking do not know how the data is stored, and a query that runs but answers the wrong thing costs a decision.
+
+%% md
+## The architecture
+
+The analyst is Claude Haiku 5.5 in a loop with five tools. It searches the catalog for the tables a question needs,
+reads their columns with the notes the data team wrote, checks how the values it means to filter on are stored, and looks up similar past questions with the queries that answered them. Then it runs its query, read-only,
+reads the result, and fixes the query when the result does not answer the question. The naive design gets the whole
+catalog in one prompt, every table's CREATE statement with the same notes, and writes its query in one reply without
+running anything. Both designs read the same instructions and return one SQLite query.
+
+%% code
+# ---- the analyst as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "q": (2.0, 5.35, "a plain question", "data"),
+    "model": (2.0, 3.5, "Claude Haiku 5.5\nplans the next step", "llm"),
+    "answer": (2.0, 1.55, "the final query", "output"),
+    "search": (7.2, 5.25, "search tables\nand read column notes", "tool"),
+    "values": (7.2, 4.1, "look up how values\nare stored", "tool"),
+    "past": (7.2, 2.95, "similar past questions\nwith checked SQL", "tool"),
+    "run": (7.2, 1.8, "run the query read-only:\nguard, work limit, 50 rows", "guard"),
+}
+edges = [("q", "model", None), ("model", "search", None), ("model", "values", None), ("model", "past", None),
+         ("model", "run", None), ("run", "model", "every answer and error comes back", "dashed curved"),
+         ("model", "answer", "when a run answers the question")]
+draw_flow(nodes, edges, "ch06_flow", "The analyst looks at the data before it trusts its query",
+          "the model picks which tool to call next; every tool reads the catalog or runs SQL under a read-only guard; "
+          "it answers with one query once a run of that query returns what the question asks for",
+          size=(10.6, 6.4), box=(2.45, 0.8))
+
+%% md
+## The sample: BIRD Mini-Dev
+
+BIRD (Li and others, 2023) pairs plain questions with real databases and a checked SQL answer for each. Its Mini-Dev
+set was revised in 2026 after "a systematic, human-in-the-loop review of questions, evidence and gold SQL", and that
+revision is the copy the dataset's maintainers now treat as canonical (CC BY-SA 4.0). We use three of its databases:
+a university club's books (student_club), a chemistry set of molecules and bonds (toxicology), and a superhero
+catalog (superhero). The databases and their column notes come out of the official 800 MB archive by HTTP range
+requests, so only 5.8 MB is downloaded. The revision has 119 questions on these databases, and 109 of them are rated
+challenging. We draw 10 per database with seed 0 for the test, and the other 89 become the past queries the analyst
+can search (decision D21). BIRD also gives each question an "evidence" hint, and both designs answer without it,
+because people asking questions do not type hints.
+
+%% code
+# ---- the files, the questions, and a check that every gold query runs ----
+import collections
+import json
+import re
+import sqlite3
+import statistics
+import time
+
+from agents30 import fetch
+from agents30.agents import a06_sql as ch6
+from agents30.agents.a06_sql import MAX_STEPS, READ_ONLY, ROW_CAP, card, note, schema, show, tables_of
+from agents30.bm25 import BM25, tokens
+from agents30.loop import run_claude_agent
+from agents30.tools import Toolset, tool
+
+data6 = ch6.build_data()
+test6, past6, notes6 = data6["test"], data6["past"], data6["notes"]
+files6 = fetch.manifest(ch6.CHAPTER)["files"]
+for db in ch6.DBS:
+    print(f"  {db + '.sqlite':<20} {files6[db + '.sqlite']['bytes']:>10,} bytes; column-note files "
+          f"{sum(1 for k in files6 if k.startswith('desc/' + db + '/'))}")
+print(f"  questions on these databases: {len(test6) + len(past6)}; by difficulty "
+      f"{dict(collections.Counter(q['difficulty'] for q in test6 + past6))}")
+print(f"  test: {len(test6)} ({dict(collections.Counter(q['db_id'] for q in test6))}); past queries: {len(past6)}")
+inner6 = ch6.internal()
+gold_rows = [ch6.all_rows(inner6, q["SQL"]) for q in test6 + past6]
+print(f"  gold queries that run on our copies: {sum(r is not None for r in gold_rows)} of {len(gold_rows)}; "
+      f"that return at least one row: {sum(bool(r) for r in gold_rows)}")
+print(f"\n  a test question: {test6[1]['question']}")
+
+%% md
+Every gold query runs on our copies and returns rows, so the databases match the ones the answers were checked on.
+The questions read like requests to a colleague, long and specific about what the answer must contain.
+
+## A read-only catalog
+
+The three databases open as one catalog, read-only at the file level, with their tables under their own names. The
+model's SQL runs behind an authorizer that allows reading and refuses everything else, a limit on how much work a
+query may do (about five seconds here) and a cap of 50 rows. Our own code (the tools and the scoring) uses a second connection the model never touches.
+
+%% code @source agents30.agents.a06_sql:guard,run_sql
+# ---- the catalog, and the guard on three queries ----
+tables6 = ch6.catalog(inner6)
+guarded6 = ch6.connect()
+per_db6 = collections.Counter(t["db"] for t in tables6)
+print(f"  tables: {len(tables6)} {dict(per_db6)}; rows in all: {sum(t['rows'] for t in tables6):,}")
+for sql in ("SELECT COUNT(*) FROM member", "DELETE FROM member",
+            "WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) SELECT COUNT(*) FROM n"):
+    r = run_sql(guarded6, sql)
+    print(f"  {sql[:60]:<62} -> {r['rows'] if r['ok'] else r['error']}")
+
+%% md
+A count runs, a delete is refused before it starts, and a query that would never end is stopped at the limit.
+The guard sits in SQLite itself, so it holds whatever the model writes.
+
+## The free check: is the problem in this sample?
+
+Two things make text-to-SQL hard here, and the free check measures both before any paid call. The first is a filter
+on a value the question never states, such as a code for a bond type or a placeholder for an unknown name. The second
+is finding the tables: we ask a keyword search over table and column names and their notes for its top 5 tables and
+count the questions it serves completely. A third number guards the analyst's memory: how close each test question
+comes to its nearest past question, since a near copy would hand it the answer.
+
+%% code @source agents30.agents.a06_sql:literals,unstated,overlap,free_check
+# ---- the free check on the 30 test questions ----
+check6 = free_check(test6, past6, tables6, notes6)
+print(f"  questions that filter on a value they never state: {check6['need_an_unstated_value']} of {check6['questions']}")
+for q in test6:
+    if unstated(q):
+        print(f"    q{q['question_id']}: {sorted(set(unstated(q)))}")
+print(f"  questions whose tables all appear in keyword search's top 5: {check6['tables_found_in_top5']} of 30")
+near6 = check6["nearest_past_overlap"]
+print(f"  word overlap with the nearest past question: median {statistics.median(near6):.2f}, highest {max(near6)} "
+      f"(questions at 0.5 or more: {sum(x >= 0.5 for x in near6)})")
+
+%% md
+Eleven of the 30 questions filter on a stored value they never say: '+' for a carcinogenic molecule, 'cl' for
+chlorine, '#' for a triple bond, 'Bad' for an alignment, 'No Colour' for an unknown eye colour, and dates written in a
+form the question does not use. Keyword search misses a needed table for 10 of the 30. No test question is a near copy
+of a past one: the closest shares 55% of its words, and we report that question, 477, apart below.
+
+## The naive way: the whole catalog in one prompt
+
+%% code @source agents30.agents.a06_sql:TASK,ONE_CALL,extract_sql,one_call
+# ---- one call on the first test question ----
+from agents30.clients import ClaudeClient
+
+client6 = ClaudeClient(ch6.CHAPTER)
+catalog6 = ch6.catalog_text(tables6, notes6)
+first6 = test6[0]
+nv6 = one_call(client6, first6, catalog6, "main")
+print(f"  catalog text: {len(catalog6):,} characters; the prompt came to {nv6['usage'][0]['input_tokens']:,} tokens")
+print(f"  q{first6['question_id']}: {first6['question']}")
+print(f"  its query: {' '.join(nv6['sql'].split())}")
+print(f"  result {ch6.all_rows(inner6, nv6['sql'])}; the gold result {ch6.all_rows(inner6, first6['SQL'])}")
+
+%% md
+The one call gets every table and every note at once, a prompt of about 6,000 tokens, and on this question its query
+returns exactly the gold result. It is a strong baseline: the notes already explain most of the codes, such as what
+'+' means for a molecule.
+
+## The analyst's tools
+
+%% code @source agents30.agents.a06_sql:make_tools
+# ---- three of the five tools on one question ----
+tools6 = make_tools(guarded6, inner6, tables6, notes6, past6)
+print(tools6.run("search_tables", {"query": "superhero eye colour height"})[0])
+print()
+print(tools6.run("find_values", {"table": "colour", "column": "colour", "text": "unknown"})[0])
+print(tools6.run("find_values", {"table": "colour", "column": "colour", "text": "Colour"})[0])
+
+%% md
+The value lookup shows why it matters. There is no colour stored as "unknown". The colour table's placeholder for an
+unknown eye colour is 'No Colour', and a query that filters on 'unknown' runs, returns nothing, and looks like an
+answer.
+
+## The analyst
+
+%% code @source agents30.agents.a06_sql:ANALYST,analyst
+# ---- the analyst on the same first question, step by step ----
+ag6 = analyst(client6, first6, tools6, "main")
+for name, args, result, err in ag6["tools"]:
+    print(f"  {name:<18} {json.dumps(args)[:70]:<72} -> {result.splitlines()[0][:60]}")
+print(f"  turns {ag6['turns']}; final query: {' '.join(ag6['sql'].split())}")
+
+%% md
+On this question the analyst searched, read the notes, checked the stored source value, glanced at past queries and
+ran its query once before answering, in 4 turns. Several tool calls can share a turn, because the model asks for them
+together.
+
+## The run
+
+Both designs answered all 30 test questions. Every answer was paid for once and is read back from the cache here.
+
+%% code
+# ---- both designs on the 30 questions ----
+rows6 = []
+for q in test6:
+    n, a = one_call(client6, q, catalog6, "main"), analyst(client6, q, tools6, "main")
+    rows6.append({"q": q, "naive": {**n, **ch6.judge(inner6, q, n["sql"])}, "agent": {**a, **ch6.judge(inner6, q, a["sql"])}})
+print(f"  {'question':>8} {'database':<13} {'one call':<9} {'analyst':<8} {'turns':>5} {'tools':>6}  analyst's tools")
+for r in rows6:
+    names = collections.Counter(t[0] for t in r["agent"]["tools"])
+    print(f"  {r['q']['question_id']:>8} {r['q']['db_id']:<13} {'right' if r['naive']['right'] else 'WRONG':<9} "
+          f"{'right' if r['agent']['right'] else 'WRONG':<8} {r['agent']['turns']:>5} {len(r['agent']['tools']):>6}  "
+          f"{', '.join(f'{k} {v}' for k, v in sorted(names.items()))}")
+
+%% md
+## What changed
+
+%% code
+# ---- answers right by BIRD's rule, the paired count, cost, turns and time ----
+from agents30.evals import mcnemar_exact, rate_line
+
+sc6 = {arm: sum(r[arm]["right"] for r in rows6) for arm in ("naive", "agent")}
+print(rate_line("one call: right answers", sc6["naive"], 30, width=34))
+print(rate_line("analyst: right answers", sc6["agent"], 30, width=34))
+w6 = [r["q"]["question_id"] for r in rows6 if r["agent"]["right"] and not r["naive"]["right"]]
+l6 = [r["q"]["question_id"] for r in rows6 if r["naive"]["right"] and not r["agent"]["right"]]
+b6 = [r["q"]["question_id"] for r in rows6 if not r["naive"]["right"] and not r["agent"]["right"]]
+print(f"  right for the analyst only: {w6}; for the one call only: {l6}; exact McNemar p = {mcnemar_exact(len(w6), len(l6)):.3f}")
+print(f"  wrong for both: {b6}")
+
+
+def loose(rows):
+    """The same comparison with floating-point numbers rounded to 6 places."""
+    return None if rows is None else {tuple(round(v, 6) if isinstance(v, float) else v for v in row) for row in rows}
+
+
+tol6 = {arm: sum(loose(ch6.all_rows(inner6, r[arm]["sql"])) == loose(ch6.all_rows(inner6, r["q"]["SQL"])) for r in rows6)
+        for arm in ("naive", "agent")}
+print(f"  with sums compared to 6 decimal places: one call {tol6['naive']}, analyst {tol6['agent']}")
+nst = [r for r in rows6 if unstated(r["q"])]
+print(f"  on the {len(nst)} questions with an unstated value: one call {sum(r['naive']['right'] for r in nst)}, "
+      f"analyst {sum(r['agent']['right'] for r in nst)}")
+cost6 = {arm: sum(r[arm]["cost"] for r in rows6) for arm in ("naive", "agent")}
+tools_all = collections.Counter(t[0] for r in rows6 for t in r["agent"]["tools"])
+print(f"\n  cost when made: one call ${cost6['naive']:.4f}, analyst ${cost6['agent']:.4f} "
+      f"({cost6['agent'] / cost6['naive']:.1f} times)")
+print(f"  analyst turns: {sum(r['agent']['turns'] for r in rows6)} in all, median "
+      f"{statistics.median(r['agent']['turns'] for r in rows6)}; tool calls {sum(tools_all.values())}: {dict(tools_all)}")
+errors6 = sum(1 for r in rows6 for t in r["agent"]["tools"] if t[0] == "run_sql" and t[2].startswith("error"))
+print(f"  analyst queries that failed and were rewritten: {errors6}")
+print(f"  median model time per question: one call {statistics.median(r['naive']['seconds'] for r in rows6):.1f} s, "
+      f"analyst {statistics.median(r['agent']['seconds'] for r in rows6):.1f} s")
+
+%% md
+By BIRD's rule the two designs tie, 23 right each, and they disagree on 8 questions, 4 each way. With sums compared
+to six decimal places, the analyst gains one more: on question 330 it found the right member and the right count, and
+its total differs from the gold total only in the last bits of a floating-point sum. On the 11 questions that filter
+on an unstated value, both designs got 7 right, because the column notes in the one call's prompt already explain
+the codes. The analyst paid for its tools with 2.2 times the cost and about five turns per question, which took a
+median 7.7 seconds of model time against 3.1 for the one call.
+
+%% code
+# ---- the same as one picture ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C3, C8, INK2, MUTED, finish
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.6), gridspec_kw={"width_ratios": [1.2, 1]})
+ax = axes[0]
+for k, db in enumerate(ch6.DBS):
+    rr = [r for r in rows6 if r["q"]["db_id"] == db]
+    for j, (arm, color, label) in enumerate((("naive", C2, "one call"), ("agent", C1, "analyst"))):
+        v = sum(r[arm]["right"] for r in rr)
+        ax.bar(k + (j - 0.5) * 0.36, v, 0.34, color=color, label=label if k == 0 else None)
+        ax.text(k + (j - 0.5) * 0.36, v + 0.15, str(v), ha="center", fontsize=8, color=INK2)
+ax.set_xticks(range(3), ch6.DBS)
+ax.set_ylim(0, 11)
+ax.set_ylabel("right answers of 10")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=False, fontsize=8)
+ax.set_title("by database", loc="left", fontsize=9, color=INK2)
+ax = axes[1]
+kinds = [("won by looking at the data", len(w6), C3), ("lost by misreading the question", len(l6), C8),
+         ("wrong for both", len(b6), MUTED)]
+ax.barh(range(3), [k[1] for k in kinds], color=[k[2] for k in kinds])
+for i, k in enumerate(kinds):
+    ax.text(k[1] + 0.08, i, str(k[1]), va="center", fontsize=9, color=INK2)
+ax.set_yticks(range(3), [k[0] for k in kinds], fontsize=8)
+ax.invert_yaxis()
+ax.set_xlim(0, 5)
+ax.set_xlabel("questions")
+ax.set_title("the analyst against the one call", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch06_results", "The analyst and the one call tied at 23 of 30, winning and losing different questions",
+       "30 BIRD Mini-Dev questions (2026 revision) on three databases, evidence hints hidden; both designs are Claude "
+       "Haiku 5.5 with the same instructions; scored by BIRD's rule, result sets equal")
+
+%% md
+## One question, end to end
+
+%% code
+# ---- plan rule 8: the first question the one call got wrong and the analyst got right, with its trace ----
+ex6 = next(r for r in rows6 if r["agent"]["right"] and not r["naive"]["right"])
+print(f"  q{ex6['q']['question_id']} ({ex6['q']['db_id']}): {ex6['q']['question']}\n")
+print(f"  one call:  {' '.join(ex6['naive']['sql'].split())}")
+print(f"  its result: {ch6.all_rows(inner6, ex6['naive']['sql'])}\n")
+for name, args, result, err in ex6["agent"]["tools"]:
+    print(f"  {name:<18} {json.dumps(args)[:86]}")
+    print(f"  {'':<18} -> {' / '.join(result.splitlines()[:3])[:150]}")
+print(f"\n  the analyst's result: {ch6.all_rows(inner6, ex6['agent']['sql'])}; the gold result: "
+      f"{ch6.all_rows(inner6, ex6['q']['SQL'])}")
+
+%% md
+Under plan rule 8, the exhibit is question 321: the first question, in sample order, that the one call got wrong and
+the analyst got right. The question asks how many different things were bought for events at each location. According to the schema,
+expense_description is "a textual description of what the money was spend for", and the one call counted distinct descriptions. Before writing its answer, the analyst ran a query that showed the
+descriptions themselves, and saw that one record
+can hold a list, such as "Water, chips, cookies". Its final query splits each list into items before counting, and its
+count for MU 215 rises from 7 to 10, the gold answer. Nothing in the schema or the notes says the field holds lists.
+Only the rows show it.
+
+The analyst's other wins follow the same pattern. When the lookup for an "unknown" eye colour on question 336
+found nothing, it listed the colour table and found 'No Colour'. For question 338 it searched the names for
+placeholders and excluded '-', a full name that means "not known". And question 326 needed the item lists split
+again.
+
+## Where the analyst lost
+
+%% code
+# ---- the four questions the one call got right and the analyst got wrong ----
+for r in rows6:
+    if r["naive"]["right"] and not r["agent"]["right"]:
+        q = r["q"]
+        print(f"  q{q['question_id']} ({q['db_id']}): {' '.join(q['question'].split())[:150]}...")
+        print(f"    gold:     {str(ch6.all_rows(inner6, q['SQL']))[:110]}")
+        print(f"    analyst:  {str(ch6.all_rows(inner6, r['agent']['sql']))[:110]}")
+
+%% md
+All four losses come from how the analyst read the question. On question 320 it counted members per college where
+the question asked for majors. Question 498 asked how many molecules contain each element at all, and the analyst
+counted only the molecules where the element sits in a triple bond. For 486 it kept only the bonds that touch the
+rare element, where the question wanted every bond of the molecule. The fourth, 483, renamed the stored bond codes to
+"single" and "double" and added a "triple" row with zero, a reasonable reading that BIRD's exact rule marks wrong.
+More turns gave the analyst more chances to elaborate, and on these questions the one call's plainer reading matched
+the gold query.
+
+## When to use it, and when not
+
+Build the grounded analyst when the data surprises people: placeholders for missing values, lists packed into one
+text field, codes that only the rows reveal. All four of its wins came from looking at stored rows. Three more
+questions turned on the same packed lists: both designs missed two of them, and on the third the analyst found the
+right items with a sum that differs in its last digits. When the catalog is small enough to fit in one prompt with good column
+notes, one call is a strong and cheap baseline: it tied the analyst at less than half the cost, because the notes
+already explained the codes. That changes as the catalog grows. Uber's tables reach 200 columns, and no prompt holds a
+whole warehouse, so search and lookups stop being optional.
+
+Whichever design you run, keep the guard inside the database, where the model's words cannot reach it, and score
+against checked answers. The
+analyst's losses also show what its prompt should say: answer exactly what was asked and keep the stored values as
+they are. A stronger instruction against reformatting might have recovered question 483, and that is worth testing
+before anyone relies on it. The past queries rarely decided anything here, since no test
+question had a near copy, so their value grows with how often people ask the same thing.
+
+**Recap.** On 30 BIRD Mini-Dev questions with evidence hints hidden, one Claude Haiku 5.5 call with the whole
+annotated catalog and a Haiku analyst with search, notes, value lookups, past queries and read-only runs each got 23
+right. The analyst won the 4 questions whose answers only the stored rows reveal, and lost 4 by reading the question
+differently, at 2.2 times the cost. Next, an agent that writes one program instead of many tool calls.

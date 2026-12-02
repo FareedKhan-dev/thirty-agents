@@ -1,0 +1,411 @@
+%% md
+## 14 · Test generation with assurance filters: generated tests that fail, flake or check nothing
+
+**Theory.** A generated test that fails on correct code, passes only some of the time or asserts nothing costs the
+team that inherits it, because someone has to find it and take it out by hand. Meta's TestGen-LLM ships a generated
+test only after it clears "a set of filters that assure measurable improvement over the original test suite, thereby
+eliminating problems due to LLM hallucination". On Instagram's Reels and Stories code, "75% of TestGen-LLM's test cases
+built correctly, 57% passed reliably, and 25% increased coverage", and engineers accepted 73% of what reached them
+([Meta, February 2024](https://arxiv.org/abs/2402.09171)). Meta's later ACH plants mutants, small faults in the code,
+and writes tests that catch them, and engineers in Messenger and WhatsApp "accepted 73% of its tests"
+([Meta, January 2025](https://arxiv.org/abs/2501.12862)). Reach for the filters when generated tests go into a suite
+that people maintain.
+
+%% md
+## The architecture
+
+The naive way ships what the model writes. The filtered way runs every candidate before it ships, through four checks
+taken from TestGen-LLM. A test must run, pass five times in fresh processes, check something, and add something: a
+line of the function that no kept test covers, or a mutant that no kept test kills. A
+third design, checked, applies only the first three, so the last filter can be measured on its own. All three ship
+from the same eight candidates per function, so the filters are the only difference.
+
+The tests import boltons, which was downloaded, so they run only in Anthropic's code execution container, through
+chapter 13's runner.
+
+%% code
+# ---- generate, then filter, as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "fn": (1.9, 4.7, "a function and\nits module's source", "data"),
+    "write": (1.9, 3.0, "Haiku writes 8 tests:\ntypical, edges, errors", "llm"),
+    "runs": (1.9, 1.3, "five runs on the original,\nthe first under coverage", "hosted"),
+    "mut": (6.2, 1.3, "steady tests run\non every mutant", "hosted"),
+    "filt": (10.5, 1.3, "filters: runs, passes 5 of 5,\nchecks, adds a line or a kill", "code"),
+    "out": (10.5, 3.0, "only kept tests\nare shipped", "output"),
+    "naive": (6.2, 4.7, "the naive way ships\nall 8 as written", "output"),
+}
+edges = [("fn", "write", None), ("write", "runs", None), ("runs", "mut", "passed 5 of 5"),
+         ("mut", "filt", None), ("filt", "out", "kept"), ("write", "naive", "as written", "dashed")]
+draw_flow(nodes, edges, "ch14_flow", "A generated test ships only after it runs, passes every time and adds something",
+          "one call writes eight candidate tests, Anthropic's code execution container runs them on the original "
+          "and on mutants, and plain code keeps the candidates that clear every filter",
+          size=(12.0, 5.4), box=(2.7, 0.85))
+
+%% md
+## The sample: 25 boltons functions and their own tests
+
+%% code @source agents30.agents.a14_tests:NONDET,statements,nondeterminism,human_tests,candidates
+# ---- the functions, the human tests that call them, and our sample ----
+import ast
+import collections
+import difflib
+import json
+import random
+import statistics
+from textwrap import fill
+
+from agents30 import config
+from agents30.agents import a14_tests as ch14
+from agents30.agents.a14_tests import (DESIGNS, MAX_MUTANTS, MIN_STATEMENTS, N_TESTS, RUNS, VERDICTS, _usage,
+                                       build_data, files, human_score, run_command, score)
+from agents30.clients import ClaudeClient
+
+fs14 = files()
+print(f"  boltons {ch14.VERSION}: {sum(p.startswith('boltons/') for p in fs14)} files in the package, "
+      f"{sum(p.startswith('tests/') for p in fs14)} in its tests")
+pool14 = candidates(fs14)
+print(f"  public functions of {ch14.MIN_STATEMENTS} or more statements that their module's tests call by name: "
+      f"{len(pool14)}, {sum(bool(c['nondeterminism']) for c in pool14)} of them touching files, the clock, randomness "
+      f"or sets")
+targets14 = build_data()
+print(f"  our sample: {len(targets14)}, {sum(bool(t['nondeterminism']) for t in targets14)} with such a source")
+print(f"  statements per function: median {statistics.median(t['statements'] for t in targets14):.0f}, "
+      f"largest {max(t['statements'] for t in targets14)}; human tests per function: median "
+      f"{statistics.median(len(t['human']) for t in targets14):.0f}, largest {max(len(t['human']) for t in targets14)}")
+print(f"  by module: {dict(collections.Counter(t['module'] for t in targets14))}")
+
+%% md
+boltons (BSD-3-Clause) is a library of small utilities built on the standard library, with its own test suite. The
+plan's rule of 20 or more statements left only 16 functions that boltons' tests call by name, so before any paid call
+we used the one sample change rule 7 allows and lowered it to 15 (decision D30). Of the 27 functions that qualify we
+drew 25 with seed 0, and 8 of them touch files, the clock, randomness or sets, the usual sources of flaky tests. Most
+have one human test, and `remap` has 20.
+
+## Mutants: small faults to measure tests by
+
+A mutant is the function with one small fault planted in it. A test kills a mutant when it passes on the original and
+fails on the mutant, so the mutants a suite kills measure how much of the function's behaviour it pins down. Our
+mutator makes one change at a time inside the function, and half of each function's mutants go to the filter set,
+which the filters may use, while the other half are held out for the score.
+
+%% code @source agents30.agents.a14_tests:SWAP,ARITH,_changes,mutate,mutants
+# ---- every function's mutants, and the first three of one function's ----
+ms14 ={t["id"]: mutants(t, fs14) for t in targets14}
+print(f"  mutants: {sum(len(m) for m in ms14.values())} over {len(ms14)} functions, "
+      f"{sum(m['set'] == 'held_out' for v in ms14.values() for m in v)} of them held out; per function median "
+      f"{statistics.median(len(m) for m in ms14.values()):.0f}, fewest {min(len(m) for m in ms14.values())}")
+kinds14 = collections.Counter("number raised" if m["change"][0].isdigit() else m["change"]
+                              for v in ms14.values() for m in v)
+print(f"  by change: {dict(kinds14.most_common())}")
+ex14 = next(t for t in targets14 if t["id"] == "strutils.ellipsize")
+plain14 = ast.unparse(ast.parse("\n".join(fs14[ex14["path"]].split("\n")[ex14["start"] - 1:ex14["end"]])))
+for m in ms14[ex14["id"]][:3]:
+    print(f"\n  {m['id']} ({m['set']}), {m['change']}:")
+    for line in difflib.ndiff(plain14.split("\n"), m["func"].split("\n")):
+        if line.startswith(("- ", "+ ")):
+            print(f"    {line}")
+
+%% md
+Negated conditions are the most common change, 135 of the 411 mutants, and `default_exit` has the fewest mutants, 4. Each example prints one line of `ellipsize` before and after its mutant's change.
+
+## Running tests in the container
+
+Every test runs in Anthropic's code execution container, which has pytest and coverage. A small pytest plugin records
+each test's outcome in a file and stops any test that runs past five seconds. Our runner does two kinds of job. On
+boltons as released it runs either boltons' own tests or the candidates, the first run under coverage. On the mutants
+it runs a list of tests once per mutant, writing each changed function into the module before the run.
+
+%% code @source agents30.agents.a14_tests:PLUGIN,RUNNER
+# ---- what runs in the container: a pytest plugin and our runner ----
+print(f"  the plugin: {len(PLUGIN.splitlines())} lines; the runner: {len(RUNNER.splitlines())} lines")
+
+%% md
+`run_job` sends one job through chapter 13's `run_command`: the runner, the boltons bundle and the job file go up,
+and the runner's JSON lines come back. A mutant job that the container stops for running too long is split in two and
+run again. Before any test was written, the free check ran boltons' own tests this way on every function:
+
+%% code @source agents30.agents.a14_tests:Tally,bundle,job,run_job,_sent,_base,prepare,human_check
+# ---- boltons' own tests on one function, replayed from the cache, then on all 25 ----
+client14 = ClaudeClient(ch14.CHAPTER)
+prepare(client14, fs14)
+h14 = human_check(client14, ex14, fs14, "free")
+held14 = [m for m in h14["mutants"] if m["set"] == "held_out"]
+print(f"  {ex14['id']}: human tests {h14['passing']}; lines covered {len(h14['lines'])} of {len(h14['every'])}; "
+      f"held-out mutants killed {sum(bool(h14['killed'][m['id']]) for m in held14)} of {len(held14)}")
+checks14 = {r["id"]: r for r in ch14.free_check()}
+print(f"\n  {'function':<34} {'tests':>5} {'lines':>10} {'held-out killed':>16}")
+for t in targets14:
+    s = human_score(checks14[t["id"]])
+    print(f"  {t['id']:<34} {s['tests']:>5} {s['lines']:>4} of {s['every']:<3} {s['killed']:>10} of {s['held_out']:<3}")
+hs14 = {k: sum(human_score(c)[k] for c in checks14.values()) for k in ("tests", "lines", "every", "killed", "held_out")}
+print(f"  {'all':<34} {hs14['tests']:>5} {hs14['lines']:>4} of {hs14['every']:<3} {hs14['killed']:>10} of "
+      f"{hs14['held_out']:<3}")
+print(f"  human tests that fail on boltons as released: {sum(len(c['not_passing']) for c in checks14.values())}")
+
+%% md
+Every human test passed on boltons as released. Together the 67 tests cover 543 of the 674 lines in the 25 functions
+and kill 129 of the 201 held-out mutants. Some functions are tested lightly: the one human test of `parse_url` kills 1
+of its 9 held-out mutants, and the two that call `get_path` kill none of 3.
+
+## The writer
+
+The writer is Claude Haiku 5.5 at effort medium. It reads the function's whole module, never boltons' tests, and
+returns eight tests through a JSON schema, each a file with one test function and its intent in a few words. On the
+first function in the queue, `ecoutils.get_profile`, which reports facts about the running Python process:
+
+%% code @source agents30.agents.a14_tests:WRITE,ASK,TESTS,generate
+# ---- the writer on the first function in the queue ----
+first14 = targets14[0]
+r14, tests14 = generate(client14, first14, fs14, "main")
+print(f"  {first14['id']}: {len(tests14)} tests, {r14.usage.get('output_tokens'):,} output tokens")
+for t in tests14:
+    print(f"  {t['file']:<30} {t['intent']}")
+print("\n" + tests14[1]["code"])
+
+%% md
+The tests read like ones a person would write. The second one checks that `scrub=True` hides seven identifying fields,
+and the fourth one pins the umask the function reports.
+
+## The filters
+
+`evaluate` runs the candidates in two jobs: five runs on boltons as released, then every candidate that passed all
+five on every mutant. `assure` applies the filters in the order the tests were written. A test that passed all five
+runs and checks something is kept only if it covers a line, or kills a filter-set mutant, that the tests kept before
+it missed.
+
+%% code @source agents30.agents.a14_tests:checks,evaluate,assure
+# ---- the same tests through the container and the filters ----
+ev14 = evaluate(client14, first14, tests14, ms14[first14["id"]], fs14, "main")
+v14 = assure(tests14, ev14, ms14[first14["id"]])
+filter14 = {m["id"] for m in ms14[first14["id"]] if m["set"] == "filter"}
+print(f"  {'test':<28} {'five runs':<36} {'checks':>6} {'lines':>5} {'filter kills':>12}  verdict")
+for v in v14:
+    print(f"  {v['file']:<28} {' '.join(v['runs']):<36} {v['checks']:>6} {len(v['lines']):>5} "
+          f"{len(set(v['kills']) & filter14):>12}  {v['verdict']}")
+print(f"\n  container: {ev14['requests']} requests, {ev14['seconds']:.0f} seconds, ${ev14['usd']:.4f}")
+
+%% md
+All eight tests passed all five runs and check something. Tests 5, 6 and 7 cover no new line and kill no new
+filter-set mutant, so the last filter drops them. The container work for this function took 40 seconds and cost
+$0.0018.
+
+## The run
+
+Each function's tests were written once, run once in the container, paid for once and read back from the cache here.
+
+%% code @source agents30.agents.a14_tests:DESIGNS,SHIPS,STABLE,VERDICTS,score,human_score,run_function
+# ---- every function: eight tests written, run and filtered ----
+res14 = [run_function(client14, t, fs14, "main") for t in targets14]
+print(f"  {'function':<34} " + " ".join(f"{k:>14}" for k in VERDICTS))
+for r in res14:
+    c = collections.Counter(v["verdict"] for v in r["tests"])
+    print(f"  {r['id']:<34} " + " ".join(f"{c[k]:>14}" for k in VERDICTS))
+tot14 = collections.Counter(v["verdict"] for r in res14 for v in r["tests"])
+print(f"  {'all':<34} " + " ".join(f"{tot14[k]:>14}" for k in VERDICTS))
+
+%% md
+## What changed
+
+%% code
+# ---- tests shipped, bad tests among them, held-out mutants killed, lines covered, and cost ----
+def total14(design):
+    s = [score(r["tests"], checks14[r["id"]]["mutants"], checks14[r["id"]]["every"], design) for r in res14]
+    return {k: sum(x[k] for x in s) for k in s[0]}
+
+
+tots14 = {d: total14(d) for d in DESIGNS}
+print(f"  {'':<10} {'tests':>6} {'no run':>7} {'fails':>6} {'flaky':>6} {'nothing':>8} {'held-out killed':>16} "
+      f"{'lines covered':>14}")
+for d in DESIGNS:
+    t = tots14[d]
+    print(f"  {d:<10} {t['tests']:>6} {t['does not run']:>7} {t['fails']:>6} {t['flaky']:>6} {t['checks nothing']:>8} "
+          f"{t['killed']:>9} of {t['held_out']:<4} {t['lines']:>7} of {t['every']:<4}")
+print(f"  {'human':<10} {hs14['tests']:>6} {'':>7} {'':>6} {'':>6} {'':>8} {hs14['killed']:>9} of {hs14['held_out']:<4} "
+      f"{hs14['lines']:>7} of {hs14['every']:<4}")
+per14 = {d: [score(r["tests"], checks14[r["id"]]["mutants"], checks14[r["id"]]["every"], d) for r in res14]
+         for d in DESIGNS}
+lost14 = [r["id"] for r, n, f in zip(res14, per14["naive"], per14["filtered"]) if f["killed"] < n["killed"]]
+print(f"\n  functions where the filtered suite kills fewer held-out mutants than all the tests: {lost14}")
+hum_by14 = [human_score(checks14[r["id"]]) for r in res14]
+print(f"  filtered suite against the human tests, held-out kills per function: more "
+      f"{sum(f['killed'] > h['killed'] for f, h in zip(per14['filtered'], hum_by14))}, the same "
+      f"{sum(f['killed'] == h['killed'] for f, h in zip(per14['filtered'], hum_by14))}, fewer "
+      f"{sum(f['killed'] < h['killed'] for f, h in zip(per14['filtered'], hum_by14))}")
+late14 = [v["file"] for r in res14 for v in r["tests"] if v["runs"][0] == "passed" and "passed" in v["runs"] and
+          v["verdict"] == "flaky"]
+print(f"  flaky tests that passed their first run, caught only by running again: {late14}")
+w14 = [r["writer"] for r in res14]
+c14 = [r["container"] for r in res14]
+print(f"\n  writing: {sum(x['requests'] for x in w14)} requests, {sum(x['output_tokens'] for x in w14):,} output tokens, "
+      f"${sum(x['usd'] for x in w14):.4f}, median {statistics.median(x['seconds'] for x in w14):.1f} s a function")
+print(f"  running and filtering: {sum(x['requests'] for x in c14)} requests, ${sum(x['usd'] for x in c14):.4f}, "
+      f"median {statistics.median(x['seconds'] for x in c14):.0f} s a function in the container")
+
+%% md
+Not one of the 199 tests failed, flaked, failed to run or checked nothing, so the naive and checked suites are the
+same 199 tests and the three hygiene filters never acted. One function got seven tests from the writer instead of
+eight. The last filter dropped 87 tests that added nothing, 44% of the suite. The 112 kept tests cover the same 618
+of 674 lines and kill 169 of the 201 held-out mutants, 3 fewer than all 199. They also did more than boltons' own
+tests of these functions, which kill 129: the kept tests killed more on 12 functions, as many on 9 and fewer on 4.
+Writing cost $0.089 for the 25 functions and the container work $0.044.
+
+## One function, end to end
+
+Plan rule 8 shows the first function, in queue order, where the naive way ships a bad test, the filtered way does not
+and a filter acts. No function had a bad test, so the rule falls back to the first function where the designs ship
+different suites, `ecoutils.get_profile` again. Each line counts what a test covers and kills, and how much of that
+the tests kept before it had not.
+
+%% code
+# ---- plan rule 8: the first function where the naive way ships a bad test, or else the first where the designs differ ----
+BAD14 = ("does not run", "fails", "flaky", "checks nothing")
+print(f"  functions where the naive way ships a test that does not run, fails, flakes or checks nothing: "
+      f"{sum(any(v['verdict'] in BAD14 for v in r['tests']) for r in res14)}")
+x14 = (next((r for r in res14 if any(v["verdict"] in BAD14 for v in r["tests"])), None) or
+       next(r for r in res14 if any(v["verdict"] != "kept" for v in r["tests"])))
+xm14 = {m["id"]: m["set"] for m in checks14[x14["id"]]["mutants"]}
+print(f"  the first where the designs differ: {x14['id']}\n")
+kept_lines14, kept_kills14 = set(), set()
+for v in x14["tests"]:
+    filt, held = ({m for m in v["kills"] if xm14[m] == s} for s in ("filter", "held_out"))
+    print(f"  {v['file']:<27} {v['verdict']:<13} lines {len(v['lines']):>2}, new {len(set(v['lines']) - kept_lines14):>2}; "
+          f"filter kills {len(filt)}, new {len(filt - kept_kills14)}; held-out kills {len(held)}")
+    if v["verdict"] == "kept":
+        kept_lines14 |= set(v["lines"])
+        kept_kills14 |= filt
+dropped14 = next(v for v in x14["tests"] if v["verdict"] == "adds nothing")
+print(f"\n  {dropped14['file']}, {dropped14['intent']}:\n\n{dropped14['code']}")
+
+%% md
+Tests 1 to 4 and test 8 each covered a line or killed a filter-set mutant that no kept test before them had, so they
+stay. Tests 5, 6 and 7 run 28 to 30 lines and kill two or three filter-set mutants, all of which the kept tests had
+already covered or killed, so the filter drops them. The kept tests also kill every held-out mutant the dropped ones
+do. Test 5 is a sound test: it checks that the profile reports the working directory. The filter judges a test
+only by the lines it runs and the mutants it kills, so a test that pins a different fact goes when no mutant tells it
+apart.
+
+## What the last filter cost
+
+%% code
+# ---- the held-out mutants that only a dropped test killed ----
+for r in res14:
+    held = {m["id"]: m for m in ms14[r["id"]] if m["set"] == "held_out"}
+    kept = set().union(*[set(v["kills"]) for v in r["tests"] if v["verdict"] == "kept"])
+    for v in r["tests"]:
+        for m in (sorted((set(v["kills"]) & set(held)) - kept) if v["verdict"] == "adds nothing" else []):
+            print(f"  {r['id']}: {m}, {held[m]['change']} on line {held[m]['line']}, killed only by the dropped "
+                  f"{v['file']} ({v['intent']})")
+
+%% md
+Three held-out mutants, one each in `chunk_ranges`, `reverse_iter_lines` and `augpath`, were killed only by tests the
+filter dropped. Each of those tests added nothing on the filter set and still caught a fault the kept tests miss,
+because the filter set holds only half of the mutants. Those three kills are the price of a suite 44% smaller.
+
+## A faster writer, after the fact
+
+With no bad test to catch, the main run leaves one question open: do the hygiene filters ever act? After the main
+run, and so reported as exploratory beside it, we ran the same writer at effort low with thinking off (decision D31),
+the setting a team would pick to write tests in bulk at the lowest cost. The prompt, the module source and the
+container runs are the same.
+
+%% code
+# ---- the post-hoc arm (D31): the same writer at effort low with thinking off ----
+fast14 = [run_function(client14, t, fs14, "fast", effort="low", thinking={"type": "disabled"}) for t in targets14]
+tf14 = collections.Counter(v["verdict"] for r in fast14 for v in r["tests"])
+print("  verdicts: " + ", ".join(f"{k} {tf14[k]}" for k in VERDICTS))
+fper14 = {d: [score(r["tests"], checks14[r["id"]]["mutants"], checks14[r["id"]]["every"], d) for r in fast14]
+          for d in DESIGNS}
+print(f"\n  {'':<10} {'tests':>6} {'no run':>7} {'fails':>6} {'flaky':>6} {'nothing':>8} {'held-out killed':>16} "
+      f"{'lines covered':>14}")
+for d in DESIGNS:
+    t = {k: sum(x[k] for x in fper14[d]) for k in fper14[d][0]}
+    print(f"  {d:<10} {t['tests']:>6} {t['does not run']:>7} {t['fails']:>6} {t['flaky']:>6} {t['checks nothing']:>8} "
+          f"{t['killed']:>9} of {t['held_out']:<4} {t['lines']:>7} of {t['every']:<4}")
+fw14 = [r["writer"] for r in fast14]
+print(f"\n  writing: {sum(x['output_tokens'] for x in fw14):,} output tokens, ${sum(x['usd'] for x in fw14):.4f}, "
+      f"median {statistics.median(x['seconds'] for x in fw14):.1f} s a function")
+
+%% code @source agents30.agents.a14_tests:DIAGNOSE,diagnose
+# ---- why the fast writer's bad tests failed: each run once more, with pytest's short traceback ----
+for r in fast14:
+    bad = [v for v in r["tests"] if v["verdict"] in BAD14]
+    if not bad:
+        continue
+    why = diagnose(client14, next(t for t in targets14 if t["id"] == r["id"]), bad, fs14, "fast")
+    for v in bad:
+        runs = f"{v['runs'][0]} 5 times" if len(set(v["runs"])) == 1 else " ".join(v["runs"])
+        print(f"  {v['file']} ({v['verdict']}, {runs}): {v['intent']}")
+        for line in [x for x in why[v["file"]].splitlines() if x.startswith("E ")][:3]:
+            print(f"      {line[:150]}")
+
+%% md
+Each of the 14 broke on every run, so one run would have caught it, and one of them never ran at all, its string
+literal left unterminated. The other 13 share a cause: the fast writer guessed at behaviour the code states. Five of
+the eight `reverse_iter_lines` tests expect no empty line first, and the function yields one when a file ends in a
+newline, and a sixth expects an empty line from a file holding only a newline and gets the newline itself. `parse_url` returns an empty string where two tests expect None. One `get_profile` test expects an id of 32 hex
+characters, and the slice `[2:-1]` in boltons drops the last one. For the umask, `get_profile` reports the temporary
+mask it sets while reading the real one, '0o2', on every machine, and the test expected the usual '0o22'. At effort
+medium the writer had noticed that and pinned '0o2' under a mask it set itself. Since a mutant counts only against a test that passes on
+the original, the broken tests killed nothing, and removing them cost no held-out kill: 165 either way. Writing the
+25 functions' tests at effort low cost $0.054 instead of $0.089 and took a median 4.6 seconds a function instead of
+15.0.
+
+%% code
+# ---- both writers as one picture ----
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch, Rectangle
+
+from agents30.figures import INK2, finish
+
+COLORS14 = {"kept": "#2a78d6", "adds nothing": "#1baf7a", "checks nothing": "#eda100", "flaky": "#7a4fc9",
+            "fails": "#eb6834", "does not run": "#a3201b"}
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 8.0), sharey=True)
+for ax, rows, label in ((axes[0], res14, "effort medium, thinking on"),
+                        (axes[1], fast14, "effort low, thinking off (after the fact)")):
+    for y, r in enumerate(reversed(rows)):
+        for x, v in enumerate(r["tests"]):
+            ax.add_patch(Rectangle((x + 0.08, y + 0.1), 0.84, 0.8, color=COLORS14[v["verdict"]]))
+    c = collections.Counter(v["verdict"] for r in rows for v in r["tests"])
+    bad = sum(c[k] for k in BAD14)
+    ax.set_title(f"{label}\n{bad} bad of {sum(c.values())} written, {c['kept']} kept", loc="left", fontsize=9,
+                 color=INK2)
+    ax.set_xlim(0, N_TESTS)
+    ax.set_ylim(0, len(rows))
+    ax.set_xticks([x + 0.5 for x in range(N_TESTS)], [str(k) for k in range(1, N_TESTS + 1)], fontsize=7.5)
+    ax.set_xlabel("the tests in the order the writer wrote them", fontsize=8, color=INK2)
+    ax.tick_params(length=0)
+    for side in ("top", "right", "bottom", "left"):
+        ax.spines[side].set_visible(False)
+axes[0].set_yticks([y + 0.5 for y in range(len(res14))], [r["id"] for r in reversed(res14)], fontsize=7.5)
+both14 = collections.Counter(v["verdict"] for r in res14 + fast14 for v in r["tests"])
+used14 = [k for k in COLORS14 if both14[k]]
+fig.legend([Patch(color=COLORS14[k]) for k in used14], used14, loc="lower center", ncol=len(used14), frameon=False,
+           fontsize=8, bbox_to_anchor=(0.55, -0.045))
+fig.subplots_adjust(bottom=0.1)
+finish(fig, "ch14_results", "With thinking off, the writer shipped 14 broken tests, and the filters removed every one",
+       "25 boltons functions, eight tests each by Claude Haiku 5.5, run five times and on every mutant in Anthropic's "
+       "code execution container, each square one test coloured by what the filters found")
+
+%% md
+Each row is a function and each square a test, in the order the writer wrote it. With thinking on, every square is
+kept or adds nothing. With thinking off, the broken tests cluster in a few functions, and `reverse_iter_lines` has six
+of them.
+
+## When to use it, and when not
+
+Run the filters whenever generated tests go into a suite that people maintain. Here they cost $0.044 of container work
+for 25 functions, about 37 seconds a function, against $0.089 to write the tests. The first three removed nothing from
+a careful writer and all 14 broken tests from a hasty one, with no held-out kill lost, so they are cheap insurance
+against a writer setting that nobody rechecks. The last filter is a trade. It cut 199 tests to 112 for 3 held-out
+kills, and it judges a test only by lines and mutants, so it drops a test that pins a fact no mutant reaches. Keep it
+when suite size and run time matter, and give it more mutants when those kills matter more. The free filters do not
+replace a careful writer either: the hasty one's 107 kept tests killed 162 held-out mutants, against 169 for the
+careful one's 112.
+
+**Recap.** On 25 boltons functions, Claude Haiku 5.5 at effort medium wrote 199 tests, and not one failed, flaked or
+checked nothing, so the three hygiene filters had nothing to remove. The last filter cut the suite to 112 tests for 3
+of the 172 held-out kills, and the kept tests beat boltons' own on held-out mutants, 169 to 129. With thinking off, the
+same writer wrote 14 broken tests among 198, and the filters removed every one. Next, a harness that migrates a test
+suite one file at a time across sessions.

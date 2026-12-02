@@ -1,0 +1,60 @@
+{
+ "files": {
+  "bottle-0.13.5.tar.gz": {
+   "url": "https://codeload.github.com/bottlepy/bottle/tar.gz/refs/tags/0.13.5",
+   "bytes": 828526,
+   "sha256": "2d79fcbd5941f9fd0fc88b8bc5bddf3e5cd2becb286982f2585064630d0f2fe2",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T15:50:34+00:00",
+   "note": "bottle 0.13.5 (commit e76044bced5e, released Nov 28 2026), GitHub source archive; read as text, run only in Anthropic's code execution container"
+  },
+  "free_check.json": {
+   "url": "https://codeload.github.com/bottlepy/bottle/tar.gz/refs/tags/0.13.5",
+   "bytes": 62413,
+   "sha256": "ea8bebfedc79e29d7c8fb6dfa5e9f94f64d2c19a18e3905175f8800dfc66c560",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T16:04:25+00:00",
+   "note": "bottle's own suite run in Anthropic's code execution container: counts, coverage of bottle.py, 40 mutants and their kills, and the test files' sizes in tokens; computed here"
+  },
+  "mako-1.4.3-py3-none-any.whl": {
+   "url": "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl",
+   "bytes": 80164,
+   "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T16:06:33+00:00",
+   "note": "installed only inside the container"
+  },
+  "suite_check.json": {
+   "url": "https://codeload.github.com/bottlepy/bottle/tar.gz/refs/tags/0.13.5",
+   "bytes": 56973,
+   "sha256": "0a983be94dc9fe1753e59e4c0aeceb708a160174d0dd028eb60a3201808a6c21",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T16:08:26+00:00",
+   "note": "bottle's own suite run in Anthropic's code execution container: counts, coverage of bottle.py, 40 mutants and their kills, and the test files' sizes in tokens; computed here"
+  },
+  "unittest2pytest-0.6-py3-none-any.whl": {
+   "url": "https://files.pythonhosted.org/packages/9f/36/4fe28a2e9b6618245761d9cd4e13e6c9d1aa6c8019ae5d6d7a492f8027b2/unittest2pytest-0.6-py3-none-any.whl",
+   "bytes": 25747,
+   "sha256": "99ccd323e304824d79b908868c82d4a592160e13eac1f9ae84101dbd2710c2f8",
+   "license": "see the package",
+   "fetched_utc": "2026-11-30T16:12:10+00:00",
+   "note": "a wheel installed only inside the container"
+  },
+  "fissix-26.10.29-py3-none-any.whl": {
+   "url": "https://files.pythonhosted.org/packages/78/62/088c808a2fc4a9f1b6499aee5e3c3c04bcada4a08caaa549f5d6843a676f/fissix-26.10.29-py3-none-any.whl",
+   "bytes": 188638,
+   "sha256": "3cdd26fe5ab4f4435dbd84cc3a90641e3cffc8f15fd87a98e974af6fcfae163d",
+   "license": "see the package",
+   "fetched_utc": "2026-11-30T16:12:11+00:00",
+   "note": "a wheel installed only inside the container"
+  },
+  "platformdirs-4.14.9-py3-none-any.whl": {
+   "url": "https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl",
+   "bytes": 94272,
+   "sha256": "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea",
+   "license": "see the package",
+   "fetched_utc": "2026-11-30T16:12:12+00:00",
+   "note": "a wheel installed only inside the container"
+  }
+ }
+}

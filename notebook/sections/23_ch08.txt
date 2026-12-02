@@ -1,0 +1,368 @@
+%% md
+## 8 · Tool search over MCP servers: more tool definitions than a model handles well
+
+**Theory.** Every tool an agent can call is described to the model in every request. Connect a few MCP servers and
+the descriptions add up before any work starts: in Anthropic's own example, "58 tools consuming approximately 55K
+tokens before the conversation even starts". The descriptions also crowd the choice. The API documentation warns
+that the model's ability to pick the right tool "degrades once you exceed" 30 to 50 tools
+([Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)). Tool search sends
+the definitions as deferred, gives the model a search tool, and loads only what it finds. Anthropic reports "an 85%
+reduction in token usage", and on their MCP evaluations "Opus 4.5 improved from 79.5% to 88.1% with Tool Search Tool
+enabled" ([Anthropic, November 2025](https://www.anthropic.com/engineering/advanced-tool-use)). Claude Code now does
+this by default: "Tool search is enabled by default: MCP tools are deferred and discovered on demand"
+([Claude Code docs](https://code.claude.com/docs/en/mcp)). Reach for it when an agent connects to more tools than any
+one request needs.
+
+%% md
+## The architecture
+
+The naive design loads every tool in the catalog into every request and lets the model pick. With tool search, the
+request carries one search tool, and every catalog tool is sent with `defer_loading`, known to the API but kept out
+of the model's context. The model calls `search_tools` with a few keywords, our code runs a keyword search over the
+catalog, and the answer is a list of `tool_reference` blocks, which the API turns into the five tools' definitions.
+Then it calls one of them. A hosted version of the same search is part of the API, and we run it as a third design
+on the whole catalog.
+
+%% code
+# ---- tool search as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "q": (1.9, 5.3, "a request", "data"),
+    "model": (1.9, 3.45, "Claude Haiku 5.5\nsees one search tool", "llm"),
+    "call": (1.9, 1.5, "one tool call", "output"),
+    "search": (7.0, 5.0, "keyword search over\nthe catalog: top 5", "code"),
+    "load": (7.0, 3.3, "the 5 definitions load;\nnow the model can call them", "tool"),
+    "mcp": (7.0, 1.5, "the call goes to its\nMCP server (8 local servers)", "tool"),
+}
+edges = [("q", "model", None), ("model", "search", "search_tools(query)"),
+         ("search", "load", "tool references"), ("load", "model", None, "dashed curved"),
+         ("model", "call", None), ("call", "mcp", None)]
+draw_flow(nodes, edges, "ch08_flow", "With tool search, the catalog stays out of the request until the model asks",
+          "every tool definition is sent as deferred; the model searches by keywords, the matches load, and it calls "
+          "one of them; the call goes through MCP to the server that holds the tool",
+          size=(10.4, 6.2), box=(2.55, 0.85))
+
+%% md
+## The sample: BFCL functions behind eight MCP servers
+
+The Berkeley Function Calling Leaderboard (BFCL, Apache-2.0) pairs requests with the functions offered for them and
+the calls that count as right. We pool every function from three of its single-call sets (simple Python questions,
+multiple-choice questions that offer two to four look-alike functions, and live questions contributed by users). Of
+672 names, we drop the 156 defined two different ways, two pairs whose names collide once their dots are replaced,
+and one whose parameter name the API refuses, which leaves 511 tools. Each question gets its own catalog at three sizes: the
+functions BFCL offered with it, plus a seeded sample of the rest, to 50, 100 or all 511 tools (decision D24).
+
+%% code
+# ---- the catalog, the servers and the questions ----
+import collections
+import json
+import random
+import re
+import statistics
+
+from agents30 import config, fetch
+from agents30.agents import a08_toolsearch as ch8
+from agents30.agents.a08_toolsearch import (HOSTED_TOOL, MAX_TURNS, SEARCH, SEARCH_TOOL, SIZES, SYSTEM, TOP_K,
+                                            ToolIndex, catalog_for, check)
+from agents30.bm25 import BM25
+
+data8 = ch8.build_data()
+catalog8, questions8 = data8["catalog"], data8["questions"]
+print(f"  tools in the catalog: {len(catalog8)}; per server: "
+      f"{dict(sorted(collections.Counter(v['server'] for v in catalog8.values()).items()))}")
+print(f"  questions: {len(questions8)}; eligible per file: "
+      f"{ {q['file'].removeprefix('BFCL_v4_').removesuffix('.json'): q['eligible_in_file'] for q in questions8} }")
+print(f"  functions offered with each question: {dict(sorted(collections.Counter(len(q['own']) for q in questions8).items()))}")
+ex8 = next(q for q in questions8 if q["id"] == "multiple_64")
+print(f"\n  {ex8['id']}: {ex8['question']}")
+print(f"  offered with it: {ex8['own']}; the answer: {json.dumps(ex8['gold'])}")
+print(f"  its catalog at each size: {[len(catalog_for(ex8, s, catalog8)) for s in SIZES]}")
+
+%% md
+The UV-index question comes with two look-alikes, a rainfall and a snowfall prediction, and they stay in its catalog
+at every size. Like a production agent, ours reach their tools through MCP: eight small local servers, each serving
+its share of the catalog over stdio and logging every call it receives. Each tool is dealt to a server in a seeded
+order and keeps its own name, since BFCL's functions have no product to group them by.
+
+%% code @source agents30.mcp_bridge:Servers
+# ---- the eight local MCP servers ----
+import asyncio
+import sys
+import threading
+from contextlib import AsyncExitStack
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+from agents30.mcp_bridge import SERVER
+
+log8 = config.RUNS / "ch08" / "mcp_calls_notebook.jsonl"
+servers8 = Servers(ch8.server_files(catalog8), log8)
+listed8 = servers8.list_tools()
+print(f"  servers started: {len(listed8)}; tools they list: {sum(len(v) for v in listed8.values())}")
+print(f"  a call: {servers8.call('mcp7', 'number_theory.gcd', {'number1': 36, 'number2': 48})}")
+print(f"  its log line: {log8.read_text(encoding='utf-8').splitlines()[-1]}")
+
+%% md
+The bridge runs the MCP client's event loop in a background thread, so the rest of the chapter calls the servers
+like any Python function. The servers do no real work: BFCL scores the call itself, so each server logs it and
+acknowledges it.
+
+## The free check: is the problem in this sample?
+
+Before any paid call, the token counter tells us what the first request reads under each design, and our keyword
+search tells us whether a search with the question's own words would even find the right tool.
+
+%% code @source agents30.agents.a08_toolsearch:doc_of,free_check
+# ---- tokens of the first request at each size, and keyword-search recall ----
+from agents30.clients import ClaudeClient
+
+client8 = ClaudeClient(ch8.CHAPTER)
+fc8 = free_check(client8, questions8, catalog8)
+print(f"  {'catalog':<10} {'all tools loaded':>17} {'tools deferred':>15} {'gold tool in search top 5':>27}")
+for s in SIZES:
+    k = s or "all"
+    print(f"  {str(s or len(catalog8)) + ' tools':<10} {fc8[f'median_tokens_all_{k}']:>17,} "
+          f"{fc8[f'median_tokens_search_{k}']:>15,} {fc8[f'recall5_{k}']:>24} of 30")
+print(f"  the largest first request with every tool loaded: {max(r['tokens_all_all'] for r in fc8['rows']):,} tokens")
+
+%% md
+With every tool loaded, the first request reads about 9,900 tokens at 50 tools, 19,500 at 100 and 97,100 at all
+511, and the largest comes within 2,700 tokens of the 100K prompt where Haiku's price rises fivefold. With the tools
+deferred, it reads 625 tokens at every size. Our search finds the right tool in its top 5 for 29 of the 30 questions
+at 50 and 100 tools and 27 at 511, so a model that searches with sensible words should find what it needs.
+
+## Scoring a call the way BFCL does
+
+We port BFCL's checker for Python calls into our own code, since downloaded code is never run here. A call is right
+when it names the right function, gives every required argument, adds no unknown one, and every value is among the
+allowed ones. Strings are compared without spaces and punctuation and in lower case, an integer counts for a float,
+and an optional argument may be left out only when the answers allow it.
+
+%% code @source agents30.agents.a08_toolsearch:norm,PY,_dict_ok,value_ok,check
+# ---- the checker on the example's answer and on three near misses ----
+gold_name, allowed = next(iter(ex8["gold"].items()))
+first = {k: [x for x in v if x != ""][0] for k, v in allowed.items() if [x for x in v if x != ""]}
+for name, args in ((gold_name, first), (gold_name, dict(first, location=first.get("location", "").lower())),
+                   (gold_name, {k: v for k, v in first.items() if k != "date"}), (ex8["own"][1], first)):
+    print(f"  {name}({json.dumps(args)[:70]}) -> {check(name, args, ex8, catalog8)}")
+
+%% md
+The answer passes, and so does a lower-case city. Leaving out a required date fails, and calling the rainfall tool
+with the right arguments fails too.
+
+## The designs
+
+All three designs are Claude Haiku 5.5 at effort medium with one system prompt: call the one tool that does what the
+user asks, with the arguments their message gives, and ask nothing back. A run ends at the first turn that calls a
+catalog tool, and that call goes to its MCP server and is scored. With the whole catalog loaded, its 97,000 tokens
+are the same for every question, so that design caches them, as any production deployment would.
+
+%% code @source agents30.agents.a08_toolsearch:SEARCH_TOOL,HOSTED_TOOL,_result,run_design
+# ---- the three designs on the example question, with the whole catalog ----
+for design in ("all_tools", "search", "hosted"):
+    r = run_design(client8, ex8, None, design, catalog8, servers8, "main")
+    print(f"  {design:<10} {'right' if r['right'] else 'WRONG':<6} called {r['called']}; searches {r['searches']}; "
+          f"requests {r['requests']}; tokens per request {r['prompts']}")
+
+%% md
+All three found the UV tool. With everything loaded, the one request read 97,117 tokens. Our search took two
+requests of 619 and 1,428 tokens: the first to search, the second with the five found tools loaded. The hosted
+search runs inside one request, which read 2,521 tokens.
+
+## The run
+
+Every design ran at every size on the 30 questions, 210 runs in all, each paid for once and read back from the cache
+here.
+
+%% code
+# ---- every design at every size on the 30 questions ----
+PLAN8 = [("all_tools", s) for s in SIZES] + [("search", s) for s in SIZES] + [("hosted", None)]
+rows8 = []
+for q in questions8:
+    rows8.append({"q": q, **{f"{d}_{s or 'all'}": run_design(client8, q, s, d, catalog8, servers8, "main")
+                             for d, s in PLAN8}})
+servers8.close()
+keys8 = [f"{d}_{s or 'all'}" for d, s in PLAN8]
+print(f"  {'question':<22} " + " ".join(f"{k.replace('all_tools', 'all').replace('search', 'srch').replace('hosted', 'host'):>8}"
+                                         for k in keys8))
+for r in rows8:
+    print(f"  {r['q']['id']:<22} " + " ".join(f"{'ok' if r[k]['right'] else '-':>8}" for k in keys8))
+
+%% md
+## What changed
+
+%% code
+# ---- right answers, kinds of miss, tokens, cost, time, and what the search did ----
+from agents30.evals import mcnemar_exact, rate_line
+
+
+def kind(x):
+    why = x["why"]
+    return ("right" if x["right"] else "wrong tool" if why.startswith("called") else "no call" if why == "no call"
+            else "two calls" if why.endswith("calls") else "argument")
+
+
+for k in keys8:
+    xs = [r[k] for r in rows8]
+    misses = collections.Counter(kind(x) for x in xs if not x["right"])
+    print(rate_line(f"{k}: right", sum(x["right"] for x in xs), 30, width=26) + f"   misses {dict(misses)}")
+for s in SIZES:
+    k = s or "all"
+    a = [r[f"search_{k}"]["right"] for r in rows8]
+    b = [r[f"all_tools_{k}"]["right"] for r in rows8]
+    so, ao = sum(x and not y for x, y in zip(a, b)), sum(y and not x for x, y in zip(a, b))
+    print(f"  {str(s or len(catalog8)) + ' tools'}: right for search only {so}, for all tools only {ao}; "
+          f"exact McNemar p = {mcnemar_exact(so, ao):.3f}")
+print(f"\n  {'':<14} {'tokens read':>12} {'per question':>13} {'cost':>9} {'median s':>9} {'requests':>9}")
+for k in keys8:
+    xs = [r[k] for r in rows8]
+    print(f"  {k:<14} {sum(x['input_tokens'] for x in xs):>12,} {statistics.median(x['input_tokens'] for x in xs):>13,.0f} "
+          f"${sum(x['cost'] for x in xs):>8.4f} {statistics.median(x['seconds'] for x in xs):>9.2f} "
+          f"{sum(x['requests'] for x in xs):>9}")
+for k in ("search_50", "search_100", "search_all", "hosted_all"):
+    xs = [r[k] for r in rows8]
+    print(f"  {k}: searches {sum(len(x['searches']) for x in xs)}; questions whose gold tool came back in a search "
+          f"{sum(x['found_gold'] for x in xs)} of 30; tools loaded {sum(x['loaded'] for x in xs)}")
+calls8 = [json.loads(line) for line in (config.RUNS / "ch08" / "mcp_calls_main.jsonl").read_text(encoding="utf-8").splitlines()]
+full8 = [r["all_tools_all"] for r in rows8]
+print(f"\n  every tool loaded, 511 tools: requests that read the catalog from the cache "
+      f"{sum(x['cache_read_tokens'] > 0 for x in full8)} of 30, {sum(x['cache_read_tokens'] for x in full8):,} tokens")
+print(f"  calls the MCP servers logged in the run: {len(calls8)}, across {len({c['server'] for c in calls8})} servers")
+
+%% md
+Loading every tool lost accuracy as the catalog grew, 28 of 30 at 50 tools, 26 at 100 and 23 at 511, while the search
+design held between 24 and 26. None of these differences is beyond chance: at each size the two designs disagree on
+just 2 questions (p = 0.5). Tokens moved far more. With all 511 tools loaded, the 30 questions read 2.9 million
+tokens, 97,122 each, against 69,994 in all for our search, and the bill stayed at $0.043 only because 29 of the 30
+requests read the catalog from the cache. The search design paid with a second request and about a second of waiting,
+a median of 2.4 seconds against 1.8.
+
+The mechanism worked as intended. Across the three sizes the model searched 100 times, usually once per question,
+and the right tool came back in its results for 89 of the 90 question and size pairs. Few misses came from
+finding tools: 24 of the 33 missed runs called the right tool with a wrong argument, and two questions were
+missed by every run of every design.
+
+%% code
+# ---- the same as one picture ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C4, INK2, finish
+
+xs8 = [50, 100, len(catalog8)]
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0))
+for d, color, label in (("all_tools", C2, "every tool loaded"), ("search", C1, "tool search (ours)")):
+    ks = [f"{d}_{s or 'all'}" for s in SIZES]
+    right = [sum(r[k]["right"] for r in rows8) for k in ks]
+    tokens = [statistics.median(r[k]["input_tokens"] for r in rows8) for k in ks]
+    axes[0].plot(xs8, right, marker="o", color=color, label=label)
+    axes[1].plot(xs8, tokens, marker="o", color=color, label=label)
+    above = d == "all_tools"
+    for x, y in zip(xs8, right):
+        axes[0].text(x, y + (0.45 if above else -1.0), str(y), ha="center", fontsize=8, color=color)
+    for x, y in zip(xs8, tokens):
+        axes[1].text(x, y * (1.3 if above else 0.7), f"{y:,.0f}", ha="center", fontsize=8, color=color)
+hosted8 = sum(r["hosted_all"]["right"] for r in rows8)
+axes[0].scatter([len(catalog8)], [hosted8], marker="D", color=C4, zorder=3, label="hosted tool search")
+axes[1].scatter([len(catalog8)], [statistics.median(r["hosted_all"]["input_tokens"] for r in rows8)], marker="D",
+                color=C4, zorder=3, label="hosted tool search")
+for ax in axes:
+    ax.set_xscale("log")
+    ax.set_xticks(xs8, [str(x) for x in xs8])
+    ax.minorticks_off()
+    ax.set_xlabel("tools in the catalog")
+axes[0].set_ylim(15, 31)
+axes[0].set_ylabel("right answers of 30 (BFCL's rule)")
+axes[0].set_title("calls scored as BFCL scores them", loc="left", fontsize=9, color=INK2)
+axes[1].set_yscale("log")
+axes[1].set_ylabel("tokens read per question (median)")
+axes[1].set_title("what each question read", loc="left", fontsize=9, color=INK2)
+axes[1].axhline(100_000, color=C2, lw=0.8, ls=":")
+axes[1].text(52, 104_000, "100K: Haiku's price rises fivefold", fontsize=7, color=C2)
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.04), ncol=3, frameon=False, fontsize=8)
+big8 = statistics.median(r["all_tools_all"]["input_tokens"] for r in rows8)
+small8 = statistics.median(r["search_all"]["input_tokens"] for r in rows8)
+finish(fig, "ch08_results",
+       f"At {len(catalog8)} tools, loading everything read {big8 / small8:.0f} times the tokens of searching, for "
+       f"answers no better",
+       "30 BFCL questions, Claude Haiku 5.5 at effort medium; each question's catalog is its own offered functions "
+       "plus a seeded sample of the rest; every call goes through one of 8 local MCP servers")
+
+%% md
+On the left, loading everything drifts down as the catalog grows, and searching stays level. On the right, the
+loaded catalog climbs to the edge of the price step, and the search design reads about the same 2,000 tokens at any
+size, since only what it finds is ever loaded.
+
+## One question, end to end
+
+%% code
+# ---- plan rule 8: the first question where loading everything failed and the search design was right ----
+first8 = next((r, s) for r in rows8 for s in SIZES
+              if not r[f"all_tools_{s or 'all'}"]["right"] and r[f"search_{s or 'all'}"]["right"])
+r8, s8 = first8
+k8 = s8 or "all"
+q8 = r8["q"]
+print(f"  {q8['id']} with {s8 or len(catalog8)} tools: {q8['question']}")
+print(f"  the answer: {json.dumps(q8['gold'])}\n")
+for d in ("all_tools", "search", "hosted"):
+    x = r8.get(f"{d}_{k8}")
+    if x:
+        print(f"  {d:<10} called {x['called']}({json.dumps(x['arguments'])}); searches {x['searches']}; "
+              f"{'right' if x['right'] else x['why']}")
+names8 = catalog_for(q8, s8, catalog8)
+query8 = r8[f"search_{k8}"]["searches"][0]
+print(f"\n  our search for {query8!r} returned: {ToolIndex(names8, catalog8).search(query8)}")
+for n in (next(iter(q8["gold"])), r8[f"all_tools_{k8}"]["called"]):
+    print(f"  {n}: {catalog8[n]['tool']['description']} (server {catalog8[n]['server']})")
+
+%% md
+Under plan rule 8, the exhibit is the first question, in sample order and size, that the loaded catalog got wrong and
+the search design got right: a greatest common divisor at 511 tools. The catalog holds two GCD tools, because BFCL
+wrote a function for each question and our pool keeps them all. With everything loaded, the model picked
+calculate_gcd, and so did the hosted search, while our search ranked BFCL's number_theory.gcd first and the model
+took it. By BFCL's rule only number_theory.gcd is right, but calculate_gcd would have returned the same 12. This is
+the look-alike problem in its mildest form: two tools that do the same job, and an answer key that names one. The
+other wrong-tool miss is the same kind, two string reversers.
+
+## Where every design missed
+
+%% code
+# ---- the misses, by question ----
+for r in rows8:
+    missed = [k for k in keys8 if not r[k]["right"]]
+    if missed:
+        why = collections.Counter(kind(r[k]) for k in missed)
+        sample = next(r[k] for k in missed)
+        print(f"  {r['q']['id']:<22} missed by {len(missed)} of 7 runs {dict(why)}; e.g. {sample['why'][:70]}")
+        for k in missed:
+            if r[k]["why"] == "no call":
+                print(f"  {'':<22} {k} answered without searching: {r[k]['text'].splitlines()[0][:90]}")
+
+%% md
+Two questions beat every design. A shopping order wanted its items as the answer key wrote them, and every run wrote
+them its own way. A food log wanted "chai tea" where every run kept the user's fuller name. These are argument
+misses, and no way of finding the tool changes them. One question exposed a weakness that only deferred tools have.
+Asked for the kings of France in the 18th century, the model answered from memory in two of the four deferred runs,
+correctly, and never searched: it had no way to know a tool for this existed. With every tool loaded, it saw
+european_history.get_monarchs and called it every time.
+
+## When to use it, and when not
+
+Use tool search when an agent connects to more tools than any one request needs. Here, at 511 tools, it cut the
+tokens per question from 97,122 to about 2,300, kept every request far from Haiku's fivefold price step, and its search
+returned the right tool for every question. The bill difference was smaller than the token difference because the loaded
+catalog was cached: with a fixed catalog, caching recovers most of the money, though the model still reads the
+whole catalog on every request. Keep everything loaded when the catalog is small: at 50 tools it was the most
+accurate design here, one request instead of two, and about 10,000 tokens a question.
+
+Two cautions come from the misses. A model that thinks it knows the answer may not search, so the system prompt
+should say plainly that the tools hold facts the model does not, or a few core tools should stay loaded, as Claude
+Code allows per server. And a pooled catalog collects near duplicates: search narrowed the choice to a few names,
+and the model still had to pick between two GCD tools, so dedupe the catalog before blaming the model.
+
+**Recap.** On 30 BFCL questions with catalogs of 50, 100 and 511 tools served over MCP, Claude Haiku 5.5 with every
+tool loaded got 28, 26 and 23 right, and with our keyword tool search 26, 24 and 25, differences within chance.
+Searching held each question near 2,000 tokens at every size, while the loaded catalog grew to 97,000. Next, an
+agent that plans a long task before it acts.

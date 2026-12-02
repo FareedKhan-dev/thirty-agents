@@ -1,0 +1,1509 @@
+{
+ "rows": [
+  {
+   "id": "validation-2",
+   "days": 3,
+   "level": "easy",
+   "react": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "flight",
+       "from": "Buffalo",
+       "to": "Atlanta",
+       "flight_number": "F3502691"
+      },
+      "breakfast": "-",
+      "lunch": "-",
+      "dinner": "Beliram Degchiwala, Atlanta",
+      "attractions": [],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 2,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Taste of Vishal, Atlanta",
+      "lunch": "China Hot, Atlanta",
+      "dinner": "Bimbos, Atlanta",
+      "attractions": [
+       "World of Coca-Cola, Atlanta",
+       "Georgia Aquarium, Atlanta"
+      ],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 3,
+      "city": "Buffalo",
+      "travel": {
+       "mode": "flight",
+       "from": "Atlanta",
+       "to": "Buffalo",
+       "flight_number": "F3502694"
+      },
+      "breakfast": "-",
+      "lunch": "-",
+      "dinner": "-",
+      "attractions": [],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 6,
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 9224,
+    "largest_prompt": 5316,
+    "output_tokens": 2670,
+    "cost": 0.00203907,
+    "seconds": 13.13,
+    "parse": null,
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 790.0
+    },
+    "checker_problems": null,
+    "cost_total": 0.00203907
+   },
+   "react_checker": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "flight",
+       "from": "Buffalo",
+       "to": "Atlanta",
+       "flight_number": "F3502691"
+      },
+      "breakfast": "-",
+      "lunch": "-",
+      "dinner": "Beliram Degchiwala, Atlanta",
+      "attractions": [],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 2,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Taste of Vishal, Atlanta",
+      "lunch": "China Hot, Atlanta",
+      "dinner": "Bimbos, Atlanta",
+      "attractions": [
+       "World of Coca-Cola, Atlanta",
+       "Georgia Aquarium, Atlanta"
+      ],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 3,
+      "city": "Buffalo",
+      "travel": {
+       "mode": "flight",
+       "from": "Atlanta",
+       "to": "Buffalo",
+       "flight_number": "F3502694"
+      },
+      "breakfast": "-",
+      "lunch": "-",
+      "dinner": "-",
+      "attractions": [],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 6,
+    "checks": [
+     []
+    ],
+    "requests": 3,
+    "input_tokens": 9224,
+    "largest_prompt": 5316,
+    "output_tokens": 2670,
+    "cost": 0.00203907,
+    "seconds": 13.13,
+    "parse": {
+     "origin": "Buffalo",
+     "destination": "Atlanta",
+     "days": 3,
+     "dates": [
+      "2022-03-02",
+      "2022-03-03",
+      "2022-03-04"
+     ],
+     "people": 1,
+     "budget": 1100,
+     "cities_to_visit": 1,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.000133
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 790.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.00217207
+   },
+   "plan_execute": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "flight",
+       "from": "Buffalo",
+       "to": "Atlanta",
+       "flight_number": "F3502691"
+      },
+      "breakfast": "Beliram Degchiwala, Atlanta",
+      "lunch": "Daawat-e-Kashmir, Atlanta",
+      "dinner": "Baba Au Rhum, Atlanta",
+      "attractions": [
+       "World of Coca-Cola, Atlanta"
+      ],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 2,
+      "city": "Atlanta",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Adda, Atlanta",
+      "lunch": "Sethi's Restaurant & Barbeque, Atlanta",
+      "dinner": "Chaina Ram Sindhi Confectioners, Atlanta",
+      "attractions": [
+       "Atlanta Botanical Garden, Atlanta",
+       "Piedmont Park, Atlanta"
+      ],
+      "accommodation": "Spacious private room close St. Barnabas Hospital, Atlanta"
+     },
+     {
+      "day": 3,
+      "city": "Buffalo",
+      "travel": {
+       "mode": "flight",
+       "from": "Atlanta",
+       "to": "Buffalo",
+       "flight_number": "F3502694"
+      },
+      "breakfast": "Taste of Vishal, Atlanta",
+      "lunch": "Bimbos, Atlanta",
+      "dinner": "Ahata, Atlanta",
+      "attractions": [],
+      "accommodation": "-"
+     }
+    ],
+    "plan": {
+     "legs": [
+      {
+       "day": 1,
+       "mode": "flight",
+       "from": "Buffalo",
+       "to": "Atlanta",
+       "flight_number": "F3502691"
+      },
+      {
+       "day": 3,
+       "mode": "flight",
+       "from": "Atlanta",
+       "to": "Buffalo",
+       "flight_number": "F3502694"
+      }
+     ],
+     "stays": [
+      {
+       "city": "Atlanta",
+       "first_night": 1,
+       "nights": 2,
+       "hotel": "Spacious private room close St. Barnabas Hospital, Atlanta"
+      }
+     ],
+     "ledger": {
+      "transport": 449,
+      "lodging": 288,
+      "meals": 324
+     },
+     "reasoning": "The trip runs March 2 to March 4, 2022, for one traveller starting and ending in Buffalo, with a $1,100 budget. The cheapest flights are chosen: F3502691 out at $240 (18:48 departure, arriving 20:51) on day 1, and F3502694 back at $209 (15:47 departure) on day 3, for $449 of transport. Day 1 ends in Atlanta, so a hotel is needed for the night of day 1 and the night of day 2. The night of day 3 is not needed because the traveller flies home that day. The cheapest hotel that fits one traveller and meets the 2-night minimum is the St. Barnabas room at $144 per night, so the two nights (first night 1, nights 2) cost $288. For meals, day 2 is the only non-travel day and needs breakfast, lunch and dinner; the ledger keeps a budget of three meals on each of the three days at the median restaurant cost of $36 each, giving $324 as a set-aside. The total of $449 + $288 + $324 = $1,061 stays within the $1,100 budget. Attractions and specific restaurants are still to be chosen from the available options, and the meal estimate uses the median rather than a named venue."
+    },
+    "events": [
+     [
+      "plan",
+      2
+     ],
+     [
+      "plan",
+      0
+     ],
+     [
+      "day 1",
+      0
+     ],
+     [
+      "day 2",
+      0
+     ],
+     [
+      "day 3",
+      0
+     ],
+     [
+      "final",
+      0
+     ]
+    ],
+    "final_problems": [],
+    "stop": "executed",
+    "requests": 5,
+    "input_tokens": 12731,
+    "largest_prompt": 3006,
+    "output_tokens": 4694,
+    "cost": 0.0036201000000000002,
+    "seconds": 28.71,
+    "parse": {
+     "origin": "Buffalo",
+     "destination": "Atlanta",
+     "days": 3,
+     "dates": [
+      "2022-03-02",
+      "2022-03-03",
+      "2022-03-04"
+     ],
+     "people": 1,
+     "budget": 1100,
+     "cities_to_visit": 1,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.000133
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 915.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.0037531
+   }
+  },
+  {
+   "id": "validation-16",
+   "days": 3,
+   "level": "easy",
+   "react": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Washington",
+      "travel": {
+       "mode": "flight",
+       "from": "St. Louis",
+       "to": "Washington",
+       "flight_number": "F3937820"
+      },
+      "breakfast": "-",
+      "lunch": "Cafe Coffee Day, Washington",
+      "dinner": "Keventers, Washington",
+      "attractions": [
+       "Space Needle, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 2,
+      "city": "Washington",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Moradabadi Biryani, Washington",
+      "lunch": "Hearken Caf\u00e9, Washington",
+      "dinner": "Los Aztecas, Washington",
+      "attractions": [
+       "Pike Place Market, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 3,
+      "city": "St. Louis",
+      "travel": {
+       "mode": "flight",
+       "from": "Washington",
+       "to": "St. Louis",
+       "flight_number": "F3788616"
+      },
+      "breakfast": "-",
+      "lunch": "Hemingway's Island Grill, Washington",
+      "dinner": "-",
+      "attractions": [],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 6,
+    "checks": [],
+    "requests": 4,
+    "input_tokens": 14492,
+    "largest_prompt": 6016,
+    "output_tokens": 2772,
+    "cost": 0.00222343,
+    "seconds": 13.84,
+    "parse": null,
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       false,
+       "The lunch in day 2 is invalid in the sandbox."
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": null,
+     "commonsense_pass": false,
+     "hard_pass": false,
+     "final_pass": false,
+     "cost": 938.0
+    },
+    "checker_problems": null,
+    "cost_total": 0.00222343
+   },
+   "react_checker": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Washington",
+      "travel": {
+       "mode": "flight",
+       "from": "St. Louis",
+       "to": "Washington",
+       "flight_number": "F3937820"
+      },
+      "breakfast": "-",
+      "lunch": "Cafe Coffee Day, Washington",
+      "dinner": "Keventers, Washington",
+      "attractions": [
+       "Space Needle, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 2,
+      "city": "Washington",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Moradabadi Biryani, Washington",
+      "lunch": "Hearken Caf\u6106, Washington",
+      "dinner": "Los Aztecas, Washington",
+      "attractions": [
+       "Kerry Park, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 3,
+      "city": "St. Louis",
+      "travel": {
+       "mode": "flight",
+       "from": "Washington",
+       "to": "St. Louis",
+       "flight_number": "F3788616"
+      },
+      "breakfast": "-",
+      "lunch": "Hemingway's Island Grill, Washington",
+      "dinner": "-",
+      "attractions": [],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 6,
+    "checks": [
+     [
+      "day 2: lunch 'Hearken Caf\u00e9' is not a restaurant in Washington",
+      "day 2: attraction 'Pike Place Market' is not in Washington"
+     ],
+     []
+    ],
+    "requests": 5,
+    "input_tokens": 21896,
+    "largest_prompt": 7404,
+    "output_tokens": 3415,
+    "cost": 0.00277877,
+    "seconds": 16.64,
+    "parse": {
+     "origin": "St. Louis",
+     "destination": "Washington",
+     "days": 3,
+     "dates": [
+      "2022-03-01",
+      "2022-03-02",
+      "2022-03-03"
+     ],
+     "people": 1,
+     "budget": 1500,
+     "cities_to_visit": 1,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.00013110000000000002
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 968.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.0029098699999999997
+   },
+   "plan_execute": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Washington",
+      "travel": {
+       "mode": "flight",
+       "from": "St. Louis",
+       "to": "Washington",
+       "flight_number": "F3937820"
+      },
+      "breakfast": "Moradabadi Biryani, Washington",
+      "lunch": "Hearken Caf\u6106, Washington",
+      "dinner": "-",
+      "attractions": [
+       "Space Needle, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 2,
+      "city": "Washington",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Keventers, Washington",
+      "lunch": "Los Aztecas, Washington",
+      "dinner": "Thaaliwala, Washington",
+      "attractions": [
+       "Seattle Aquarium, Washington",
+       "Pier 56, Washington"
+      ],
+      "accommodation": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+     },
+     {
+      "day": 3,
+      "city": "St. Louis",
+      "travel": {
+       "mode": "flight",
+       "from": "Washington",
+       "to": "St. Louis",
+       "flight_number": "F3788616"
+      },
+      "breakfast": "Biryani Point, Washington",
+      "lunch": "-",
+      "dinner": "-",
+      "attractions": [
+       "Kerry Park, Washington"
+      ],
+      "accommodation": "-"
+     }
+    ],
+    "plan": {
+     "legs": [
+      {
+       "day": 1,
+       "mode": "flight",
+       "from": "St. Louis",
+       "to": "Washington",
+       "flight_number": "F3937820"
+      },
+      {
+       "day": 3,
+       "mode": "flight",
+       "from": "Washington",
+       "to": "St. Louis",
+       "flight_number": "F3788616"
+      }
+     ],
+     "stays": [
+      {
+       "city": "Washington",
+       "first_night": 1,
+       "nights": 2,
+       "hotel": "Stunning 2Bed/2BA + 300sqft deck by the river!, Washington"
+      }
+     ],
+     "ledger": {
+      "transport": 306,
+      "lodging": 418,
+      "meals": 282
+     },
+     "reasoning": "Day 1 takes the cheapest outbound flight, F3937820 at $160 (departs 08:21, arrives 11:08). Day 3 takes the cheapest return flight, F3788616 at $146 (departs 16:09, arrives 17:42). Transport totals $306 for one traveller. The traveller needs hotel rooms for the nights of day 1 and day 2, so one entire-home booking covers both nights. The cheapest option that fits is the river-view 2-bedroom at $209 per night, which allows a 1-night minimum and holds up to 3 guests; two nights cost $418. Day 2 is the only non-travel day, so it needs breakfast, lunch, dinner and at least one attraction. Budgeting the most expensive restaurant average ($94) for each of the three meals gives $282, a worst-case figure. Total spend is $1,006, which is within the $1,500 budget. Attractions are not costed because no attraction prices were provided."
+    },
+    "events": [
+     [
+      "plan",
+      0
+     ],
+     [
+      "day 1",
+      1
+     ],
+     [
+      "day 1",
+      0
+     ],
+     [
+      "day 2",
+      0
+     ],
+     [
+      "day 3",
+      0
+     ],
+     [
+      "final",
+      0
+     ]
+    ],
+    "final_problems": [],
+    "stop": "executed",
+    "requests": 5,
+    "input_tokens": 8995,
+    "largest_prompt": 3054,
+    "output_tokens": 4064,
+    "cost": 0.0029315,
+    "seconds": 24.88,
+    "parse": {
+     "origin": "St. Louis",
+     "destination": "Washington",
+     "days": 3,
+     "dates": [
+      "2022-03-01",
+      "2022-03-02",
+      "2022-03-03"
+     ],
+     "people": 1,
+     "budget": 1500,
+     "cities_to_visit": 1,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.00013110000000000002
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 992.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.0030626
+   }
+  },
+  {
+   "id": "validation-22",
+   "days": 5,
+   "level": "easy",
+   "react": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Houston",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Little Rock",
+       "to": "Houston"
+      },
+      "breakfast": "-",
+      "lunch": "Vinayaka Mylari, Houston",
+      "dinner": "Matchbox, Houston",
+      "attractions": [
+       "Hermann Park, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 2,
+      "city": "Houston",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Truth Coffee, Houston",
+      "lunch": "Earthen Spices, Houston",
+      "dinner": "Pebble Street, Houston",
+      "attractions": [
+       "Space Center Houston, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 3,
+      "city": "Dallas",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Houston",
+       "to": "Dallas"
+      },
+      "breakfast": "Super Bakery, Houston",
+      "lunch": "Sultan Food, Houston",
+      "dinner": "Cafe Gatherings, Dallas",
+      "attractions": [
+       "Discovery Green, Houston"
+      ],
+      "accommodation": "Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 4,
+      "city": "Dallas",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Cafe Hera Pheri, Dallas",
+      "lunch": "Coconuts Fish Cafe, Dallas",
+      "dinner": "Dem Karak\u0000, Dallas",
+      "attractions": [
+       "Dallas Museum of Art, Dallas",
+       "Klyde Warren Park, Dallas",
+       "Reunion Tower, Dallas"
+      ],
+      "accommodation": "Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 5,
+      "city": "Little Rock",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Dallas",
+       "to": "Little Rock"
+      },
+      "breakfast": "Lodhi Knights, Dallas",
+      "lunch": "MONKS, Dallas",
+      "dinner": "-",
+      "attractions": [
+       "The Sixth Floor Museum at Dealey Plaza, Dallas"
+      ],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 28,
+    "checks": [],
+    "requests": 7,
+    "input_tokens": 63171,
+    "largest_prompt": 14186,
+    "output_tokens": 7973,
+    "cost": 0.00596377,
+    "seconds": 33.68,
+    "parse": null,
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       false,
+       "The dinner in day 4 is invalid in the sandbox."
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": null,
+     "commonsense_pass": false,
+     "hard_pass": false,
+     "final_pass": false,
+     "cost": 1497.0
+    },
+    "checker_problems": null,
+    "cost_total": 0.00596377
+   },
+   "react_checker": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Houston",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Little Rock",
+       "to": "Houston"
+      },
+      "breakfast": "-",
+      "lunch": "Vinayaka Mylari, Houston",
+      "dinner": "Matchbox, Houston",
+      "attractions": [
+       "Hermann Park, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 2,
+      "city": "Houston",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Truth Coffee, Houston",
+      "lunch": "Earthen Spices, Houston",
+      "dinner": "Pebble Street, Houston",
+      "attractions": [
+       "Space Center Houston, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 3,
+      "city": "Dallas",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Houston",
+       "to": "Dallas"
+      },
+      "breakfast": "Super Bakery, Houston",
+      "lunch": "Sultan Food, Houston",
+      "dinner": "Cafe Gatherings, Dallas",
+      "attractions": [
+       "Discovery Green, Houston"
+      ],
+      "accommodation": "Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 4,
+      "city": "Dallas",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Cafe Hera Pheri, Dallas",
+      "lunch": "Coconuts Fish Cafe, Dallas",
+      "dinner": "Salsa Mexican Grill, Dallas",
+      "attractions": [
+       "Dallas Museum of Art, Dallas",
+       "Klyde Warren Park, Dallas",
+       "Reunion Tower, Dallas"
+      ],
+      "accommodation": "Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 5,
+      "city": "Little Rock",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Dallas",
+       "to": "Little Rock"
+      },
+      "breakfast": "Lodhi Knights, Dallas",
+      "lunch": "MONKS, Dallas",
+      "dinner": "-",
+      "attractions": [
+       "The Sixth Floor Museum at Dealey Plaza, Dallas"
+      ],
+      "accommodation": "-"
+     }
+    ],
+    "stop": "submitted",
+    "lookups": 28,
+    "checks": [
+     [
+      "day 4: dinner 'Dem Karak\\x00' is not a restaurant in Dallas"
+     ],
+     []
+    ],
+    "requests": 8,
+    "input_tokens": 81936,
+    "largest_prompt": 18765,
+    "output_tokens": 8881,
+    "cost": 0.007132185,
+    "seconds": 37.06,
+    "parse": {
+     "origin": "Little Rock",
+     "destination": "Texas",
+     "days": 5,
+     "dates": [
+      "2022-03-14",
+      "2022-03-15",
+      "2022-03-16",
+      "2022-03-17",
+      "2022-03-18"
+     ],
+     "people": 1,
+     "budget": 3900,
+     "cities_to_visit": 2,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.0001443
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 1560.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.007276485
+   },
+   "plan_execute": {
+    "days": [
+     {
+      "day": 1,
+      "city": "Houston",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Little Rock",
+       "to": "Houston",
+       "flight_number": ""
+      },
+      "breakfast": "Vinayaka Mylari, Houston",
+      "lunch": "Matchbox, Houston",
+      "dinner": "Truth Coffee, Houston",
+      "attractions": [
+       "Discovery Green, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 2,
+      "city": "Houston",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "Istanbul Restaurant, Houston",
+      "lunch": "Jalapenos, Houston",
+      "dinner": "The BrewMaster - The Mix Fine Dine, Houston",
+      "attractions": [
+       "Hermann Park, Houston",
+       "Houston Museum of Natural Science, Houston"
+      ],
+      "accommodation": "Spacious room in front of prospect park, Houston"
+     },
+     {
+      "day": 3,
+      "city": "Dallas",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Houston",
+       "to": "Dallas",
+       "flight_number": ""
+      },
+      "breakfast": "Cafe Gatherings, Dallas",
+      "lunch": "Coconuts Fish Cafe, Dallas",
+      "dinner": "Salsa Mexican Grill, Dallas",
+      "attractions": [
+       "The Dallas World Aquarium, Dallas"
+      ],
+      "accommodation": "*Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 4,
+      "city": "Dallas",
+      "travel": {
+       "mode": "none"
+      },
+      "breakfast": "MONKS, Dallas",
+      "lunch": "1918 Bistro & Grill, Dallas",
+      "dinner": "Pirates of Grill, Dallas",
+      "attractions": [
+       "Dallas Museum of Art, Dallas",
+       "Klyde Warren Park, Dallas"
+      ],
+      "accommodation": "*Fresh Budget Room, Dallas"
+     },
+     {
+      "day": 5,
+      "city": "Little Rock",
+      "travel": {
+       "mode": "self-driving",
+       "from": "Dallas",
+       "to": "Little Rock",
+       "flight_number": ""
+      },
+      "breakfast": "Dem Karak\u97c4y, Dallas",
+      "lunch": "Cafe Hera Pheri, Dallas",
+      "dinner": "-",
+      "attractions": [
+       "Dealey Plaza, Dallas"
+      ],
+      "accommodation": "-"
+     }
+    ],
+    "plan": {
+     "legs": [
+      {
+       "day": 1,
+       "mode": "self-driving",
+       "from": "Little Rock",
+       "to": "Houston"
+      },
+      {
+       "day": 3,
+       "mode": "self-driving",
+       "from": "Houston",
+       "to": "Dallas"
+      },
+      {
+       "day": 5,
+       "mode": "self-driving",
+       "from": "Dallas",
+       "to": "Little Rock"
+      }
+     ],
+     "stays": [
+      {
+       "city": "Houston",
+       "first_night": 1,
+       "nights": 2,
+       "hotel": "Spacious room in front of prospect park, Houston"
+      },
+      {
+       "city": "Dallas",
+       "first_night": 3,
+       "nights": 2,
+       "hotel": "*Fresh Budget Room, Dallas"
+      }
+     ],
+     "ledger": {
+      "transport": 78,
+      "lodging": 1042,
+      "meals": 891
+     },
+     "reasoning": "The trip runs March 14 to 18, 2022, from Little Rock to Houston (day 1), Houston to Dallas (day 3), and Dallas back to Little Rock (day 5). Self-driving is the cheapest option for one traveller ($34 + $19 + $25 = $78), and since self-driving cannot be mixed with flights or taxis, all three legs use it. The cheapest flights would have cost about $188 and would have ruled out self-driving, so self-driving was chosen. Nights fall on days 1 to 4, so Houston is stayed in for nights 1 and 2 and Dallas for nights 3 and 4. The cheapest hotel in Houston with a minimum of 2 nights or fewer is the Spacious room at $259 per night for 2 nights ($518). The cheapest in Dallas with a minimum of 2 nights or fewer is the Fresh Budget Room at $262 per night for 2 nights ($524), giving lodging of $1,042. Meals are budgeted for all 5 days, 3 per day, at the city median cost: 3 x $54 in Houston on days 1 and 2 ($324 total) and 3 x $63 in Dallas on days 3, 4 and 5 ($567 total), giving $891. Restaurant and attraction names are not chosen because only price ranges and medians are given. The total of $2,011 is within the $3,900 budget."
+    },
+    "events": [
+     [
+      "plan",
+      0
+     ],
+     [
+      "day 1",
+      0
+     ],
+     [
+      "day 2",
+      0
+     ],
+     [
+      "day 3",
+      0
+     ],
+     [
+      "day 4",
+      0
+     ],
+     [
+      "day 5",
+      0
+     ],
+     [
+      "final",
+      0
+     ]
+    ],
+    "final_problems": [],
+    "stop": "executed",
+    "requests": 6,
+    "input_tokens": 21373,
+    "largest_prompt": 5051,
+    "output_tokens": 5372,
+    "cost": 0.0048233,
+    "seconds": 33.23,
+    "parse": {
+     "origin": "Little Rock",
+     "destination": "Texas",
+     "days": 5,
+     "dates": [
+      "2022-03-14",
+      "2022-03-15",
+      "2022-03-16",
+      "2022-03-17",
+      "2022-03-18"
+     ],
+     "people": 1,
+     "budget": 3900,
+     "cities_to_visit": 2,
+     "house_rule": "none",
+     "room_type": "none",
+     "cuisines": [],
+     "transportation": "none",
+     "_cost": 0.0001443
+    },
+    "verdict": {
+     "delivered": true,
+     "commonsense": {
+      "is_reasonable_visiting_city": [
+       true,
+       null
+      ],
+      "is_valid_restaurants": [
+       true,
+       null
+      ],
+      "is_valid_attractions": [
+       true,
+       null
+      ],
+      "is_valid_accommodation": [
+       true,
+       null
+      ],
+      "is_valid_transportation": [
+       true,
+       null
+      ],
+      "is_valid_information_in_current_city": [
+       true,
+       null
+      ],
+      "is_valid_information_in_sandbox": [
+       true,
+       null
+      ],
+      "is_not_absent": [
+       true,
+       null
+      ]
+     },
+     "hard": {
+      "valid_room_rule": [
+       null,
+       null
+      ],
+      "valid_cuisine": [
+       null,
+       null
+      ],
+      "valid_transportation": [
+       null,
+       null
+      ],
+      "valid_room_type": [
+       null,
+       null
+      ],
+      "valid_cost": [
+       true,
+       null
+      ]
+     },
+     "commonsense_pass": true,
+     "hard_pass": true,
+     "final_pass": true,
+     "cost": 1690.0
+    },
+    "checker_problems": [],
+    "cost_total": 0.0049676
+   }
+  }
+ ],
+ "spent_usd": 0.0,
+ "wall_s": 0.1
+}

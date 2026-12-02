@@ -1,0 +1,179 @@
+%% md
+## 17 · Agentic RAG with citations: answers spread across several regulations
+
+**Theory.** A compliance question often needs rules from more than one document, and one search with the question's
+own words finds the passages that share those words and can miss a second regulation that also applies. Agentic retrieval
+lets a model plan the searches. Microsoft's agentic retrieval in Azure AI Search "can use LLM-based query planning to
+break down a complex query into smaller, focused subqueries" and "runs subqueries in parallel", with follow-up
+planning rounds that send "previous queries and document evidence" back to the model
+([Microsoft](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview)). We build that loop with one
+follow-up round, and we hold it against a strong baseline: one search that reads as many passages as the agent did.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "q": (1.6, 3.0, "question", "data"),
+    "plan": (4.4, 4.3, "plan two to four\nsearches", "llm"),
+    "bm25": (7.6, 4.3, "BM25 over 13,732\npassages, top 5 each", "tool"),
+    "check": (7.6, 1.7, "check: what is\nstill missing?", "llm"),
+    "answer": (10.8, 3.0, "answer with cited\npassage ids, or abstain", "output"),
+}
+edges = [("q", "plan", None), ("plan", "bm25", "searches"), ("bm25", "check", "passages"),
+         ("check", "bm25", "one more round", "dashed curved"), ("check", "answer", "enough")]
+draw_flow(nodes, edges, "ch17_flow", "The agent plans its searches and searches once more for what is missing",
+          "a model splits the question into searches, a check names the parts the passages do not answer yet, "
+          "and the answer cites the passages it rests on", size=(12.4, 5.0), box=(2.6, 0.85))
+
+%% md
+## The sample: ten ObliQA questions that need two or more documents
+
+ObliQA's questions are about the regulations of Abu Dhabi Global Market's financial services authority, and each comes
+with the passages a lawyer marked as its answer ([ObliQA](https://github.com/RegNLP/ObliQADataset), Apache-2.0). We draw
+10 test questions whose marked passages come from two or more documents. For the last two, the marked passages are
+taken out of the index, so the right answer there is to say the documents do not answer it.
+
+%% code
+# ---- the corpus, the sample, and the free check: what one search with the question's words finds ----
+import json
+from textwrap import fill
+
+from agents30 import config
+from agents30.agents import a17_rag as ch17
+from agents30.agents.a17_rag import EFFORT, K, N_ABSTAIN, passages, sample
+from agents30.bm25 import BM25
+from agents30.clients import ClaudeClient
+
+corpus17 = passages()
+items17 = sample()
+client17 = ClaudeClient(ch17.CHAPTER)
+print(f"  {len(corpus17):,} passages in {len({p['doc'] for p in corpus17})} documents; {len(items17)} questions, "
+      f"the last {N_ABSTAIN} with their marked passages taken out")
+index17 = ch17.Index(corpus17)
+print(f"\n  {'question':<10} {'documents':>9} {'marked':>6} {'in one search top ' + str(K):>20}")
+for it in items17:
+    top = {p["id"] for p in index17.search(it["question"], k=K)}
+    docs = len({g.split(":")[0] for g in it["gold"]})
+    print(f"  {it['id'][:8]:<10} {docs:>9} {len(it['gold']):>6} {len(top & set(it['gold'])):>20}")
+print(f"\n  {items17[0]['question']}")
+
+%% md
+One search with the question's words puts every marked passage in its top five for only one of the eight answerable
+questions. The problem the agent exists for is in the sample.
+
+## The build
+
+Both designs end in the same answer step. It sees the passages with their ids, cites the ones it uses, and may
+abstain. Only how the passages are found differs.
+
+%% code @source agents30.agents.a17_rag:Index,shown,ANSWER,ANSWER_SCHEMA,answer
+# ---- the index, and the answer step both designs share ----
+for p in index17.search("third party providers customers outside ADGM data protection", k=3):
+    print(f"  [{p['id']}] {p['text'].strip()[:110]}")
+
+%% code @source agents30.agents.a17_rag:PLAN,PLAN_SCHEMA,CHECK,CHECK_SCHEMA,structured,merge,agentic,single
+# ---- the two designs: the agent's plan, check and one more round, and one search of the same size ----
+print("  agentic: plan, search, check, at most 3 more searches, answer (3 model requests)")
+print("  single:  one search with the question's words, as many passages as the agent read, answer (1 request)")
+
+%% md
+The baseline reads exactly as many passages as the agent read for the same question, so any gain the agent shows
+has to come from which passages it found.
+
+## The run and the score
+
+The score does not use either design's checks. It counts the marked passages each answer cites, and Claude Sonnet 5.5,
+given the marked passages, judges the answer: yes, partly or no. On the two questions whose evidence was taken out,
+an answer is right only when it abstains.
+
+%% code @source agents30.agents.a17_rag:JUDGE,JUDGE_SCHEMA,score,run_designs
+# ---- both designs on the ten questions, replayed from the cache ----
+res17 = run_designs(client17)
+rows17 = [(it, res17["items"][it["id"]]) for it in items17]
+print(f"  {'question':<10} {'design':<8} {'read':>4} {'marked read':>11} {'marked cited':>12} {'verdict':>8} {'right':>6}")
+for it, r in rows17:
+    for d in ("single", "agentic"):
+        s = r[d]["score"]
+        verdict = ("abstained" if s["abstained"] else "answered") if it["abstain"] else s["verdict"]
+        print(f"  {it['id'][:8]:<10} {d:<8} {len(r[d]['read']):>4} {s['gold_read']:>5} of {s['gold']:<3} "
+              f"{s['gold_cited']:>6} of {s['gold']:<3} {verdict:>8} {'yes' if s['right'] else 'no':>6}")
+for d in ("single", "agentic"):
+    xs = [r[d] for _, r in rows17]
+    print(f"\n  {d}: right {sum(x['score']['right'] for x in xs)} of {len(xs)}; marked passages read "
+          f"{sum(x['score']['gold_read'] for x in xs[:-N_ABSTAIN])} of "
+          f"{sum(x['score']['gold'] for x in xs[:-N_ABSTAIN])}, cited "
+          f"{sum(x['score']['gold_cited'] for x in xs[:-N_ABSTAIN])}; requests {sum(x['requests'] for x in xs)}, "
+          f"${sum(x['usd'] for x in xs):.4f}, {sum(x['seconds'] for x in xs):.0f} s of model time")
+print(f"\n  the agent's check said the passages were enough on {sum(r['agentic']['enough'] for _, r in rows17)} of 10")
+
+%% md
+With the same number of passages, one search was right on 5 of the 10 questions and the agent on 4, a tie on
+this sample. One search also read more of the marked passages (10 of 18 against 8) and cited more of them (6
+against 3). The agent's check called its passages enough on only 3 of the 10 questions, so it nearly always ran
+its second round, with three times the requests and nearly twice the cost. Neither design abstained on the two
+questions whose evidence was gone: both answered from nearby rules.
+
+%% code
+# ---- what each design found and how its answers were judged ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+labels17 = ["marked passages read", "marked passages cited", "answers judged right"]
+vals17 = {d: [sum(r[d]["score"]["gold_read"] for _, r in rows17[:-N_ABSTAIN]),
+              sum(r[d]["score"]["gold_cited"] for _, r in rows17[:-N_ABSTAIN]),
+              sum(r[d]["score"]["right"] for _, r in rows17)] for d in ("single", "agentic")}
+x17 = np.arange(len(labels17))
+fig, ax = plt.subplots(figsize=(8.5, 3.4))
+for j, (d, c) in enumerate((("single", C1), ("agentic", C2))):
+    bars = ax.bar(x17 + (j - 0.5) * 0.36, vals17[d], 0.34, color=c, label="one search" if d == "single" else "agent")
+    ax.bar_label(bars, fontsize=8, color=INK2)
+ax.set_xticks(x17, labels17)
+ax.legend(loc="upper right")
+finish(fig, "ch17_results",
+       f"With as many passages as the agent read, one search was right {vals17['single'][2]} times, the agent "
+       f"{vals17['agentic'][2]}",
+       f"ten ObliQA questions: eight answerable, with {sum(len(it['gold']) for it in items17[:-N_ABSTAIN])} marked "
+       "passages in all, and two whose evidence was taken out; Claude Haiku 5.5 answers, Claude Sonnet 5.5 judges")
+
+%% md
+Each bar counts over the same ten questions. ObliQA's questions are long and use the regulations' own terms, so one
+search with the question's words already carries the right keywords, and the agent's shorter planned searches
+found fewer of the marked passages.
+
+## The exhibit
+
+The first question where one search failed and the agent was right is the one about virtual asset firms and
+operational risk:
+
+%% code
+# ---- the first question where one search failed and the agent was right ----
+ex17 = next((it, r) for it, r in rows17 if not r["single"]["score"]["right"] and r["agentic"]["score"]["right"])
+it, r = ex17
+print(f"  {it['question']}\n")
+print(f"  agent's searches: {r['agentic']['searches']}")
+print(f"  check: enough {r['agentic']['enough']}; one more round: {r['agentic']['again']}\n")
+for d in ("single", "agentic"):
+    print(f"  {d} (abstained {r[d]['abstain']}, verdict {r[d]['score'].get('verdict')}):")
+    print(fill(r[d]["answer"], 110, initial_indent="    ", subsequent_indent="    ")[:900] + "\n")
+
+%% md
+Here the difference is not retrieval. Both designs read both marked passages. One search's answer step decided
+that the rules for authorised persons do not reach virtual asset firms and abstained, while the agent's answer
+applied them, as the marked passages do, and was judged right. On this sample the answer step decided more
+outcomes than the search plan did.
+
+## When to use it, and when not
+
+Plan the searches when questions are short or worded unlike the documents, or when one question needs facts that
+no single phrase reaches. ObliQA's questions are long and use the regulations' own words, and passages are cheap to
+read, so the simple design matched the agent at about half the cost. Hold an agentic loop against a baseline that
+reads as much as it does, because reading more passages is much of what a loop buys, and a top-five baseline hides
+that. And check abstention on its own: both designs answered the two questions whose evidence was gone.
+
+**Recap.** On ten ObliQA questions that need two or more regulations, an agent that plans its searches and
+searches once more for what is missing was right 4 times, and one search with the question's own words and the
+same number of passages 5 times, at about half the cost. Neither abstained when the evidence was gone. Next, a
+graph built from paragraphs and walked one relation at a time.

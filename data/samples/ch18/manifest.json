@@ -1,0 +1,12 @@
+{
+ "files": {
+  "validation_200.json": {
+   "url": "https://huggingface.co/datasets/framolfese/2WikiMultihopQA",
+   "bytes": 969216,
+   "sha256": "64b012a4652c21a2f5480cfc8695fe8591c03b84f7c1f4124d4c4cf0e379009c",
+   "license": "Apache-2.0 (the original repository, Alab-NII/2wikimultihop)",
+   "fetched_utc": "2026-11-30T17:45:35+00:00",
+   "note": "the first 200 rows of 2WikiMultiHopQA's validation split"
+  }
+ }
+}

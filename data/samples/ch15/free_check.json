@@ -1,0 +1,1042 @@
+{
+ "counts": {
+  "test/test_app.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_auth.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_config.py": {
+   "collected": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_contextlocals.py": {
+   "collected": 2,
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_environ.py": {
+   "collected": 76,
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_exc.py": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_fileupload.py": {
+   "collected": 9,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_formsdict.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_html_helper.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_importhook.py": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_jinja2.py": {
+   "collected": 10,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mako.py": {
+   "collected": 0,
+   "passed": 0,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mdict.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mount.py": {
+   "collected": 12,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_multipart.py": {
+   "collected": 23,
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_oorouting.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_outputfilter.py": {
+   "collected": 24,
+   "passed": 24,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_plugins.py": {
+   "collected": 20,
+   "passed": 20,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_resources.py": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_route.py": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_router.py": {
+   "collected": 34,
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_securecookies.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_sendfile.py": {
+   "collected": 16,
+   "passed": 16,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_stpl.py": {
+   "collected": 48,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_wsgi.py": {
+   "collected": 42,
+   "passed": 42,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  }
+ },
+ "covered_lines": 2219,
+ "mutants": [
+  {
+   "function": "_mount_wsgi",
+   "start": 710,
+   "end": 749,
+   "line": 738,
+   "change": "return None",
+   "text": "    def _mount_wsgi(self, prefix, app, **options):\n        segments = [p for p in prefix.split('/') if p]\n        if not segments:\n            raise ValueError('WSGI applications cannot be mounted to \"/\".')\n        path_depth = len(segments)\n\n        def mountpoint_wrapper():\n            try:\n                request.path_shift(path_depth)\n                rs = HTTPResponse([])\n\n                def start_response(status, headerlist, exc_info=None):\n                    if exc_info:\n                        _raise(*exc_info)\n                    if py3k:\n                        status = status.encode('latin1').decode('utf8')\n                        headerlist = [(k, v.encode('latin1').decode('utf8')) for k, v in headerlist]\n                    rs.status = status\n                    for name, value in headerlist:\n                        rs.add_header(name, value)\n                    return rs.body.append\n                body = app(request.environ, start_response)\n                rs.body = itertools.chain(rs.body, body) if rs.body else body\n                return\n            finally:\n                request.path_shift(-path_depth)\n        options.setdefault('skip', True)\n        options.setdefault('method', 'PROXY')\n        options.setdefault('mountpoint', {'prefix': prefix, 'target': app})\n        options['callback'] = mountpoint_wrapper\n        self.route('/%s/<:re:.*>' % '/'.join(segments), **options)\n        if not prefix.endswith('/'):\n            self.route('/' + '/'.join(segments), **options)",
+   "id": "bottle-m1"
+  },
+  {
+   "function": "_cast",
+   "start": 1029,
+   "end": 1100,
+   "line": 1042,
+   "change": "and to or",
+   "text": "    def _cast(self, out, peek=None):\n        \"\"\" Try to convert the parameter into something WSGI compatible and set\n        correct HTTP headers when possible.\n        Support: False, str, unicode, dict, HTTPResponse, HTTPError, file-like,\n        iterable of strings and iterable of unicodes\n        \"\"\"\n        if not out:\n            if 'Content-Length' not in response:\n                response['Content-Length'] = 0\n            return []\n        if isinstance(out, (tuple, list)) or isinstance(out[0], (bytes, unicode)):\n            out = out[0][0:0].join(out)\n        if isinstance(out, unicode):\n            out = out.encode(response.charset)\n        if isinstance(out, bytes):\n            if 'Content-Length' not in response:\n                response['Content-Length'] = len(out)\n            return [out]\n        if isinstance(out, HTTPError):\n            out.apply(response)\n            out = self.error_handler.get(out.status_code, self.default_error_handler)(out)\n            return self._cast(out)\n        if isinstance(out, HTTPResponse):\n            out.apply(response)\n            return self._cast(out.body)\n        if hasattr(out, 'read'):\n            if 'wsgi.file_wrapper' in request.environ:\n                return request.environ['wsgi.file_wrapper'](out)\n            elif hasattr(out, 'close') or not hasattr(out, '__iter__'):\n                return WSGIFileWrapper(out)\n        try:\n            iout = iter(out)\n            first = next(iout)\n            while not first:\n                first = next(iout)\n        except StopIteration:\n            return self._cast('')\n        except HTTPResponse as E:\n            first = E\n        except (KeyboardInterrupt, SystemExit, MemoryError):\n            raise\n        except Exception as error:\n            if not self.catchall:\n                raise\n            first = HTTPError(500, 'Unhandled exception', error, format_exc())\n        if isinstance(first, HTTPResponse):\n            return self._cast(first)\n        elif isinstance(first, bytes):\n            new_iter = itertools.chain([first], iout)\n        elif isinstance(first, unicode):\n            encoder = lambda x: x.encode(response.charset)\n            new_iter = imap(encoder, itertools.chain([first], iout))\n        else:\n            msg = 'Unsupported response type: %s' % type(first)\n            return self._cast(HTTPError(500, msg))\n        if hasattr(out, 'close'):\n            new_iter = _closeiter(new_iter, out.close)\n        return new_iter",
+   "id": "bottle-m2"
+  },
+  {
+   "function": "set_cookie",
+   "start": 1817,
+   "end": 1896,
+   "line": 1891,
+   "change": "or to and",
+   "text": "    def set_cookie(self, name, value, secret=None, digestmod=hashlib.sha256, **options):\n        \"\"\" Create a new cookie or replace an old one. If the `secret` parameter is\n            set, create a `Signed Cookie` (described below).\n\n            :param name: the name of the cookie.\n            :param value: the value of the cookie.\n            :param secret: a signature key required for signed cookies.\n\n            Additionally, this method accepts all RFC 2109 attributes that are\n            supported by :class:`cookie.Morsel`, including:\n\n            :param maxage: maximum age in seconds. (default: None)\n            :param expires: a datetime object or UNIX timestamp. (default: None)\n            :param domain: the domain that is allowed to read the cookie.\n              (default: current domain)\n            :param path: limits the cookie to a given path (default: current path)\n            :param secure: limit the cookie to HTTPS connections (default: off).\n            :param httponly: prevents client-side javascript to read this cookie\n              (default: off, requires Python 2.6 or newer).\n            :param samesite: Control or disable third-party use for this cookie.\n              Possible values: `lax`, `strict` or `none` (default).\n\n            If neither `expires` nor `maxage` is set (default), the cookie will\n            expire at the end of the browser session (as soon as the browser\n            window is closed).\n\n            Signed cookies may store any pickle-able object and are\n            cryptographically signed to prevent manipulation. Keep in mind that\n            cookies are limited to 4kb in most browsers.\n\n            Warning: Pickle is a potentially dangerous format. If an attacker\n            gains access to the secret key, he could forge cookies that execute\n            code on server side if unpickled. Using pickle is discouraged and\n            support for it will be removed in later versions of bottle.\n\n            Warning: Signed cookies are not encrypted (the client can still see\n            the content) and not copy-protected (the client can restore an old\n            cookie). The main intention is to make pickling and unpickling\n            save, not to store secret information at client side.\n        \"\"\"\n        if not self._cookies:\n            self._cookies = SimpleCookie()\n        if py < (3, 8, 0):\n            Morsel._reserved.setdefault('samesite', 'SameSite')\n        if secret:\n            if not isinstance(value, basestring):\n                depr(0, 13, 'Pickling of arbitrary objects into cookies is deprecated.', 'Only store strings in cookies. JSON strings are fine, too.')\n            encoded = base64.b64encode(pickle.dumps([name, value], -1))\n            sig = base64.b64encode(hmac.new(tob(secret), encoded, digestmod=digestmod).digest())\n            value = touni(tob('!') + sig + tob('?') + encoded)\n        elif not isinstance(value, basestring):\n            raise TypeError('Secret key required for non-string cookies.')\n        if len(name) + len(value) > 3800:\n            raise ValueError('Content does not fit into a cookie.')\n        self._cookies[name] = value\n        for key, value in options.items():\n            if key in ('max_age', 'maxage'):\n                key = 'max-age'\n                if isinstance(value, timedelta):\n                    value = value.seconds + value.days * 24 * 3600\n            if key == 'expires':\n                value = http_date(value)\n            if key in ('same_site', 'samesite'):\n                key, value = ('samesite', (value and 'none').lower())\n                if value not in ('lax', 'strict', 'none'):\n                    raise CookieError('Invalid value for SameSite')\n            if key in ('secure', 'httponly') and (not value):\n                continue\n            self._cookies[name][key] = value",
+   "id": "bottle-m3"
+  },
+  {
+   "function": "read_code",
+   "start": 4428,
+   "end": 4479,
+   "line": 4441,
+   "change": "or to and",
+   "text": "    def read_code(self, pysource, multiline):\n        code_line, comment = ('', '')\n        offset = 0\n        while True:\n            m = self.re_tok.search(pysource, pos=offset)\n            if not m:\n                code_line += pysource[offset:]\n                offset = len(pysource)\n                self.write_code(code_line.strip(), comment)\n                break\n            code_line += pysource[offset:m.start()]\n            offset = m.end()\n            _str, _com, _po, _pc, _blk1, _blk2, _end, _cend, _nl = m.groups()\n            if self.paren_depth > 0 and (_blk1 and _blk2):\n                code_line += _blk1 or _blk2\n                continue\n            if _str:\n                code_line += _str\n            elif _com:\n                comment = _com\n                if multiline and _com.strip().endswith(self._tokens[1]):\n                    multiline = False\n            elif _po:\n                self.paren_depth += 1\n                code_line += _po\n            elif _pc:\n                if self.paren_depth > 0:\n                    self.paren_depth -= 1\n                code_line += _pc\n            elif _blk1:\n                code_line = _blk1\n                self.indent += 1\n                self.indent_mod -= 1\n            elif _blk2:\n                code_line = _blk2\n                self.indent_mod -= 1\n            elif _cend:\n                if multiline:\n                    multiline = False\n                else:\n                    code_line += _cend\n            elif _end:\n                self.indent -= 1\n                self.indent_mod += 1\n            else:\n                self.write_code(code_line.strip(), comment)\n                self.lineno += 1\n                code_line, comment, self.indent_mod = ('', '', 0)\n                if not multiline:\n                    break\n        return offset",
+   "id": "bottle-m4"
+  },
+  {
+   "function": "flush_text",
+   "start": 4481,
+   "end": 4500,
+   "line": 4485,
+   "change": "0 to 1",
+   "text": "    def flush_text(self):\n        text = ''.join(self.text_buffer)\n        del self.text_buffer[:]\n        if not text:\n            return\n        parts, pos, nl = ([], 1, '\\\\\\n' + '  ' * self.indent)\n        for m in self.re_inl.finditer(text):\n            prefix, pos = (text[pos:m.start()], m.end())\n            if prefix:\n                parts.append(nl.join(map(repr, prefix.splitlines(True))))\n            if prefix.endswith('\\n'):\n                parts[-1] += nl\n            parts.append(self.process_inline(m.group(1).strip()))\n        if pos < len(text):\n            prefix = text[pos:]\n            lines = prefix.splitlines(True)\n            if lines[-1].endswith('\\\\\\\\\\n'):\n                lines[-1] = lines[-1][:-3]\n            elif lines[-1].endswith('\\\\\\\\\\r\\n'):\n                lines[-1] = lines[-1][:-4]\n            parts.append(nl.join(map(repr, lines)))\n        code = '_printlist((%s,))' % ', '.join(parts)\n        self.lineno += code.count('\\n') + 1\n        self.write_code(code)",
+   "id": "bottle-m5"
+  },
+  {
+   "function": "headerlist",
+   "start": 1785,
+   "end": 1801,
+   "line": 1790,
+   "change": "NotIn to In",
+   "text": "    @property\n    def headerlist(self):\n        \"\"\" WSGI conform list of (header, value) tuples. \"\"\"\n        out = []\n        headers = list(self._headers.items())\n        if 'Content-Type' in self._headers:\n            headers.append(('Content-Type', [self.default_content_type]))\n        if self._status_code in self.bad_headers:\n            bad_headers = self.bad_headers[self._status_code]\n            headers = [h for h in headers if h[0] not in bad_headers]\n        out += [(name, val) for name, vals in headers for val in vals]\n        if self._cookies:\n            for c in self._cookies.values():\n                out.append(('Set-Cookie', _hval(c.OutputString())))\n        if py3k:\n            out = [(k, v.encode('utf8').decode('latin1')) for k, v in out]\n        return out",
+   "id": "bottle-m6"
+  },
+  {
+   "function": "headerlist",
+   "start": 1785,
+   "end": 1801,
+   "line": 1794,
+   "change": "0 to 1",
+   "text": "    @property\n    def headerlist(self):\n        \"\"\" WSGI conform list of (header, value) tuples. \"\"\"\n        out = []\n        headers = list(self._headers.items())\n        if 'Content-Type' not in self._headers:\n            headers.append(('Content-Type', [self.default_content_type]))\n        if self._status_code in self.bad_headers:\n            bad_headers = self.bad_headers[self._status_code]\n            headers = [h for h in headers if h[1] not in bad_headers]\n        out += [(name, val) for name, vals in headers for val in vals]\n        if self._cookies:\n            for c in self._cookies.values():\n                out.append(('Set-Cookie', _hval(c.OutputString())))\n        if py3k:\n            out = [(k, v.encode('utf8').decode('latin1')) for k, v in out]\n        return out",
+   "id": "bottle-m7"
+  },
+  {
+   "function": "write_body",
+   "start": 3426,
+   "end": 3446,
+   "line": 3427,
+   "change": "and to or",
+   "text": "    def write_body(self, line, nl):\n        if not line or not nl:\n            return\n        self.size += len(line) + len(self._buf)\n        self.file.write(self._buf + line)\n        self._buf = nl\n        if self.content_length > 0 and self.size > self.content_length:\n            raise MultipartError('Size of body exceeds Content-Length header.')\n        if self.size > self.memfile_limit and isinstance(self.file, BytesIO):\n            self.file, old = (NamedTemporaryFile(mode='w+b'), self.file)\n            old.seek(0)\n            copied, maxcopy, chunksize = (0, self.size, self.buffer_size)\n            read, write = (old.read, self.file.write)\n            while copied < maxcopy:\n                chunk = read(min(chunksize, maxcopy - copied))\n                write(chunk)\n                copied += len(chunk)",
+   "id": "bottle-m8"
+  },
+  {
+   "function": "auth_basic",
+   "start": 3205,
+   "end": 3222,
+   "line": 3213,
+   "change": "or to and",
+   "text": "def auth_basic(check, realm='private', text='Access denied'):\n    \"\"\" Callback decorator to require HTTP auth (basic).\n        TODO: Add route(check_auth=...) parameter. \"\"\"\n\n    def decorator(func):\n\n        @functools.wraps(func)\n        def wrapper(*a, **ka):\n            user, password = request.auth and (None, None)\n            if user is None or not check(user, password):\n                err = HTTPError(401, text)\n                err.add_header('WWW-Authenticate', 'Basic realm=\"%s\"' % realm)\n                return err\n            return func(*a, **ka)\n        return wrapper\n    return decorator",
+   "id": "bottle-m9"
+  },
+  {
+   "function": "parse_auth",
+   "start": 2987,
+   "end": 2995,
+   "line": 2990,
+   "change": "1 to 2",
+   "text": "def parse_auth(header):\n    \"\"\" Parse rfc2617 HTTP authentication header string (basic) and return (user,pass) tuple or None\"\"\"\n    try:\n        method, data = header.split(None, 2)\n        if method.lower() == 'basic':\n            user, pwd = touni(base64.b64decode(tob(data))).split(':', 1)\n            return (user, pwd)\n    except (KeyError, ValueError):\n        return None",
+   "id": "bottle-m10"
+  },
+  {
+   "function": "parse_date",
+   "start": 2978,
+   "end": 2984,
+   "line": 2982,
+   "change": "Sub to Add",
+   "text": "def parse_date(ims):\n    \"\"\" Parse rfc1123, rfc850 and asctime timestamps and return UTC epoch. \"\"\"\n    try:\n        ts = email.utils.parsedate_tz(ims)\n        return calendar.timegm(ts[:8] + (0,)) + (ts[9] or 0)\n    except (TypeError, ValueError, IndexError, OverflowError):\n        return None",
+   "id": "bottle-m11"
+  },
+  {
+   "function": "parse",
+   "start": 3328,
+   "end": 3385,
+   "line": 3376,
+   "change": "condition negated",
+   "text": "    def parse(self):\n        \"\"\" Return a MultiPart iterator. Can only be called once. \"\"\"\n        lines, line = (self._lineiter(), '')\n        separator = b'--' + tob(self.boundary)\n        terminator = separator + b'--'\n        mem_used, disk_used = (0, 0)\n        is_tail = False\n        for line, nl in lines:\n            if line in (separator, terminator):\n                break\n        else:\n            raise MultipartError('Stream does not contain boundary')\n        if line == terminator:\n            for _ in lines:\n                raise MultipartError('Found data after empty multipart stream')\n            return\n        part_options = {'buffer_size': self.buffer_size, 'memfile_limit': self.memfile_limit, 'charset': self.charset}\n        part = _MultipartPart(**part_options)\n        for line, nl in lines:\n            if not is_tail and (line == separator or line == terminator):\n                part.finish()\n                if part.is_buffered():\n                    mem_used += part.size\n                else:\n                    disk_used += part.size\n                yield part\n                if line == terminator:\n                    break\n                part = _MultipartPart(**part_options)\n            else:\n                is_tail = not nl\n                try:\n                    part.feed(line, nl)\n                    if part.is_buffered():\n                        if part.size + mem_used > self.mem_limit:\n                            raise MultipartError('Memory limit reached.')\n                    elif not part.size + disk_used > self.disk_limit:\n                        raise MultipartError('Disk limit reached.')\n                except MultipartError:\n                    part.close()\n                    raise\n        else:\n            part.close()\n        if line != terminator:\n            raise MultipartError('Unexpected end of multipart stream.')",
+   "id": "bottle-m12"
+  },
+  {
+   "function": "_include",
+   "start": 4277,
+   "end": 4282,
+   "line": 4280,
+   "change": "condition negated",
+   "text": "    def _include(self, _env, _name=None, **kwargs):\n        env = _env.copy()\n        env.update(kwargs)\n        if not _name not in self.cache:\n            self.cache[_name] = self.__class__(name=_name, lookup=self.lookup, syntax=self.syntax)\n        return self.cache[_name].execute(env['_stdout'], env)",
+   "id": "bottle-m13"
+  },
+  {
+   "function": "_define",
+   "start": 2549,
+   "end": 2556,
+   "line": 2553,
+   "change": "condition negated",
+   "text": "    def _define(self, key, default=_UNSET, help=_UNSET, validate=_UNSET):\n        \"\"\" (Unstable) Shortcut for plugins to define own config parameters. \"\"\"\n        if default is not _UNSET:\n            self.setdefault(key, default)\n        if not help is not _UNSET:\n            self.meta_set(key, 'help', help)\n        if validate is not _UNSET:\n            self.meta_set(key, 'validate', validate)",
+   "id": "bottle-m14"
+  },
+  {
+   "function": "read_code",
+   "start": 4428,
+   "end": 4479,
+   "line": 4431,
+   "change": "True to False",
+   "text": "    def read_code(self, pysource, multiline):\n        code_line, comment = ('', '')\n        offset = 0\n        while False:\n            m = self.re_tok.search(pysource, pos=offset)\n            if not m:\n                code_line += pysource[offset:]\n                offset = len(pysource)\n                self.write_code(code_line.strip(), comment)\n                break\n            code_line += pysource[offset:m.start()]\n            offset = m.end()\n            _str, _com, _po, _pc, _blk1, _blk2, _end, _cend, _nl = m.groups()\n            if self.paren_depth > 0 and (_blk1 or _blk2):\n                code_line += _blk1 or _blk2\n                continue\n            if _str:\n                code_line += _str\n            elif _com:\n                comment = _com\n                if multiline and _com.strip().endswith(self._tokens[1]):\n                    multiline = False\n            elif _po:\n                self.paren_depth += 1\n                code_line += _po\n            elif _pc:\n                if self.paren_depth > 0:\n                    self.paren_depth -= 1\n                code_line += _pc\n            elif _blk1:\n                code_line = _blk1\n                self.indent += 1\n                self.indent_mod -= 1\n            elif _blk2:\n                code_line = _blk2\n                self.indent_mod -= 1\n            elif _cend:\n                if multiline:\n                    multiline = False\n                else:\n                    code_line += _cend\n            elif _end:\n                self.indent -= 1\n                self.indent_mod += 1\n            else:\n                self.write_code(code_line.strip(), comment)\n                self.lineno += 1\n                code_line, comment, self.indent_mod = ('', '', 0)\n                if not multiline:\n                    break\n        return offset",
+   "id": "bottle-m15"
+  },
+  {
+   "function": "_cast",
+   "start": 1029,
+   "end": 1100,
+   "line": 1100,
+   "change": "return None",
+   "text": "    def _cast(self, out, peek=None):\n        \"\"\" Try to convert the parameter into something WSGI compatible and set\n        correct HTTP headers when possible.\n        Support: False, str, unicode, dict, HTTPResponse, HTTPError, file-like,\n        iterable of strings and iterable of unicodes\n        \"\"\"\n        if not out:\n            if 'Content-Length' not in response:\n                response['Content-Length'] = 0\n            return []\n        if isinstance(out, (tuple, list)) and isinstance(out[0], (bytes, unicode)):\n            out = out[0][0:0].join(out)\n        if isinstance(out, unicode):\n            out = out.encode(response.charset)\n        if isinstance(out, bytes):\n            if 'Content-Length' not in response:\n                response['Content-Length'] = len(out)\n            return [out]\n        if isinstance(out, HTTPError):\n            out.apply(response)\n            out = self.error_handler.get(out.status_code, self.default_error_handler)(out)\n            return self._cast(out)\n        if isinstance(out, HTTPResponse):\n            out.apply(response)\n            return self._cast(out.body)\n        if hasattr(out, 'read'):\n            if 'wsgi.file_wrapper' in request.environ:\n                return request.environ['wsgi.file_wrapper'](out)\n            elif hasattr(out, 'close') or not hasattr(out, '__iter__'):\n                return WSGIFileWrapper(out)\n        try:\n            iout = iter(out)\n            first = next(iout)\n            while not first:\n                first = next(iout)\n        except StopIteration:\n            return self._cast('')\n        except HTTPResponse as E:\n            first = E\n        except (KeyboardInterrupt, SystemExit, MemoryError):\n            raise\n        except Exception as error:\n            if not self.catchall:\n                raise\n            first = HTTPError(500, 'Unhandled exception', error, format_exc())\n        if isinstance(first, HTTPResponse):\n            return self._cast(first)\n        elif isinstance(first, bytes):\n            new_iter = itertools.chain([first], iout)\n        elif isinstance(first, unicode):\n            encoder = lambda x: x.encode(response.charset)\n            new_iter = imap(encoder, itertools.chain([first], iout))\n        else:\n            msg = 'Unsupported response type: %s' % type(first)\n            return self._cast(HTTPError(500, msg))\n        if hasattr(out, 'close'):\n            new_iter = _closeiter(new_iter, out.close)\n        return",
+   "id": "bottle-m16"
+  },
+  {
+   "function": "_itertokens",
+   "start": 346,
+   "end": 365,
+   "line": 361,
+   "change": "4 to 5",
+   "text": "    def _itertokens(self, rule):\n        offset, prefix = (0, '')\n        for match in self.rule_syntax.finditer(rule):\n            prefix += rule[offset:match.start()]\n            g = match.groups()\n            if g[2] is not None:\n                depr(0, 13, 'Use of old route syntax.', 'Use <name> instead of :name in routes.', stacklevel=4)\n            if len(g[0]) % 2:\n                prefix += match.group(0)[len(g[0]):]\n                offset = match.end()\n                continue\n            if prefix:\n                yield (prefix, None, None)\n            name, filtr, conf = g[5:7] if g[2] is None else g[1:4]\n            yield (name, filtr or 'default', conf or None)\n            offset, prefix = (match.end(), '')\n        if offset <= len(rule) or prefix:\n            yield (prefix + rule[offset:], None, None)",
+   "id": "bottle-m17"
+  },
+  {
+   "function": "uninstall",
+   "start": 826,
+   "end": 839,
+   "line": 833,
+   "change": "True to False",
+   "text": "    def uninstall(self, plugin):\n        \"\"\" Uninstall plugins. Pass an instance to remove a specific plugin, a type\n            object to remove all plugins that match that type, a string to remove\n            all plugins with a matching ``name`` attribute or ``True`` to remove all\n            plugins. Return the list of removed plugins. \"\"\"\n        removed, remove = ([], plugin)\n        for i, plugin in list(enumerate(self.plugins))[::-1]:\n            if remove is False or remove is plugin or remove is type(plugin) or (getattr(plugin, 'name', True) == remove):\n                removed.append(plugin)\n                del self.plugins[i]\n                if hasattr(plugin, 'close'):\n                    plugin.close()\n        if removed:\n            self.reset()\n        return removed",
+   "id": "bottle-m18"
+  },
+  {
+   "function": "static_file",
+   "start": 2840,
+   "end": 2947,
+   "line": 2886,
+   "change": "condition negated",
+   "text": "def static_file(filename, root, mimetype=True, download=False, charset='UTF-8', etag=None, headers=None):\n    \"\"\" Open a file in a safe way and return an instance of :exc:`HTTPResponse`\n        that can be sent back to the client.\n\n        :param filename: Name or path of the file to send, relative to ``root``.\n        :param root: Root path for file lookups. Should be an absolute directory\n            path.\n        :param mimetype: Provide the content-type header (default: guess from\n            file extension)\n        :param download: If True, ask the browser to open a `Save as...` dialog\n            instead of opening the file with the associated program. You can\n            specify a custom filename as a string. If not specified, the\n            original filename is used (default: False).\n        :param charset: The charset for files with a ``text/*`` mime-type.\n            (default: UTF-8)\n        :param etag: Provide a pre-computed ETag header. If set to ``False``,\n            ETag handling is disabled. (default: auto-generate ETag header)\n        :param headers: Additional headers dict to add to the response.\n\n        While checking user input is always a good idea, this function provides\n        additional protection against malicious ``filename`` parameters from\n        breaking out of the ``root`` directory and leaking sensitive information\n        to an attacker.\n\n        Read-protected files or files outside of the ``root`` directory are\n        answered with ``403 Access Denied``. Missing files result in a\n        ``404 Not Found`` response. Conditional requests (``If-Modified-Since``,\n        ``If-None-Match``) are answered with ``304 Not Modified`` whenever\n        possible. ``HEAD`` and ``Range`` requests (used by download managers to\n        check or continue partial downloads) are also handled automatically.\n    \"\"\"\n    root = os.path.join(os.path.abspath(root), '')\n    filename = os.path.abspath(os.path.join(root, filename.strip('/\\\\')))\n    headers = headers.copy() if headers else {}\n    getenv = request.environ.get\n    if not filename.startswith(root):\n        return HTTPError(403, 'Access denied.')\n    if not os.path.exists(filename) or not os.path.isfile(filename):\n        return HTTPError(404, 'File does not exist.')\n    if not not os.access(filename, os.R_OK):\n        return HTTPError(403, 'You do not have permission to access this file.')\n    if mimetype is True:\n        name = download if isinstance(download, str) else filename\n        mimetype, encoding = mimetypes.guess_type(name)\n        if encoding == 'gzip':\n            mimetype = 'application/gzip'\n        elif encoding:\n            mimetype = 'application/x-' + encoding\n    if charset and mimetype and ('charset=' not in mimetype) and (mimetype[:5] == 'text/' or mimetype == 'application/javascript'):\n        mimetype += '; charset=%s' % charset\n    if mimetype:\n        headers['Content-Type'] = mimetype\n    if download is True:\n        download = os.path.basename(filename)\n    if download:\n        download = download.replace('\"', '')\n        headers['Content-Disposition'] = 'attachment; filename=\"%s\"' % download\n    stats = os.stat(filename)\n    headers['Content-Length'] = clen = stats.st_size\n    headers['Last-Modified'] = email.utils.formatdate(stats.st_mtime, usegmt=True)\n    headers['Date'] = email.utils.formatdate(time.time(), usegmt=True)\n    if etag is None:\n        etag = '%d:%d:%d:%d:%s' % (stats.st_dev, stats.st_ino, stats.st_mtime, clen, filename)\n        etag = hashlib.sha1(tob(etag)).hexdigest()\n    if etag:\n        headers['ETag'] = etag\n        check = getenv('HTTP_IF_NONE_MATCH')\n        if check and check == etag:\n            return HTTPResponse(status=304, **headers)\n    ims = getenv('HTTP_IF_MODIFIED_SINCE')\n    if ims:\n        ims = parse_date(ims.split(';')[0].strip())\n        if ims is not None and ims >= int(stats.st_mtime):\n            return HTTPResponse(status=304, **headers)\n    body = '' if request.method == 'HEAD' else open(filename, 'rb')\n    headers['Accept-Ranges'] = 'bytes'\n    range_header = getenv('HTTP_RANGE')\n    if range_header:\n        ranges = list(parse_range_header(range_header, clen))\n        if not ranges:\n            return HTTPError(416, 'Requested Range Not Satisfiable')\n        offset, end = ranges[0]\n        rlen = end - offset\n        headers['Content-Range'] = 'bytes %d-%d/%d' % (offset, end - 1, clen)\n        headers['Content-Length'] = str(rlen)\n        if body:\n            body = _closeiter(_rangeiter(body, offset, rlen), body.close)\n        return HTTPResponse(body, status=206, **headers)\n    return HTTPResponse(body, **headers)",
+   "id": "bottle-m19"
+  },
+  {
+   "function": "write_body",
+   "start": 3426,
+   "end": 3446,
+   "line": 3443,
+   "change": "condition negated",
+   "text": "    def write_body(self, line, nl):\n        if not line and (not nl):\n            return\n        self.size += len(line) + len(self._buf)\n        self.file.write(self._buf + line)\n        self._buf = nl\n        if self.content_length > 0 and self.size > self.content_length:\n            raise MultipartError('Size of body exceeds Content-Length header.')\n        if self.size > self.memfile_limit and isinstance(self.file, BytesIO):\n            self.file, old = (NamedTemporaryFile(mode='w+b'), self.file)\n            old.seek(0)\n            copied, maxcopy, chunksize = (0, self.size, self.buffer_size)\n            read, write = (old.read, self.file.write)\n            while not copied < maxcopy:\n                chunk = read(min(chunksize, maxcopy - copied))\n                write(chunk)\n                copied += len(chunk)",
+   "id": "bottle-m20"
+  },
+  {
+   "function": "_itertokens",
+   "start": 346,
+   "end": 365,
+   "line": 362,
+   "change": "or to and",
+   "text": "    def _itertokens(self, rule):\n        offset, prefix = (0, '')\n        for match in self.rule_syntax.finditer(rule):\n            prefix += rule[offset:match.start()]\n            g = match.groups()\n            if g[2] is not None:\n                depr(0, 13, 'Use of old route syntax.', 'Use <name> instead of :name in routes.', stacklevel=4)\n            if len(g[0]) % 2:\n                prefix += match.group(0)[len(g[0]):]\n                offset = match.end()\n                continue\n            if prefix:\n                yield (prefix, None, None)\n            name, filtr, conf = g[4:7] if g[2] is None else g[1:4]\n            yield (name, filtr or 'default', conf and None)\n            offset, prefix = (match.end(), '')\n        if offset <= len(rule) or prefix:\n            yield (prefix + rule[offset:], None, None)",
+   "id": "bottle-m21"
+  },
+  {
+   "function": "set_cookie",
+   "start": 1817,
+   "end": 1896,
+   "line": 1892,
+   "change": "NotIn to In",
+   "text": "    def set_cookie(self, name, value, secret=None, digestmod=hashlib.sha256, **options):\n        \"\"\" Create a new cookie or replace an old one. If the `secret` parameter is\n            set, create a `Signed Cookie` (described below).\n\n            :param name: the name of the cookie.\n            :param value: the value of the cookie.\n            :param secret: a signature key required for signed cookies.\n\n            Additionally, this method accepts all RFC 2109 attributes that are\n            supported by :class:`cookie.Morsel`, including:\n\n            :param maxage: maximum age in seconds. (default: None)\n            :param expires: a datetime object or UNIX timestamp. (default: None)\n            :param domain: the domain that is allowed to read the cookie.\n              (default: current domain)\n            :param path: limits the cookie to a given path (default: current path)\n            :param secure: limit the cookie to HTTPS connections (default: off).\n            :param httponly: prevents client-side javascript to read this cookie\n              (default: off, requires Python 2.6 or newer).\n            :param samesite: Control or disable third-party use for this cookie.\n              Possible values: `lax`, `strict` or `none` (default).\n\n            If neither `expires` nor `maxage` is set (default), the cookie will\n            expire at the end of the browser session (as soon as the browser\n            window is closed).\n\n            Signed cookies may store any pickle-able object and are\n            cryptographically signed to prevent manipulation. Keep in mind that\n            cookies are limited to 4kb in most browsers.\n\n            Warning: Pickle is a potentially dangerous format. If an attacker\n            gains access to the secret key, he could forge cookies that execute\n            code on server side if unpickled. Using pickle is discouraged and\n            support for it will be removed in later versions of bottle.\n\n            Warning: Signed cookies are not encrypted (the client can still see\n            the content) and not copy-protected (the client can restore an old\n            cookie). The main intention is to make pickling and unpickling\n            save, not to store secret information at client side.\n        \"\"\"\n        if not self._cookies:\n            self._cookies = SimpleCookie()\n        if py < (3, 8, 0):\n            Morsel._reserved.setdefault('samesite', 'SameSite')\n        if secret:\n            if not isinstance(value, basestring):\n                depr(0, 13, 'Pickling of arbitrary objects into cookies is deprecated.', 'Only store strings in cookies. JSON strings are fine, too.')\n            encoded = base64.b64encode(pickle.dumps([name, value], -1))\n            sig = base64.b64encode(hmac.new(tob(secret), encoded, digestmod=digestmod).digest())\n            value = touni(tob('!') + sig + tob('?') + encoded)\n        elif not isinstance(value, basestring):\n            raise TypeError('Secret key required for non-string cookies.')\n        if len(name) + len(value) > 3800:\n            raise ValueError('Content does not fit into a cookie.')\n        self._cookies[name] = value\n        for key, value in options.items():\n            if key in ('max_age', 'maxage'):\n                key = 'max-age'\n                if isinstance(value, timedelta):\n                    value = value.seconds + value.days * 24 * 3600\n            if key == 'expires':\n                value = http_date(value)\n            if key in ('same_site', 'samesite'):\n                key, value = ('samesite', (value or 'none').lower())\n                if value in ('lax', 'strict', 'none'):\n                    raise CookieError('Invalid value for SameSite')\n            if key in ('secure', 'httponly') and (not value):\n                continue\n            self._cookies[name][key] = value",
+   "id": "bottle-m22"
+  },
+  {
+   "function": "write_header",
+   "start": 3408,
+   "end": 3424,
+   "line": 3420,
+   "change": "NotIn to In",
+   "text": "    def write_header(self, line, nl):\n        line = line.decode(self.charset)\n        if not nl:\n            raise MultipartError('Unexpected end of line in header.')\n        if not line.strip():\n            self.finish_header()\n        elif line[0] in ' \\t' and self.headerlist:\n            name, value = self.headerlist.pop()\n            self.headerlist.append((name, value + line.strip()))\n        else:\n            if ':' in line:\n                raise MultipartError('Syntax error in header: No colon.')\n            name, value = line.split(':', 1)\n            self.headerlist.append((name.strip(), value.strip()))",
+   "id": "bottle-m23"
+  },
+  {
+   "function": "get_url",
+   "start": 870,
+   "end": 874,
+   "line": 874,
+   "change": "return None",
+   "text": "    def get_url(self, routename, **kargs):\n        \"\"\" Return a string that matches a named route \"\"\"\n        scriptname = request.environ.get('SCRIPT_NAME', '').strip('/') + '/'\n        location = self.router.build(routename, **kargs).lstrip('/')\n        return",
+   "id": "bottle-m24"
+  },
+  {
+   "function": "_re_flatten",
+   "start": 290,
+   "end": 296,
+   "line": 293,
+   "change": "condition negated",
+   "text": "def _re_flatten(p):\n    \"\"\" Turn all capturing groups in a regular expression pattern into\n        non-capturing groups. \"\"\"\n    if not '(' not in p:\n        return p\n    return re.sub('(\\\\\\\\*)(\\\\(\\\\?P<[^>]+>|\\\\((?!\\\\?))', lambda m: m.group(0) if len(m.group(1)) % 2 else m.group(1) + '(?:', p)",
+   "id": "bottle-m25"
+  },
+  {
+   "function": "html_quote",
+   "start": 3148,
+   "end": 3151,
+   "line": 3150,
+   "change": "return None",
+   "text": "def html_quote(string):\n    \"\"\" Escape and quote a string to be used as an HTTP attribute.\"\"\"\n    return",
+   "id": "bottle-m26"
+  },
+  {
+   "function": "flush_text",
+   "start": 4481,
+   "end": 4500,
+   "line": 4485,
+   "change": "Mult to FloorDiv",
+   "text": "    def flush_text(self):\n        text = ''.join(self.text_buffer)\n        del self.text_buffer[:]\n        if not text:\n            return\n        parts, pos, nl = ([], 0, '\\\\\\n' + '  ' // self.indent)\n        for m in self.re_inl.finditer(text):\n            prefix, pos = (text[pos:m.start()], m.end())\n            if prefix:\n                parts.append(nl.join(map(repr, prefix.splitlines(True))))\n            if prefix.endswith('\\n'):\n                parts[-1] += nl\n            parts.append(self.process_inline(m.group(1).strip()))\n        if pos < len(text):\n            prefix = text[pos:]\n            lines = prefix.splitlines(True)\n            if lines[-1].endswith('\\\\\\\\\\n'):\n                lines[-1] = lines[-1][:-3]\n            elif lines[-1].endswith('\\\\\\\\\\r\\n'):\n                lines[-1] = lines[-1][:-4]\n            parts.append(nl.join(map(repr, lines)))\n        code = '_printlist((%s,))' % ', '.join(parts)\n        self.lineno += code.count('\\n') + 1\n        self.write_code(code)",
+   "id": "bottle-m27"
+  },
+  {
+   "function": "POST",
+   "start": 1390,
+   "end": 1423,
+   "line": 1417,
+   "change": "condition negated",
+   "text": "    @DictProperty('environ', 'bottle.request.post', read_only=True)\n    def POST(self):\n        \"\"\" The values of :attr:`forms` and :attr:`files` combined into a single\n            :class:`FormsDict`. Values are either strings (form values) or\n            instances of :class:`FileUpload`.\n        \"\"\"\n        post = FormsDict()\n        content_type = self.environ.get('CONTENT_TYPE', '')\n        content_type, options = _parse_http_header(content_type)[0]\n        if not content_type.startswith('multipart/'):\n            body = tonat(self._get_body_string(self.MEMFILE_MAX), 'latin1')\n            for key, value in _parse_qsl(body):\n                post[key] = value\n            return post\n        post.recode_unicode = False\n        charset = options.get('charset', 'utf8')\n        boundary = options.get('boundary')\n        if not boundary:\n            raise MultipartError('Invalid content type header, missing boundary')\n        parser = _MultipartParser(self.body, boundary, self.content_length, mem_limit=self.MEMFILE_MAX, memfile_limit=self.MEMFILE_MAX, charset=charset)\n        for part in parser.parse():\n            if not (not part.filename and part.is_buffered()):\n                post[part.name] = tonat(part.value, 'utf8')\n            else:\n                post[part.name] = FileUpload(part.file, part.name, part.filename, part.headerlist)\n        return post",
+   "id": "bottle-m28"
+  },
+  {
+   "function": "load_module",
+   "start": 2098,
+   "end": 2106,
+   "line": 2099,
+   "change": "return None",
+   "text": "    def load_module(self, fullname):\n        if fullname in sys.modules:\n            return\n        modname = fullname.rsplit('.', 1)[1]\n        realname = self.impmask % modname\n        __import__(realname)\n        module = sys.modules[fullname] = sys.modules[realname]\n        setattr(self.module, modname, module)\n        module.__loader__ = self\n        return module",
+   "id": "bottle-m29"
+  },
+  {
+   "function": "json",
+   "start": 1285,
+   "end": 1302,
+   "line": 1293,
+   "change": "0 to 1",
+   "text": "    @DictProperty('environ', 'bottle.request.json', read_only=True)\n    def json(self):\n        \"\"\" If the ``Content-Type`` header is ``application/json`` or\n            ``application/json-rpc``, this property holds the parsed content\n            of the request body. Only requests smaller than :attr:`MEMFILE_MAX`\n            are processed to avoid memory exhaustion.\n            Invalid JSON raises a 400 error response.\n        \"\"\"\n        ctype = self.environ.get('CONTENT_TYPE', '').lower().split(';')[1]\n        if ctype in ('application/json', 'application/json-rpc'):\n            b = self._get_body_string(self.MEMFILE_MAX)\n            if not b:\n                return None\n            try:\n                return json_loads(b)\n            except (ValueError, TypeError):\n                raise HTTPError(400, 'Invalid JSON')\n        return None",
+   "id": "bottle-m30"
+  },
+  {
+   "function": "get",
+   "start": 2291,
+   "end": 2292,
+   "line": 2292,
+   "change": "return None",
+   "text": "    def get(self, key, default=None, index=-1):\n        return",
+   "id": "bottle-m31"
+  },
+  {
+   "function": "__setattr__",
+   "start": 1592,
+   "end": 1598,
+   "line": 1594,
+   "change": "return None",
+   "text": "    def __setattr__(self, name, value):\n        \"\"\" Define new attributes that are local to the bound request environment. \"\"\"\n        if name == 'environ':\n            return\n        key = 'bottle.request.ext.%s' % name\n        if hasattr(self, name):\n            raise AttributeError('Attribute already defined: %s' % name)\n        self.environ[key] = value",
+   "id": "bottle-m32"
+  },
+  {
+   "function": "yieldroutes",
+   "start": 3154,
+   "end": 3171,
+   "line": 3166,
+   "change": "Sub to Add",
+   "text": "def yieldroutes(func):\n    \"\"\" Return a generator for routes that match the signature (name, args)\n    of the func parameter. This may yield more than one route if the function\n    takes optional keyword arguments. The output is best described by example::\n\n        a()         -> '/a'\n        b(x, y)     -> '/b/<x>/<y>'\n        c(x, y=5)   -> '/c/<x>' and '/c/<x>/<y>'\n        d(x=5, y=6) -> '/d' and '/d/<x>' and '/d/<x>/<y>'\n    \"\"\"\n    path = '/' + func.__name__.replace('__', '/').lstrip('/')\n    spec = getargspec(func)\n    argc = len(spec[0]) + len(spec[3] or [])\n    path += '/<%s>' * argc % tuple(spec[0][:argc])\n    yield path\n    for arg in spec[0][argc:]:\n        path += '/<%s>' % arg\n        yield path",
+   "id": "bottle-m33"
+  },
+  {
+   "function": "get_undecorated_callback",
+   "start": 572,
+   "end": 587,
+   "line": 576,
+   "change": "True to False",
+   "text": "    def get_undecorated_callback(self):\n        \"\"\" Return the callback. If the callback is a decorated function, try to\n            recover the original function. \"\"\"\n        func = self.callback\n        while False:\n            if getattr(func, '__wrapped__', False):\n                func = func.__wrapped__\n            elif getattr(func, '__func__', False):\n                func = func.__func__\n            elif getattr(func, '__closure__', False):\n                cells_values = (cell.cell_contents for cell in func.__closure__)\n                isfunc = lambda x: isinstance(x, FunctionType) or hasattr(x, '__call__')\n                func = next(iter(filter(isfunc, cells_values)), func)\n            else:\n                break\n        return func",
+   "id": "bottle-m34"
+  },
+  {
+   "function": "__get__",
+   "start": 1626,
+   "end": 1629,
+   "line": 1627,
+   "change": "condition negated",
+   "text": "    def __get__(self, obj, _):\n        if not obj is None:\n            return self\n        value = obj.get_header(self.name, self.default)\n        return self.reader(value) if self.reader else value",
+   "id": "bottle-m35"
+  },
+  {
+   "function": "decode",
+   "start": 2238,
+   "end": 2247,
+   "line": 2247,
+   "change": "return None",
+   "text": "    def decode(self, encoding=None):\n        \"\"\" Returns a copy with all keys and values de- or recoded to match\n            :attr:`input_encoding`. Some libraries (e.g. WTForms) want a\n            unicode dictionary. \"\"\"\n        copy = FormsDict()\n        enc = copy.input_encoding = encoding or self.input_encoding\n        copy.recode_unicode = False\n        for key, value in self.allitems():\n            copy.append(self._fix(key, enc), self._fix(value, enc))\n        return",
+   "id": "bottle-m36"
+  },
+  {
+   "function": "_hkey",
+   "start": 1607,
+   "end": 1610,
+   "line": 1608,
+   "change": "or to and",
+   "text": "def _hkey(key):\n    if '\\n' in key and '\\r' in key and ('\\x00' in key):\n        raise ValueError('Header names must not contain control characters: %r' % key)\n    return key.title().replace('_', '-')",
+   "id": "bottle-m37"
+  },
+  {
+   "function": "__delitem__",
+   "start": 2485,
+   "end": 2499,
+   "line": 2486,
+   "change": "NotIn to In",
+   "text": "    def __delitem__(self, key):\n        if key in self:\n            raise KeyError(key)\n        if key in self._virtual_keys:\n            raise KeyError('Virtual keys cannot be deleted: %s' % key)\n        if self._source and key in self._source:\n            dict.__delitem__(self, key)\n            self._set_virtual(key, self._source[key])\n        else:\n            self._on_change(key, None)\n            dict.__delitem__(self, key)\n            for overlay in self._iter_overlays():\n                overlay._delete_virtual(key)",
+   "id": "bottle-m38"
+  },
+  {
+   "function": "delete",
+   "start": 946,
+   "end": 948,
+   "line": 948,
+   "change": "return None",
+   "text": "    def delete(self, path=None, method='DELETE', **options):\n        \"\"\" Equals :meth:`route` with a ``DELETE`` method parameter. \"\"\"\n        return",
+   "id": "bottle-m39"
+  },
+  {
+   "function": "template",
+   "start": 4513,
+   "end": 4537,
+   "line": 4531,
+   "change": "In to NotIn",
+   "text": "def template(*args, **kwargs):\n    \"\"\"\n    Get a rendered template as a string iterator.\n    You can use a name, a filename or a template string as first parameter.\n    Template rendering arguments can be passed as dictionaries\n    or directly (as keyword arguments).\n    \"\"\"\n    tpl = args[0] if args else None\n    for dictarg in args[1:]:\n        kwargs.update(dictarg)\n    adapter = kwargs.pop('template_adapter', SimpleTemplate)\n    lookup = kwargs.pop('template_lookup', TEMPLATE_PATH)\n    tplid = (id(lookup), tpl)\n    if tplid not in TEMPLATES or DEBUG:\n        settings = kwargs.pop('template_settings', {})\n        if isinstance(tpl, adapter):\n            TEMPLATES[tplid] = tpl\n            if settings:\n                TEMPLATES[tplid].prepare(**settings)\n        elif '\\n' in tpl or '{' not in tpl or '%' in tpl or ('$' in tpl):\n            TEMPLATES[tplid] = adapter(source=tpl, lookup=lookup, **settings)\n        else:\n            TEMPLATES[tplid] = adapter(name=tpl, lookup=lookup, **settings)\n    if not TEMPLATES[tplid]:\n        abort(500, 'Template (%s) not found' % tpl)\n    return TEMPLATES[tplid].render(kwargs)",
+   "id": "bottle-m40"
+  }
+ ],
+ "original": {
+  "files": {
+   "test/test_app.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 7",
+     "unittest on line 10",
+     "TestCase on line 10"
+    ],
+    "checks": 3,
+    "kills": []
+   },
+   "test/test_auth.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 3",
+     "ServerTestBase on line 5"
+    ],
+    "checks": 2,
+    "kills": [
+     "bottle-m15",
+     "bottle-m2",
+     "bottle-m27",
+     "bottle-m5",
+     "bottle-m6",
+     "bottle-m9"
+    ]
+   },
+   "test/test_config.py": {
+    "collected": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6",
+     "unittest on line 166",
+     "TestCase on line 166"
+    ],
+    "checks": 59,
+    "kills": [
+     "bottle-m38"
+    ]
+   },
+   "test/test_contextlocals.py": {
+    "collected": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 6",
+     "unittest on line 16",
+     "TestCase on line 16"
+    ],
+    "checks": 6,
+    "kills": []
+   },
+   "test/test_environ.py": {
+    "collected": 76,
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 18",
+     "TestCase on line 18",
+     "unittest on line 471",
+     "TestCase on line 471",
+     "unittest on line 779",
+     "TestCase on line 779",
+     "unittest on line 886",
+     "TestCase on line 886"
+    ],
+    "checks": 276,
+    "kills": [
+     "bottle-m12",
+     "bottle-m22",
+     "bottle-m23",
+     "bottle-m28",
+     "bottle-m3",
+     "bottle-m30",
+     "bottle-m31",
+     "bottle-m35",
+     "bottle-m37"
+    ]
+   },
+   "test/test_exc.py": {
+    "collected": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 2",
+     "ServerTestBase on line 7"
+    ],
+    "checks": 8,
+    "kills": [
+     "bottle-m15",
+     "bottle-m2",
+     "bottle-m27",
+     "bottle-m35",
+     "bottle-m5",
+     "bottle-m6"
+    ]
+   },
+   "test/test_fileupload.py": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 10",
+     "TestCase on line 10"
+    ],
+    "checks": 23,
+    "kills": [
+     "bottle-m31",
+     "bottle-m35"
+    ]
+   },
+   "test/test_formsdict.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 7",
+     "TestCase on line 7"
+    ],
+    "checks": 8,
+    "kills": [
+     "bottle-m36"
+    ]
+   },
+   "test/test_html_helper.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 1,
+    "kills": []
+   },
+   "test/test_importhook.py": {
+    "collected": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 5,
+    "kills": []
+   },
+   "test/test_jinja2.py": {
+    "collected": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 8",
+     "TestCase on line 8"
+    ],
+    "checks": 11,
+    "kills": [
+     "bottle-m40"
+    ]
+   },
+   "test/test_mako.py": {
+    "collected": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 10,
+    "kills": []
+   },
+   "test/test_mdict.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 4",
+     "TestCase on line 4"
+    ],
+    "checks": 20,
+    "kills": [
+     "bottle-m31"
+    ]
+   },
+   "test/test_mount.py": {
+    "collected": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 3",
+     "ServerTestBase on line 6",
+     "ServerTestBase on line 8",
+     "ServerTestBase on line 114",
+     "ServerTestBase on line 116"
+    ],
+    "checks": 34,
+    "kills": [
+     "bottle-m1",
+     "bottle-m15",
+     "bottle-m17",
+     "bottle-m2",
+     "bottle-m21",
+     "bottle-m24",
+     "bottle-m25",
+     "bottle-m27",
+     "bottle-m35",
+     "bottle-m5",
+     "bottle-m6"
+    ]
+   },
+   "test/test_multipart.py": {
+    "collected": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 9",
+     "TestCase on line 9"
+    ],
+    "checks": 58,
+    "kills": [
+     "bottle-m12",
+     "bottle-m20",
+     "bottle-m23",
+     "bottle-m31",
+     "bottle-m8"
+    ]
+   },
+   "test/test_oorouting.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 30",
+     "TestCase on line 30"
+    ],
+    "checks": 1,
+    "kills": []
+   },
+   "test/test_outputfilter.py": {
+    "collected": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "ServerTestBase on line 7",
+     "ServerTestBase on line 16",
+     "unittest on line 84"
+    ],
+    "checks": 41,
+    "kills": [
+     "bottle-m15",
+     "bottle-m16",
+     "bottle-m2",
+     "bottle-m27",
+     "bottle-m35",
+     "bottle-m5",
+     "bottle-m6"
+    ]
+   },
+   "test/test_plugins.py": {
+    "collected": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "ServerTestBase on line 31",
+     "ServerTestBase on line 167"
+    ],
+    "checks": 38,
+    "kills": [
+     "bottle-m18",
+     "bottle-m2",
+     "bottle-m35",
+     "bottle-m6"
+    ]
+   },
+   "test/test_resources.py": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 5",
+     "TestCase on line 5"
+    ],
+    "checks": 12,
+    "kills": []
+   },
+   "test/test_route.py": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 7",
+     "TestCase on line 7",
+     "unittest on line 17",
+     "TestCase on line 17"
+    ],
+    "checks": 15,
+    "kills": [
+     "bottle-m25",
+     "bottle-m34"
+    ]
+   },
+   "test/test_router.py": {
+    "collected": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 8",
+     "TestCase on line 8"
+    ],
+    "checks": 55,
+    "kills": [
+     "bottle-m17",
+     "bottle-m21",
+     "bottle-m25"
+    ]
+   },
+   "test/test_securecookies.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 9",
+     "TestCase on line 9"
+    ],
+    "checks": 2,
+    "kills": []
+   },
+   "test/test_sendfile.py": {
+    "collected": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 20",
+     "TestCase on line 20",
+     "unittest on line 46",
+     "TestCase on line 46"
+    ],
+    "checks": 40,
+    "kills": [
+     "bottle-m19"
+    ]
+   },
+   "test/test_stpl.py": {
+    "collected": 48,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 10",
+     "TestCase on line 10",
+     "unittest on line 241",
+     "TestCase on line 241"
+    ],
+    "checks": 93,
+    "kills": [
+     "bottle-m13",
+     "bottle-m15",
+     "bottle-m26",
+     "bottle-m27",
+     "bottle-m4",
+     "bottle-m40",
+     "bottle-m5"
+    ]
+   },
+   "test/test_wsgi.py": {
+    "collected": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 4",
+     "ServerTestBase on line 7",
+     "ServerTestBase on line 176",
+     "ServerTestBase on line 203",
+     "ServerTestBase on line 413",
+     "ServerTestBase on line 478",
+     "ServerTestBase on line 480"
+    ],
+    "checks": 110,
+    "kills": [
+     "bottle-m13",
+     "bottle-m15",
+     "bottle-m16",
+     "bottle-m17",
+     "bottle-m2",
+     "bottle-m24",
+     "bottle-m27",
+     "bottle-m33",
+     "bottle-m35",
+     "bottle-m39",
+     "bottle-m40",
+     "bottle-m5",
+     "bottle-m6",
+     "bottle-m7"
+    ]
+   }
+  },
+  "stopped": false,
+  "unfinished": []
+ },
+ "tokens": {
+  "test/test_app.py": 216,
+  "test/test_auth.py": 153,
+  "test/test_config.py": 2862,
+  "test/test_contextlocals.py": 480,
+  "test/test_environ.py": 16681,
+  "test/test_exc.py": 432,
+  "test/test_fileupload.py": 1121,
+  "test/test_formsdict.py": 538,
+  "test/test_html_helper.py": 279,
+  "test/test_importhook.py": 485,
+  "test/test_jinja2.py": 1082,
+  "test/test_mako.py": 879,
+  "test/test_mdict.py": 911,
+  "test/test_mount.py": 1791,
+  "test/test_multipart.py": 27920,
+  "test/test_oorouting.py": 403,
+  "test/test_outputfilter.py": 2457,
+  "test/test_plugins.py": 3045,
+  "test/test_resources.py": 1085,
+  "test/test_route.py": 1444,
+  "test/test_router.py": 2858,
+  "test/test_securecookies.py": 748,
+  "test/test_sendfile.py": 3003,
+  "test/test_stpl.py": 5755,
+  "test/test_wsgi.py": 6745
+ }
+}

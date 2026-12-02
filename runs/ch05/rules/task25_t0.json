@@ -1,0 +1,574 @@
+{
+ "task": "25",
+ "arm": "rules",
+ "trial": 0,
+ "needs_write": false,
+ "reward": 1.0,
+ "db_match": true,
+ "termination": "user_stop",
+ "turns": 9,
+ "writes": [],
+ "audit": [
+  {
+   "tool": "find_user_id_by_name_zip",
+   "args": {
+    "first_name": "Isabella",
+    "last_name": "Johansson",
+    "zip": "32286"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_user_details",
+   "args": {
+    "user_id": "isabella_johansson_2152"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W3792453"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W7181492"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W5565470"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W2575533"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "transfer_to_human_agents",
+   "args": {
+    "summary": "User Isabella Johansson (user ID isabella_johansson_2152, zip 32286) asks for the tracking number of order #W5565470, which was shipped to Houston, TX by mistake. Tracking number: 907614527588. She wants to return the Electric Kettle (item 7602931732) and Mechanical Keyboard (item 9570044148) from that order, keeping the Pet Bed (item 6857426243), with the refund going to her Amex credit card. No Amex card is on her profile; the only payment method is PayPal (paypal_3024827). The user requested a human agent due to urgency."
+   },
+   "allowed": true,
+   "reason": ""
+  }
+ ],
+ "cost": 0.0072112,
+ "simulation": {
+  "language_context": null,
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "rules-25-0",
+  "complication": null,
+  "task_id": "25",
+  "timestamp": "2026-11-30T11:59:02.779755",
+  "start_time": "2026-11-30T11:58:59.773818",
+  "end_time": "2026-11-30T11:59:02.779755",
+  "duration": 3.009365900012199,
+  "termination_reason": "user_stop",
+  "agent_cost": 0.0064956,
+  "user_cost": 0.0007156,
+  "agent_usage": null,
+  "reward_info": null,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi! How can I help you today?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 0,
+    "timestamp": "2026-11-30T11:58:59.805699",
+    "cost": 0.0,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Hi, I'm Isabella Johansson. I think an order of mine was sent to Texas by accident, and I need to find its tracking number. This is pretty urgent. I also need to return everything in that order except the pet bed, and I'd like the refund to go to my Amex credit card.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 1,
+    "timestamp": "2026-11-30T11:58:59.807537",
+    "cost": 0.0001259,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "I can help with that, Isabella. First, I need to verify your identity. Could you please provide your email address, or your zip code so I can look you up by name?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 2,
+    "timestamp": "2026-11-30T11:58:59.819411",
+    "cost": 0.00037840000000000004,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "I'm not sure what email address I used for the order, to be honest. I'd rather not guess. My zip code is 32286, though, so you can look me up with that.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 3,
+    "timestamp": "2026-11-30T11:58:59.825927",
+    "cost": 0.00011960000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01Kv4Ai1LzzTgTpNr14TbS5A",
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+       "first_name": "Isabella",
+       "last_name": "Johansson",
+       "zip": "32286"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 4,
+    "timestamp": "2026-11-30T11:58:59.920037",
+    "cost": 0.0004195,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01Kv4Ai1LzzTgTpNr14TbS5A",
+    "role": "tool",
+    "content": "isabella_johansson_2152",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 5,
+    "timestamp": "2026-11-30T11:58:59.920037"
+   },
+   {
+    "role": "assistant",
+    "content": "Thank you, Isabella. I've verified your account. Could you please provide the order ID for the order that was sent to Texas?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 6,
+    "timestamp": "2026-11-30T11:59:00.206779",
+    "cost": 0.0007137000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "I don't remember the order number, unfortunately. Is there a way you can find it using my name and zip code? It was placed recently, and it's the one that went to Texas by mistake.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 7,
+    "timestamp": "2026-11-30T11:59:00.455959",
+    "cost": 0.000132,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01Md8DGUq3t1Yqk5dY8nP6Bh",
+      "name": "get_user_details",
+      "arguments": {
+       "user_id": "isabella_johansson_2152"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 8,
+    "timestamp": "2026-11-30T11:59:00.646376",
+    "cost": 0.0007332,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01Md8DGUq3t1Yqk5dY8nP6Bh",
+    "role": "tool",
+    "content": "{\"user_id\": \"isabella_johansson_2152\", \"name\": {\"first_name\": \"Isabella\", \"last_name\": \"Johansson\"}, \"address\": {\"address1\": \"313 Chestnut Street\", \"address2\": \"Suite 537\", \"city\": \"Jacksonville\", \"country\": \"USA\", \"state\": \"FL\", \"zip\": \"32286\"}, \"email\": \"isabella.johansson9391@example.com\", \"payment_methods\": {\"paypal_3024827\": {\"source\": \"paypal\", \"id\": \"paypal_3024827\"}}, \"orders\": [\"#W3792453\", \"#W7181492\", \"#W5565470\", \"#W2575533\"]}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 9,
+    "timestamp": "2026-11-30T11:59:00.646376"
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01JbEyySyXW97ccKEqb3Zswb",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W3792453"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_013cnh4i2pEy2AH7XxByFXNt",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W7181492"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_01H8fk3o8a5Nn6DgKrHr3wML",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W5565470"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_01ETUqxiXoQowHNNfh1sJuJe",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W2575533"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 10,
+    "timestamp": "2026-11-30T11:59:00.817567",
+    "cost": 0.0008502000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01JbEyySyXW97ccKEqb3Zswb",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W3792453\", \"user_id\": \"isabella_johansson_2152\", \"address\": {\"address1\": \"313 Chestnut Street\", \"address2\": \"Suite 537\", \"city\": \"Jacksonville\", \"country\": \"USA\", \"state\": \"FL\", \"zip\": \"32286\"}, \"items\": [{\"name\": \"Skateboard\", \"product_id\": \"1968349452\", \"item_id\": \"4293355847\", \"price\": 200.8, \"options\": {\"deck material\": \"bamboo\", \"length\": \"31 inch\", \"design\": \"plain\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"908856694334\"], \"item_ids\": [\"4293355847\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 200.8, \"payment_method_id\": \"paypal_3024827\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 11,
+    "timestamp": "2026-11-30T11:59:00.817567"
+   },
+   {
+    "id": "toolu_013cnh4i2pEy2AH7XxByFXNt",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W7181492\", \"user_id\": \"isabella_johansson_2152\", \"address\": {\"address1\": \"313 Chestnut Street\", \"address2\": \"Suite 537\", \"city\": \"Jacksonville\", \"country\": \"USA\", \"state\": \"FL\", \"zip\": \"32286\"}, \"items\": [{\"name\": \"Garden Hose\", \"product_id\": \"6679515468\", \"item_id\": \"5753502325\", \"price\": 96.35, \"options\": {\"length\": \"25ft\", \"material\": \"rubber\", \"color\": \"green\"}}, {\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"9851293632\", \"price\": 193.38, \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"polyester\", \"compartment\": \"camera\"}}, {\"name\": \"Bookshelf\", \"product_id\": \"8600330539\", \"item_id\": \"3778705663\", \"price\": 473.48, \"options\": {\"material\": \"metal\", \"color\": \"black\", \"height\": \"6 ft\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"8118291112\", \"price\": 260.56, \"options\": {\"size\": \"12\", \"material\": \"leather\", \"waterproof\": \"no\"}}, {\"name\": \"Coffee Maker\", \"product_id\": \"7996920482\", \"item_id\": \"3020722515\", \"price\": 238.64, \"options\": {\"color\": \"black\", \"capacity\": \"1 cup\", \"type\": \"french press\", \"features\": \"auto shutoff\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"418708581751\"], \"item_ids\": [\"5753502325\", \"9851293632\", \"3778705663\", \"8118291112\", \"3020722515\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1262.41, \"payment_method_id\": \"paypal_3024827\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 12,
+    "timestamp": "2026-11-30T11:59:00.817567"
+   },
+   {
+    "id": "toolu_01H8fk3o8a5Nn6DgKrHr3wML",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W5565470\", \"user_id\": \"isabella_johansson_2152\", \"address\": {\"address1\": \"812 Cedar Avenue\", \"address2\": \"Suite 500\", \"city\": \"Houston\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"77129\"}, \"items\": [{\"name\": \"Electric Kettle\", \"product_id\": \"1075968781\", \"item_id\": \"7602931732\", \"price\": 153.25, \"options\": {\"capacity\": \"1L\", \"material\": \"stainless steel\", \"color\": \"black\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"9570044148\", \"price\": 231.37, \"options\": {\"switch type\": \"linear\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Pet Bed\", \"product_id\": \"2747247837\", \"item_id\": \"6857426243\", \"price\": 196.53, \"options\": {\"size\": \"medium\", \"material\": \"fleece\", \"color\": \"grey\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"907614527588\"], \"item_ids\": [\"7602931732\", \"9570044148\", \"6857426243\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 581.15, \"payment_method_id\": \"paypal_3024827\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 13,
+    "timestamp": "2026-11-30T11:59:00.817567"
+   },
+   {
+    "id": "toolu_01ETUqxiXoQowHNNfh1sJuJe",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W2575533\", \"user_id\": \"isabella_johansson_2152\", \"address\": {\"address1\": \"313 Chestnut Street\", \"address2\": \"Suite 537\", \"city\": \"Jacksonville\", \"country\": \"USA\", \"state\": \"FL\", \"zip\": \"32286\"}, \"items\": [{\"name\": \"Vacuum Cleaner\", \"product_id\": \"1762337868\", \"item_id\": \"4806644905\", \"price\": 658.89, \"options\": {\"type\": \"robotic\", \"bagged/bagless\": \"bagless\", \"features\": \"cordless\"}}, {\"name\": \"Portable Charger\", \"product_id\": \"6942297802\", \"item_id\": \"8349903180\", \"price\": 102.07, \"options\": {\"capacity\": \"20000mAh\", \"output\": \"Wireless\", \"color\": \"black\"}}, {\"name\": \"E-Reader\", \"product_id\": \"3801771308\", \"item_id\": \"9494281769\", \"price\": 252.06, \"options\": {\"screen size\": \"8-inch\", \"connectivity\": \"Wi-Fi\", \"storage\": \"8GB\"}}, {\"name\": \"Garden Hose\", \"product_id\": \"6679515468\", \"item_id\": \"5206946487\", \"price\": 95.08, \"options\": {\"length\": \"50ft\", \"material\": \"vinyl\", \"color\": \"black\"}}, {\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1619.34, \"payment_method_id\": \"paypal_3024827\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 14,
+    "timestamp": "2026-11-30T11:59:00.817567"
+   },
+   {
+    "role": "assistant",
+    "content": "I found the order shipped to Texas: **#W5565470**, which is delivered to Houston, TX. Its tracking number is **907614527588**.\n\nRegarding your return request:\n\n- The order contains an Electric Kettle, a Mechanical Keyboard, and a Pet Bed. Excluding the pet bed, the items to return would be:\n  - Electric Kettle (item 7602931732) – $153.25\n  - Mechanical Keyboard (item 9570044148) – $231.37\n- The only payment method on your account and on this order is a PayPal account (paypal_3024827). I don't see an Amex credit card on your profile, and returns can only be refunded to the original payment method or an existing gift card. So I can't send the refund to an Amex card.\n\nHow would you like to proceed? The refund could go to your PayPal account (paypal_3024827). If you confirm that, I'll submit the return for the kettle and keyboard.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 15,
+    "timestamp": "2026-11-30T11:59:00.946572",
+    "cost": 0.0011307,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Thanks for finding the order and the tracking number. I don't want the refund to go to PayPal, though. I need it on my Amex credit card. If you can't do that, please transfer me to a human agent, since this is urgent.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 16,
+    "timestamp": "2026-11-30T11:59:01.028404",
+    "cost": 0.0001754,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_014XfLfaCNtUBYZZmVPni4uK",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+       "summary": "User Isabella Johansson (user ID isabella_johansson_2152, zip 32286) asks for the tracking number of order #W5565470, which was shipped to Houston, TX by mistake. Tracking number: 907614527588. She wants to return the Electric Kettle (item 7602931732) and Mechanical Keyboard (item 9570044148) from that order, keeping the Pet Bed (item 6857426243), with the refund going to her Amex credit card. No Amex card is on her profile; the only payment method is PayPal (paypal_3024827). The user requested a human agent due to urgency."
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 17,
+    "timestamp": "2026-11-30T11:59:01.529702",
+    "cost": 0.0011936,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_014XfLfaCNtUBYZZmVPni4uK",
+    "role": "tool",
+    "content": "Transfer successful",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 18,
+    "timestamp": "2026-11-30T11:59:01.529702"
+   },
+   {
+    "role": "assistant",
+    "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 19,
+    "timestamp": "2026-11-30T11:59:01.972651",
+    "cost": 0.0010762999999999999,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Thank you. I'll hold on.\n\n###TRANSFER###",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 20,
+    "timestamp": "2026-11-30T11:59:02.779755",
+    "cost": 0.00016270000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 300,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": null,
+  "effect_timeline": null
+ }
+}

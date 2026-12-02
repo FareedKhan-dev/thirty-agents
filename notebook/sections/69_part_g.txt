@@ -1,0 +1,6 @@
+%% md
+# Part G. Safety
+
+The agents so far fail by getting the work wrong. The three in this part guard against harm: text written by strangers
+that tries to steer an assistant, actions that cannot be undone, and messages a platform does not allow. Each guard
+sits outside the model it protects, so it can be tested, changed and audited on its own.

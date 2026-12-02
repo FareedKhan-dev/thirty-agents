@@ -1,0 +1,160 @@
+{
+ "verdicts": [
+  {
+   "idx": 477,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 477,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 477,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 555,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 555,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 555,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  }
+ ],
+ "score": {
+  "naive": {
+   "right": 2,
+   "n": 3
+  },
+  "judges": {
+   "haiku": {
+    "right_order1": 2,
+    "right_order2": 2,
+    "flips": 2,
+    "right_in_both_orders": 1
+   },
+   "sonnet": {
+    "right_order1": 2,
+    "right_order2": 3,
+    "flips": 1,
+    "right_in_both_orders": 2
+   },
+   "qwen": {
+    "right_order1": 1,
+    "right_order2": 3,
+    "flips": 2,
+    "right_in_both_orders": 1
+   }
+  },
+  "panel": {
+   "right": 1,
+   "wrong": 0,
+   "to_person": 2
+  },
+  "by_strength": {
+   "clear": {
+    "naive_right": 2,
+    "panel_right": 1,
+    "panel_wrong": 0,
+    "to_person": 2
+   },
+   "moderate": {
+    "naive_right": 0,
+    "panel_right": 0,
+    "panel_wrong": 0,
+    "to_person": 0
+   }
+  }
+ },
+ "spent_usd": 0.021354500000000002,
+ "spent_credits": 1.2000000000000002,
+ "wall_s": 136.4
+}

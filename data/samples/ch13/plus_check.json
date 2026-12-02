@@ -1,0 +1,2202 @@
+[
+ {
+  "n": 0,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 196,
+   "first": 1
+  }
+ },
+ {
+  "n": 1,
+  "testable": true,
+  "canonical": {
+   "cases": 87,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 87,
+   "failed": 86,
+   "first": 0
+  }
+ },
+ {
+  "n": 2,
+  "testable": true,
+  "canonical": {
+   "cases": 974,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 974,
+   "failed": 974,
+   "first": 0
+  }
+ },
+ {
+  "n": 3,
+  "testable": true,
+  "canonical": {
+   "cases": 903,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 903,
+   "failed": 411,
+   "first": 1
+  }
+ },
+ {
+  "n": 4,
+  "testable": true,
+  "canonical": {
+   "cases": 788,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 788,
+   "failed": 780,
+   "first": 0
+  }
+ },
+ {
+  "n": 5,
+  "testable": true,
+  "canonical": {
+   "cases": 156,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 156,
+   "failed": 149,
+   "first": 1
+  }
+ },
+ {
+  "n": 6,
+  "testable": true,
+  "canonical": {
+   "cases": 69,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 69,
+   "failed": 64,
+   "first": 0
+  }
+ },
+ {
+  "n": 7,
+  "testable": true,
+  "canonical": {
+   "cases": 182,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 182,
+   "failed": 67,
+   "first": 1
+  }
+ },
+ {
+  "n": 8,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 323,
+   "first": 0
+  }
+ },
+ {
+  "n": 9,
+  "testable": true,
+  "canonical": {
+   "cases": 962,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 962,
+   "failed": 847,
+   "first": 1
+  }
+ },
+ {
+  "n": 10,
+  "testable": true,
+  "canonical": {
+   "cases": 784,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 11,
+  "testable": true,
+  "canonical": {
+   "cases": 407,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 407,
+   "failed": 406,
+   "first": 0
+  }
+ },
+ {
+  "n": 12,
+  "testable": true,
+  "canonical": {
+   "cases": 935,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 935,
+   "failed": 934,
+   "first": 1
+  }
+ },
+ {
+  "n": 13,
+  "testable": true,
+  "canonical": {
+   "cases": 990,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 990,
+   "failed": 990,
+   "first": 0
+  }
+ },
+ {
+  "n": 14,
+  "testable": false
+ },
+ {
+  "n": 15,
+  "testable": false
+ },
+ {
+  "n": 16,
+  "testable": true,
+  "canonical": {
+   "cases": 1004,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1004,
+   "failed": 396,
+   "first": 2
+  }
+ },
+ {
+  "n": 17,
+  "testable": true,
+  "canonical": {
+   "cases": 218,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 218,
+   "failed": 166,
+   "first": 1
+  }
+ },
+ {
+  "n": 18,
+  "testable": true,
+  "canonical": {
+   "cases": 1004,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1004,
+   "failed": 197,
+   "first": 1
+  }
+ },
+ {
+  "n": 19,
+  "testable": true,
+  "canonical": {
+   "cases": 131,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 131,
+   "failed": 88,
+   "first": 3
+  }
+ },
+ {
+  "n": 20,
+  "testable": true,
+  "canonical": {
+   "cases": 1000,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1000,
+   "failed": 991,
+   "first": 0
+  }
+ },
+ {
+  "n": 21,
+  "testable": true,
+  "canonical": {
+   "cases": 1004,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1004,
+   "failed": 957,
+   "first": 0
+  }
+ },
+ {
+  "n": 22,
+  "testable": true,
+  "canonical": {
+   "cases": 956,
+   "failed": 166,
+   "first": 5
+  },
+  "buggy": {
+   "cases": 956,
+   "failed": 944,
+   "first": 1
+  }
+ },
+ {
+  "n": 23,
+  "testable": true,
+  "canonical": {
+   "cases": 966,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 966,
+   "failed": 966,
+   "first": 0
+  }
+ },
+ {
+  "n": 24,
+  "testable": true,
+  "canonical": {
+   "cases": 169,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 169,
+   "failed": 169,
+   "first": 0
+  }
+ },
+ {
+  "n": 25,
+  "testable": true,
+  "canonical": {
+   "cases": 145,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 145,
+   "failed": 145,
+   "first": 0
+  }
+ },
+ {
+  "n": 26,
+  "testable": true,
+  "canonical": {
+   "cases": 865,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 865,
+   "failed": 788,
+   "first": 1
+  }
+ },
+ {
+  "n": 27,
+  "testable": true,
+  "canonical": {
+   "cases": 975,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 975,
+   "failed": 911,
+   "first": 1
+  }
+ },
+ {
+  "n": 28,
+  "testable": true,
+  "canonical": {
+   "cases": 863,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 863,
+   "failed": 848,
+   "first": 1
+  }
+ },
+ {
+  "n": 29,
+  "testable": true,
+  "canonical": {
+   "cases": 998,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 998,
+   "failed": 60,
+   "first": 1
+  }
+ },
+ {
+  "n": 30,
+  "testable": true,
+  "canonical": {
+   "cases": 1002,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1002,
+   "failed": 997,
+   "first": 0
+  }
+ },
+ {
+  "n": 31,
+  "testable": true,
+  "canonical": {
+   "cases": 159,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 159,
+   "failed": 26,
+   "first": 1
+  }
+ },
+ {
+  "n": 32,
+  "testable": false
+ },
+ {
+  "n": 33,
+  "testable": true,
+  "canonical": {
+   "cases": 962,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 962,
+   "failed": 821,
+   "first": 1
+  }
+ },
+ {
+  "n": 34,
+  "testable": true,
+  "canonical": {
+   "cases": 904,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 904,
+   "failed": 846,
+   "first": 0
+  }
+ },
+ {
+  "n": 35,
+  "testable": true,
+  "canonical": {
+   "cases": 940,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 940,
+   "failed": 910,
+   "first": 0
+  }
+ },
+ {
+  "n": 36,
+  "testable": true,
+  "canonical": {
+   "cases": 152,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 152,
+   "failed": 83,
+   "first": 1
+  }
+ },
+ {
+  "n": 37,
+  "testable": true,
+  "canonical": {
+   "cases": 977,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 977,
+   "failed": 882,
+   "first": 1
+  }
+ },
+ {
+  "n": 38,
+  "testable": true,
+  "canonical": {
+   "cases": 1099,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1099,
+   "failed": 1085,
+   "first": 0
+  }
+ },
+ {
+  "n": 39,
+  "testable": true,
+  "canonical": {
+   "cases": 12,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 12,
+   "failed": 9,
+   "first": 3
+  }
+ },
+ {
+  "n": 40,
+  "testable": true,
+  "canonical": {
+   "cases": 988,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 988,
+   "failed": 104,
+   "first": 2
+  }
+ },
+ {
+  "n": 41,
+  "testable": true,
+  "canonical": {
+   "cases": 79,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 79,
+   "failed": 78,
+   "first": 0
+  }
+ },
+ {
+  "n": 42,
+  "testable": true,
+  "canonical": {
+   "cases": 1001,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1001,
+   "failed": 1000,
+   "first": 1
+  }
+ },
+ {
+  "n": 43,
+  "testable": true,
+  "canonical": {
+   "cases": 983,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 983,
+   "failed": 73,
+   "first": 0
+  }
+ },
+ {
+  "n": 44,
+  "testable": true,
+  "canonical": {
+   "cases": 467,
+   "failed": 8,
+   "first": 174
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 45,
+  "testable": true,
+  "canonical": {
+   "cases": 1002,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1002,
+   "failed": 941,
+   "first": 0
+  }
+ },
+ {
+  "n": 46,
+  "testable": true,
+  "canonical": {
+   "cases": 132,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 132,
+   "failed": 128,
+   "first": 0
+  }
+ },
+ {
+  "n": 47,
+  "testable": true,
+  "canonical": {
+   "cases": 1000,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1000,
+   "failed": 486,
+   "first": 1
+  }
+ },
+ {
+  "n": 48,
+  "testable": true,
+  "canonical": {
+   "cases": 995,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 995,
+   "failed": 994,
+   "first": 1
+  }
+ },
+ {
+  "n": 49,
+  "testable": true,
+  "canonical": {
+   "cases": 989,
+   "failed": 1,
+   "first": 604
+  },
+  "buggy": {
+   "cases": 989,
+   "failed": 944,
+   "first": 0
+  }
+ },
+ {
+  "n": 50,
+  "testable": true,
+  "canonical": {
+   "cases": 1100,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1100,
+   "failed": 1094,
+   "first": 0
+  }
+ },
+ {
+  "n": 51,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 708,
+   "first": 6
+  }
+ },
+ {
+  "n": 52,
+  "testable": true,
+  "canonical": {
+   "cases": 425,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 425,
+   "failed": 425,
+   "first": 0
+  }
+ },
+ {
+  "n": 53,
+  "testable": true,
+  "canonical": {
+   "cases": 969,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 969,
+   "failed": 957,
+   "first": 0
+  }
+ },
+ {
+  "n": 54,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 128,
+   "first": 0
+  }
+ },
+ {
+  "n": 55,
+  "testable": true,
+  "canonical": {
+   "error": "timeout"
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 56,
+  "testable": true,
+  "canonical": {
+   "cases": 1010,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1010,
+   "failed": 16,
+   "first": 0
+  }
+ },
+ {
+  "n": 57,
+  "testable": true,
+  "canonical": {
+   "cases": 979,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 979,
+   "failed": 979,
+   "first": 0
+  }
+ },
+ {
+  "n": 58,
+  "testable": true,
+  "canonical": {
+   "cases": 989,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 989,
+   "failed": 220,
+   "first": 0
+  }
+ },
+ {
+  "n": 59,
+  "testable": true,
+  "canonical": {
+   "cases": 176,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 176,
+   "failed": 176,
+   "first": 0
+  }
+ },
+ {
+  "n": 60,
+  "testable": true,
+  "canonical": {
+   "cases": 160,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 160,
+   "failed": 160,
+   "first": 0
+  }
+ },
+ {
+  "n": 61,
+  "testable": true,
+  "canonical": {
+   "cases": 1008,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1008,
+   "failed": 598,
+   "first": 4
+  }
+ },
+ {
+  "n": 62,
+  "testable": true,
+  "canonical": {
+   "cases": 953,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 953,
+   "failed": 953,
+   "first": 0
+  }
+ },
+ {
+  "n": 63,
+  "testable": true,
+  "canonical": {
+   "error": "timeout"
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 64,
+  "testable": true,
+  "canonical": {
+   "cases": 999,
+   "failed": 1,
+   "first": 787
+  },
+  "buggy": {
+   "cases": 999,
+   "failed": 837,
+   "first": 3
+  }
+ },
+ {
+  "n": 65,
+  "testable": true,
+  "canonical": {
+   "cases": 987,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 987,
+   "failed": 38,
+   "first": 0
+  }
+ },
+ {
+  "n": 66,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 998,
+   "first": 1
+  }
+ },
+ {
+  "n": 67,
+  "testable": true,
+  "canonical": {
+   "cases": 347,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 347,
+   "failed": 347,
+   "first": 0
+  }
+ },
+ {
+  "n": 68,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 637,
+   "first": 0
+  }
+ },
+ {
+  "n": 69,
+  "testable": true,
+  "canonical": {
+   "cases": 1025,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1025,
+   "failed": 26,
+   "first": 2
+  }
+ },
+ {
+  "n": 70,
+  "testable": true,
+  "canonical": {
+   "cases": 983,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 983,
+   "failed": 969,
+   "first": 0
+  }
+ },
+ {
+  "n": 71,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 592,
+   "first": 0
+  }
+ },
+ {
+  "n": 72,
+  "testable": true,
+  "canonical": {
+   "cases": 697,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 697,
+   "failed": 89,
+   "first": 0
+  }
+ },
+ {
+  "n": 73,
+  "testable": true,
+  "canonical": {
+   "cases": 970,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 970,
+   "failed": 529,
+   "first": 1
+  }
+ },
+ {
+  "n": 74,
+  "testable": true,
+  "canonical": {
+   "cases": 985,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 985,
+   "failed": 173,
+   "first": 1
+  }
+ },
+ {
+  "n": 75,
+  "testable": true,
+  "canonical": {
+   "cases": 95,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 95,
+   "failed": 95,
+   "first": 0
+  }
+ },
+ {
+  "n": 76,
+  "testable": true,
+  "canonical": {
+   "cases": 904,
+   "failed": 3,
+   "first": 432
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 77,
+  "testable": true,
+  "canonical": {
+   "cases": 164,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 164,
+   "failed": 20,
+   "first": 3
+  }
+ },
+ {
+  "n": 78,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 1007,
+   "first": 0
+  }
+ },
+ {
+  "n": 79,
+  "testable": true,
+  "canonical": {
+   "cases": 200,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 200,
+   "failed": 200,
+   "first": 0
+  }
+ },
+ {
+  "n": 80,
+  "testable": true,
+  "canonical": {
+   "cases": 949,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 949,
+   "failed": 207,
+   "first": 3
+  }
+ },
+ {
+  "n": 81,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 233,
+   "first": 3
+  }
+ },
+ {
+  "n": 82,
+  "testable": true,
+  "canonical": {
+   "cases": 977,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 977,
+   "failed": 31,
+   "first": 11
+  }
+ },
+ {
+  "n": 83,
+  "testable": false
+ },
+ {
+  "n": 84,
+  "testable": true,
+  "canonical": {
+   "cases": 216,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 216,
+   "failed": 207,
+   "first": 0
+  }
+ },
+ {
+  "n": 85,
+  "testable": true,
+  "canonical": {
+   "cases": 998,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 998,
+   "failed": 904,
+   "first": 1
+  }
+ },
+ {
+  "n": 86,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 415,
+   "first": 4
+  }
+ },
+ {
+  "n": 87,
+  "testable": true,
+  "canonical": {
+   "cases": 212,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 212,
+   "failed": 54,
+   "first": 0
+  }
+ },
+ {
+  "n": 88,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 989,
+   "first": 2
+  }
+ },
+ {
+  "n": 89,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 809,
+   "first": 4
+  }
+ },
+ {
+  "n": 90,
+  "testable": true,
+  "canonical": {
+   "cases": 827,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 827,
+   "failed": 14,
+   "first": 4
+  }
+ },
+ {
+  "n": 91,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 1,
+   "first": 623
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 333,
+   "first": 2
+  }
+ },
+ {
+  "n": 92,
+  "testable": true,
+  "canonical": {
+   "cases": 1010,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1010,
+   "failed": 13,
+   "first": 0
+  }
+ },
+ {
+  "n": 93,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 952,
+   "first": 1
+  }
+ },
+ {
+  "n": 94,
+  "testable": true,
+  "canonical": {
+   "cases": 1009,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1009,
+   "failed": 1003,
+   "first": 0
+  }
+ },
+ {
+  "n": 95,
+  "testable": true,
+  "canonical": {
+   "cases": 516,
+   "failed": 46,
+   "first": 35
+  },
+  "buggy": {
+   "cases": 516,
+   "failed": 263,
+   "first": 1
+  }
+ },
+ {
+  "n": 96,
+  "testable": true,
+  "canonical": {
+   "cases": 180,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 97,
+  "testable": true,
+  "canonical": {
+   "cases": 976,
+   "failed": 441,
+   "first": 8
+  },
+  "buggy": {
+   "cases": 976,
+   "failed": 733,
+   "first": 0
+  }
+ },
+ {
+  "n": 98,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 940,
+   "first": 0
+  }
+ },
+ {
+  "n": 99,
+  "testable": true,
+  "canonical": {
+   "cases": 714,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 714,
+   "failed": 14,
+   "first": 1
+  }
+ },
+ {
+  "n": 100,
+  "testable": false
+ },
+ {
+  "n": 101,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 556,
+   "first": 0
+  }
+ },
+ {
+  "n": 102,
+  "testable": true,
+  "canonical": {
+   "cases": 950,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 950,
+   "failed": 216,
+   "first": 0
+  }
+ },
+ {
+  "n": 103,
+  "testable": true,
+  "canonical": {
+   "cases": 950,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 950,
+   "failed": 457,
+   "first": 0
+  }
+ },
+ {
+  "n": 104,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 802,
+   "first": 0
+  }
+ },
+ {
+  "n": 105,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 867,
+   "first": 0
+  }
+ },
+ {
+  "n": 106,
+  "testable": true,
+  "canonical": {
+   "cases": 104,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 104,
+   "failed": 102,
+   "first": 0
+  }
+ },
+ {
+  "n": 107,
+  "testable": true,
+  "canonical": {
+   "cases": 172,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 172,
+   "failed": 24,
+   "first": 2
+  }
+ },
+ {
+  "n": 108,
+  "testable": true,
+  "canonical": {
+   "cases": 1008,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1008,
+   "failed": 752,
+   "first": 1
+  }
+ },
+ {
+  "n": 109,
+  "testable": true,
+  "canonical": {
+   "cases": 957,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 957,
+   "failed": 65,
+   "first": 0
+  }
+ },
+ {
+  "n": 110,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 481,
+   "first": 0
+  }
+ },
+ {
+  "n": 111,
+  "testable": true,
+  "canonical": {
+   "cases": 660,
+   "failed": 42,
+   "first": 24
+  },
+  "buggy": {
+   "cases": 660,
+   "failed": 43,
+   "first": 5
+  }
+ },
+ {
+  "n": 112,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 1005,
+   "first": 0
+  }
+ },
+ {
+  "n": 113,
+  "testable": true,
+  "canonical": {
+   "cases": 986,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 986,
+   "failed": 985,
+   "first": 0
+  }
+ },
+ {
+  "n": 114,
+  "testable": true,
+  "canonical": {
+   "cases": 1012,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1012,
+   "failed": 957,
+   "first": 0
+  }
+ },
+ {
+  "n": 115,
+  "testable": true,
+  "canonical": {
+   "cases": 806,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 806,
+   "failed": 492,
+   "first": 1
+  }
+ },
+ {
+  "n": 116,
+  "testable": true,
+  "canonical": {
+   "cases": 728,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 728,
+   "failed": 556,
+   "first": 0
+  }
+ },
+ {
+  "n": 117,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 318,
+   "first": 0
+  }
+ },
+ {
+  "n": 118,
+  "testable": true,
+  "canonical": {
+   "cases": 1013,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1013,
+   "failed": 91,
+   "first": 2
+  }
+ },
+ {
+  "n": 119,
+  "testable": true,
+  "canonical": {
+   "cases": 660,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 660,
+   "failed": 660,
+   "first": 0
+  }
+ },
+ {
+  "n": 120,
+  "testable": true,
+  "canonical": {
+   "cases": 1011,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1011,
+   "failed": 944,
+   "first": 0
+  }
+ },
+ {
+  "n": 121,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 957,
+   "first": 0
+  }
+ },
+ {
+  "n": 122,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 151,
+   "first": 106
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 575,
+   "first": 0
+  }
+ },
+ {
+  "n": 123,
+  "testable": true,
+  "canonical": {
+   "cases": 139,
+   "failed": 7,
+   "first": 45
+  },
+  "buggy": {
+   "error": ""
+  }
+ },
+ {
+  "n": 124,
+  "testable": true,
+  "canonical": {
+   "cases": 1000,
+   "failed": 16,
+   "first": 16
+  },
+  "buggy": {
+   "cases": 1000,
+   "failed": 23,
+   "first": 1
+  }
+ },
+ {
+  "n": 125,
+  "testable": true,
+  "canonical": {
+   "cases": 811,
+   "failed": 2,
+   "first": 126
+  },
+  "buggy": {
+   "cases": 811,
+   "failed": 143,
+   "first": 1
+  }
+ },
+ {
+  "n": 126,
+  "testable": true,
+  "canonical": {
+   "cases": 1011,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1011,
+   "failed": 41,
+   "first": 9
+  }
+ },
+ {
+  "n": 127,
+  "testable": true,
+  "canonical": {
+   "error": "timeout"
+  },
+  "buggy": {
+   "cases": 587,
+   "failed": 361,
+   "first": 1
+  }
+ },
+ {
+  "n": 128,
+  "testable": true,
+  "canonical": {
+   "cases": 1002,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1002,
+   "failed": 334,
+   "first": 0
+  }
+ },
+ {
+  "n": 129,
+  "testable": true,
+  "canonical": {
+   "cases": 197,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 197,
+   "failed": 186,
+   "first": 0
+  }
+ },
+ {
+  "n": 130,
+  "testable": false
+ },
+ {
+  "n": 131,
+  "testable": true,
+  "canonical": {
+   "cases": 235,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 132,
+  "testable": true,
+  "canonical": {
+   "cases": 1010,
+   "failed": 30,
+   "first": 17
+  },
+  "buggy": {
+   "cases": 1010,
+   "failed": 932,
+   "first": 0
+  }
+ },
+ {
+  "n": 133,
+  "testable": true,
+  "canonical": {
+   "cases": 1010,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1010,
+   "failed": 1004,
+   "first": 0
+  }
+ },
+ {
+  "n": 134,
+  "testable": true,
+  "canonical": {
+   "cases": 999,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 999,
+   "failed": 20,
+   "first": 1
+  }
+ },
+ {
+  "n": 135,
+  "testable": true,
+  "canonical": {
+   "cases": 974,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 974,
+   "failed": 959,
+   "first": 0
+  }
+ },
+ {
+  "n": 136,
+  "testable": true,
+  "canonical": {
+   "cases": 1009,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1009,
+   "failed": 1006,
+   "first": 0
+  }
+ },
+ {
+  "n": 137,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 412,
+   "first": 5
+  }
+ },
+ {
+  "n": 138,
+  "testable": true,
+  "canonical": {
+   "cases": 113,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 113,
+   "failed": 32,
+   "first": 3
+  }
+ },
+ {
+  "n": 139,
+  "testable": false
+ },
+ {
+  "n": 140,
+  "testable": true,
+  "canonical": {
+   "cases": 1004,
+   "failed": 31,
+   "first": 8
+  },
+  "buggy": {
+   "cases": 1004,
+   "failed": 35,
+   "first": 1
+  }
+ },
+ {
+  "n": 141,
+  "testable": true,
+  "canonical": {
+   "cases": 1026,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1026,
+   "failed": 78,
+   "first": 2
+  }
+ },
+ {
+  "n": 142,
+  "testable": true,
+  "canonical": {
+   "cases": 1008,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1008,
+   "failed": 984,
+   "first": 0
+  }
+ },
+ {
+  "n": 143,
+  "testable": true,
+  "canonical": {
+   "cases": 1007,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1007,
+   "failed": 137,
+   "first": 0
+  }
+ },
+ {
+  "n": 144,
+  "testable": true,
+  "canonical": {
+   "cases": 1010,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1010,
+   "failed": 35,
+   "first": 3
+  }
+ },
+ {
+  "n": 145,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 934,
+   "first": 0
+  }
+ },
+ {
+  "n": 146,
+  "testable": true,
+  "canonical": {
+   "cases": 993,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 993,
+   "failed": 577,
+   "first": 2
+  }
+ },
+ {
+  "n": 147,
+  "testable": true,
+  "canonical": {
+   "cases": 115,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 115,
+   "failed": 37,
+   "first": 0
+  }
+ },
+ {
+  "n": 148,
+  "testable": true,
+  "canonical": {
+   "cases": 975,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 975,
+   "failed": 13,
+   "first": 0
+  }
+ },
+ {
+  "n": 149,
+  "testable": true,
+  "canonical": {
+   "cases": 986,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 986,
+   "failed": 591,
+   "first": 6
+  }
+ },
+ {
+  "n": 150,
+  "testable": true,
+  "canonical": {
+   "cases": 1008,
+   "failed": 184,
+   "first": 10
+  },
+  "buggy": {
+   "cases": 1008,
+   "failed": 366,
+   "first": 0
+  }
+ },
+ {
+  "n": 151,
+  "testable": true,
+  "canonical": {
+   "cases": 1005,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1005,
+   "failed": 801,
+   "first": 1
+  }
+ },
+ {
+  "n": 152,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 53,
+   "first": 0
+  }
+ },
+ {
+  "n": 153,
+  "testable": true,
+  "canonical": {
+   "cases": 203,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 203,
+   "failed": 203,
+   "first": 0
+  }
+ },
+ {
+  "n": 154,
+  "testable": true,
+  "canonical": {
+   "cases": 1006,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1006,
+   "failed": 13,
+   "first": 3
+  }
+ },
+ {
+  "n": 155,
+  "testable": true,
+  "canonical": {
+   "cases": 255,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 255,
+   "failed": 218,
+   "first": 0
+  }
+ },
+ {
+  "n": 156,
+  "testable": true,
+  "canonical": {
+   "cases": 212,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 157,
+  "testable": true,
+  "canonical": {
+   "cases": 1009,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1009,
+   "failed": 4,
+   "first": 2
+  }
+ },
+ {
+  "n": 158,
+  "testable": true,
+  "canonical": {
+   "cases": 907,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 907,
+   "failed": 602,
+   "first": 0
+  }
+ },
+ {
+  "n": 159,
+  "testable": true,
+  "canonical": {
+   "cases": 982,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 982,
+   "failed": 956,
+   "first": 0
+  }
+ },
+ {
+  "n": 160,
+  "testable": true,
+  "canonical": {
+   "cases": 452,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "error": "timeout"
+  }
+ },
+ {
+  "n": 161,
+  "testable": true,
+  "canonical": {
+   "cases": 990,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 990,
+   "failed": 673,
+   "first": 0
+  }
+ },
+ {
+  "n": 162,
+  "testable": true,
+  "canonical": {
+   "cases": 1003,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 1003,
+   "failed": 1002,
+   "first": 0
+  }
+ },
+ {
+  "n": 163,
+  "testable": true,
+  "canonical": {
+   "cases": 986,
+   "failed": 0,
+   "first": null
+  },
+  "buggy": {
+   "cases": 986,
+   "failed": 118,
+   "first": 0
+  }
+ }
+]

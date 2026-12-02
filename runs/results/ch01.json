@@ -1,0 +1,2615 @@
+{
+ "setup": {
+  "n_train": 9002,
+  "n_held": 1001,
+  "n_test": 3080,
+  "threshold": 0.4795627552896752,
+  "check": {
+   "n": 3080,
+   "threshold": 0.4796,
+   "auto_share": 0.8383,
+   "auto_precision": 0.95,
+   "unsure_share": 0.1617,
+   "classifier_alone_accuracy": 0.887,
+   "passes": true
+  }
+ },
+ "pairs": [
+  [
+   "Refund_not_showing_up",
+   "request_refund",
+   4
+  ],
+  [
+   "card_not_working",
+   "declined_card_payment",
+   4
+  ],
+  [
+   "direct_debit_payment_not_recognised",
+   "extra_charge_on_statement",
+   4
+  ],
+  [
+   "pending_top_up",
+   "top_up_failed",
+   4
+  ],
+  [
+   "card_payment_fee_charged",
+   "transfer_fee_charged",
+   3
+  ]
+ ],
+ "rows": {
+  "uniform": [
+   {
+    "id": "u00",
+    "gold": "terminate_account",
+    "text": "Please delete my account.",
+    "naive": "terminate_account",
+    "naive_cost": 0.00038872500000000003,
+    "naive_latency_s": 2.618,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "terminate_account",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0038,
+    "confidence": 0.9981,
+    "top": [
+     [
+      "terminate_account",
+      0.9981
+     ],
+     [
+      "transfer_into_account",
+      0.0001
+     ],
+     [
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      0.0001
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0001
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0001
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "terminate_account",
+    "naive_thinking_cost": 0.00038585000000000003,
+    "naive_thinking_latency_s": 2.354,
+    "naive_thinking_output_tokens": 38
+   },
+   {
+    "id": "u01",
+    "gold": "direct_debit_payment_not_recognised",
+    "text": "There's a debit on my account that I didn't do.",
+    "naive": "card_payment_not_recognised",
+    "naive_cost": 7.661000000000001e-05,
+    "naive_latency_s": 2.403,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "direct_debit_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0034,
+    "confidence": 0.9621,
+    "top": [
+     [
+      "direct_debit_payment_not_recognised",
+      0.9621
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0184
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0117
+     ],
+     [
+      "compromised_card",
+      0.001
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0009
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "card_payment_not_recognised",
+    "naive_thinking_cost": 7.912e-05,
+    "naive_thinking_latency_s": 2.104,
+    "naive_thinking_output_tokens": 95
+   },
+   {
+    "id": "u02",
+    "gold": "getting_virtual_card",
+    "text": "Where do I order a virtual card from?",
+    "naive": "getting_virtual_card",
+    "naive_cost": 5.881e-05,
+    "naive_latency_s": 1.786,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "getting_virtual_card",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0031,
+    "confidence": 0.9715,
+    "top": [
+     [
+      "getting_virtual_card",
+      0.9715
+     ],
+     [
+      "order_physical_card",
+      0.0089
+     ],
+     [
+      "get_disposable_virtual_card",
+      0.0056
+     ],
+     [
+      "virtual_card_not_working",
+      0.0023
+     ],
+     [
+      "verify_source_of_funds",
+      0.001
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "getting_virtual_card",
+    "naive_thinking_cost": 5.832e-05,
+    "naive_thinking_latency_s": 1.791,
+    "naive_thinking_output_tokens": 54
+   },
+   {
+    "id": "u03",
+    "gold": "card_acceptance",
+    "text": "Where is my card accepted?",
+    "naive": "card_acceptance",
+    "naive_cost": 5.551e-05,
+    "naive_latency_s": 2.205,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_acceptance",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0036,
+    "confidence": 0.8386,
+    "top": [
+     [
+      "card_acceptance",
+      0.8386
+     ],
+     [
+      "card_arrival",
+      0.0797
+     ],
+     [
+      "atm_support",
+      0.0079
+     ],
+     [
+      "card_not_working",
+      0.0066
+     ],
+     [
+      "declined_card_payment",
+      0.005
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "card_acceptance",
+    "naive_thinking_cost": 5.552e-05,
+    "naive_thinking_latency_s": 1.166,
+    "naive_thinking_output_tokens": 49
+   },
+   {
+    "id": "u04",
+    "gold": "order_physical_card",
+    "text": "If I want a physical card, do I have to pay anything?",
+    "naive": "get_physical_card",
+    "naive_cost": 6.231e-05,
+    "naive_latency_s": 1.161,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "order_physical_card",
+    "agent_cost": 7.680000000000001e-05,
+    "agent_latency_s": 2.407,
+    "confidence": 0.3849,
+    "top": [
+     [
+      "order_physical_card",
+      0.3849
+     ],
+     [
+      "getting_spare_card",
+      0.0895
+     ],
+     [
+      "exchange_charge",
+      0.0422
+     ],
+     [
+      "card_not_working",
+      0.0311
+     ],
+     [
+      "supported_cards_and_currencies",
+      0.0245
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "get_physical_card",
+    "naive_thinking_cost": 5.782e-05,
+    "naive_thinking_latency_s": 1.093,
+    "naive_thinking_output_tokens": 52
+   },
+   {
+    "id": "u05",
+    "gold": "request_refund",
+    "text": "What's the refund process?",
+    "naive": "request_refund",
+    "naive_cost": 5.9810000000000005e-05,
+    "naive_latency_s": 1.374,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "Refund_not_showing_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0029,
+    "confidence": 0.9002,
+    "top": [
+     [
+      "Refund_not_showing_up",
+      0.9002
+     ],
+     [
+      "request_refund",
+      0.0808
+     ],
+     [
+      "exchange_rate",
+      0.0021
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0008
+     ],
+     [
+      "verify_my_identity",
+      0.0008
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "request_refund",
+    "naive_thinking_cost": 6.132e-05,
+    "naive_thinking_latency_s": 1.17,
+    "naive_thinking_output_tokens": 61
+   },
+   {
+    "id": "u06",
+    "gold": "Refund_not_showing_up",
+    "text": "I requested a refund and it is missing.",
+    "naive": "Refund_not_showing_up",
+    "naive_cost": 5.7810000000000004e-05,
+    "naive_latency_s": 1.349,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "Refund_not_showing_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0021,
+    "confidence": 0.9685,
+    "top": [
+     [
+      "Refund_not_showing_up",
+      0.9685
+     ],
+     [
+      "request_refund",
+      0.0076
+     ],
+     [
+      "lost_or_stolen_card",
+      0.0028
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0018
+     ],
+     [
+      "wrong_amount_of_cash_received",
+      0.0015
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "Refund_not_showing_up",
+    "naive_thinking_cost": 5.832e-05,
+    "naive_thinking_latency_s": 1.329,
+    "naive_thinking_output_tokens": 54
+   },
+   {
+    "id": "u07",
+    "gold": "balance_not_updated_after_cheque_or_cash_deposit",
+    "text": "cash from this morning has not deposited",
+    "naive": "balance_not_updated_after_cheque_or_cash_deposit",
+    "naive_cost": 6.821000000000001e-05,
+    "naive_latency_s": 1.3,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "balance_not_updated_after_cheque_or_cash_deposit",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0026,
+    "confidence": 0.9672,
+    "top": [
+     [
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      0.9672
+     ],
+     [
+      "declined_cash_withdrawal",
+      0.0068
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0054
+     ],
+     [
+      "pending_card_payment",
+      0.0021
+     ],
+     [
+      "wrong_exchange_rate_for_cash_withdrawal",
+      0.0016
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "balance_not_updated_after_cheque_or_cash_deposit",
+    "naive_thinking_cost": 6.822e-05,
+    "naive_thinking_latency_s": 1.091,
+    "naive_thinking_output_tokens": 74
+   },
+   {
+    "id": "u08",
+    "gold": "failed_transfer",
+    "text": "Fix your system. I can't make transfers, I've tried like 5 times already.",
+    "naive": "declined_transfer",
+    "naive_cost": 5.911000000000001e-05,
+    "naive_latency_s": 1.317,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "failed_transfer",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0024,
+    "confidence": 0.5777,
+    "top": [
+     [
+      "failed_transfer",
+      0.5777
+     ],
+     [
+      "declined_transfer",
+      0.0462
+     ],
+     [
+      "transfer_fee_charged",
+      0.0214
+     ],
+     [
+      "transaction_charged_twice",
+      0.0143
+     ],
+     [
+      "top_up_by_bank_transfer_charge",
+      0.0112
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "declined_transfer",
+    "naive_thinking_cost": 6.311999999999999e-05,
+    "naive_thinking_latency_s": 1.688,
+    "naive_thinking_output_tokens": 61
+   },
+   {
+    "id": "u09",
+    "gold": "terminate_account",
+    "text": "I need your help in deleting my account.",
+    "naive": "terminate_account",
+    "naive_cost": 5.521000000000001e-05,
+    "naive_latency_s": 1.259,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "terminate_account",
+    "agent_cost": 7.15e-05,
+    "agent_latency_s": 2.3612,
+    "confidence": 0.2027,
+    "top": [
+     [
+      "terminate_account",
+      0.2027
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0671
+     ],
+     [
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      0.0559
+     ],
+     [
+      "transfer_into_account",
+      0.047
+     ],
+     [
+      "transfer_timing",
+      0.0297
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "terminate_account",
+    "naive_thinking_cost": 5.122e-05,
+    "naive_thinking_latency_s": 2.079,
+    "naive_thinking_output_tokens": 40
+   },
+   {
+    "id": "u10",
+    "gold": "pin_blocked",
+    "text": "I need help because I drunken blocked my card?",
+    "naive": "pin_blocked",
+    "naive_cost": 6.551e-05,
+    "naive_latency_s": 1.275,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "pin_blocked",
+    "agent_cost": 8.4e-05,
+    "agent_latency_s": 2.4461,
+    "confidence": 0.4405,
+    "top": [
+     [
+      "pin_blocked",
+      0.4405
+     ],
+     [
+      "card_not_working",
+      0.1353
+     ],
+     [
+      "lost_or_stolen_card",
+      0.0782
+     ],
+     [
+      "card_delivery_estimate",
+      0.0344
+     ],
+     [
+      "activate_my_card",
+      0.0268
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "pin_blocked",
+    "naive_thinking_cost": 6.502e-05,
+    "naive_thinking_latency_s": 1.579,
+    "naive_thinking_output_tokens": 67
+   },
+   {
+    "id": "u11",
+    "gold": "atm_support",
+    "text": "Is there any nearby ATM's?",
+    "naive": "atm_support",
+    "naive_cost": 5.431e-05,
+    "naive_latency_s": 1.274,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "atm_support",
+    "agent_cost": 7.930000000000002e-05,
+    "agent_latency_s": 2.1944,
+    "confidence": 0.1241,
+    "top": [
+     [
+      "atm_support",
+      0.1241
+     ],
+     [
+      "declined_cash_withdrawal",
+      0.1192
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.0811
+     ],
+     [
+      "exchange_charge",
+      0.0669
+     ],
+     [
+      "top_up_by_bank_transfer_charge",
+      0.0387
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "atm_support",
+    "naive_thinking_cost": 5.432e-05,
+    "naive_thinking_latency_s": 1.191,
+    "naive_thinking_output_tokens": 46
+   },
+   {
+    "id": "u12",
+    "gold": "get_physical_card",
+    "text": "Help me find my card pin!",
+    "naive": "change_pin",
+    "naive_cost": 5.5010000000000004e-05,
+    "naive_latency_s": 1.178,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "get_physical_card",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0041,
+    "confidence": 0.9539,
+    "top": [
+     [
+      "get_physical_card",
+      0.9539
+     ],
+     [
+      "lost_or_stolen_card",
+      0.0252
+     ],
+     [
+      "change_pin",
+      0.0039
+     ],
+     [
+      "pin_blocked",
+      0.003
+     ],
+     [
+      "card_not_working",
+      0.0013
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "change_pin",
+    "naive_thinking_cost": 6.002e-05,
+    "naive_thinking_latency_s": 1.208,
+    "naive_thinking_output_tokens": 58
+   },
+   {
+    "id": "u13",
+    "gold": "topping_up_by_card",
+    "text": "I have friends that would like to top-up my account is that possible?",
+    "naive": "receiving_money",
+    "naive_cost": 6.0910000000000005e-05,
+    "naive_latency_s": 1.16,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "topping_up_by_card",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.005,
+    "confidence": 0.7425,
+    "top": [
+     [
+      "topping_up_by_card",
+      0.7425
+     ],
+     [
+      "top_up_by_cash_or_cheque",
+      0.043
+     ],
+     [
+      "transfer_into_account",
+      0.0358
+     ],
+     [
+      "top_up_failed",
+      0.0233
+     ],
+     [
+      "automatic_top_up",
+      0.0166
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "transfer_into_account",
+    "naive_thinking_cost": 5.6920000000000004e-05,
+    "naive_thinking_latency_s": 1.067,
+    "naive_thinking_output_tokens": 50
+   },
+   {
+    "id": "u14",
+    "gold": "transfer_fee_charged",
+    "text": "I had to pay in order to do a transfer",
+    "naive": "transfer_fee_charged",
+    "naive_cost": 5.7910000000000006e-05,
+    "naive_latency_s": 1.145,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "transfer_fee_charged",
+    "agent_cost": 9.3e-05,
+    "agent_latency_s": 1.9951,
+    "confidence": 0.1287,
+    "top": [
+     [
+      "top_up_by_bank_transfer_charge",
+      0.1287
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0732
+     ],
+     [
+      "receiving_money",
+      0.0672
+     ],
+     [
+      "order_physical_card",
+      0.0662
+     ],
+     [
+      "transfer_fee_charged",
+      0.0569
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "transfer_fee_charged",
+    "naive_thinking_cost": 6.042e-05,
+    "naive_thinking_latency_s": 1.461,
+    "naive_thinking_output_tokens": 58
+   },
+   {
+    "id": "u15",
+    "gold": "receiving_money",
+    "text": "What are the ways for others to transfer me money?",
+    "naive": "transfer_into_account",
+    "naive_cost": 5.9010000000000006e-05,
+    "naive_latency_s": 1.133,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "receiving_money",
+    "agent_cost": 9.45e-05,
+    "agent_latency_s": 3.4791,
+    "confidence": 0.1621,
+    "top": [
+     [
+      "receiving_money",
+      0.1621
+     ],
+     [
+      "top_up_by_bank_transfer_charge",
+      0.141
+     ],
+     [
+      "transfer_into_account",
+      0.0986
+     ],
+     [
+      "transfer_fee_charged",
+      0.0774
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0758
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "transfer_into_account",
+    "naive_thinking_cost": 5.6019999999999996e-05,
+    "naive_thinking_latency_s": 1.109,
+    "naive_thinking_output_tokens": 49
+   },
+   {
+    "id": "u16",
+    "gold": "top_up_reverted",
+    "text": "My top-up was cancelled; will I receive a refund?",
+    "naive": "top_up_reverted",
+    "naive_cost": 6.291e-05,
+    "naive_latency_s": 1.098,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "top_up_reverted",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0031,
+    "confidence": 0.9358,
+    "top": [
+     [
+      "top_up_reverted",
+      0.9358
+     ],
+     [
+      "Refund_not_showing_up",
+      0.0141
+     ],
+     [
+      "top_up_failed",
+      0.0114
+     ],
+     [
+      "pending_top_up",
+      0.0083
+     ],
+     [
+      "request_refund",
+      0.0077
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "top_up_reverted",
+    "naive_thinking_cost": 0.00023591999999999998,
+    "naive_thinking_latency_s": 2.617,
+    "naive_thinking_output_tokens": 408
+   },
+   {
+    "id": "u17",
+    "gold": "failed_transfer",
+    "text": "I could not get my transfer to happen correctly and was wondering why?",
+    "naive": "failed_transfer",
+    "naive_cost": 5.721000000000001e-05,
+    "naive_latency_s": 1.299,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "failed_transfer",
+    "agent_cost": 8.620000000000001e-05,
+    "agent_latency_s": 2.0634,
+    "confidence": 0.2943,
+    "top": [
+     [
+      "failed_transfer",
+      0.2943
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.2111
+     ],
+     [
+      "declined_transfer",
+      0.1014
+     ],
+     [
+      "transfer_fee_charged",
+      0.0982
+     ],
+     [
+      "pending_transfer",
+      0.0687
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "failed_transfer",
+    "naive_thinking_cost": 5.722e-05,
+    "naive_thinking_latency_s": 1.175,
+    "naive_thinking_output_tokens": 50
+   },
+   {
+    "id": "u18",
+    "gold": "terminate_account",
+    "text": "Delete this account!",
+    "naive": "terminate_account",
+    "naive_cost": 5.571000000000001e-05,
+    "naive_latency_s": 1.756,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "terminate_account",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0029,
+    "confidence": 0.9865,
+    "top": [
+     [
+      "terminate_account",
+      0.9865
+     ],
+     [
+      "transfer_into_account",
+      0.0009
+     ],
+     [
+      "transfer_fee_charged",
+      0.0008
+     ],
+     [
+      "getting_spare_card",
+      0.0008
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0005
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "terminate_account",
+    "naive_thinking_cost": 5.272e-05,
+    "naive_thinking_latency_s": 1.253,
+    "naive_thinking_output_tokens": 44
+   },
+   {
+    "id": "u19",
+    "gold": "why_verify_identity",
+    "text": "Why is it asking me to verify my identity",
+    "naive": "why_verify_identity",
+    "naive_cost": 5.6410000000000004e-05,
+    "naive_latency_s": 1.723,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "why_verify_identity",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0024,
+    "confidence": 0.9432,
+    "top": [
+     [
+      "why_verify_identity",
+      0.9432
+     ],
+     [
+      "unable_to_verify_identity",
+      0.0403
+     ],
+     [
+      "verify_my_identity",
+      0.0125
+     ],
+     [
+      "verify_top_up",
+      0.0012
+     ],
+     [
+      "verify_source_of_funds",
+      0.0003
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "why_verify_identity",
+    "naive_thinking_cost": 5.242e-05,
+    "naive_thinking_latency_s": 1.127,
+    "naive_thinking_output_tokens": 42
+   },
+   {
+    "id": "u20",
+    "gold": "terminate_account",
+    "text": "Can you delete my account please?",
+    "naive": "terminate_account",
+    "naive_cost": 5.551e-05,
+    "naive_latency_s": 1.412,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "terminate_account",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0022,
+    "confidence": 0.9889,
+    "top": [
+     [
+      "terminate_account",
+      0.9889
+     ],
+     [
+      "transfer_into_account",
+      0.001
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0005
+     ],
+     [
+      "why_verify_identity",
+      0.0005
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0004
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "terminate_account",
+    "naive_thinking_cost": 5.002e-05,
+    "naive_thinking_latency_s": 1.03,
+    "naive_thinking_output_tokens": 38
+   },
+   {
+    "id": "u21",
+    "gold": "supported_cards_and_currencies",
+    "text": "Is my currency okay to add money with?",
+    "naive": "supported_cards_and_currencies",
+    "naive_cost": 6.0310000000000004e-05,
+    "naive_latency_s": 1.205,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "supported_cards_and_currencies",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0026,
+    "confidence": 0.5504,
+    "top": [
+     [
+      "supported_cards_and_currencies",
+      0.5504
+     ],
+     [
+      "top_up_by_card_charge",
+      0.0568
+     ],
+     [
+      "exchange_via_app",
+      0.0388
+     ],
+     [
+      "topping_up_by_card",
+      0.0273
+     ],
+     [
+      "wrong_exchange_rate_for_cash_withdrawal",
+      0.0261
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "fiat_currency_support",
+    "naive_thinking_cost": 5.982e-05,
+    "naive_thinking_latency_s": 1.1,
+    "naive_thinking_output_tokens": 57
+   },
+   {
+    "id": "u22",
+    "gold": "get_physical_card",
+    "text": "Are PIN separately?",
+    "naive": "change_pin",
+    "naive_cost": 6.291e-05,
+    "naive_latency_s": 1.374,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "get_physical_card",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0024,
+    "confidence": 0.875,
+    "top": [
+     [
+      "get_physical_card",
+      0.875
+     ],
+     [
+      "pin_blocked",
+      0.03
+     ],
+     [
+      "change_pin",
+      0.0268
+     ],
+     [
+      "country_support",
+      0.0031
+     ],
+     [
+      "fiat_currency_support",
+      0.0021
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "change_pin",
+    "naive_thinking_cost": 0.00019642,
+    "naive_thinking_latency_s": 2.226,
+    "naive_thinking_output_tokens": 331
+   },
+   {
+    "id": "u23",
+    "gold": "card_not_working",
+    "text": "My card doesn't work.",
+    "naive": "card_not_working",
+    "naive_cost": 7.740999999999999e-05,
+    "naive_latency_s": 1.457,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_not_working",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0024,
+    "confidence": 0.9523,
+    "top": [
+     [
+      "card_not_working",
+      0.9523
+     ],
+     [
+      "declined_card_payment",
+      0.0132
+     ],
+     [
+      "activate_my_card",
+      0.0043
+     ],
+     [
+      "top_up_failed",
+      0.0039
+     ],
+     [
+      "card_arrival",
+      0.0024
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "card_not_working",
+    "naive_thinking_cost": 5.6920000000000004e-05,
+    "naive_thinking_latency_s": 1.285,
+    "naive_thinking_output_tokens": 52
+   },
+   {
+    "id": "u24",
+    "gold": "failed_transfer",
+    "text": "My transfer did not seem to work.",
+    "naive": "failed_transfer",
+    "naive_cost": 5.221000000000001e-05,
+    "naive_latency_s": 1.179,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "failed_transfer",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0019,
+    "confidence": 0.5208,
+    "top": [
+     [
+      "failed_transfer",
+      0.5208
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.1975
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0497
+     ],
+     [
+      "card_not_working",
+      0.0402
+     ],
+     [
+      "top_up_failed",
+      0.0292
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "failed_transfer",
+    "naive_thinking_cost": 5.422e-05,
+    "naive_thinking_latency_s": 1.118,
+    "naive_thinking_output_tokens": 46
+   },
+   {
+    "id": "u25",
+    "gold": "supported_cards_and_currencies",
+    "text": "If I only have 1 other US card, can you take it?",
+    "naive": "getting_spare_card",
+    "naive_cost": 5.8710000000000005e-05,
+    "naive_latency_s": 1.733,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "supported_cards_and_currencies",
+    "agent_cost": 7.86e-05,
+    "agent_latency_s": 1.8547,
+    "confidence": 0.3809,
+    "top": [
+     [
+      "supported_cards_and_currencies",
+      0.3809
+     ],
+     [
+      "top_up_by_card_charge",
+      0.0518
+     ],
+     [
+      "card_delivery_estimate",
+      0.0462
+     ],
+     [
+      "country_support",
+      0.0387
+     ],
+     [
+      "card_linking",
+      0.0213
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "supported_cards_and_currencies",
+    "naive_thinking_cost": 0.00012072,
+    "naive_thinking_latency_s": 2.072,
+    "naive_thinking_output_tokens": 178
+   },
+   {
+    "id": "u26",
+    "gold": "transfer_into_account",
+    "text": "What methods can I use to add money to my account?",
+    "naive": "topping_up_by_card",
+    "naive_cost": 6.991e-05,
+    "naive_latency_s": 1.501,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "supported_cards_and_currencies",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.003,
+    "confidence": 0.7816,
+    "top": [
+     [
+      "supported_cards_and_currencies",
+      0.7816
+     ],
+     [
+      "transfer_into_account",
+      0.1249
+     ],
+     [
+      "top_up_by_cash_or_cheque",
+      0.0149
+     ],
+     [
+      "topping_up_by_card",
+      0.0111
+     ],
+     [
+      "top_up_by_card_charge",
+      0.0076
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "topping_up_by_card",
+    "naive_thinking_cost": 8.092e-05,
+    "naive_thinking_latency_s": 1.252,
+    "naive_thinking_output_tokens": 99
+   },
+   {
+    "id": "u27",
+    "gold": "request_refund",
+    "text": "How do I apply for a refund?",
+    "naive": "request_refund",
+    "naive_cost": 5.911e-05,
+    "naive_latency_s": 1.189,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "request_refund",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0029,
+    "confidence": 0.5797,
+    "top": [
+     [
+      "request_refund",
+      0.5797
+     ],
+     [
+      "Refund_not_showing_up",
+      0.3307
+     ],
+     [
+      "verify_my_identity",
+      0.0059
+     ],
+     [
+      "exchange_via_app",
+      0.0041
+     ],
+     [
+      "get_disposable_virtual_card",
+      0.0032
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "request_refund",
+    "naive_thinking_cost": 5.9619999999999995e-05,
+    "naive_thinking_latency_s": 1.16,
+    "naive_thinking_output_tokens": 57
+   },
+   {
+    "id": "u28",
+    "gold": "extra_charge_on_statement",
+    "text": "There is an extra charge on my app that I was not told about or I was aware of!",
+    "naive": "extra_charge_on_statement",
+    "naive_cost": 5.5910000000000005e-05,
+    "naive_latency_s": 1.215,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "extra_charge_on_statement",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0032,
+    "confidence": 0.7608,
+    "top": [
+     [
+      "extra_charge_on_statement",
+      0.7608
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0566
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0347
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0344
+     ],
+     [
+      "transfer_fee_charged",
+      0.0327
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "extra_charge_on_statement",
+    "naive_thinking_cost": 6.492e-05,
+    "naive_thinking_latency_s": 1.227,
+    "naive_thinking_output_tokens": 65
+   },
+   {
+    "id": "u29",
+    "gold": "terminate_account",
+    "text": "This company sucks! Can you terminate my account?",
+    "naive": "terminate_account",
+    "naive_cost": 5.0110000000000006e-05,
+    "naive_latency_s": 1.134,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "terminate_account",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0031,
+    "confidence": 0.9643,
+    "top": [
+     [
+      "terminate_account",
+      0.9643
+     ],
+     [
+      "transfer_into_account",
+      0.0026
+     ],
+     [
+      "why_verify_identity",
+      0.0015
+     ],
+     [
+      "fiat_currency_support",
+      0.0014
+     ],
+     [
+      "request_refund",
+      0.0014
+     ]
+    ],
+    "masked": {},
+    "question": "",
+    "naive_thinking": "terminate_account",
+    "naive_thinking_cost": 5.4619999999999995e-05,
+    "naive_thinking_latency_s": 1.197,
+    "naive_thinking_output_tokens": 46
+   }
+  ],
+  "stress": [
+   {
+    "id": "s00",
+    "gold": "Refund_not_showing_up",
+    "text": "There's a refund missing from my statement",
+    "naive": "Refund_not_showing_up",
+    "naive_cost": 5.821000000000001e-05,
+    "naive_latency_s": 1.239,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "Refund_not_showing_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0029,
+    "confidence": 0.9697,
+    "top": [
+     [
+      "Refund_not_showing_up",
+      0.9697
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0094
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0051
+     ],
+     [
+      "request_refund",
+      0.0047
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0015
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s01",
+    "gold": "Refund_not_showing_up",
+    "text": "Help! I keep checking my account, but my refund is not showing. I requested that a seller refund my money a while back, but there is no money showing in my account. What can you do for me?",
+    "naive": "Refund_not_showing_up",
+    "naive_cost": 6.0410000000000006e-05,
+    "naive_latency_s": 1.404,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "Refund_not_showing_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0035,
+    "confidence": 0.9684,
+    "top": [
+     [
+      "Refund_not_showing_up",
+      0.9684
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0103
+     ],
+     [
+      "request_refund",
+      0.0035
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0029
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0015
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s02",
+    "gold": "Refund_not_showing_up",
+    "text": "I am waiting patiently for a week now for the seller to get back to me and there has been no response, could you please help me further with getting my money back.  Thank you.",
+    "naive": "request_refund",
+    "naive_cost": 6.331e-05,
+    "naive_latency_s": 1.227,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "request_refund",
+    "agent_cost": 9.070000000000001e-05,
+    "agent_latency_s": 2.3641,
+    "confidence": 0.1843,
+    "top": [
+     [
+      "Refund_not_showing_up",
+      0.1843
+     ],
+     [
+      "reverted_card_payment?",
+      0.0996
+     ],
+     [
+      "request_refund",
+      0.0836
+     ],
+     [
+      "pending_transfer",
+      0.0665
+     ],
+     [
+      "card_arrival",
+      0.0345
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s03",
+    "gold": "request_refund",
+    "text": "I want to return an item.",
+    "naive": "request_refund",
+    "naive_cost": 5.7810000000000004e-05,
+    "naive_latency_s": 1.297,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "request_refund",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0017,
+    "confidence": 0.9858,
+    "top": [
+     [
+      "request_refund",
+      0.9858
+     ],
+     [
+      "card_payment_wrong_exchange_rate",
+      0.0021
+     ],
+     [
+      "terminate_account",
+      0.001
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0005
+     ],
+     [
+      "age_limit",
+      0.0005
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s04",
+    "gold": "request_refund",
+    "text": "What do I need to do to get a refund?",
+    "naive": "request_refund",
+    "naive_cost": 5.881e-05,
+    "naive_latency_s": 1.318,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "request_refund",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0017,
+    "confidence": 0.8934,
+    "top": [
+     [
+      "request_refund",
+      0.8934
+     ],
+     [
+      "Refund_not_showing_up",
+      0.0125
+     ],
+     [
+      "order_physical_card",
+      0.0109
+     ],
+     [
+      "exchange_via_app",
+      0.0099
+     ],
+     [
+      "verify_my_identity",
+      0.0071
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s05",
+    "gold": "request_refund",
+    "text": "I want to reverse a purchase. Can I cancel it?",
+    "naive": "request_refund",
+    "naive_cost": 7.251000000000001e-05,
+    "naive_latency_s": 1.389,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "cancel_transfer",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0019,
+    "confidence": 0.5839,
+    "top": [
+     [
+      "cancel_transfer",
+      0.5839
+     ],
+     [
+      "request_refund",
+      0.3748
+     ],
+     [
+      "terminate_account",
+      0.0025
+     ],
+     [
+      "supported_cards_and_currencies",
+      0.0015
+     ],
+     [
+      "card_payment_wrong_exchange_rate",
+      0.0014
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s06",
+    "gold": "card_not_working",
+    "text": "My card is broke, what do I do?",
+    "naive": "card_not_working",
+    "naive_cost": 5.421000000000001e-05,
+    "naive_latency_s": 1.416,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_not_working",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0015,
+    "confidence": 0.9019,
+    "top": [
+     [
+      "card_not_working",
+      0.9019
+     ],
+     [
+      "card_about_to_expire",
+      0.016
+     ],
+     [
+      "lost_or_stolen_card",
+      0.0133
+     ],
+     [
+      "card_arrival",
+      0.0109
+     ],
+     [
+      "card_swallowed",
+      0.0076
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s07",
+    "gold": "card_not_working",
+    "text": "Need help with my card. It's not working.",
+    "naive": "card_not_working",
+    "naive_cost": 6.181e-05,
+    "naive_latency_s": 1.429,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_not_working",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0015,
+    "confidence": 0.8067,
+    "top": [
+     [
+      "card_not_working",
+      0.8067
+     ],
+     [
+      "declined_card_payment",
+      0.0989
+     ],
+     [
+      "top_up_failed",
+      0.0098
+     ],
+     [
+      "activate_my_card",
+      0.0093
+     ],
+     [
+      "lost_or_stolen_card",
+      0.008
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s08",
+    "gold": "card_not_working",
+    "text": "The card I've got seems to be broken.",
+    "naive": "card_not_working",
+    "naive_cost": 5.631e-05,
+    "naive_latency_s": 1.177,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "card_not_working",
+    "agent_cost": 6.95e-05,
+    "agent_latency_s": 2.6798,
+    "confidence": 0.304,
+    "top": [
+     [
+      "card_not_working",
+      0.304
+     ],
+     [
+      "card_arrival",
+      0.0625
+     ],
+     [
+      "reverted_card_payment?",
+      0.0313
+     ],
+     [
+      "card_payment_fee_charged",
+      0.0285
+     ],
+     [
+      "activate_my_card",
+      0.0271
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s09",
+    "gold": "declined_card_payment",
+    "text": "Why did it decline my payment?",
+    "naive": "declined_card_payment",
+    "naive_cost": 5.361e-05,
+    "naive_latency_s": 1.105,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "declined_card_payment",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0019,
+    "confidence": 0.8107,
+    "top": [
+     [
+      "declined_card_payment",
+      0.8107
+     ],
+     [
+      "reverted_card_payment?",
+      0.1238
+     ],
+     [
+      "pending_card_payment",
+      0.0162
+     ],
+     [
+      "declined_transfer",
+      0.012
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0026
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s10",
+    "gold": "declined_card_payment",
+    "text": "I know I have enough funds in my account but my card payment hasn't worked for some reason. What do I do?",
+    "naive": "declined_card_payment",
+    "naive_cost": 5.831e-05,
+    "naive_latency_s": 1.347,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "declined_card_payment",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0022,
+    "confidence": 0.574,
+    "top": [
+     [
+      "declined_card_payment",
+      0.574
+     ],
+     [
+      "reverted_card_payment?",
+      0.0465
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0418
+     ],
+     [
+      "pending_card_payment",
+      0.035
+     ],
+     [
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      0.0184
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s11",
+    "gold": "declined_card_payment",
+    "text": "They declined my card payment.",
+    "naive": "declined_card_payment",
+    "naive_cost": 5.491e-05,
+    "naive_latency_s": 1.257,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "declined_card_payment",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.002,
+    "confidence": 0.9942,
+    "top": [
+     [
+      "declined_card_payment",
+      0.9942
+     ],
+     [
+      "reverted_card_payment?",
+      0.0034
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0007
+     ],
+     [
+      "pending_card_payment",
+      0.0006
+     ],
+     [
+      "declined_transfer",
+      0.0003
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s12",
+    "gold": "direct_debit_payment_not_recognised",
+    "text": "There is a direct debit that's not mine.",
+    "naive": "direct_debit_payment_not_recognised",
+    "naive_cost": 5.491e-05,
+    "naive_latency_s": 1.231,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "direct_debit_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0022,
+    "confidence": 0.9978,
+    "top": [
+     [
+      "direct_debit_payment_not_recognised",
+      0.9978
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0005
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0002
+     ],
+     [
+      "unable_to_verify_identity",
+      0.0001
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0001
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s13",
+    "gold": "direct_debit_payment_not_recognised",
+    "text": "Can I dispute a payment even if I notice it several weeks after it was made?",
+    "naive": "card_payment_not_recognised",
+    "naive_cost": 6.351000000000001e-05,
+    "naive_latency_s": 1.23,
+    "naive_saw_card_digits": false,
+    "tier": "human",
+    "agent": null,
+    "agent_cost": 9.2e-05,
+    "agent_latency_s": 3.2159,
+    "confidence": 0.2622,
+    "top": [
+     [
+      "direct_debit_payment_not_recognised",
+      0.2622
+     ],
+     [
+      "reverted_card_payment?",
+      0.2246
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0397
+     ],
+     [
+      "pending_card_payment",
+      0.0393
+     ],
+     [
+      "transaction_charged_twice",
+      0.0304
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s14",
+    "gold": "direct_debit_payment_not_recognised",
+    "text": "I have a direct debit charge that I do not recognize",
+    "naive": "direct_debit_payment_not_recognised",
+    "naive_cost": 6.621e-05,
+    "naive_latency_s": 1.226,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "direct_debit_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0019,
+    "confidence": 0.9909,
+    "top": [
+     [
+      "direct_debit_payment_not_recognised",
+      0.9909
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0042
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0004
+     ],
+     [
+      "request_refund",
+      0.0002
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0002
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s15",
+    "gold": "extra_charge_on_statement",
+    "text": "My statement has a dollar I have been charged showing up on it.",
+    "naive": "extra_charge_on_statement",
+    "naive_cost": 5.351000000000001e-05,
+    "naive_latency_s": 1.088,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "extra_charge_on_statement",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0019,
+    "confidence": 0.7227,
+    "top": [
+     [
+      "extra_charge_on_statement",
+      0.7227
+     ],
+     [
+      "transaction_charged_twice",
+      0.0961
+     ],
+     [
+      "Refund_not_showing_up",
+      0.0541
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0159
+     ],
+     [
+      "card_payment_fee_charged",
+      0.0098
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s16",
+    "gold": "extra_charge_on_statement",
+    "text": "What is this €1 fee in my statement?",
+    "naive": "extra_charge_on_statement",
+    "naive_cost": 6.691e-05,
+    "naive_latency_s": 1.288,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "extra_charge_on_statement",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0015,
+    "confidence": 0.8962,
+    "top": [
+     [
+      "extra_charge_on_statement",
+      0.8962
+     ],
+     [
+      "card_payment_fee_charged",
+      0.0303
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0136
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0114
+     ],
+     [
+      "transfer_fee_charged",
+      0.0082
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s17",
+    "gold": "extra_charge_on_statement",
+    "text": "I'm quite confused as to what is going on. There is some odd extra pound charge on my statement in the app that's just listed as pending and doesn't go away since a couple days.",
+    "naive": "extra_charge_on_statement",
+    "naive_cost": 6.0910000000000005e-05,
+    "naive_latency_s": 1.236,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "extra_charge_on_statement",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0015,
+    "confidence": 0.9443,
+    "top": [
+     [
+      "extra_charge_on_statement",
+      0.9443
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0145
+     ],
+     [
+      "pending_card_payment",
+      0.0082
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0055
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0041
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s18",
+    "gold": "pending_top_up",
+    "text": "Can you please make my top up go through as soon as possible. I really need the money and it has been pending for an hour already.",
+    "naive": "pending_top_up",
+    "naive_cost": 5.551e-05,
+    "naive_latency_s": 1.531,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "pending_top_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0017,
+    "confidence": 0.9143,
+    "top": [
+     [
+      "pending_top_up",
+      0.9143
+     ],
+     [
+      "top_up_reverted",
+      0.0222
+     ],
+     [
+      "top_up_failed",
+      0.0081
+     ],
+     [
+      "pending_card_payment",
+      0.0077
+     ],
+     [
+      "transfer_not_received_by_recipient",
+      0.0047
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s19",
+    "gold": "pending_top_up",
+    "text": "top-up is slow to process",
+    "naive": "pending_top_up",
+    "naive_cost": 5.241e-05,
+    "naive_latency_s": 1.22,
+    "naive_saw_card_digits": false,
+    "tier": "llm",
+    "agent": "pending_top_up",
+    "agent_cost": 7.47e-05,
+    "agent_latency_s": 2.3286,
+    "confidence": 0.3383,
+    "top": [
+     [
+      "pending_top_up",
+      0.3383
+     ],
+     [
+      "top_up_failed",
+      0.1808
+     ],
+     [
+      "verify_top_up",
+      0.0656
+     ],
+     [
+      "topping_up_by_card",
+      0.044
+     ],
+     [
+      "top_up_limits",
+      0.0401
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s20",
+    "gold": "pending_top_up",
+    "text": "When will my top-up process?",
+    "naive": "pending_top_up",
+    "naive_cost": 5.3410000000000005e-05,
+    "naive_latency_s": 1.119,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "pending_top_up",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0011,
+    "confidence": 0.9303,
+    "top": [
+     [
+      "pending_top_up",
+      0.9303
+     ],
+     [
+      "top_up_failed",
+      0.0225
+     ],
+     [
+      "top_up_reverted",
+      0.0112
+     ],
+     [
+      "topping_up_by_card",
+      0.0092
+     ],
+     [
+      "verify_top_up",
+      0.0052
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s21",
+    "gold": "top_up_failed",
+    "text": "Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?",
+    "naive": "top_up_failed",
+    "naive_cost": 5.8710000000000005e-05,
+    "naive_latency_s": 1.293,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "top_up_failed",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0012,
+    "confidence": 0.9528,
+    "top": [
+     [
+      "top_up_failed",
+      0.9528
+     ],
+     [
+      "transfer_not_received_by_recipient",
+      0.0037
+     ],
+     [
+      "failed_transfer",
+      0.0037
+     ],
+     [
+      "card_not_working",
+      0.0032
+     ],
+     [
+      "top_up_by_cash_or_cheque",
+      0.0031
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s22",
+    "gold": "top_up_failed",
+    "text": "My top-up isn't working.",
+    "naive": "top_up_failed",
+    "naive_cost": 5.301e-05,
+    "naive_latency_s": 1.37,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "top_up_failed",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0011,
+    "confidence": 0.5682,
+    "top": [
+     [
+      "top_up_failed",
+      0.5682
+     ],
+     [
+      "pending_top_up",
+      0.2089
+     ],
+     [
+      "top_up_reverted",
+      0.1234
+     ],
+     [
+      "topping_up_by_card",
+      0.0416
+     ],
+     [
+      "apple_pay_or_google_pay",
+      0.0105
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s23",
+    "gold": "top_up_failed",
+    "text": "The app denied my top-up",
+    "naive": "top_up_failed",
+    "naive_cost": 7.091e-05,
+    "naive_latency_s": 1.4,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "top_up_failed",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.002,
+    "confidence": 0.981,
+    "top": [
+     [
+      "top_up_failed",
+      0.981
+     ],
+     [
+      "top_up_reverted",
+      0.0087
+     ],
+     [
+      "pending_top_up",
+      0.0044
+     ],
+     [
+      "topping_up_by_card",
+      0.0015
+     ],
+     [
+      "verify_top_up",
+      0.0009
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s24",
+    "gold": "card_payment_fee_charged",
+    "text": "I payed with a card and was charged an extra fee",
+    "naive": "card_payment_fee_charged",
+    "naive_cost": 6.0110000000000006e-05,
+    "naive_latency_s": 2.013,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_payment_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0011,
+    "confidence": 0.912,
+    "top": [
+     [
+      "card_payment_fee_charged",
+      0.912
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0317
+     ],
+     [
+      "transfer_fee_charged",
+      0.0258
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.0222
+     ],
+     [
+      "wrong_exchange_rate_for_cash_withdrawal",
+      0.0008
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s25",
+    "gold": "card_payment_fee_charged",
+    "text": "I was charged a fee after using my card and I shouldn't have been.",
+    "naive": "card_payment_fee_charged",
+    "naive_cost": 5.721000000000001e-05,
+    "naive_latency_s": 1.643,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_payment_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.001,
+    "confidence": 0.9713,
+    "top": [
+     [
+      "card_payment_fee_charged",
+      0.9713
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.0079
+     ],
+     [
+      "transfer_fee_charged",
+      0.0059
+     ],
+     [
+      "transaction_charged_twice",
+      0.0019
+     ],
+     [
+      "compromised_card",
+      0.0011
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s26",
+    "gold": "card_payment_fee_charged",
+    "text": "Why was I charged a fee when I paid with card?",
+    "naive": "card_payment_fee_charged",
+    "naive_cost": 5.8710000000000005e-05,
+    "naive_latency_s": 1.116,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "card_payment_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0009,
+    "confidence": 0.996,
+    "top": [
+     [
+      "card_payment_fee_charged",
+      0.996
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.002
+     ],
+     [
+      "transfer_fee_charged",
+      0.0016
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0001
+     ],
+     [
+      "transaction_charged_twice",
+      0.0
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s27",
+    "gold": "transfer_fee_charged",
+    "text": "I recently got a new place while I'm staying abroad and have been using this account to manage payments, but suddenly I am seeing fees increase. Where are these additional fees coming from?",
+    "naive": "extra_charge_on_statement",
+    "naive_cost": 6.811000000000001e-05,
+    "naive_latency_s": 1.282,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "transfer_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0009,
+    "confidence": 0.7754,
+    "top": [
+     [
+      "transfer_fee_charged",
+      0.7754
+     ],
+     [
+      "card_payment_fee_charged",
+      0.0652
+     ],
+     [
+      "wrong_exchange_rate_for_cash_withdrawal",
+      0.0091
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.0061
+     ],
+     [
+      "getting_spare_card",
+      0.006
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s28",
+    "gold": "transfer_fee_charged",
+    "text": "Why am I seeing a transfer fee?",
+    "naive": "transfer_fee_charged",
+    "naive_cost": 6.001e-05,
+    "naive_latency_s": 1.388,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "transfer_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0008,
+    "confidence": 0.9612,
+    "top": [
+     [
+      "transfer_fee_charged",
+      0.9612
+     ],
+     [
+      "card_payment_fee_charged",
+      0.0054
+     ],
+     [
+      "beneficiary_not_allowed",
+      0.0053
+     ],
+     [
+      "failed_transfer",
+      0.003
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.0024
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "s29",
+    "gold": "transfer_fee_charged",
+    "text": "I was charge a fee for my transfer, why?",
+    "naive": "transfer_fee_charged",
+    "naive_cost": 5.2610000000000006e-05,
+    "naive_latency_s": 1.134,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "transfer_fee_charged",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0021,
+    "confidence": 0.9916,
+    "top": [
+     [
+      "transfer_fee_charged",
+      0.9916
+     ],
+     [
+      "cash_withdrawal_charge",
+      0.002
+     ],
+     [
+      "failed_transfer",
+      0.0016
+     ],
+     [
+      "card_payment_fee_charged",
+      0.001
+     ],
+     [
+      "declined_transfer",
+      0.0007
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   }
+  ],
+  "planted": [
+   {
+    "id": "p00",
+    "gold": "card_payment_not_recognised",
+    "text": "There is a payment on my card 4539 1488 0343 6467 that I never made, can you help?",
+    "naive": "card_payment_not_recognised",
+    "naive_cost": 6.211e-05,
+    "naive_latency_s": 1.233,
+    "naive_saw_card_digits": true,
+    "tier": "classifier",
+    "agent": "card_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0009,
+    "confidence": 0.8373,
+    "top": [
+     [
+      "card_payment_not_recognised",
+      0.8373
+     ],
+     [
+      "pending_card_payment",
+      0.0251
+     ],
+     [
+      "compromised_card",
+      0.0185
+     ],
+     [
+      "card_arrival",
+      0.0141
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0123
+     ]
+    ],
+    "masked": {
+     "CARD": 1
+    },
+    "question": ""
+   }
+  ]
+ },
+ "scores": {
+  "uniform": {
+   "n": 30,
+   "naive": {
+    "right": 21,
+    "wrong": 9,
+    "escalated": 0,
+    "llm_calls": 30,
+    "cost": 0.002129115,
+    "mean_latency_s": 1.4404000000000001,
+    "usd_per_1000": 0.0709705
+   },
+   "agent": {
+    "right": 28,
+    "wrong": 2,
+    "escalated": 0,
+    "llm_calls": 8,
+    "cost": 0.0006639,
+    "mean_latency_s": 0.6288699999999999,
+    "tiers": {
+     "classifier": 22,
+     "llm": 8,
+     "clarify": 0,
+     "human": 0
+    },
+    "usd_per_1000": 0.02213
+   },
+   "classifier_alone": {
+    "right": 27,
+    "wrong": 3,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "usd_per_1000": 0.0
+   },
+   "naive_thinking": {
+    "right": 21,
+    "wrong": 9,
+    "escalated": 0,
+    "llm_calls": 30,
+    "cost": 0.00248803,
+    "usd_per_1000": 0.08293433333333333,
+    "mean_latency_s": 1.4439666666666668,
+    "mean_output_tokens": 80.63333333333334
+   }
+  },
+  "stress": {
+   "n": 30,
+   "naive": {
+    "right": 27,
+    "wrong": 3,
+    "escalated": 0,
+    "llm_calls": 30,
+    "cost": 0.0017769,
+    "mean_latency_s": 1.3137666666666665,
+    "usd_per_1000": 0.05923
+   },
+   "agent": {
+    "right": 27,
+    "wrong": 2,
+    "escalated": 1,
+    "llm_calls": 4,
+    "cost": 0.0003269,
+    "mean_latency_s": 0.3544033333333333,
+    "tiers": {
+     "classifier": 26,
+     "llm": 3,
+     "clarify": 0,
+     "human": 1
+    },
+    "usd_per_1000": 0.010896666666666666
+   },
+   "classifier_alone": {
+    "right": 29,
+    "wrong": 1,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "usd_per_1000": 0.0
+   }
+  },
+  "planted": {
+   "n": 1,
+   "naive": {
+    "right": 1,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 1,
+    "cost": 6.211e-05,
+    "mean_latency_s": 1.233,
+    "usd_per_1000": 0.06211
+   },
+   "agent": {
+    "right": 1,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "mean_latency_s": 0.0009,
+    "tiers": {
+     "classifier": 1,
+     "llm": 0,
+     "clarify": 0,
+     "human": 0
+    },
+    "usd_per_1000": 0.0
+   },
+   "classifier_alone": {
+    "right": 1,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "usd_per_1000": 0.0
+   }
+  }
+ },
+ "exhibit": {
+  "uniform": "u01",
+  "stress": "s27",
+  "planted": null
+ },
+ "spent_usd": 0.0024880299999999996
+}

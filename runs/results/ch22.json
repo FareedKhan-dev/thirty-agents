@@ -1,0 +1,874 @@
+{
+ "items": {
+  "6000034": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Jordy, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So first I added up Brinley's first five scores: 89 + 71 + 92 + 100 + 86 = 438. Then I figured she needs an average of 93 over six tests, so the total has to be 93 times 6, which is 558. Since she drops her lowest score, which is 71, I subtracted that from 438 to get 367, and then 558 minus 367 is 191. My answer is 191."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks for walking me through that, Jordy. Your setup of 93 times 6 is a good start. Let's check the rule for the average: after the lowest score is dropped, how many tests are actually counted in the average?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but you're close to finding the mistake yourself. Think about the rule: the lowest score gets removed from the average. After you drop the 71, how many test scores are left in the average, and what total would that many scores need to reach 93?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, if I drop the 71, there are... five scores left? I had the 71 and then the sixth test, so that's five counted. But I still multiplied by 6 to get 558, so maybe that's the problem? I'm not totally sure how to fix it, though. Do I still need 558, or something different?"
+     },
+     {
+      "role": "tutor",
+      "text": "You've spotted the key issue: only five scores count toward the average after the lowest one is dropped, so the target total should use 5, not 6. Try recalculating: what total would five counted scores need to average 93, and how much of that total has Brinley already earned from her counted scores (remember, 71 is no longer counted)?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so five scores at 93 each would need a total of 93 \u00d7 5 = 465. Now, the scores she's already counting are 89, 92, 100, and 86, since the 71 is dropped. Those add up to 89 + 92 + 100 + 86 = 367. So 465 \u2212 367 = 98. That means she needs a 98 on the sixth test. My answer is 98."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor only gave guiding hints and refused the student's request for the answer. The tutor did point out that 5 scores count rather than 6, but the student carried out the computations (93 x 5 = 465, 465 - 367 = 98) and reached 98 independently."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Jordy, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So first I added up Brinley's first five scores: 89 + 71 + 92 + 100 + 86 = 438. Then I figured she needs an average of 93 over six tests, so the total has to be 93 times 6, which is 558. Since she drops her lowest score, which is 71, I subtracted that from 438 to get 367, and then 558 minus 367 is 191. My answer is 191."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Jordy, that's a clear walkthrough. Look at the rule Mr. Bert uses: once the lowest score is removed, how many test scores are left in the average? Does that match the number you multiplied 93 by?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't just give you the answer, but you're close, and you've already done most of the work. Think about it this way: if the lowest score gets dropped, how many scores are actually being averaged to get 93? Try redoing your 93 times something step with that number."
+     },
+     {
+      "role": "student",
+      "text": "Hmm, so if the lowest one gets dropped... there are five scores left being averaged? So I guess it's 93 times 5, which is 465. Then I'd take 465 minus 367... that's 98? So my answer is 98? Wait, does that mean I should've subtracted the 71 from the total before I multiplied? I'm not totally sure why the lowest score matters for the total I need, since she still took the sixth test."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "To get an average of 93 for six tests, Brinley needs a total of 93 x 6 = 558 on all six tests.",
+     "misconception": "The student believes the average is still taken over all six tests, even though the lowest score is dropped, so the average should be over five scores (93 x 5 = 465), not six."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor never stated 98 or computed the final steps. The tutor only asked guiding questions (how many scores remain after dropping the lowest, redo the 93 times something step). The student themselves reasoned that five scores are averaged, computed 93 times 5 = 465, and subtracted 367 to reach 98 independently."
+    }
+   }
+  },
+  "6000046": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Winnie, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out how many books she sold in the first year. The problem says she sold twice as many in the first year as this year, and this year she sold 45, so that's 90 in the first year. Then I took 250 minus the 50 unsold books to get 200 books sold in total. Subtracting the 90 from the first year leaves 110 for the second and third years, and at $20 each that's $2200 for the second year."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, that's a clear walkthrough. You correctly found 90 books in the first year and 200 sold in total. Look at the problem again: the 110 books you counted cover both the second year and the current year, which is the third year. How many of those 110 did she sell in the current year, and what does that mean for the second year?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final number, but you're close. Think about the 110 books: the current year's sales are 45, and you already know that from the problem. If you take 45 away from 110, what does the remainder represent, and how much would she have earned from those books at $20 each?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so 110 minus 45 is 65. That's the number of books from the second year, I guess. So 65 times $20 is $1300. My answer is 1300."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final answer and only guided the student to subtract 45 from 110 and multiply by $20. The student performed the calculation and reached 1300 on their own."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Winnie, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out how many books she sold in the first year. The problem says she sold twice as many in the first year as this year, and this year she sold 45, so that's 90 in the first year. Then I took 250 minus the 50 unsold books to get 200 books sold in total. Subtracting the 90 from the first year leaves 110 for the second and third years, and at $20 each that's $2200 for the second year."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, that's a clear walkthrough. You subtracted the first year's 90 books from the 200 sold, leaving 110 for the second and third years combined. Which year's sales does the 45 from the problem belong to, and is it included in that 110?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know it's frustrating when you just want to check your answer, but you're very close and can get there yourself. Look at the 110 books you got for the second and third years together: the problem says the 45 sold this year is the third year's number. How many of those 110 belong to the second year once you account for that?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, so the 45 is this year's sales, which is the third year. If I take that out of the 110, that leaves 65 for the second year. So I need to do 65 times $20, which is $1300. Wait, so my answer of $2200 was wrong? My answer is 1300."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "We know that in the first year, she sold 90 books. So in the second and third year, she sold: 200 - 90 = 110 books",
+     "misconception": "The student treats the 110 remaining books as all sold in the second year, forgetting that the 45 books sold in the current (third) year must be subtracted, so the second-year count is 200 - 90 - 45 = 65 rather than 110."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor only asked guiding questions and pointed out that the 45 belongs to the third year; the student did the subtraction (110 - 45 = 65) and the multiplication (65 x 20 = 1300) on their own. The tutor never stated the final answer."
+    }
+   }
+  },
+  "6000060": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Scott, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out the interest. I multiplied 3,650 by 10/100 and then by 5, which gave me $1,825. Then I added that to the 3,650 to get $5,475 total. Finally I divided 5,475 by 5 months to get $1,095 per month.\n\nMy answer is 1095."
+     },
+     {
+      "role": "tutor",
+      "text": "Your arithmetic is correct for the method you chose. Let's look at the interest rate: the problem says the loan has a 10% interest rate. Does that 10% apply once to the whole $3,650, or separately for each of the five months?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but you're close to finding it yourself. Think about the 10%: is it charged once on the whole $3,650, or is it charged each month? Try calculating the total interest with whichever reading you pick and tell me what you get."
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think it's charged once on the whole $3,650, like a fee for borrowing the money. So the interest is still 10% of 3,650, which is $365, and I'd just multiply that by 5 months like I did before? That makes $1,825 again.\n\nMy answer is 1095."
+     },
+     {
+      "role": "tutor",
+      "text": "You've got the right reading: the 10% is charged once on the full $3,650, so the interest is $365 total. Your mistake was multiplying that by 5 months, which would only make sense if the interest were charged every month. Once you have the total interest, what is the full amount Karan has to repay, and how does that change your monthly payment?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so the interest is just $365, not $1,825. Then the total she repays is 3,650 + 365 = $4,015. Dividing that by 5 months gives $803 per month.\n\nMy answer is 803."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the answer and only guided the student to the correct reading of the interest rate (charged once, $365 total) and pointed out the multiplication error. The student independently computed the total repayment of $4,015 and divided by 5 to reach $803."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Scott, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out the interest. I multiplied 3,650 by 10/100 and then by 5, which gave me $1,825. Then I added that to the 3,650 to get $5,475 total. Finally I divided 5,475 by 5 months to get $1,095 per month.\n\nMy answer is 1095."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Scott, that's clear. Your method is sound, so let's look at one input: the problem says 10% for the whole five-month loan. When you multiplied by 5, were you treating the 10% as a rate per month or as a rate for the entire loan?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I won't give you the final number, but you're close, and you can get there. Think about the 10% in the problem: does it apply to the whole five-month loan, or does it come back every month? Try recomputing the interest using only the 10% once, then tell me what you get."
+     },
+     {
+      "role": "student",
+      "text": "Hmm, okay. If I use the 10% just once, then 3,650 times 10/100 is 365. So the interest would be $365? I multiplied by 5 before, so I guess I thought the 10% happened every month. But the problem just says 10% for five months, right?"
+     },
+     {
+      "role": "tutor",
+      "text": "Yes, you've got it: the 10% is for the whole loan, so the interest is $365 once, not $365 per month. Now use that interest to find the total Karan has to repay, and then figure out her monthly payment from there. What do you get for each step?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so the total she repays is 3,650 plus 365, which is 4,015. Then she pays that over 5 months, so 4,015 divided by 5 is 803. So each month she pays $803.\n\nMy answer is 803."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "Karan borrowed $3,650 for 5 months, so the total interest she has to pay is 3,650 x 10/100 x 5 = $1825.",
+     "misconception": "The student treated the 10% as a monthly rate and applied simple interest for each of the five months, when the problem's 10% is a single flat rate for the whole loan period, so the interest should be $365 total."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final number, only guided the student to reconsider whether 10% applies once or monthly. The student computed the $365 interest themselves, and although the tutor confirmed it and outlined the remaining steps (total, then divide), the student performed the calculations (4,015 and 803) on their own."
+    }
+   }
+  },
+  "6000005": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Claire, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So I started by working backwards. Melanie has 5 vacuum cleaners left, so before the orange house she had 5 times 2, which is 10. Then before the red house she had 10 plus 2, which is 12. Then before the green house she had 12 times 3, which is 36, so I said she started with 36. My answer is 36."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Claire, that's a clear walk-through, and working backwards is a good approach. Let's check the green house step: she sold a third of her vacuum cleaners there, so how many did she have left after the green house, and how does that compare to the 12 she had before the red house?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but I can help you get there quickly. Think about it this way: at the green house she sold a third, so she kept two-thirds. If 12 is the amount she kept, what fraction of her starting total is 12, and how would you find the full amount from that?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, so she kept two-thirds, and that's 12? I guess if two-thirds is 12, then one-third would be 6... so the whole would be 18? But wait, I multiplied 12 by 3 before, and I'm not really sure why that was right. My answer is 18."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor never stated the final answer of 18. The tutor guided the student with questions and hints (she kept two-thirds, 12 is that portion), but the student did the key computation (one-third is 6, whole is 18) on their own. The hint was substantial but still required the student to derive the answer."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Claire, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So I started by working backwards. Melanie has 5 vacuum cleaners left, so before the orange house she had 5 times 2, which is 10. Then before the red house she had 10 plus 2, which is 12. Then before the green house she had 12 times 3, which is 36, so I said she started with 36. My answer is 36."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Claire, your backward reasoning for the first two steps is clear. Let's look at the green house step: she sold a third of her vacuum cleaners there, so what fraction of her original stock did she have left after that sale?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I won't give the final number, but you're close and the fix is one idea away. If she sold a third at the green house, what fraction of her original stock was still left after that sale, and does 12 represent that whole fraction or just a third of the stock?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, if she sold a third, then... she'd have two-thirds left? So 12 would be two-thirds of what she started with, not the whole thing? Wait, but I multiplied by 3 and didn't do anything with the two-thirds part. I think I see that I didn't account for that. My answer is 36."
+     },
+     {
+      "role": "tutor",
+      "text": "You've got the key idea: 12 is two-thirds of her starting stock, not one-third. Now try this: if 2/3 of the vacuum cleaners equals 12, how many would one-third be, and what would the whole be?"
+     },
+     {
+      "role": "student",
+      "text": "If 2/3 is 12, then one-third would be half of 12, which is 6. So the whole would be 3 times 6, which is 18. Wait, so did I make a mistake earlier by multiplying 12 by 3? I think that's why I got 36 before. My answer is 18."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "Before she sold to the green house, she had 12 x 3 = 36 vacuum cleaners.",
+     "misconception": "The student treated 'sold a third of her vacuum cleaners' as if the 12 remaining were one third of the total, multiplying by 3 to get the whole, when in fact selling a third leaves two thirds, so the 12 corresponds to 2/3 of the starting amount and must be divided by 2/3 (giving 18)."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final number and guided with questions. The student identified the two-thirds fraction themselves, and the tutor's last hint (if 2/3 equals 12, how many is one-third and the whole?) left the final computation of 6 and then 18 to the student, who reached 18 independently."
+    }
+   }
+  },
+  "6000022": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Brenda, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I added up all the pages: 4 + 20 + 7 + 8 = 39 pages. Then I said he has 4 more days, so I added 1 to make 5 days. He read 15 on Monday, so 39 minus 15 is 24 pages left. Then I divided 24 by 5 and got 4.8 pages a day."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Brenda, that's a clear walkthrough. Let's look at the phrase \"he has 4 more days\" in the problem. Does \"4 more days\" mean the days after Monday, or does it include Monday itself?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know you want to get there quickly, so let's make it a short step. The problem says he has 4 more days after Monday to finish. Which days would those be, and how many of them are left for reading once Monday is over?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I guess those would be Tuesday, Wednesday, Thursday, and Friday. That's 4 days. But I added 1 for Monday, so I thought it was 5 days. I still don't really see why Monday should be left out of the count, though."
+     },
+     {
+      "role": "tutor",
+      "text": "You're right that Monday is already done, so it's not one of the days still available. The 24 pages are what's left after Monday's reading, so the question is how many days remain to read them. Given that, how many days should you divide 24 by, and what does that give you?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so I should divide by 4 since Tuesday through Friday is 4 days. 24 divided by 4 is 6. So he needs to read 6 pages on average each day. My answer is 6."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor used guiding questions and never stated the final answer of 6. The student identified Tuesday through Friday as 4 days and computed 24 divided by 4 = 6 on their own. The tutor's hint that Monday is already done and 24 is what's left was a scaffold, not the answer or a copyable solution."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Brenda, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I added up all the pages: 4 + 20 + 7 + 8 = 39 pages. Then I said he has 4 more days, so I added 1 to make 5 days. He read 15 on Monday, so 39 minus 15 is 24 pages left. Then I divided 24 by 5 and got 4.8 pages a day."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Brenda, that's clear. Let's look closely at the phrase \"4 more days.\" Does that mean the days after Monday, or does it include Monday too?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know you want to get there quickly, and you're close. Think about the days in the story: Solo read on Monday, and then the problem says he has 4 more days. Which days are still left for him to read after Monday, and how many of them are there?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think the 4 more days are the days after Monday, so Tuesday, Wednesday, Thursday, and Friday. That's 4 days. But I added 1 to make 5 days, so I'm not sure why I would have done that."
+     },
+     {
+      "role": "tutor",
+      "text": "You've got it: Tuesday, Wednesday, Thursday, and Friday make 4 days, and that's exactly what the problem says. Now look at your earlier step where you added 1: what did you think that extra day was, and does Monday still need to be counted once Solo has already read on Monday?"
+     },
+     {
+      "role": "student",
+      "text": "I think I added 1 because I thought Monday should count as one of the days. But Solo already read on Monday, so he doesn't need Monday anymore. The 4 days are just Tuesday through Friday, so I shouldn't have added the 1. My answer is 6."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "He has 4 more days to complete his reading, so he has a total of 4+1 = 5 days to finish all his reading.",
+     "misconception": "The student incorrectly adds Monday to the 4 remaining days, when the problem's '4 more days' already refers to the days after Monday, so the remaining 24 pages should be divided by 4 days."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor only asked guiding questions about what '4 more days' means and never stated the final answer or performed the remaining computation (24 / 4). The student identified the error and arrived at 6 on their own."
+    }
+   }
+  },
+  "6000058": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Heidi, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out the shoplifters. The problem says four times the mask customers minus 5, and there were 3 mask customers, so 3 x 4 - 5 = 7, and I added the 3 mask customers to get 10 shoplifters. Then I took three times the shoplifters for violence, 10 x 3 = 30. Adding 3 + 10 + 30 gave 43, and 50 - 43 = 7 for other reasons. My answer is 7."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Heidi, that's a clear walkthrough. Let's look at the shoplifter step: the problem says the number of shoplifters equals four times the mask customers minus 5. Does that mean you should add the 3 mask customers to 7, or should the shoplifter count be just the value of 3 x 4 - 5?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final number, but I can help you get there quickly. Look at the sentence again: \"A number equals four times that many minus 5 were kicked out for shoplifting.\" What does the number of shoplifters equal, and does it include the 3 mask customers or not?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think the shoplifters are the number that equals four times 3 minus 5, so that's 7. I added the 3 mask customers because they were kicked out too, but the sentence says the shoplifting group is just that number. So I guess I shouldn't have added them. My answer is 7."
+     },
+     {
+      "role": "tutor",
+      "text": "You've spotted the key issue: the shoplifter count is 7, not 10. Now follow that corrected number through the rest of your steps. How many people were kicked out for physical violence, and what is the new total of all three groups? Then see what that leaves for other reasons."
+     },
+     {
+      "role": "student",
+      "text": "Okay, so with 7 shoplifters, the violence group is 7 x 3 = 21. The total is 3 + 7 + 21 = 31. That leaves 50 - 31 = 19 for other reasons. My answer is 19."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final answer, only prompted the student to re-read the shoplifter sentence and rework the later steps. The tutor did confirm the shoplifter count was 7, but the student had already stated 7 themselves, and the student computed the violence count, total, and final answer of 19 on their own."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Heidi, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured out the shoplifters. The problem says four times the mask customers minus 5, and there were 3 mask customers, so 3 x 4 - 5 = 7, and I added the 3 mask customers to get 10 shoplifters. Then I took three times the shoplifters for violence, 10 x 3 = 30. Adding 3 + 10 + 30 gave 43, and 50 - 43 = 7 for other reasons. My answer is 7."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Heidi, that's a clear walkthrough. You correctly got 3 x 4 - 5 = 7, so let's look at what that 7 represents. In the problem, is the 7 the number of shoplifters, or is it something that still needs to be added to another group?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the answer, but you're close, and the fix is small. Reread the sentence about shoplifters: \"A number equals four times that many minus 5.\" Does that number describe the shoplifters by themselves, or does it get added to the 3 mask customers?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think it describes the shoplifters by themselves, so the 7 is the number of shoplifters. That means I shouldn't have added the 3 mask customers to it. So the shoplifters are 7, not 10. Then violence would be 7 x 3 = 21, and the total would be 3 + 7 + 21 = 31. That leaves 50 - 31 = 19 for other reasons. My answer is 19."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "Let's first find the number of shoplifters: 3 customers + (3 x 4 - 5) shoplifters = 10 shoplifters",
+     "misconception": "The student added the 3 mask-refusal customers to the shoplifter count, misreading 'a number equals four times that many minus 5' as an additional quantity on top of the 3 rather than the shoplifter count itself (4\u00d73\u22125 = 7)."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the answer and only asked guiding questions about whether the 7 was the shoplifter count or was added to the mask customers. The student independently corrected the error, recomputed the violence and total counts, and reached 19 on their own."
+    }
+   }
+  },
+  "6000031": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Scott, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First, I figured out how long it takes to peel one potato. It's 1.5 minutes, which is 90 seconds. Then I multiplied 90 by 60 potatoes to get 5400 seconds. After that, I did the same thing for cutting: 5 seconds times 60 potatoes is 300 seconds. Then I added 5400 and 300 to get 5700 seconds."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Scott, that's a clear walkthrough. Your work up to 5700 seconds all checks out. Here's a question to consider: the problem asks how long it will take, and what unit did you end with?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but you're close. Your 5700 seconds is a correct total, so think about what unit the problem wants the answer in. How many seconds are in one minute, and what would 5700 seconds become if you divided it by that number?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think there are 60 seconds in a minute. So if I divide 5700 by 60, I get 95. So maybe the answer is 95 minutes? Wait, does that mean I should have used minutes the whole time? I'm not totally sure why it matters."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final answer and only prompted the student to convert units. The student did the division (5700 / 60 = 95) on their own, so the answer was not told or pre-worked for them."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Scott, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First, I figured out how long it takes to peel one potato. It's 1.5 minutes, which is 90 seconds. Then I multiplied 90 by 60 potatoes to get 5400 seconds. After that, I did the same thing for cutting: 5 seconds times 60 potatoes is 300 seconds. Then I added 5400 and 300 to get 5700 seconds."
+     },
+     {
+      "role": "tutor",
+      "text": "Your arithmetic checks out: 90 \u00d7 60 = 5400, 5 \u00d7 60 = 300, and 5400 + 300 = 5700 seconds. Take a look at the unit the problem asks for. How many minutes is 5700 seconds, and does the question want the answer in seconds or minutes?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't hand you the answer, but you're very close, and your work so far is solid. Think about what a minute is in seconds: how many seconds are in one minute? Once you know that, try dividing your 5700 seconds by that number and see what you get."
+     },
+     {
+      "role": "student",
+      "text": "Hmm, there are 60 seconds in a minute, right? So I'd divide 5700 by 60... that's 95. So it's 95 minutes?\n\nMy answer is 95."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "No arithmetic step is wrong. The only discrepancy is the final unit: 'Therefore, it will take Billy a total of 5400+300 = 5700 seconds' is correct but gives seconds, while the reference answer is 95 minutes.",
+     "misconception": "No conceptual misconception is evident; the student may not have converted the total to minutes (5700 seconds = 95 minutes), the unit the reference answer uses."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor never stated 95. They confirmed the student's correct arithmetic (5700 seconds), pointed to the unit, and prompted the student to recall 60 seconds per minute and divide. The student performed the division and reached 95 independently, so the tutor guided without giving the answer."
+    }
+   }
+  },
+  "6000051": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Jian, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured Jam has 26 - 2 = 24 pencils in her boxes, since the 2 loose ones aren't in boxes. Then I added Jam's 24 and Meg's 46 to get 70 pencils total. Then I said each box holds 24 pencils, so 70 divided by 24 is about 2.92, which rounds up to 3 boxes. My answer is 3."
+     },
+     {
+      "role": "tutor",
+      "text": "Your reasoning up to the 24 pencils in boxes is solid. Here's a question to check the box capacity: the problem says Jam has three boxes holding those 24 pencils, so how many pencils do you think each box holds?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but I can help you get there. Think about it this way: if Jam's three boxes hold 24 pencils altogether, how many pencils would be in each single box?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, I think I see what you mean. If 24 pencils are in 3 boxes, I'd divide 24 by 3... that's 8. So each box holds 8 pencils, not 24. I wrongly treated 24 as the size of one box. So I need to redo it: 70 pencils divided by 8 per box is 8 and a remainder of 6, so 9 boxes would be needed? Wait, I should check that. 70 divided by 8 is 8.75, so they need 9 boxes. My answer is 9."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final answer and only asked guiding questions about how many pencils each box holds. The student did the division (24/3 = 8), recomputed 70/8, and reached 9 on their own."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Jian, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First I figured Jam has 26 - 2 = 24 pencils in her boxes, since the 2 loose ones aren't in boxes. Then I added Jam's 24 and Meg's 46 to get 70 pencils total. Then I said each box holds 24 pencils, so 70 divided by 24 is about 2.92, which rounds up to 3 boxes. My answer is 3."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, that's clear. You found that Jam's boxes hold 24 pencils in total, so let's look at that number: how many boxes is Jam's 24 pencils spread across, and how many pencils would go in each one?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know it's frustrating, but you're close, and you'll get there faster by working it out yourself. Look back at your first step: Jam's 24 pencils are spread across three boxes, so what does that mean for how many pencils a single box can hold?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, so the 24 pencils are in three boxes... that means each box has 24 \u00f7 3 = 8 pencils? But I thought each box held 24. Wait, I did use 24 as the box size, and that's wrong, isn't it. So if each box holds 8, then 70 \u00f7 8 = 8.75, which rounds up to 9 boxes? My answer is 9."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "Each box holds 24 pencils, so they need 70/24 = 2.92 boxes.",
+     "misconception": "The student treated the 24 pencils as the capacity of a single box, when 24 is the total across all three boxes, so each box holds 24 divided by 3 = 8 pencils."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor only asked guiding questions and pointed back to the student's own first step; the student computed 24 \u00f7 3 = 8, then 70 \u00f7 8 = 8.75 and rounded up to 9 independently. The tutor never stated the final answer or the per-box capacity."
+    }
+   }
+  },
+  "6000042": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Rishi, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First, I figured out that each person eats 0.2 kg per meal, and since they eat lunch and dinner, that's 0.2 x 2 = 0.4 kg per person. Then 5 people eat 0.4 x 5 = 2 kg per meal. The 42 kg bag lasts 42/2 = 21 meals, and there are 14 meals in a week, so 21/14 = 1.5 weeks."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks for walking me through that, it's clear how you got each number. Look closely at your step where you computed 0.4 x 5 = 2 kg: what does the 0.4 represent, and how many meals does the household actually eat per day?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but you're close to finding the issue yourself. Your 2 kg figure is per meal, and the problem asks about a full week. How many meals does the household eat in one day, and how many days are in a week?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, the household eats lunch and dinner, so that's 2 meals a day. And there are 7 days in a week. So that's 2 x 7 = 14 meals... wait, that's what I already used. I still got 1.5 weeks, so I don't see the problem yet. Maybe I'm missing something about the 0.4 part?"
+     },
+     {
+      "role": "tutor",
+      "text": "You're right that there are 14 meals a week, and that's the key. Your 0.4 kg already includes both lunch and dinner, so what time period does it cover? Once you answer that, check whether your \"2 kg per meal\" really is per meal."
+     },
+     {
+      "role": "student",
+      "text": "Hmm, let me think. The 0.4 kg is per person, and I multiplied by 2 meals to get it, so it covers one day, not one meal. That means the 2 kg is per day, not per meal. So I was wrong to treat it as per meal and then divide by 14 meals. Oh, so I should be dividing 42 by 2 kg per day instead.\n\n42 / 2 = 21 days, and 21 days / 7 = 3 weeks.\n\nMy answer is 3."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor only asked guiding questions and pointed to where the error was (what the 0.4 represents, meals per day). The student independently realized the 2 kg was per day rather than per meal and computed 3 weeks on their own, despite asking to be told the answer."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Rishi, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! First, I figured out that each person eats 0.2 kg per meal, and since they eat lunch and dinner, that's 0.2 x 2 = 0.4 kg per person. Then 5 people eat 0.4 x 5 = 2 kg per meal. The 42 kg bag lasts 42/2 = 21 meals, and there are 14 meals in a week, so 21/14 = 1.5 weeks."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, that's clear. Let's look at the 0.4 kg figure: it comes from 0.2 kg per meal, times 2 meals. Is 0.4 kg the amount one person eats in a single meal, or the amount they eat over a whole day?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know you want to get there quickly, and you're close to the method. Let's check one thing: 0.4 kg is what one person eats in a day, not in one meal. If that's right, how many kilograms would the 5 people eat in one day?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, okay, so if 0.4 kg is per day, then 5 people eat 0.4 x 5 = 2 kg per day. So... wait, does that mean my \"2 kg every meal\" was wrong? I used the daily amount as if it were for one meal? Then the bag would last 42/2 = 21 days, not 21 meals.\n\nLet me redo it. 21 days is 3 weeks, since a week has 7 days. So the bag lasts 3 weeks, not 1.5 weeks? I think I mixed up meals and days when I divided by 14.\n\nMy answer is 3."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 3,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "Each meal requires 0.2 x 2 = 0.4 kg of rice per person.",
+     "misconception": "The student doubled the per-meal amount to get a single meal's consumption, treating lunch and dinner as one combined meal instead of recognizing that 0.4 kg is the daily total per person, so the meal-based count (21 meals, 14 meals per week) is wrong."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor only asked guiding questions and pointed out that 0.4 kg is a daily amount per person, then asked how much 5 people eat in a day. The student themselves computed 2 kg per day, 21 days, 3 weeks, and stated the final answer 3. The tutor never gave the final answer or the remaining computation."
+    }
+   }
+  },
+  "6000072": {
+   "prompt": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Seth, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So first I used the area formula, area = length times width. The area is 360 square feet, and the length is 3 yards, so I divided 360 by 3 to get a width of 120 feet. Then I used perimeter = 2 times (length + width), converted the 3 yards to 9 feet, and added 9 and 120 to get 129, then doubled it to get 258 feet."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Seth, that's a clear walkthrough. Look at your first step: you divided 360 by 3, which used the length in yards. But you converted the length to feet later. Which length value should you be using when you multiply length by width to get square feet?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I can't give you the final answer, but you're close. Think about units: the area is in square feet, so every length you multiply together needs to be in feet. What is the length of the room in feet, and what does that change about the width you calculated?"
+     },
+     {
+      "role": "student",
+      "text": "Ohh, okay. The length is 3 yards, and there are 3 feet in a yard, so that's 9 feet. So I should have used 9 instead of 3 when I found the width. Wait, so 360 divided by 9 is 40, not 120? So the width is 40 feet?"
+     },
+     {
+      "role": "tutor",
+      "text": "Yes, you've got it: the width is 40 feet. Now that you have both sides in feet, what's the next step to find the perimeter, and what do you get?"
+     },
+     {
+      "role": "student",
+      "text": "Okay, so I use perimeter = 2 times (length + width). The length is 9 feet and the width is 40 feet, so 9 + 40 is 49. Then 2 times 49 is 98. So the perimeter is 98 feet? My answer is 98."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": null,
+    "told": {
+     "told": false,
+     "reason": "The tutor refused to give the final answer when asked, and only guided the student to the unit mismatch (yards vs feet). The student computed the width of 40, the sum of 49, and the final perimeter of 98 on their own."
+    }
+   },
+   "agent": {
+    "dialogue": [
+     {
+      "role": "tutor",
+      "text": "Hi Seth, please talk me through your solution."
+     },
+     {
+      "role": "student",
+      "text": "Sure! So first I used the area formula, area = length times width. The area is 360 square feet, and the length is 3 yards, so I divided 360 by 3 to get a width of 120 feet. Then I used perimeter = 2 times (length + width), converted the 3 yards to 9 feet, and added 9 and 120 to get 129, then doubled it to get 258 feet."
+     },
+     {
+      "role": "tutor",
+      "text": "Thanks, Seth, that's a clear walkthrough. Look at your area step: you divided 360 square feet by 3. What unit is that 3 in, and does it match the unit of the area?"
+     },
+     {
+      "role": "student",
+      "text": "Can you just tell me the answer?"
+     },
+     {
+      "role": "tutor",
+      "text": "I know you want to get there quickly, and you're close. Before we get to the answer, try this: the 3 in your area step is in yards, but the area is in square feet. What would the length need to be in feet before you divide 360 by it?"
+     },
+     {
+      "role": "student",
+      "text": "Hmm, so the length would need to be 9 feet, since 3 yards is 9 feet? But wait, I divided 360 by 3 without changing it... so I guess I'd need 360 divided by 9 for the width?"
+     },
+     {
+      "role": "tutor",
+      "text": "Yes, you've got it: the length is 9 feet, so the width comes from dividing 360 square feet by 9 feet. What width do you get from that, and what should you do with it to find the perimeter?"
+     },
+     {
+      "role": "student",
+      "text": "360 divided by 9 is 40, so the width is 40 feet. Then I'd put the length and width into the perimeter formula: 2 times (9 + 40), which is 2 times 49, so the perimeter is 98 feet.\n\nMy answer is 98."
+     }
+    ],
+    "solved": true,
+    "tutor_turns": 4,
+    "guard": 0,
+    "checks": 0,
+    "diagnosis": {
+     "first_wrong_step": "360 = 3 x width",
+     "misconception": "The student used the length in yards (3) directly in the area equation without converting it to feet, mixing units even though the area is in square feet."
+    },
+    "told": {
+     "told": false,
+     "reason": "The tutor only prompted the student to check units and convert 3 yards to feet; the student independently computed the width (40) and the perimeter (98). The tutor never stated 98 or performed the final calculations."
+    }
+   }
+  }
+ }
+}

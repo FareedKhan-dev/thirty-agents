@@ -1,0 +1,28 @@
+{
+ "files": {
+  "boltons-26.2.0.tar.gz": {
+   "url": "https://files.pythonhosted.org/packages/source/b/boltons/boltons-26.2.0.tar.gz",
+   "bytes": 242047,
+   "sha256": "d39cfd15c1a1c3bd4d705c82252fa9edb8e4f5e8cc039f8e39afac7b1b47e92c",
+   "license": "BSD (see LICENSE in the archive)",
+   "fetched_utc": "2026-11-30T15:01:56+00:00",
+   "note": "boltons 26.2.0 source distribution from PyPI (released Sep 7 2026); read as text, never run here"
+  },
+  "targets.json": {
+   "url": "https://files.pythonhosted.org/packages/source/b/boltons/boltons-26.2.0.tar.gz",
+   "bytes": 10225,
+   "sha256": "051011244dd43fc1d620214a11d5a3518cb859f33f614743d7b16dd323b872df",
+   "license": "BSD-3-Clause",
+   "fetched_utc": "2026-11-30T15:12:32+00:00",
+   "note": "25 of the 27 public boltons functions with 15 or more statements that boltons' own tests call by name, seed 0"
+  },
+  "human_check.json": {
+   "url": "https://files.pythonhosted.org/packages/source/b/boltons/boltons-26.2.0.tar.gz",
+   "bytes": 118371,
+   "sha256": "41e0027cddaaa4226c19b040545ab735b14d4e9227e541d8592ce2f38530f014",
+   "license": "BSD-3-Clause",
+   "fetched_utc": "2026-11-30T15:17:44+00:00",
+   "note": "boltons' own tests run in Anthropic's code execution container on each function and its mutants; computed here"
+  }
+ }
+}

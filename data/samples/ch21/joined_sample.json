@@ -1,0 +1,1258 @@
+[
+ {
+  "id": "joined-1",
+  "convos": [
+   3401,
+   7817
+  ],
+  "flows": [
+   "purchase_dispute",
+   "product_defect"
+  ],
+  "turns": [
+   {
+    "speaker": "agent",
+    "text": "Hello! Thank you for choosing AcmeBrands. How may I assist you?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Hi, sorry for being abrupt but is there any way to get a price match for a different website? I've been with you guys for years but the price of these jeans is way more than any other store",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "I'll be glad to assist you! One moment, please.",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Take your time",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "May I get your full name or account ID, please?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Sure thing let me grab that",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Alessandro Phoenix DI80TS1CVZ",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Alessandro Phoenix.",
+    "flow": "purchase_dispute",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "alessandro phoenix"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Thank you, Alessandro. So you're disputing the price because you noticed a competitor has a better deal?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "That is correct",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "action",
+    "text": "A reason of competitor has been recorded.",
+    "flow": "purchase_dispute",
+    "gold": {
+     "action": "record-reason",
+     "values": [
+      "competitor"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "May I ask for your Order ID, please?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "5072719843",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progess ...",
+    "flow": "purchase_dispute",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "alessandro phoenix",
+      "di80ts1cvz",
+      "5072719843"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "I've pulled up your order! I'm so sorry Alessandro; sometimes prices change unexpectedly. This is due to our pricing algorithms which work dynamically to change the price.",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "Unfortunately I'm unable to price match for you at this time.",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Would it be possible to get a coupon or something for any other purchase?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "I'll be glad to offer you a promo code on a future purchase. Would that work for you?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "That would be more than fine, thank you",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "action",
+    "text": "A promo code has been created.",
+    "flow": "purchase_dispute",
+    "gold": {
+     "action": "promo-code",
+     "values": []
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Great! Please use promo code \"QAQA7\" next time you order.",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "Is there anything more I may help you with today?",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "Alright thank you very much",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "customer",
+    "text": "That's all thanks",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "Thank you so much for contacting AcmeBrands customer service. Goodbye!",
+    "flow": "purchase_dispute"
+   },
+   {
+    "speaker": "agent",
+    "text": "How can I help you?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "Can you help look up the status of my refund?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Sure, can I have your name?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "Alessandro Phoenix",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Alessandro Phoenix.",
+    "flow": "product_defect",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "alessandro phoenix"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Thanks, can I have your username, email address and order ID?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "Username: alessandrophoenix421",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "alessandrophoenix421@email.com",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "4583269211",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Purchase validation in progress ...",
+    "flow": "product_defect",
+    "gold": {
+     "action": "validate-purchase",
+     "values": [
+      "alessandrophoenix421",
+      "alessandrophoenix421@email.com",
+      "4583269211"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "It looks like your refund is in progress and was initiated by phone.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "sounds good to me. When will I see it on my account?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "You should see it on your credit card within 24 hours.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "perfect.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Is there anything else I can help you with?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "That's all for today.",
+    "flow": "product_defect"
+   }
+  ]
+ },
+ {
+  "id": "joined-2",
+  "convos": [
+   2212,
+   4982
+  ],
+  "flows": [
+   "subscription_inquiry",
+   "product_defect"
+  ],
+  "turns": [
+   {
+    "speaker": "agent",
+    "text": "Hi how can I help you",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "I seem to have been charged twice for a shirt I bought for whatever reason.",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "OK let me look into it. What's your full name",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "Joyce Wu",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "the order number in question is 1970956910",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "And your account id and order id please",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "T4TK2FB0TM",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Oh sorry you were typing at the same time",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Joyce Wu.",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "joyce wu"
+     ]
+    }
+   },
+   {
+    "speaker": "customer",
+    "text": "is the account id as well",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progess ...",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "joyce wu",
+      "t4tk2fb0tm",
+      "1970956910"
+     ]
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "Querying the system for an answer ...",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "ask-the-oracle",
+     "values": []
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Yes I see it was an error on our end.  What was the overcharged amount?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "89 dollars",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "Order has been updated with 89.",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "update-order",
+     "values": [
+      "89"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "OK great your account has now been credited",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Anything else I can help you with",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "no that was all thank you for the quick assitance",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "You're welcome, have a nice day",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Hello! How can I help you today?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Are you still there?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "I had bought a jacket by guess but decided I wanted to get something else, could I get a refund on the item?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Did you receive it and want to return it?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "It has not shipped out yet, so I wanted to take care of it before it became problematic on your end",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "So you want to change your order.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Can I start with your full name or account ID please",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "I would like to cancel it and just get it refunded",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "Joyce Wu",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Joyce Wu.",
+    "flow": "product_defect",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "joyce wu"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "And you said the status of your order is still \"order received\", correct?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "that is correct",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Shipping status of order received has been noted.",
+    "flow": "product_defect",
+    "gold": {
+     "action": "shipping-status",
+     "values": [
+      "order received"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Ok. Now I'll need your username, email address, and order ID please",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "normanbouchard681 normanbouchard681@email.com",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "8617298656",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Purchase validation in progress ...",
+    "flow": "product_defect",
+    "gold": {
+     "action": "validate-purchase",
+     "values": [
+      "normanbouchard681",
+      "normanbouchard681@email.com",
+      "8617298656"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright, I was able to validate your order.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Do you want me to add the item you wanted to your order, or just remove the item you didn't want?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "just remove the item",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "action",
+    "text": "Order has been updated with change order.",
+    "flow": "product_defect",
+    "gold": {
+     "action": "update-order",
+     "values": [
+      "by mail"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright, I was able to remove the item",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "great thanks",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Your order is now updated.",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "Is there anything else I can help you with today?",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "customer",
+    "text": "no that was all",
+    "flow": "product_defect"
+   },
+   {
+    "speaker": "agent",
+    "text": "I hope you have a great day!",
+    "flow": "product_defect"
+   }
+  ]
+ },
+ {
+  "id": "joined-3",
+  "convos": [
+   9458,
+   3550
+  ],
+  "flows": [
+   "single_item_query",
+   "storewide_query"
+  ],
+  "turns": [
+   {
+    "speaker": "agent",
+    "text": "Hello, thank you for contacting AcmeBrand. How may I help you?",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "Hi! I was looking at purchasing a Micael Kors shirt and was hoping you could answer a question for me",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Sure thing, what was your question?",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "I wanted to know how to wash the shirt",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright, let my find that information for you.",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "action",
+    "text": "Searching the FAQ pages ...",
+    "flow": "single_item_query",
+    "gold": {
+     "action": "search-faq",
+     "values": []
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "System Action: search shirt",
+    "flow": "single_item_query",
+    "gold": {
+     "action": "search-shirt",
+     "values": []
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "FAQ answer related to shirt (how2) was selected.",
+    "flow": "single_item_query",
+    "gold": {
+     "action": "select-faq",
+     "values": [
+      "shirt_how_2"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "While this shirt is labeled as premium it doesn't require any special maintenance. You can just go ahead and wash it with your other clothes and it will be fine.",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "Oh okay. Sounds good",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "We do suggest using a color safe bleach to preserve the color and when drying it is recommended to use permanent press if possible.",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Was there anything else I could help with today?",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "That is all. Thank you",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Thank you for shopping with us. Have a great day and enjoy your shirt!",
+    "flow": "single_item_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Hello, thank you for contacting AcmeBrand. How may I help you?",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "HI! I wanted to buy a couple of items and wanted to inquire about your overnight shipping charges",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Sure thing. Let me look into that for you.",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "I need the items in a couple of days or else they are useless",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "action",
+    "text": "Searching the FAQ pages ...",
+    "flow": "storewide_query",
+    "gold": {
+     "action": "search-faq",
+     "values": []
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "System Action: search pricing",
+    "flow": "storewide_query",
+    "gold": {
+     "action": "search-pricing",
+     "values": []
+    }
+   },
+   {
+    "speaker": "customer",
+    "text": "Thank you",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "So overnight shipping dos not depend on the distance it is shipping but instead on the weight. The classes for the weight are 5 LBs or less for $40, 10LBs or less 54.99 and all other items 69.99.",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "I see",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "A special exception for distance however is customers in Hawaii or Alaska are charged an additional $10 and we do not ship outside of the US.",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "I am in Texas so that is not an issue",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Were there any other questions you had for me today?",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "customer",
+    "text": "that is all. Thanks for your help",
+    "flow": "storewide_query"
+   },
+   {
+    "speaker": "agent",
+    "text": "Not a problem. Thank you for shopping with us. Have a great day!",
+    "flow": "storewide_query"
+   }
+  ]
+ },
+ {
+  "id": "joined-4",
+  "convos": [
+   1403,
+   7814
+  ],
+  "flows": [
+   "shipping_issue",
+   "subscription_inquiry"
+  ],
+  "turns": [
+   {
+    "speaker": "customer",
+    "text": "I need to check on the status of my order? It's been 9 days",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Sure let mecheck",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "What happened to the rush shipping",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "What is your name?",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Chloe",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "sorry Chloe Zhang",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "hello",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "What is your name",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Chloe Zhang.",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "chloe zhang"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "amanda. WHAT is the order id and account id",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Account R9CZ5751LA",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Can't you see the order?  It's a pair of boots",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "4219970225",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progess ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "chloe zhang",
+      "r9cz5751la",
+      "4219970225"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "What is your user name, email ?",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Why do you need so much info I am running out of patience with this",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "my email is cz180252@email.com",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "can you assist",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "unfortunately, this is the process. What is your user name?",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Purchase validation in progress ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "validate-purchase",
+     "values": [
+      "cz180252",
+      "cz180252@email.com",
+      "4219970225"
+     ]
+    }
+   },
+   {
+    "speaker": "customer",
+    "text": "cz18022",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "cz180252",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Querying the system for an answer ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "ask-the-oracle",
+     "values": []
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Your order has been shipped and is on the way",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "That is unacceptable",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Hello, how can I help you today?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "I went ahead and signed up for the premium subscription, I was charged twice though and want the second refunded",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Glad to help. May I have your full name please?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": " Chloe Zhang",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "thanks Chloe.",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Can you please let me know your Account ID and Order ID to verify your identity?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "CXTHNDWKUD 2294113058",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Chloe Zhang.",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "chloe zhang"
+     ]
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progress ...",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "chloe zhang",
+      "cxthndwkud",
+      "2294113058"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Perfect. I also need your membership level to proceed further, please.",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "Gold",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "Membership level of Gold has been noted.",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "membership",
+     "values": [
+      "gold"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "I am going to process the refund for you.",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "I appreciate the help",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "How much is the amount?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "40$",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "action",
+    "text": "A refund has been made for the amount of $40.",
+    "flow": "subscription_inquiry",
+    "gold": {
+     "action": "offer-refund",
+     "values": [
+      "40"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "a refund of $40 has been made to your account.",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Is there anything else that I can help you with?",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "customer",
+    "text": "that was all thanks",
+    "flow": "subscription_inquiry"
+   },
+   {
+    "speaker": "agent",
+    "text": "Have a nice day!",
+    "flow": "subscription_inquiry"
+   }
+  ]
+ },
+ {
+  "id": "joined-5",
+  "convos": [
+   5786,
+   9266
+  ],
+  "flows": [
+   "shipping_issue",
+   "account_access"
+  ],
+  "turns": [
+   {
+    "speaker": "agent",
+    "text": "Hello, how can i help you today",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Hello my name is Alessandro Phoenix and I need to make sure the shipping cost is included on my order",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Alessandro Phoenix .",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "alessandro phoenix"
+     ]
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "Searching the FAQ pages ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "search-faq",
+     "values": []
+    }
+   },
+   {
+    "speaker": "customer",
+    "text": "I got a mail notifying me it was not included",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Okay one moment please",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Ok thanks",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Okay could i get your username email adress and order id please",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Email Address: alessandrop481@email.com",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Order ID: 7304934647",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progress ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "alessandrop481@email.com",
+      "chtu26ip6h",
+      "7304934647"
+     ]
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "Purchase validation in progress ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "validate-purchase",
+     "values": [
+      "alessandrop481@email.com",
+      "chtu26ip6h",
+      "7304934647"
+     ]
+    }
+   },
+   {
+    "speaker": "action",
+    "text": "Querying the system for an answer ...",
+    "flow": "shipping_issue",
+    "gold": {
+     "action": "ask-the-oracle",
+     "values": []
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Okay i am seeing that  everything is right with your order and you were already charged for shipping.",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "It seems you got the wrong email",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "Oh ok",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "thats a relief",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Is there anything else i can help you with",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "thanks a lot for the assitance",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "customer",
+    "text": "that would be all",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "No problem, have a nice day",
+    "flow": "shipping_issue"
+   },
+   {
+    "speaker": "agent",
+    "text": "Hello, how can I help today?",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "Hi I want to check up on my order status online.",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "But I can't access my account because I forgot my username",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright I can help you with getting that username, could I have your name or account ID?",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "agent",
+    "text": "Would you be able to provide either of those?",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "Name: Alessandro Phoenix",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "action",
+    "text": "Account has been pulled up for Alessandro Phoenix.",
+    "flow": "account_access",
+    "gold": {
+     "action": "pull-up-account",
+     "values": [
+      "alessandro phoenix"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright joyce I have your account up, can I also have your zip code, phone number and email address. I only need two of those whichever you have will work to verify your identity",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "Phone Number: (438) 327-8035",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "Email Address: alessandrop481@email.com",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "action",
+    "text": "Identity verification in progress ...",
+    "flow": "account_access",
+    "gold": {
+     "action": "verify-identity",
+     "values": [
+      "alessandro phoenix",
+      "alessandrop481@email.com",
+      "(438) 327-8035"
+     ]
+    }
+   },
+   {
+    "speaker": "agent",
+    "text": "Alright everything went through on my end, the username would be jwu1",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "agent",
+    "text": "is there anything else I can help with?",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "customer",
+    "text": "No but thank you",
+    "flow": "account_access"
+   },
+   {
+    "speaker": "agent",
+    "text": "Have a great day",
+    "flow": "account_access"
+   }
+  ]
+ }
+]

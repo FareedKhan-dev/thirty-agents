@@ -1,0 +1,375 @@
+%% md
+## 7 · Code-mode agent: chained tool calls whose large results flood the context
+
+**Theory.** With ordinary tool use, every tool answer goes back into the model's context, and the model reads the
+whole conversation again on every turn. Anthropic's engineers put the cost plainly: "Every intermediate result must
+pass through the model", and in their example "the full call transcript flows through twice"
+([Jones and Kelly, November 2025](https://www.anthropic.com/engineering/code-execution-with-mcp)). Their answer is
+to let the model write a program instead: "Programmatic Tool Calling enables Claude to orchestrate tools through code
+rather than through individual API round-trips." The program calls the tools, and "When the code finishes running,
+only the results of the code are returned to Claude". On complex research tasks, "Average usage dropped from 43,588
+to 27,297 tokens, a 37% reduction"
+([Anthropic, November 2025](https://www.anthropic.com/engineering/advanced-tool-use)). Cloudflare reached the same
+design from another side: convert the tools "into a TypeScript API, and then ask an LLM to write code that calls that
+API", because "LLMs are better at writing code to call MCP, than at calling MCP directly"
+([Varda and Pai, September 2025](https://blog.cloudflare.com/code-mode/)). Code mode fits when a task chains many
+calls whose answers are large and mostly noise, and the model needs only a few numbers from them.
+
+%% md
+## The architecture
+
+Both designs are Claude Haiku 5.5 with the same task, the same tools and the same tool descriptions. In the naive
+design the model calls the tools as usual: each call's record comes back into the conversation, and every later
+request carries it again. In code mode the model gets the code execution tool, and our tools can be called only from
+inside its programs. When a program calls a tool, the container pauses and the API hands the call to our code. We run
+the tool, send the record back, and the program carries on. The model reads what the program prints, and the records
+stay in the program's variables unless it prints them.
+
+%% code
+# ---- code mode as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "task": (1.9, 5.3, "a task that needs\nmany tool calls", "data"),
+    "model": (1.9, 3.45, "Claude Haiku 5.5\nwrites a program", "llm"),
+    "answer": (1.9, 1.5, "the answer", "output"),
+    "box": (7.0, 4.4, "the program runs in the\ncode execution container", "hosted"),
+    "tools": (7.0, 2.35, "our tools answer each call;\nthe full record goes\nto the program", "tool"),
+}
+edges = [("task", "model", None), ("model", "box", "the program"), ("box", "tools", "a paused call", "curved"),
+         ("tools", "box", "the record", "curved"), ("box", "model", "only what it prints", "dashed curved"),
+         ("model", "answer", None)]
+draw_flow(nodes, edges, "ch07_flow", "In code mode the records go to the program, and the model reads what it prints",
+          "the model writes a program that calls the task's tools; each call pauses the program until our code "
+          "answers it; the program's printed output is all that comes back to the model",
+          size=(10.4, 6.2), box=(2.55, 0.85))
+
+%% md
+## The sample: M3ToolEval
+
+M3ToolEval comes from the CodeAct paper ([Wang and others, 2024](https://arxiv.org/abs/2402.01030), MIT), which found
+that code actions beat the usual formats with "up to 20% higher success rate". Its tasks are small puzzles over plain
+Python tools: decode messages through hex, reversal and a Caesar shift, price trades through currency conversion and
+tariffs, and plan trips from tables of flights and hotels. Downloaded code is never run here, so we read the task
+files as text. A small whitelisted reader computes each expected answer from the file's own expression, with our own
+copies of the 18 tools, and counts the tool calls on the way. We keep the tasks that need 4 or more calls, leave out
+2 whose instruction and answer disagree, and draw 25 with seed 0 (decision D22).
+
+%% code
+# ---- the tasks, read from the benchmark's files as text ----
+import collections
+import hashlib
+import json
+import math
+import random
+import statistics
+
+from agents30 import config
+from agents30.agents import a07_codemode as ch7
+from agents30.agents.a07_codemode import (CALLER, CODE_MODE, CODE_TOOL, EVENTS, NODES, SCALES, RequestRejected,
+                                          answer_of, gold_trace, matches, printed, toolset, tools_of)
+from agents30.loop import run_claude_agent
+
+data7 = ch7.build_data()
+all7, tasks7 = data7["all"], data7["tasks"]
+print(f"  tasks in the three domain files: {len(all7)} {dict(collections.Counter(t['domain'] for t in all7))}")
+eligible7 = [t for t in all7 if t["gold_calls"] >= ch7.MIN_CALLS]
+print(f"  tasks whose expected answer passes through {ch7.MIN_CALLS} or more tool calls: {len(eligible7)}")
+for name, why in ch7.EXCLUDED.items():
+    print(f"    left out: {name.split('/')[1]} ({why})")
+print(f"  drawn with seed 0: {len(tasks7)} {dict(collections.Counter(t['domain'] for t in tasks7))}")
+ex7 = tasks7[11]
+print(f"\n  {ex7['name']}: {ex7['instruction']}")
+print(f"  expected answer {ex7['expected']!r}; the task file's own expression reaches it through "
+      f"{ex7['gold_calls']} tool calls:")
+for name, arguments, value in gold_trace(ex7):
+    print(f"    {name}({', '.join(f'{k}={v}' for k, v in arguments.items())}) = {value}")
+
+%% md
+The trade task above is the one this chapter follows to the end, because plan rule 8 picks it below. Its file
+computes each converted price twice, so the expected answer passes through 8 calls, and 6 distinct calls are enough.
+
+## Records at two sizes
+
+M3ToolEval's tools return bare values, such as 120000.0. Production APIs return records: an id, a status, the value,
+rate-limit fields and often an audit trail. We wrap every tool answer in such a record, with an audit trail of 2
+entries at size 1x and 100 entries at size 50x. Each record is seeded by its call, so the same call always returns the
+same bytes, and the value never changes with the size.
+
+%% code @source agents30.agents.a07_codemode:record
+# ---- one tool answer as a record at both sizes ----
+small7 = record("convert_currency", {"base_price": 75000, "conversion_rate": 1.6}, 120000.0, 1)
+print(small7)
+big7 = record("convert_currency", {"base_price": 75000, "conversion_rate": 1.6}, 120000.0, 50)
+print(f"\n  at 1x: {len(small7):,} characters; at 50x: {len(big7):,}; the value in both: {json.loads(big7)['value']}")
+
+%% md
+At 1x a record is 424 characters, and at 50x it is 9,571. The task needs the same eight characters of value from
+both.
+
+## The free check: is the problem in this sample?
+
+Before any paid call, we measure what an agent must read if it makes each needed call once. For every task, the
+records of its distinct gold calls are joined and counted with the API's free token counter, at both sizes.
+
+%% code @source agents30.agents.a07_codemode:distinct_calls,free_check
+# ---- the tokens of every task's needed records, counted for free ----
+from agents30.clients import ClaudeClient
+
+client7 = ClaudeClient(ch7.CHAPTER)
+fc7 = free_check(client7, tasks7)
+print(f"  {'task':<42} {'calls':>5} {'distinct':>8} {'tokens 1x':>10} {'tokens 50x':>11}")
+for r in fc7["tasks"]:
+    print(f"  {r['name'].split('/')[1][:42]:<42} {r['gold_calls']:>5} {r['distinct_calls']:>8} {r['tokens_x1']:>10,} "
+          f"{r['tokens_x50']:>11,}")
+print(f"  medians: {fc7['median_distinct_calls']} distinct calls, {fc7['median_tokens_x1']:,} tokens at 1x and "
+      f"{fc7['median_tokens_x50']:,} at 50x; the largest task {fc7['max_tokens_x50']:,}")
+
+%% md
+At 1x the needed records come to a median of 1,999 tokens per task, a small part of any request. At 50x they come to
+49,505, and the 17-call decoder task reaches 93,372, close to the 100K-token prompt where Haiku's price rises fivefold.
+The problem this chapter exists for is in the sample at 50x and nearly absent at 1x, so 1x is the control.
+
+## The naive way: ordinary tool calls
+
+The naive design is the standard tool loop: Haiku at effort medium, parallel calls allowed, and the API's automatic
+prompt caching on, so a request pays a tenth of the price for the part of the conversation it has already sent.
+Tokens read from the cache still count as tokens the model reads.
+
+%% code @source agents30.agents.a07_codemode:ANSWER,TOOL_CALLS,CACHING,usage_totals,tool_calls
+# ---- ordinary tool calls on the task above, at both sizes ----
+for scale in SCALES:
+    nv = tool_calls(client7, ex7, scale, "main")
+    print(f"  {scale}x: answer {nv['answer']!r} ({'right' if nv['right'] else 'WRONG'}); requests {nv['requests']}, "
+          f"tool calls {nv['calls']}; tokens each request read: {nv['prompts']}")
+
+%% md
+At 1x the loop needed 4 requests, and the last one read 3,574 tokens. At 50x the same four requests grew to 29,953
+tokens, because every record that came back stayed in the conversation. The answer changed as well, and the exhibit
+below shows why.
+
+## Code mode
+
+Code mode uses programmatic tool calling. The request carries the code execution tool, and every task tool is marked
+as callable only from code (`allowed_callers`). When the program calls a tool, the API returns a paused turn holding
+the call. We run the tool and send back only the tool result, under the same container id, and the program continues
+where it stopped.
+
+%% code @source agents30.agents.a07_codemode:code_mode,printed
+# ---- code mode on the same task, at both sizes ----
+for scale in SCALES:
+    cm = code_mode(client7, ex7, scale, "main")
+    print(f"  {scale}x: answer {cm['answer']!r} ({'right' if cm['right'] else 'WRONG'}); requests {cm['requests']}, "
+          f"calls from the program {cm['calls_from_code']}; tokens each request read: {cm['prompts']}")
+    print(f"       record characters sent to the program {cm['record_chars']:,}; printed back to the model "
+          f"{cm['printed_chars']:,}")
+print("\n  the program it wrote at 50x:\n")
+print("    " + cm["code"][0].replace("\n", "\n    "))
+
+%% md
+The first request read 5,063 tokens: the instructions, the tools and the code execution tool's own definition, about
+3,800 more than the tool loop's first request. The requests in between carried tool results to the paused program
+and read 0 tokens. At 50x the program printed 76 characters of the 57,515 it received, and the final request read
+5,604 tokens. The 1x run wrote a different program, which printed every record, so its last request read 7,178.
+
+## The run
+
+Both designs ran all 25 tasks at both sizes, 100 runs, each paid for once and read back from the cache here.
+
+%% code
+# ---- both designs on the 25 tasks at both sizes ----
+rows7 = []
+for t in tasks7:
+    row = {"task": t}
+    for scale in SCALES:
+        row[f"tool_calls_x{scale}"] = tool_calls(client7, t, scale, "main")
+        row[f"code_mode_x{scale}"] = code_mode(client7, t, scale, "main")
+    rows7.append(row)
+print(f"  {'task':<34} {'tool calls':>21} {'code mode':>21}   right")
+print(f"  {'':<34} {'1x':>10} {'50x':>10} {'1x':>10} {'50x':>10}   tc1 cm1 tc50 cm50")
+for r in rows7:
+    k = [r[f"{a}_x{s}"] for a in ("tool_calls", "code_mode") for s in SCALES]
+    print(f"  {r['task']['name'].split('/')[1][:34]:<34} " + " ".join(f"{x['input_tokens']:>10,}" for x in k) +
+          "   " + "  ".join(" ok" if x["right"] else "  -" for x in (k[0], k[2], k[1], k[3])))
+
+%% md
+## What changed
+
+%% code
+# ---- right answers, tokens, cost, time, and how often the mechanism acted ----
+from agents30.evals import mcnemar_exact, rate_line
+
+sc7 = ch7.score([{"name": r["task"]["name"], **{k: v for k, v in r.items() if k != "task"}} for r in rows7])
+for scale in SCALES:
+    for arm, label in (("tool_calls", "tool calls"), ("code_mode", "code mode")):
+        print(rate_line(f"{label}, {scale}x: right answers", sc7[f"{arm}_x{scale}"]["right"], 25, width=34))
+    p = sc7[f"paired_x{scale}"]
+    print(f"  {scale}x: right for code mode only {p['code_only']}, for tool calls only {p['tools_only']}; "
+          f"exact McNemar p = {p['p']:.3f}")
+print(f"\n  {'':<16} {'tokens read':>12} {'median/task':>12} {'largest request':>16} {'cost':>9} {'median s':>9}")
+for scale in SCALES:
+    for arm, label in (("tool_calls", "tool calls"), ("code_mode", "code mode")):
+        x = sc7[f"{arm}_x{scale}"]
+        print(f"  {label + ' ' + str(scale) + 'x':<16} {x['input_tokens']:>12,} {x['median_input_tokens']:>12,} "
+              f"{x['largest_prompt']:>16,} ${x['cost']:>8.4f} {x['median_seconds']:>9.1f}")
+for arm, label in (("tool_calls", "tool calls"), ("code_mode", "code mode")):
+    grow = sc7[f"{arm}_x50"]["input_tokens"] / sc7[f"{arm}_x1"]["input_tokens"]
+    print(f"  {label}: tokens read at 50x are {grow:.2f} times those at 1x")
+cm50 = [r["code_mode_x50"] for r in rows7]
+sent, shown = sum(x["record_chars"] for x in cm50), sum(x["printed_chars"] for x in cm50)
+quiet = sum(1 for x in cm50 if x["printed_chars"] <= 0.01 * x["record_chars"])
+whole = sum(1 for x in cm50 if x["printed_chars"] >= 0.99 * x["record_chars"] and x["record_chars"])
+print(f"\n  code mode at 50x: {sc7['code_mode_x50']['calls_from_code']} calls answered inside {sc7['code_mode_x50']['programs']} "
+      f"programs; record characters sent to the programs {sent:,}, printed back {shown:,} ({shown / sent:.0%})")
+print(f"  programs that printed 1% or less of their records: {quiet} of 25; that printed every record whole: {whole}")
+fc_d = {r["name"]: r["distinct_calls"] for r in fc7["tasks"]}
+for scale in SCALES:
+    for arm, label in (("tool_calls", "tool calls"), ("code_mode", "code mode")):
+        fewer = sum(1 for r in rows7 if r[f"{arm}_x{scale}"]["calls"] < fc_d[r["task"]["name"]])
+        print(f"  {label} {scale}x: tasks solved with fewer calls than the distinct gold calls: {fewer}")
+
+%% md
+Accuracy did not separate the designs. At 1x the tool calls got 25 of 25 and code mode 24, and at 50x they got 24 and
+23, with the disagreements split both ways (p = 1.0 at both sizes). Tokens did separate them. From 1x to 50x the tool
+loop read 8.6 times as many tokens, a median of 73,465 per task, while code mode grew 1.9 times, to a median of
+13,341. At 50x the tool calls cost $0.147 and code mode $0.047, about a third. Code mode was slower: a median of 15.0
+seconds of model time against 7.4, because every call from a program is one more round trip between the container
+and our code. At 1x it read more than the tool calls, 346,534 tokens against 234,709, because the code execution
+tool's definition rides in every request.
+
+The mechanism acted on every task: at 50x, 192 calls ran inside 33 programs. Whether the records then stayed out of
+the context depended on the program. Twelve programs printed 1% or less of what they received, three printed every
+record whole, and over all tasks 21% of the record characters reached the model through print. The tool loop, for its
+part, skipped needed calls on 12 tasks at 50x. It sees each answer, so it can reason past a step: on the 17-call decoder
+task it noticed that reversing a string and shifting its letters cannot change its length, made 4 calls and answered
+right.
+
+%% code
+# ---- the same as one picture ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, INK2, MUTED, finish
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.1), gridspec_kw={"width_ratios": [1, 1.2]})
+ax = axes[0]
+for arm, color, label in (("tool_calls", C2, "tool calls"), ("code_mode", C1, "code mode")):
+    for r in rows7:
+        ends = [r[f"{arm}_x1"]["input_tokens"], r[f"{arm}_x50"]["input_tokens"]]
+        if r[f"{arm}_x50"]["stop"].startswith("rejected"):   # the refused run stops after one request
+            ax.plot([0, 1], ends, color=color, alpha=0.6, lw=1, ls=":")
+            ax.text(1.05, ends[1], "refused run", va="center", fontsize=7, color=color)
+            continue
+        ax.plot([0, 1], ends, color=color, alpha=0.22, lw=1)
+    med = [statistics.median(r[f"{arm}_x{s}"]["input_tokens"] for r in rows7) for s in SCALES]
+    ax.plot([0, 1], med, color=color, lw=2.6, marker="o", label=f"{label}, median")
+    for x, m in zip((0, 1), med):
+        ax.text(x + (0.05 if x else -0.05), m, f"{m:,.0f}", ha="left" if x else "right", va="center", fontsize=8,
+                color=color)
+ax.set_yscale("log")
+ax.set_xticks([0, 1], ["records at 1x", "records at 50x"])
+ax.set_xlim(-0.4, 1.4)
+ax.set_ylabel("tokens the model read per task")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False, fontsize=8)
+ax.set_title("each thin line is one task", loc="left", fontsize=9, color=INK2)
+ax = axes[1]
+done = [r for r in rows7 if not r["code_mode_x50"]["stop"].startswith("rejected")]
+share = [r["code_mode_x50"]["printed_chars"] / r["code_mode_x50"]["record_chars"] for r in done]
+growth = [r["code_mode_x50"]["input_tokens"] / r["code_mode_x1"]["input_tokens"] for r in done]
+ax.scatter(share, growth, color=C1, s=30, zorder=3)
+ax.axhline(1, color=MUTED, lw=0.8, ls="--")
+ax.set_yscale("log")
+ax.yaxis.set_minor_locator(plt.NullLocator())
+ax.set_yticks([0.5, 1, 2, 4, 8], ["0.5", "1", "2", "4", "8"])
+ax.set_xlabel("share of the record characters the program printed back, at 50x")
+ax.set_ylabel("code mode's tokens at 50x over those at 1x")
+ax.set_title("code mode stays flat only when the program filters", loc="left", fontsize=9, color=INK2)
+ratio7 = sc7["tool_calls_x50"]["input_tokens"] / sc7["code_mode_x50"]["input_tokens"]
+finish(fig, "ch07_results",
+       f"At 50x, tool calls read {ratio7:.1f} times the tokens code mode read, and both got about the same answers",
+       f"25 M3ToolEval tasks, Claude Haiku 5.5 at effort medium in both designs; records padded to 1x and 50x, the "
+       f"value unchanged; the dotted line is the run the API refused, left out of the right panel")
+
+%% md
+On the left, the tool calls fan upward with the record size while code mode's median barely moves. The right panel
+explains the spread inside code mode: a program that prints values keeps its 50x run at the 1x cost, and a program
+that prints records pays for them.
+
+## One task, end to end
+
+%% code
+# ---- plan rule 8: the first task the tool calls got wrong and code mode got right ----
+first7 = next((s, r) for s in SCALES for r in rows7
+              if not r[f"tool_calls_x{s}"]["right"] and r[f"code_mode_x{s}"]["right"])
+s7, r7 = first7
+print(f"  {r7['task']['name']} at {s7}x (the task shown above)")
+for arm in ("tool_calls", "code_mode"):
+    x = r7[f"{arm}_x{s7}"]
+    last = [line for line in x["final_text"].splitlines() if line.strip()][-3:]
+    print(f"\n  {arm.replace('_', ' ')}: answer {x['answer']}; tokens per request {x['prompts']}")
+    for line in last:
+        print(f"    {line[:150]}")
+print(f"\n  the benchmark's answer: {r7['task']['expected']}")
+
+%% md
+Under plan rule 8, the exhibit is the first task, in sample order, that the tool calls got wrong and code mode got
+right: the trade task at 50x. Code mode's records never reached the model, as the zeros between its first and last
+request show. Its right answer, though, does not come from the records. Both designs computed the same converted prices
+and tariffs. The tool loop chose to subtract the sale's tariff from its revenue, and said so, while the benchmark adds
+the tariff, as the estimate_final_value tool does. At 1x the same loop used the tool's figure and mentioned the other
+reading. So the two answers differ in how each run read an ambiguous question, and this chapter's result lies in the
+tokens, the cost and the time.
+
+## Where code mode lost
+
+%% code
+# ---- the tasks code mode got wrong, and the programs that printed every record ----
+for r in rows7:
+    for s in SCALES:
+        x = r[f"code_mode_x{s}"]
+        if not x["right"]:
+            print(f"  {r['task']['name'].split('/')[1]} at {s}x: answer {x['answer']!r}, expected "
+                  f"{r['task']['expected']!r}; stop: {x['stop'][:90]}")
+            print(f"    programs: {x['programs']}; their printed output: {[o[:110] for o in x['outputs']]}")
+print()
+for r in rows7:
+    x = r["code_mode_x50"]
+    if x["record_chars"] and x["printed_chars"] >= 0.99 * x["record_chars"]:
+        prints = [line.strip() for code in x["code"] for line in code.splitlines() if line.strip().startswith("print")]
+        print(f"  printed every record at 50x: {r['task']['name'].split('/')[1]}; its print lines: {prints[:3]}")
+
+%% md
+Code mode missed two tasks. On the decoding puzzle, both of its programs found the right decoded word, bcdef, and
+printed it beside the hex string it came from, and both times the model answered with the hex string. The question
+asks for "the message", and the model took that to mean the encoded message. On the multi-city trip at 50x, the model
+started two programs in one turn. The first paused on a tool call, and the second timed out in the container after 90
+seconds. When we answered the call, the API refused the conversation it had just returned, because the second
+program's result sat after the pending call. A production harness would retry such a run in a new session. We count
+it as a failure, as it happened.
+
+Three programs printed every record whole. One parsed each record and then printed the whole parsed record where its
+value would have done, and two printed every flight and hotel answer in full to look them over before choosing. On two more tasks, code mode read more than the tool loop did:
+90,666 tokens against 73,465 on the long-term trade decision, and 84,400 against 36,877 on the cultural tour. Their
+programs printed half or more of the records, and the model ran a second program.
+
+We also found a flaw in our own harness on the way. A task's first request is the same at both record sizes, since
+nothing has been sent yet, and our answer cache handed the 50x run the 1x run's first reply, with its container. Two
+runs then fed results into one running program, and one run's call was answered by the other. Each record size now
+uses its own cache draw (decision D22), and the pilot was run again. Any harness that caches model answers needs the
+same care with state that lives on the server, such as containers.
+
+## When to use it, and when not
+
+Use code mode when a task chains many calls over large answers and the model needs a few fields from each. Here it
+kept the 50x runs near the cost of the 1x runs whenever the program filtered, at a third of the tool loop's bill.
+Tell the model to print values, and check what it prints, because a program that prints whole records loses most of
+the saving. Skip it when the answers are small: at 1x the code execution tool's definition made every request larger,
+and code mode cost slightly more than plain tool calls. Expect more waiting, about twice as long here, since every
+call is a round trip from the container to your code. The model started independent calls together (asyncio.gather)
+on its own in 4 travel programs at each size. Those runs needed a median of 3 to 4 requests against 10 for the rest,
+and about 11 seconds against 15, so asking for it in the prompt is the first thing to try. And keep the plain tool loop where the model should look at each answer
+before choosing the next step: it reasoned past needed calls on 12 tasks at 50x.
+
+**Recap.** On 25 M3ToolEval tasks with tool answers padded to 50 times their size, Claude Haiku 5.5 with ordinary tool
+calls read 2.0 million tokens and in code mode 643 thousand, at $0.147 against $0.047, with 24 and 23 answers right.
+The saving came from programs that printed values instead of records, and it cost about twice the waiting time. Next,
+an agent that searches its tools instead of loading them all.

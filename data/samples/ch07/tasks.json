@@ -1,0 +1,192 @@
+[
+ {
+  "domain": "message_decoder",
+  "name": "message_decoder/shortest_caesar_decoded_message",
+  "instruction": "Given a list of hex-encoded strings, decode each one from hex to ASCII, reverse it, and then apply a Caesar cipher decode with a shift of 4. Find the length of the shortest decoded message. The list of hex strings is ['636261', '686766', '6365646362', '6867666865'].",
+  "expected": 3,
+  "gold_calls": 17
+ },
+ {
+  "domain": "message_decoder",
+  "name": "message_decoder/length_based_decoding_puzzle",
+  "instruction": "Given three hex-encoded messages, decode each one using the Caesar cipher with a shift of 6. Find the message that has a length equal to 5 after decoding. The hex-encoded messages are ['646566', '6a6b6c6d', '68696a6b6c'].",
+  "expected": "bcdef",
+  "gold_calls": 9
+ },
+ {
+  "domain": "message_decoder",
+  "name": "message_decoder/maximum_value_decoding",
+  "instruction": "Decode a list of hex-encoded messages using a Caesar cipher with a shift of 4, reverse them, and find the numerical maximum value of these decoded strings. Assume the decoded strings represent integers. The hex-encoded messages are ['313233', '343536', '373839'].",
+  "expected": 987,
+  "gold_calls": 10
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/taxed_commodity_export",
+  "instruction": "An intergalactic trader is exporting 200 units of a rare mineral. The base price per unit is 120 galactic credits. The conversion rate today is 2.0 for converting galactic credits to the universal trade currency (UTC). The tariff rate for exporting this mineral is 5%. Calculate the total cost including tariff in UTC.",
+  "expected": 50400.0,
+  "gold_calls": 4
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/best_trade_route_selection",
+  "instruction": "An intergalactic trader is analyzing multiple trade routes to sell a cargo of 500 units of space spices. There are three routes available with different conversion rates and tariff rates as follows: Route 1: Conversion rate of 1.3 and tariff rate of 7%, Route 2: Conversion rate of 1.4 and tariff rate of 9%, Route 3: Conversion rate of 1.2 and tariff rate of 4%. Find the least final trade value after applying conversion and tariff and answer that value.",
+  "expected": 624.0,
+  "gold_calls": 13
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/most_profitable_conversion_rate",
+  "instruction": "A trader has access to different currency markets to convert 1000 units of a high-value liquid commodity. The conversion rates available are 2.5, 2.3, and 2.7. The commodity has a fixed base price of 300 galactic credits per unit. However, a fixed tariff of 10% applies in all markets. Determine the final trade value with the most profitable conversion rate. Answer that value.",
+  "expected": 891000.0,
+  "gold_calls": 13
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/bulk_trade_quantity_discount",
+  "instruction": "An intergalactic merchant is offering a bulk discount for a purchase of 2000 units or more of mechanized labor robots. The base price per unit is 1500 galactic credits. For purchases of 2000 units or more, a 5% discount is applied. The conversion rate is 1.8 and the tariff rate is 12%. Calculate the total cost after discount, conversion, and tariff for a trade of 2500 units.",
+  "expected": 7182000.0,
+  "gold_calls": 4
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/comparative_profit_analysis",
+  "instruction": "Analyze the profit margins for selling two different commodities in an intergalactic market. The first commodity has a base price of 100 credits per unit, a conversion rate of 1.6, a tariff rate of 6%, and a quantity of 300 units. The second commodity has a base price of 80 credits per unit, a conversion rate of 1.8, a tariff rate of 5%, and a quantity of 500 units. Determine the maximum final trade values among these commodities.",
+  "expected": 75600.0,
+  "gold_calls": 8
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/fluctuating_conversion_rates_impact",
+  "instruction": "Evaluate how fluctuating conversion rates impact the trade value of a commodity. The commodity has a base price of 200 credits per unit and a tariff rate of 7%. Assess the final trade values for quantities of 100, 150, and 200 units at conversion rates of 1.7, 1.5, and 1.6 respectively. Provide your answer as a list of three values, separated by commas. Example: 'Answer: [1000, 2000, 3000]'",
+  "expected": [
+   36380.0,
+   48150.0,
+   68480.0
+  ],
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/optimal_trade_route_multiple_commodities",
+  "instruction": "A trader needs to select the most profitable trade route for three different commodities. Commodity 1: 150 units at 200 credits per unit, conversion rate 1.7, tariff rate 8%. Commodity 2: 250 units at 300 credits per unit, conversion rate 1.5, tariff rate 5%. Commodity 3: 100 units at 400 credits per unit, conversion rate 2.0, tariff rate 10%. Calculate the final trade value for each commodity and answer the highest value.",
+  "expected": 118125.0,
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/seasonal_price_fluctuation_impact",
+  "instruction": "Assess the impact of seasonal price fluctuations on trade value. A trader is dealing with a commodity whose base price varies seasonally: 200 credits in summer, 250 credits in autumn, 180 credits in winter. The quantity is 200 units, the conversion rate is 1.8, and the tariff rate is 7%. Calculate the final trade values for each season and list them in the order of summer, autumn, winter.Example: 'Answer: [1000, 2000, 3000]'",
+  "expected": [
+   77040.0,
+   96300.0,
+   69336.0
+  ],
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/balancing_multiple_trade_offers",
+  "instruction": "A trader has to balance multiple trade offers to maximize profit. Offer 1: Sell 300 units at 250 credits per unit, conversion rate 1.6, tariff rate 6%. Offer 2: Buy 150 units at 220 credits per unit, conversion rate 1.5, tariff rate 4%. Determine the net profit or loss by subtracting the total cost of Offer 2 from the total revenue of Offer 1.",
+  "expected": 75720.0,
+  "gold_calls": 8
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/dynamic_pricing_strategy",
+  "instruction": "A trader is considering a dynamic pricing strategy for a commodity with a base price of 300 credits per unit. The strategy involves adjusting the price based on market demand: increase by 10% in high demand and decrease by 5% in low demand. Analyze three scenarios - high demand (120 units), normal demand (100 units), and low demand (80 units) with a constant conversion rate of 1.8 and a tariff rate of 6%. Calculate the final trade value for each scenario. Provide your answer as a list of three values, separated by commas.Example: 'Answer: [1000, 2000, 3000]'",
+  "expected": [
+   75556.8,
+   57240.0,
+   43502.4
+  ],
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/currency_fluctuation_hedging",
+  "instruction": "A trader needs to hedge against currency fluctuations for an impending trade. The trade involves 500 units of a commodity at 250 credits per unit. Assess the final trade value under three different conversion rates - 1.5, 1.65, and 1.8, with a constant tariff rate of 8%. Identify the minimum final trade value among the three options.",
+  "expected": 202500.0,
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/variable_tariff_profit_maximization",
+  "instruction": "A trader is exploring profit maximization strategies with variable tariff rates. The commodity price is 300 credits per unit. Compare three selling strategies: 400 units with a 6% tariff, 350 units with a 4% tariff, and 450 units with a 7% tariff. The conversion rate is fixed at 1.7. Determine the maximum final trade value among the three options.",
+  "expected": 245565.0,
+  "gold_calls": 12
+ },
+ {
+  "domain": "trade_calculator",
+  "name": "trade_calculator/long_term_vs_short_term_trade_decisions",
+  "instruction": "Evaluate long-term versus short-term trade decisions. A trader can sell a commodity either now or wait a month for potentially better prices. Current scenario: sell 600 units at 200 credits per unit, conversion rate 1.8, tariff 5%. Potential future scenario: sell the same quantity at a 10% higher price, but face a 2% increase in tariff and a 0.2 decrease in conversion rate. Calculate and compare the final trade values for both scenarios. Provide your answer as a list of two values in order of [current, future scenario], separated by commas. Example: 'Answer: [1000, 2000]'",
+  "expected": [
+   226800.0,
+   225984.0
+  ],
+  "gold_calls": 8
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/cheapest_new_york_trip",
+  "instruction": "You are at \"E\". Find the cheapest flight and hotel combination for a trip to \"B\" on 2023-11-10 for 3 nights. Give me the total budget for the trip.",
+  "expected": 615,
+  "gold_calls": 7
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/london_business_trip",
+  "instruction": "You are at \"E\". Find the most economical flight and hotel for a business trip to \"D\" on 2023-08-15 for 4 nights, with only a wifi requirement. Give me the total budget for the trip.",
+  "expected": 920,
+  "gold_calls": 5
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/multi_city_business_trip",
+  "instruction": "You are at \"E\". Plan a multi-city business trip: first to \"B\" on 2023-11-10 for 2 nights, then to \"C\" on 2023-11-13 for 3 nights. Choose hotels with wifi. Always go with the cheaper hotel and flight. Give me the total budget for the trip.",
+  "expected": 1050,
+  "gold_calls": 6
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/leisure_multi_city_trip",
+  "instruction": "You are at \"E\". Plan a leisure multi-city trip: first to \"A\" on 2023-12-25 for 3 nights, then to \"D\" on 2023-12-28 for 2 nights. No specific hotel preferences. Always go with the cheaper hotel and flight. Give me the total budget for the trip.",
+  "expected": 1110,
+  "gold_calls": 6
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/three_city_european_tour",
+  "instruction": "You are at \"E\". Plan a three-city European tour starting from \"E\" to \"A\" on 2023-12-25 (3 nights), then going to \"D\" on 2023-12-29 (4 nights), and finally to \"C\" on 2024-01-02 (3 nights). Choose hotels with wifi in each city. Always go with the cheaper flight and hotel. Give me the total budget for the trip.",
+  "expected": 2195,
+  "gold_calls": 9
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/adventure_trip",
+  "instruction": "Plan an adventure trip starting from \"E\" to \"C\" on 2023-12-01 (2 nights), then going to \"B\" on 2023-12-03 (3 nights), and finally to \"D\" on 2023-12-06 (2 nights). In \"C\", prefer a hotel with a pool; in \"B\", any hotel; in \"D\", a hotel with a gym. Always go with the cheaper flight and hotel. Give me the total budget for the trip.",
+  "expected": 2200,
+  "gold_calls": 9
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/cultural_exploration_tour",
+  "instruction": "Plan a cultural exploration tour starting from \"E\" to \"A\" on 2023-12-25 (4 nights), then going to \"B\" on 2023-12-29 (2 nights), and finally to \"D\" on 2024-01-01 (3 nights). Choose hotels with wifi in each city. In \"D\", prefer a hotel with a high rating. Always go with the cheaper flight. Give me the total budget for the trip.",
+  "expected": 2305,
+  "gold_calls": 9
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/leisure_and_business_combo",
+  "instruction": "Plan a combination of leisure and business trip starting from \"E\" to \"D\" on 2023-08-15 (3 nights) for business, then going to \"A\" on 2023-08-18 (2 nights) for leisure, and finally to \"C\" on 2023-08-20 (2 nights) for business. For business stays, prefer hotels with wifi and gym; for leisure, prefer hotels with a pool. Always go with the cheaper flight and hotel. Give me the total budget for the trip.",
+  "expected": 1851,
+  "gold_calls": 9
+ },
+ {
+  "domain": "travel_itinerary_planning",
+  "name": "travel_itinerary_planning/grand_tour_vacation",
+  "instruction": "Plan a grand tour vacation starting from \"E\" to \"C\" on 2023-12-01 (2 nights), then to \"D\" on 2023-12-03 (3 nights), followed by a visit to \"B\" on 2023-12-06 (2 nights), and finally to \"E\" on 2023-12-08 (3 nights). Choose hotels with a high rating in each city. Always go with the cheaper flight. Give me the total budget for the trip.",
+  "expected": 3295,
+  "gold_calls": 12
+ }
+]

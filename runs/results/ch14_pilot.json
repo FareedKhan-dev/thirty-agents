@@ -1,0 +1,993 @@
+{
+ "rows": [
+  {
+   "id": "ecoutils.get_profile",
+   "tests": [
+    {
+     "file": "gen/test_get_profile_1.py",
+     "intent": "Default profile is JSON-serializable and carries the module protocol version",
+     "code": "import json\nfrom boltons.ecoutils import get_profile, ECO_VERSION\n\ndef test_default_profile_is_serializable_with_version():\n    profile = get_profile()\n    assert profile['_eco_version'] == ECO_VERSION == '1.1.0'\n    assert isinstance(profile['cpu_count'], int)\n    assert json.loads(json.dumps(profile, sort_keys=True)) == profile\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      315,
+      316,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m3"
+     ],
+     "checks": 3,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_get_profile_2.py",
+     "intent": "scrub=True replaces identifying fields with '-'",
+     "code": "from boltons.ecoutils import get_profile\n\ndef test_scrub_masks_identifying_fields():\n    profile = get_profile(scrub=True)\n    assert profile['username'] == '-'\n    assert profile['hostname'] == '-'\n    assert profile['hostfqdn'] == '-'\n    assert profile['cwd'] == '-'\n    assert profile['python']['bin'] == '-'\n    assert profile['python']['argv'] == '-'\n    assert profile['uname']['node'] == '-'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      313,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      350,
+      351,
+      352,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m1",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m2",
+      "ecoutils.get_profile-m3"
+     ],
+     "checks": 7,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_get_profile_3.py",
+     "intent": "Unknown keyword argument raises TypeError",
+     "code": "import pytest\nfrom boltons.ecoutils import get_profile\n\ndef test_unexpected_keyword_raises_type_error():\n    with pytest.raises(TypeError, match='unexpected keyword arguments'):\n        get_profile(verbose=True)\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      309
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_get_profile_4.py",
+     "intent": "umask field returns oct of the temporary mask (current behavior: '0o2'), and the real mask is restored",
+     "code": "import os\nfrom boltons.ecoutils import get_profile\n\ndef test_umask_field_reports_temporary_mask_and_restores_original():\n    original = os.umask(0o027)\n    try:\n        assert get_profile()['umask'] == '0o2'\n        assert os.umask(0o027) == 0o027\n    finally:\n        os.umask(original)\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      315,
+      316,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m14",
+      "ecoutils.get_profile-m3",
+      "ecoutils.get_profile-m7"
+     ],
+     "checks": 2,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_get_profile_5.py",
+     "intent": "cwd reflects the directory the process is currently in",
+     "code": "import os\nfrom boltons.ecoutils import get_profile\n\ndef test_cwd_reflects_working_directory(tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    assert os.path.realpath(get_profile()['cwd']) == os.path.realpath(str(tmp_path))\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      315,
+      316,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m3",
+      "ecoutils.get_profile-m4"
+     ],
+     "checks": 1,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_get_profile_6.py",
+     "intent": "scrub mode never performs hostname or username lookups",
+     "code": "import socket\nimport getpass\nfrom boltons.ecoutils import get_profile\n\ndef test_scrub_skips_hostname_and_user_lookups(monkeypatch):\n    def boom(*a, **k):\n        raise AssertionError('lookup called')\n    monkeypatch.setattr(socket, 'gethostname', boom)\n    monkeypatch.setattr(socket, 'getfqdn', boom)\n    monkeypatch.setattr(getpass, 'getuser', boom)\n    profile = get_profile(scrub=True)\n    assert profile['username'] == '-'\n    assert profile['hostname'] == '-'\n    assert profile['hostfqdn'] == '-'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      313,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      350,
+      351,
+      352,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m1",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m3"
+     ],
+     "checks": 3,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_get_profile_7.py",
+     "intent": "hostname and hostfqdn come from the socket module when not scrubbing",
+     "code": "import socket\nfrom boltons.ecoutils import get_profile\n\ndef test_hostname_and_fqdn_come_from_socket(monkeypatch):\n    monkeypatch.setattr(socket, 'gethostname', lambda: 'fake-host')\n    monkeypatch.setattr(socket, 'getfqdn', lambda *a: 'fake-host.example.org')\n    profile = get_profile()\n    assert profile['hostname'] == 'fake-host'\n    assert profile['hostfqdn'] == 'fake-host.example.org'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      315,
+      316,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m3",
+      "ecoutils.get_profile-m4"
+     ],
+     "checks": 2,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_get_profile_8.py",
+     "intent": "username falls back to empty string when getpass.getuser raises",
+     "code": "import getpass\nfrom boltons.ecoutils import get_profile\n\ndef test_username_falls_back_to_empty_string_on_error(monkeypatch):\n    def fail():\n        raise OSError('no user')\n    monkeypatch.setattr(getpass, 'getuser', fail)\n    assert get_profile()['username'] == ''\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      307,
+      308,
+      310,
+      312,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      329,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      344,
+      345,
+      346,
+      348,
+      354
+     ],
+     "kills": [
+      "ecoutils.get_profile-m0",
+      "ecoutils.get_profile-m1",
+      "ecoutils.get_profile-m13",
+      "ecoutils.get_profile-m3",
+      "ecoutils.get_profile-m4"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    }
+   ],
+   "stopped": [],
+   "writer": {
+    "requests": 1,
+    "input_tokens": 6415,
+    "output_tokens": 4743,
+    "usd": 0.003013,
+    "seconds": 19.34
+   },
+   "container": {
+    "requests": 2,
+    "input_tokens": 15819,
+    "output_tokens": 192,
+    "usd": 0.0016779,
+    "seconds": 34.44
+   }
+  },
+  {
+   "id": "fileutils.iter_find_files",
+   "tests": [
+    {
+     "file": "gen/test_iter_find_files_1.py",
+     "intent": "recursive search with multiple patterns finds matching files at all depths",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_recursive_multiple_patterns(tmp_path):\n    (tmp_path / 'sub').mkdir()\n    (tmp_path / 'a.py').write_text('')\n    (tmp_path / 'notes.txt').write_text('')\n    (tmp_path / 'sub' / 'b.py').write_text('')\n    (tmp_path / 'sub' / 'data.bin').write_text('')\n    found = sorted(iter_find_files(str(tmp_path), ['*.py', '*.txt']))\n    expected = sorted([os.path.join(str(tmp_path), 'a.py'), os.path.join(str(tmp_path), 'notes.txt'), os.path.join(str(tmp_path), 'sub', 'b.py')])\n    assert found == expected\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      526,
+      528,
+      529,
+      532,
+      533,
+      534,
+      535,
+      536,
+      538,
+      546,
+      547,
+      548,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m0",
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_iter_find_files_2.py",
+     "intent": "include_dirs=True yields matching directory names alongside files",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_include_dirs_yields_matching_directories(tmp_path):\n    (tmp_path / 'tests').mkdir()\n    (tmp_path / 'test_one.py').write_text('')\n    found = sorted(iter_find_files(str(tmp_path), 'test*', include_dirs=True))\n    expected = sorted([os.path.join(str(tmp_path), 'tests'), os.path.join(str(tmp_path), 'test_one.py')])\n    assert found == expected\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      529,
+      532,
+      533,
+      534,
+      535,
+      536,
+      538,
+      539,
+      540,
+      541,
+      543,
+      544,
+      546,
+      547,
+      548,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m10",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m13",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m15",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m5",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_iter_find_files_3.py",
+     "intent": "ignored glob excludes emacs lockfile names",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_ignored_pattern_excludes_lockfiles(tmp_path):\n    (tmp_path / 'mod.py').write_text('')\n    (tmp_path / '.#mod.py').write_text('')\n    found = list(iter_find_files(str(tmp_path), '*.py', ignored='.#*'))\n    assert found == [os.path.join(str(tmp_path), 'mod.py')]\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      538,
+      546,
+      547,
+      548,
+      549,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m3",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_iter_find_files_4.py",
+     "intent": "ignored list also filters directory names when include_dirs is set",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_ignored_list_filters_directories(tmp_path):\n    (tmp_path / 'build').mkdir()\n    (tmp_path / 'src').mkdir()\n    (tmp_path / 'main.py').write_text('')\n    found = sorted(iter_find_files(str(tmp_path), '*', ignored=['build'], include_dirs=True))\n    expected = sorted([os.path.join(str(tmp_path), 'src'), os.path.join(str(tmp_path), 'main.py')])\n    assert found == expected\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      530,
+      532,
+      533,
+      534,
+      535,
+      536,
+      538,
+      539,
+      540,
+      541,
+      542,
+      543,
+      544,
+      546,
+      547,
+      548,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m10",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m13",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m15",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m5",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_iter_find_files_5.py",
+     "intent": "max_depth=0 restricts results to the top directory only",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_max_depth_zero_top_level_only(tmp_path):\n    (tmp_path / 'sub').mkdir()\n    (tmp_path / 'top.py').write_text('')\n    (tmp_path / 'sub' / 'inner.py').write_text('')\n    found = list(iter_find_files(str(tmp_path), '*.py', max_depth=0))\n    assert found == [os.path.join(str(tmp_path), 'top.py')]\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      529,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      546,
+      547,
+      548,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m12",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8",
+      "fileutils.iter_find_files-m9"
+     ],
+     "checks": 1,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_iter_find_files_6.py",
+     "intent": "max_depth=1 includes one subdirectory level but not deeper",
+     "code": "import os\nfrom boltons.fileutils import iter_find_files\n\ndef test_max_depth_one_stops_before_second_level(tmp_path):\n    (tmp_path / 'sub' / 'deeper').mkdir(parents=True)\n    (tmp_path / 'top.py').write_text('')\n    (tmp_path / 'sub' / 'inner.py').write_text('')\n    (tmp_path / 'sub' / 'deeper' / 'x.py').write_text('')\n    found = sorted(iter_find_files(str(tmp_path), '*.py', max_depth=1))\n    expected = sorted([os.path.join(str(tmp_path), 'top.py'), os.path.join(str(tmp_path), 'sub', 'inner.py')])\n    assert found == expected\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      529,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      546,
+      547,
+      548,
+      550,
+      551,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1",
+      "fileutils.iter_find_files-m11",
+      "fileutils.iter_find_files-m12",
+      "fileutils.iter_find_files-m14",
+      "fileutils.iter_find_files-m4",
+      "fileutils.iter_find_files-m6",
+      "fileutils.iter_find_files-m7",
+      "fileutils.iter_find_files-m8",
+      "fileutils.iter_find_files-m9"
+     ],
+     "checks": 1,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_iter_find_files_7.py",
+     "intent": "nonexistent directory yields nothing without raising",
+     "code": "from boltons.fileutils import iter_find_files\n\ndef test_missing_directory_yields_empty(tmp_path):\n    found = list(iter_find_files(str(tmp_path / 'missing'), '*.py'))\n    assert found == []\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      524,
+      525,
+      526,
+      528,
+      529,
+      532,
+      533,
+      534,
+      535,
+      552
+     ],
+     "kills": [
+      "fileutils.iter_find_files-m1"
+     ],
+     "checks": 1,
+     "verdict": "adds nothing"
+    }
+   ],
+   "stopped": [],
+   "writer": {
+    "requests": 1,
+    "input_tokens": 9985,
+    "output_tokens": 4772,
+    "usd": 0.0033845,
+    "seconds": 20.1
+   },
+   "container": {
+    "requests": 2,
+    "input_tokens": 16179,
+    "output_tokens": 194,
+    "usd": 0.0017149,
+    "seconds": 35.23
+   }
+  },
+  {
+   "id": "fileutils.rotate_file",
+   "tests": [
+    {
+     "file": "gen/test_rotate_file_1.py",
+     "intent": "existing file is moved to numbered name with default keep",
+     "code": "import os\nfrom boltons.fileutils import rotate_file\n\ndef test_rotate_moves_existing_file_to_numbered_name(tmp_path):\n    target = tmp_path / 'report.txt'\n    target.write_text('v1')\n    result = rotate_file(str(target))\n    assert result is None\n    assert (tmp_path / 'report.1.txt').read_text() == 'v1'\n    assert not target.exists()\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      706,
+      708,
+      711,
+      712,
+      713,
+      714,
+      715,
+      719,
+      720,
+      721,
+      722,
+      723,
+      725,
+      728
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m1",
+      "fileutils.rotate_file-m10",
+      "fileutils.rotate_file-m15",
+      "fileutils.rotate_file-m2",
+      "fileutils.rotate_file-m3",
+      "fileutils.rotate_file-m5",
+      "fileutils.rotate_file-m6",
+      "fileutils.rotate_file-m7",
+      "fileutils.rotate_file-m8"
+     ],
+     "checks": 3,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_rotate_file_2.py",
+     "intent": "missing file is a no-op",
+     "code": "import os\nfrom boltons.fileutils import rotate_file\n\ndef test_missing_file_is_noop(tmp_path):\n    target = tmp_path / 'absent.log'\n    result = rotate_file(str(target))\n    assert result is None\n    assert sorted(os.listdir(tmp_path)) == []\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      706,
+      707
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m1",
+      "fileutils.rotate_file-m5"
+     ],
+     "checks": 2,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_rotate_file_3.py",
+     "intent": "directory path raises ValueError and is left alone",
+     "code": "import pytest\nfrom boltons.fileutils import rotate_file\n\ndef test_directory_path_raises_value_error(tmp_path):\n    target = tmp_path / 'subdir'\n    target.mkdir()\n    with pytest.raises(ValueError, match='to be a file'):\n        rotate_file(str(target))\n    assert target.is_dir()\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      706,
+      708,
+      709
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m1",
+      "fileutils.rotate_file-m2",
+      "fileutils.rotate_file-m5"
+     ],
+     "checks": 2,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_rotate_file_4.py",
+     "intent": "keep=0 raises ValueError with exact message",
+     "code": "import pytest\nfrom boltons.fileutils import rotate_file\n\ndef test_keep_zero_raises_value_error(tmp_path):\n    target = tmp_path / 'data.bin'\n    target.write_bytes(b'x')\n    with pytest.raises(ValueError) as exc:\n        rotate_file(str(target), keep=0)\n    assert str(exc.value) == 'expected \"keep\" to be >=1, not 0'\n    assert target.read_bytes() == b'x'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      705
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m5"
+     ],
+     "checks": 3,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_rotate_file_5.py",
+     "intent": "keep must be passed as keyword argument",
+     "code": "import pytest\nfrom boltons.fileutils import rotate_file\n\ndef test_keep_must_be_keyword_argument(tmp_path):\n    target = tmp_path / 'data.bin'\n    target.write_bytes(b'x')\n    with pytest.raises(TypeError):\n        rotate_file(str(target), 3)\n    assert target.read_bytes() == b'x'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [],
+     "kills": [],
+     "checks": 2,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_rotate_file_6.py",
+     "intent": "existing numbered backups shift up by one",
+     "code": "from boltons.fileutils import rotate_file\n\ndef test_existing_backups_shift_up(tmp_path):\n    target = tmp_path / 'app.log'\n    backup = tmp_path / 'app.1.log'\n    target.write_text('new')\n    backup.write_text('old1')\n    rotate_file(str(target), keep=5)\n    assert (tmp_path / 'app.1.log').read_text() == 'new'\n    assert (tmp_path / 'app.2.log').read_text() == 'old1'\n    assert not target.exists()\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      706,
+      708,
+      711,
+      712,
+      713,
+      714,
+      715,
+      719,
+      720,
+      721,
+      722,
+      723,
+      725,
+      728
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m1",
+      "fileutils.rotate_file-m10",
+      "fileutils.rotate_file-m15",
+      "fileutils.rotate_file-m2",
+      "fileutils.rotate_file-m3",
+      "fileutils.rotate_file-m5",
+      "fileutils.rotate_file-m6",
+      "fileutils.rotate_file-m7",
+      "fileutils.rotate_file-m8"
+     ],
+     "checks": 3,
+     "verdict": "adds nothing"
+    },
+    {
+     "file": "gen/test_rotate_file_7.py",
+     "intent": "file without extension gets numeric suffix at end",
+     "code": "from boltons.fileutils import rotate_file\n\ndef test_file_without_extension_gets_numeric_suffix(tmp_path):\n    target = tmp_path / 'journal'\n    target.write_text('entries')\n    rotate_file(str(target))\n    assert (tmp_path / 'journal.1').read_text() == 'entries'\n    assert not target.exists()\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      706,
+      708,
+      711,
+      712,
+      713,
+      714,
+      717,
+      719,
+      720,
+      721,
+      722,
+      723,
+      725,
+      728
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m1",
+      "fileutils.rotate_file-m10",
+      "fileutils.rotate_file-m15",
+      "fileutils.rotate_file-m2",
+      "fileutils.rotate_file-m3",
+      "fileutils.rotate_file-m5",
+      "fileutils.rotate_file-m7",
+      "fileutils.rotate_file-m8"
+     ],
+     "checks": 2,
+     "verdict": "kept"
+    },
+    {
+     "file": "gen/test_rotate_file_8.py",
+     "intent": "negative keep raises ValueError with exact message",
+     "code": "import pytest\nfrom boltons.fileutils import rotate_file\n\ndef test_negative_keep_raises_value_error(tmp_path):\n    target = tmp_path / 'data.bin'\n    target.write_bytes(b'x')\n    with pytest.raises(ValueError) as exc:\n        rotate_file(str(target), keep=-2)\n    assert str(exc.value) == 'expected \"keep\" to be >=1, not -2'\n    assert target.read_bytes() == b'x'\n",
+     "runs": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+     ],
+     "lines": [
+      704,
+      705
+     ],
+     "kills": [
+      "fileutils.rotate_file-m0",
+      "fileutils.rotate_file-m5"
+     ],
+     "checks": 3,
+     "verdict": "adds nothing"
+    }
+   ],
+   "stopped": [],
+   "writer": {
+    "requests": 1,
+    "input_tokens": 9984,
+    "output_tokens": 5104,
+    "usd": 0.0035504,
+    "seconds": 21.31
+   },
+   "container": {
+    "requests": 2,
+    "input_tokens": 15501,
+    "output_tokens": 363,
+    "usd": 0.0017316,
+    "seconds": 36.48
+   }
+  }
+ ],
+ "spent_usd": 0.015072299999999997,
+ "wall_s": 65.5
+}

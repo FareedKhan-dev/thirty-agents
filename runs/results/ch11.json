@@ -1,0 +1,537 @@
+{
+ "pages": {
+  "v1": {
+   "alone": [
+    {
+     "ok": true,
+     "broke_at": null,
+     "why": null
+    },
+    {
+     "ok": true,
+     "broke_at": null,
+     "why": null
+    },
+    {
+     "ok": true,
+     "broke_at": null,
+     "why": null
+    },
+    {
+     "ok": true,
+     "broke_at": null,
+     "why": null
+    },
+    {
+     "ok": true,
+     "broke_at": null,
+     "why": null
+    }
+   ],
+   "repair": {
+    "rows": [
+     {
+      "user": "raj_kim_9822",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "ivan_brown_5554",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "noah_rossi_6214",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "sophia_davis_8874",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "james_garcia_3490",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     }
+    ],
+    "script": [
+     {
+      "action": "fill",
+      "field": "first_name",
+      "selector": "#first_name"
+     },
+     {
+      "action": "fill",
+      "field": "last_name",
+      "selector": "#last_name"
+     },
+     {
+      "action": "fill",
+      "field": "email",
+      "selector": "#email"
+     },
+     {
+      "action": "fill",
+      "field": "dob",
+      "selector": "#dob"
+     },
+     {
+      "action": "fill",
+      "field": "address1",
+      "selector": "#address1"
+     },
+     {
+      "action": "fill",
+      "field": "city",
+      "selector": "#city"
+     },
+     {
+      "action": "fill",
+      "field": "state",
+      "selector": "#state"
+     },
+     {
+      "action": "fill",
+      "field": "zip",
+      "selector": "#zip"
+     },
+     {
+      "action": "click",
+      "field": "save",
+      "selector": "#save"
+     }
+    ]
+   },
+   "replay": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "v2": {
+   "alone": [
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    }
+   ],
+   "repair": {
+    "rows": [
+     {
+      "user": "raj_kim_9822",
+      "ok": true,
+      "repairs": 9,
+      "usd": 0.0009281000000000001,
+      "calls": [
+       {
+        "selector": "#p-given",
+        "why": "The step fills the customer's first name, which on the new page is the input labeled \"Given name\" with id p-given. The old #first_name id no longer exists, so this is the closest matching field.",
+        "matches": 1,
+        "usd": 0.0001059
+       },
+       {
+        "selector": "#p-family",
+        "why": "The old #last_name id no longer exists. The field labeled \"Family name\" is the customer's last name equivalent, and its id is p-family, so #p-family uniquely matches it.",
+        "matches": 1,
+        "usd": 0.0001059
+       },
+       {
+        "selector": "#p-mail",
+        "why": "The old #email id no longer exists; the email field now has id p-mail, labeled 'Email address', and is the only input with type=email.",
+        "matches": 1,
+        "usd": 9.75e-05
+       },
+       {
+        "selector": "#p-born",
+        "why": "The date of birth field is now labeled \"Born on\" and has id p-born; the old #dob id no longer exists, so targeting the id directly matches the intended input.",
+        "matches": 1,
+        "usd": 0.00010290000000000001
+       },
+       {
+        "selector": "#addr-street",
+        "why": "The street address field is the input labeled \"Street\" with id addr-street, which replaces the old #address1 id on the new page.",
+        "matches": 1,
+        "usd": 9.640000000000001e-05
+       },
+       {
+        "selector": "#addr-town",
+        "why": "The old #city id no longer exists. The field labeled \"Town or city\" is the city equivalent on the new page, and its id is addr-town, so #addr-town matches exactly that input.",
+        "matches": 1,
+        "usd": 0.0001061
+       },
+       {
+        "selector": "#addr-region",
+        "why": "The old #state id no longer exists; the field labeled \"State or region\" is now input with id addr-region, which is the state field on the new page.",
+        "matches": 1,
+        "usd": 9.810000000000001e-05
+       },
+       {
+        "selector": "#addr-post",
+        "why": "The ZIP code field was renamed. The element labeled \"Postal code\" (the ZIP equivalent) now has id addr-post, so selecting that id matches the intended field.",
+        "matches": 1,
+        "usd": 0.00010570000000000001
+       },
+       {
+        "selector": "#profile-submit",
+        "why": "The old #save id no longer exists. The page's only button that submits the profile form is the element with id profile-submit, labeled 'Update profile' and styled as the primary action, so that is the element the save step targets.",
+        "matches": 1,
+        "usd": 0.00010960000000000001
+       }
+      ]
+     },
+     {
+      "user": "ivan_brown_5554",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "noah_rossi_6214",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "sophia_davis_8874",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "james_garcia_3490",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     }
+    ],
+    "script": [
+     {
+      "action": "fill",
+      "field": "first_name",
+      "selector": "#p-given"
+     },
+     {
+      "action": "fill",
+      "field": "last_name",
+      "selector": "#p-family"
+     },
+     {
+      "action": "fill",
+      "field": "email",
+      "selector": "#p-mail"
+     },
+     {
+      "action": "fill",
+      "field": "dob",
+      "selector": "#p-born"
+     },
+     {
+      "action": "fill",
+      "field": "address1",
+      "selector": "#addr-street"
+     },
+     {
+      "action": "fill",
+      "field": "city",
+      "selector": "#addr-town"
+     },
+     {
+      "action": "fill",
+      "field": "state",
+      "selector": "#addr-region"
+     },
+     {
+      "action": "fill",
+      "field": "zip",
+      "selector": "#addr-post"
+     },
+     {
+      "action": "click",
+      "field": "save",
+      "selector": "#profile-submit"
+     }
+    ]
+   },
+   "replay": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "v3": {
+   "alone": [
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    },
+    {
+     "ok": false,
+     "broke_at": "first_name",
+     "why": "0 elements match #first_name"
+    }
+   ],
+   "repair": {
+    "rows": [
+     {
+      "user": "raj_kim_9822",
+      "ok": true,
+      "repairs": 9,
+      "usd": 0.0012751000000000001,
+      "calls": [
+       {
+        "selector": "input[placeholder=\"Given name\"]",
+        "why": "The first name field is the input whose placeholder is \"Given name\" (name f1, index 0). Surname is the separate \"Surname\" field, so matching on the placeholder targets the correct element.",
+        "matches": 1,
+        "usd": 0.00013890000000000002
+       },
+       {
+        "selector": "input[placeholder=\"Surname\"]",
+        "why": "The last name field is now identified by its placeholder \"Surname\" rather than the old id #last_name, and this selector matches only that input (element i=1).",
+        "matches": 1,
+        "usd": 0.0001319
+       },
+       {
+        "selector": "input[type=\"email\"]",
+        "why": "The customer's email field is the only input with type=\"email\" (element i=2, placeholder you@example.com). The old #email id no longer exists, so matching on the email input type is the most reliable replacement.",
+        "matches": 1,
+        "usd": 0.0001115
+       },
+       {
+        "selector": "input[placeholder=\"YYYY-MM-DD\"]",
+        "why": "The date of birth field is the only input with a YYYY-MM-DD placeholder and a Birthday aria label, so this selector matches exactly that element (index 3) and avoids the opaque f-numbered names.",
+        "matches": 1,
+        "usd": 0.00021690000000000001
+       },
+       {
+        "selector": "input[name=\"f5\"]",
+        "why": "The street address field is element 4, which has no id anymore. Its icon label is \"Home address\", and it is the first field after the birthday input, before City (f6). Its name attribute is f5, so this selector targets it directly.",
+        "matches": 1,
+        "usd": 0.0001399
+       },
+       {
+        "selector": "input[name=\"f6\"]",
+        "why": "The city field is element 5: an input with name f6 and the 'City' icon label. It has no id anymore, so matching on its name attribute is the most reliable choice.",
+        "matches": 1,
+        "usd": 0.00012810000000000002
+       },
+       {
+        "selector": "input[placeholder=\"State\"]",
+        "why": "The old #state id no longer exists. The element meant for the state is the input with placeholder \"State\" (name f7), and this attribute selector matches only that field.",
+        "matches": 1,
+        "usd": 0.00012960000000000003
+       },
+       {
+        "selector": "input[placeholder=\"Postcode\"]",
+        "why": "The old #zip id no longer exists. The field for the ZIP code is now labeled with the placeholder \"Postcode\" (element i=7, name f8), which is the US/international equivalent of ZIP, so this selector matches that input.",
+        "matches": 1,
+        "usd": 0.0001627
+       },
+       {
+        "selector": "button[aria-label=\"Save changes\"]",
+        "why": "The only button on the page is the one with aria-label \"Save changes\", and it is the element that saves the profile. The old #save id no longer exists, so this attribute-based selector targets the same element by its accessible label.",
+        "matches": 1,
+        "usd": 0.0001156
+       }
+      ]
+     },
+     {
+      "user": "ivan_brown_5554",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "noah_rossi_6214",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "sophia_davis_8874",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     },
+     {
+      "user": "james_garcia_3490",
+      "ok": true,
+      "repairs": 0,
+      "usd": 0,
+      "calls": []
+     }
+    ],
+    "script": [
+     {
+      "action": "fill",
+      "field": "first_name",
+      "selector": "input[placeholder=\"Given name\"]"
+     },
+     {
+      "action": "fill",
+      "field": "last_name",
+      "selector": "input[placeholder=\"Surname\"]"
+     },
+     {
+      "action": "fill",
+      "field": "email",
+      "selector": "input[type=\"email\"]"
+     },
+     {
+      "action": "fill",
+      "field": "dob",
+      "selector": "input[placeholder=\"YYYY-MM-DD\"]"
+     },
+     {
+      "action": "fill",
+      "field": "address1",
+      "selector": "input[name=\"f5\"]"
+     },
+     {
+      "action": "fill",
+      "field": "city",
+      "selector": "input[name=\"f6\"]"
+     },
+     {
+      "action": "fill",
+      "field": "state",
+      "selector": "input[placeholder=\"State\"]"
+     },
+     {
+      "action": "fill",
+      "field": "zip",
+      "selector": "input[placeholder=\"Postcode\"]"
+     },
+     {
+      "action": "click",
+      "field": "save",
+      "selector": "button[aria-label=\"Save changes\"]"
+     }
+    ]
+   },
+   "replay": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "records": [
+  {
+   "user_id": "raj_kim_9822",
+   "first_name": "Raj",
+   "last_name": "Kim",
+   "email": "raj.kim6179@example.com",
+   "dob": "1998-05-14",
+   "address1": "774 Elm Avenue",
+   "city": "Los Angeles",
+   "state": "CA",
+   "zip": "91452"
+  },
+  {
+   "user_id": "ivan_brown_5554",
+   "first_name": "Ivan",
+   "last_name": "Brown",
+   "email": "ivan.brown6973@example.com",
+   "dob": "1972-06-14",
+   "address1": "671 Broadway",
+   "city": "Washington",
+   "state": "DC",
+   "zip": "20264"
+  },
+  {
+   "user_id": "noah_rossi_6214",
+   "first_name": "Noah",
+   "last_name": "Rossi",
+   "email": "noah.rossi9901@example.com",
+   "dob": "1993-01-23",
+   "address1": "237 Pine Lane",
+   "city": "Austin",
+   "state": "TX",
+   "zip": "78792"
+  },
+  {
+   "user_id": "sophia_davis_8874",
+   "first_name": "Sophia",
+   "last_name": "Davis",
+   "email": "sophia.davis4814@example.com",
+   "dob": "1997-04-14",
+   "address1": "770 Elm Avenue",
+   "city": "Washington",
+   "state": "DC",
+   "zip": "20532"
+  },
+  {
+   "user_id": "james_garcia_3490",
+   "first_name": "James",
+   "last_name": "Garcia",
+   "email": "james.garcia3769@example.com",
+   "dob": "1988-08-10",
+   "address1": "518 Cedar Street",
+   "city": "San Jose",
+   "state": "CA",
+   "zip": "95154"
+  }
+ ]
+}

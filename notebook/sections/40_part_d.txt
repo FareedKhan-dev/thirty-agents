@@ -1,0 +1,6 @@
+%% md
+# Part D. Knowledge and documents
+
+The four agents in this part answer from documents. One plans its searches over a body of regulations, one walks a
+graph it built from paragraphs, one team splits a list of entities among workers, and one writes a clinical note only
+from facts it first pulled out of a conversation. Each is run against the simple way to use the same documents.

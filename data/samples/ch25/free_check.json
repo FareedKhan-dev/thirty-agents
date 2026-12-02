@@ -1,0 +1,72 @@
+[
+ {
+  "id": "S0004-06142007000500017-1",
+  "words": 109,
+  "gold": 4,
+  "in_icd10cm": 4,
+  "family_median": 7
+ },
+ {
+  "id": "S0211-57352013000300012-1",
+  "words": 858,
+  "gold": 12,
+  "in_icd10cm": 12,
+  "family_median": 11
+ },
+ {
+  "id": "S0212-71992007000100007-1",
+  "words": 450,
+  "gold": 15,
+  "in_icd10cm": 15,
+  "family_median": 10
+ },
+ {
+  "id": "S0365-66912004000800009-1",
+  "words": 199,
+  "gold": 12,
+  "in_icd10cm": 10,
+  "family_median": 12
+ },
+ {
+  "id": "S0365-66912009000100008-1",
+  "words": 259,
+  "gold": 9,
+  "in_icd10cm": 7,
+  "family_median": 84
+ },
+ {
+  "id": "S0365-66912011001000003-2",
+  "words": 186,
+  "gold": 2,
+  "in_icd10cm": 2,
+  "family_median": 44
+ },
+ {
+  "id": "S1130-14732005000500006-1",
+  "words": 447,
+  "gold": 10,
+  "in_icd10cm": 10,
+  "family_median": 18
+ },
+ {
+  "id": "S1137-66272011000300023-1",
+  "words": 692,
+  "gold": 23,
+  "in_icd10cm": 23,
+  "family_median": 7
+ },
+ {
+  "id": "S1139-76322009000700016-1",
+  "words": 299,
+  "gold": 11,
+  "in_icd10cm": 11,
+  "family_median": 18
+ },
+ {
+  "id": "S1888-75462016000400180-1",
+  "words": 237,
+  "gold": 14,
+  "in_icd10cm": 14,
+  "family_median": 48
+ }
+]

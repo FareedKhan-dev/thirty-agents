@@ -1,0 +1,1719 @@
+[
+ {
+  "name": "BoardGameGeek.recommend",
+  "description": "Generate game recommendation from BoardGameGeek store based on number of players and category.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "numPlayers": {
+     "description": "The number of players who will play the game.",
+     "type": "integer"
+    },
+    "category": {
+     "description": "The preferred category of board game. E.g. strategy, family, party etc.",
+     "type": "string"
+    },
+    "difficulty": {
+     "description": "Preferred difficulty level. E.g. beginner, intermediate, advanced etc. This is an optional parameter. Default 'beginner'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "numPlayers",
+    "category"
+   ]
+  }
+ },
+ {
+  "name": "EuclideanDistance.calculate",
+  "description": "Calculate the Euclidean distance between two points.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "pointA": {
+     "description": "Coordinates for Point A.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "pointB": {
+     "description": "Coordinates for Point B.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "rounding": {
+     "description": "Optional: The number of decimals to round off the result. Default 0",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "pointA",
+    "pointB"
+   ]
+  }
+ },
+ {
+  "name": "US_President_During_Event",
+  "description": "Returns the U.S. president during a specified historical event.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "event": {
+     "description": "The historical event.",
+     "type": "string"
+    },
+    "country": {
+     "description": "The country the president leads (optional parameter, defaults to 'USA' if not specified).",
+     "type": "string"
+    }
+   },
+   "required": [
+    "event"
+   ]
+  }
+ },
+ {
+  "name": "algebra.quadratic_roots",
+  "description": "Find the roots of a quadratic equation ax^2 + bx + c = 0.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "description": "Coefficient of x^2.",
+     "type": "integer"
+    },
+    "b": {
+     "description": "Coefficient of x.",
+     "type": "integer"
+    },
+    "c": {
+     "description": "Constant term.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ },
+ {
+  "name": "analysis_api.AnalysisApi.retrieve_analysis",
+  "description": "Retrieves the trail of analysis for a given project, component, and vulnerability based on their respective UUIDs.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "project": {
+     "description": "The unique identifier (UUID) of the project.",
+     "type": "string"
+    },
+    "component": {
+     "description": "The unique identifier (UUID) of the component within the project.",
+     "type": "string"
+    },
+    "vulnerability": {
+     "description": "The unique identifier (UUID) of the vulnerability associated with the component.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "project",
+    "component",
+    "vulnerability"
+   ]
+  }
+ },
+ {
+  "name": "calc_Simple_Interest",
+  "description": "Compute simple interest.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "principle_amount": {
+     "description": "The principle amount that is invested.",
+     "type": "number"
+    },
+    "duration": {
+     "description": "Duration of time period in years.",
+     "type": "number"
+    },
+    "annual_rate": {
+     "description": "Interest rate in percentage.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "principle_amount",
+    "duration",
+    "annual_rate"
+   ]
+  }
+ },
+ {
+  "name": "calculate_area",
+  "description": "Calculate the area of a right-angled triangle given the lengths of its base and height.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "base": {
+     "description": "The length of the base of the right-angled triangle.",
+     "type": "integer"
+    },
+    "height": {
+     "description": "The height of the right-angled triangle.",
+     "type": "integer"
+    },
+    "unit": {
+     "description": "The unit of measure used. Defaults to 'cm'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "base",
+    "height"
+   ]
+  }
+ },
+ {
+  "name": "calculate_clock_angle",
+  "description": "Calculate the angle between the hour and minute hands of a clock at a given time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "hours": {
+     "description": "The hour on the clock face.",
+     "type": "integer"
+    },
+    "minutes": {
+     "description": "The minutes on the clock face.",
+     "type": "integer"
+    },
+    "round_to": {
+     "description": "The number of decimal places to round the result to, default is 2.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hours",
+    "minutes"
+   ]
+  }
+ },
+ {
+  "name": "calculate_sum",
+  "description": "Calculates the sum of two numeric values.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number1": {
+     "description": "The first number to be added. Can be an integer or a float.",
+     "type": "number"
+    },
+    "number2": {
+     "description": "The second number to be added. Can be an integer or a float.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "number1",
+    "number2"
+   ]
+  }
+ },
+ {
+  "name": "calculate_velocity",
+  "description": "Calculate the velocity for a certain distance travelled within a specific duration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "distance": {
+     "description": "The distance travelled by the object, typically in kilometers.",
+     "type": "integer"
+    },
+    "duration": {
+     "description": "The duration of the journey, typically in hours.",
+     "type": "integer"
+    },
+    "unit": {
+     "description": "Optional parameter. The unit to return the velocity in. If not provided, the default is km/h.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "distance",
+    "duration"
+   ]
+  }
+ },
+ {
+  "name": "car_rental_pricing.get",
+  "description": "Get pricing for a specific type of rental car for a specified number of days.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "rentalCompany": {
+     "description": "The name of the rental company.",
+     "type": "string"
+    },
+    "carType": {
+     "description": "Type of the car to be rented.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of days to rent the car.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "rentalCompany",
+    "carType",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "cards.shuffle_and_draw",
+  "description": "Shuffle a standard deck of 52 cards and draw a specified number of cards from the top.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "num_cards": {
+     "description": "Number of cards to be drawn. The default is 1 if no value is provided.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "num_cards"
+   ]
+  }
+ },
+ {
+  "name": "concat_strings",
+  "description": "Concatenate a list of strings into a single string.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "strings": {
+     "description": "An array of strings to be concatenated.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "separator": {
+     "description": "The string to be used as a separator between each string in the array.",
+     "default": "",
+     "type": "string"
+    }
+   },
+   "required": [
+    "strings"
+   ]
+  }
+ },
+ {
+  "name": "concert.find_nearby",
+  "description": "Locate nearby concerts based on specific criteria like genre.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Seattle, WA",
+     "type": "string"
+    },
+    "genre": {
+     "description": "Genre of music to be played at the concert.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "genre"
+   ]
+  }
+ },
+ {
+  "name": "corporate_finance.dividend_data",
+  "description": "Get historical dividend data of a specific company within a particular duration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company that you want to get the dividend data for.",
+     "type": "string"
+    },
+    "years": {
+     "description": "Number of past years for which to retrieve the data.",
+     "type": "integer"
+    },
+    "frequency": {
+     "description": "The frequency of the dividend payment. Default annually",
+     "enum": [
+      "quarterly",
+      "annually"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "company",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "database.modify_columns",
+  "description": "This function allows deletion or addition of columns in a database",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "db_name": {
+     "description": "The name of the database to modify.",
+     "type": "string"
+    },
+    "table": {
+     "description": "The name of the table to modify.",
+     "type": "string"
+    },
+    "operation": {
+     "description": "The operation to carry out on the table. Can be 'delete' or 'add'.",
+     "type": "string"
+    },
+    "columns": {
+     "description": "List of the columns to add or delete from the table.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "db_name",
+    "table",
+    "operation",
+    "columns"
+   ]
+  }
+ },
+ {
+  "name": "ecological_impact.analyze",
+  "description": "Analyzes the impact of a species on a particular ecosystem.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "description": "The species whose impact is to be calculated.",
+     "type": "string"
+    },
+    "ecosystem": {
+     "description": "The ecosystem being affected.",
+     "type": "string"
+    },
+    "location": {
+     "description": "The area where the impact is analyzed.",
+     "type": "string"
+    },
+    "timeframe": {
+     "description": "The time period for which the impact analysis should be carried out in years.",
+     "default": 5,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "species",
+    "ecosystem",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "european_history.get_monarchs",
+  "description": "Provides a list of monarchs based on the specified country and century.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "Country name.",
+     "type": "string"
+    },
+    "century": {
+     "description": "Century as an integer. For example, for the 1700s, input '18'.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "country",
+    "century"
+   ]
+  }
+ },
+ {
+  "name": "fetchPerson",
+  "description": "Retrieves the details of a person using their unique identifier.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The unique identifier for the person to be fetched.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  }
+ },
+ {
+  "name": "fetch_law_case_details",
+  "description": "Fetch details of a specific law case based on case number, year and court.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "case_number": {
+     "description": "The specific number of the law case.",
+     "type": "integer"
+    },
+    "court": {
+     "description": "The city name where the court takes place",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year in which the law case took place.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "case_number",
+    "court",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "find_flute",
+  "description": "Locate a flute for sale based on specific requirements.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "brand": {
+     "description": "The brand of the flute. Example, 'Yamaha'",
+     "type": "string"
+    },
+    "specs": {
+     "description": "The specifications of the flute desired.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "open hole",
+       "C foot",
+       "silver headjoint"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "brand",
+    "specs"
+   ]
+  }
+ },
+ {
+  "name": "find_latest_court_case",
+  "description": "Find the latest court case between two companies.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company1": {
+     "description": "The name of the first company.",
+     "type": "string"
+    },
+    "company2": {
+     "description": "The name of the second company.",
+     "type": "string"
+    },
+    "country": {
+     "description": "The country in which the court case is located.",
+     "default": "USA",
+     "type": "string"
+    }
+   },
+   "required": [
+    "company1",
+    "company2"
+   ]
+  }
+ },
+ {
+  "name": "flip_coin_probability",
+  "description": "Calculate the probability of a specific outcome appearing from flipping a coin.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "desired_outcome": {
+     "description": "The outcome for which to calculate the probability.",
+     "type": "string"
+    },
+    "n_flips": {
+     "description": "Number of coins to be flipped. Default 1",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "desired_outcome"
+   ]
+  }
+ },
+ {
+  "name": "game_rewards.get",
+  "description": "Retrieve information about different types of rewards that you can receive when playing a certain game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The gaming platform e.g. Xbox, Playstation, PC",
+     "type": "string"
+    },
+    "mission": {
+     "description": "The mission for which you want to know the rewards. Default to ''",
+     "type": "string"
+    },
+    "trophy": {
+     "description": "The trophy level for which you want to know the rewards. Default to ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "platform"
+   ]
+  }
+ },
+ {
+  "name": "gamespot.getAverageUserScore",
+  "description": "Retrieve the average user score of a game from GameSpot.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game_name": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The platform the game was released on (e.g., Nintendo Switch, PS5, etc.)",
+     "default": "all platforms",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game_name",
+    "platform"
+   ]
+  }
+ },
+ {
+  "name": "generate_circle_image",
+  "description": "Generates a circle image based on the given radius and color",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "description": "The radius of the circle in pixels.",
+     "type": "integer"
+    },
+    "color": {
+     "description": "The color of the circle.",
+     "type": "string"
+    },
+    "background": {
+     "description": "Optional: The color of the background, default is white.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "radius",
+    "color"
+   ]
+  }
+ },
+ {
+  "name": "generate_sound_wave",
+  "description": "This function is for generating a sinusoidal sound wave file of a certain frequency for a specific duration and save it to a WAV file.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "frequency": {
+     "description": "The frequency of the sound wave in Hz.",
+     "type": "integer"
+    },
+    "duration": {
+     "description": "The duration of the sound in seconds.",
+     "type": "integer"
+    },
+    "wave_type": {
+     "description": "The waveform to be used to generate the sound.",
+     "enum": [
+      "sine",
+      "square",
+      "sawtooth"
+     ],
+     "default": "sine",
+     "type": "string"
+    }
+   },
+   "required": [
+    "frequency",
+    "duration"
+   ]
+  }
+ },
+ {
+  "name": "get_act_details",
+  "description": "Retrieve the details of a particular legal act based on its name and year of amendment if any.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "act_name": {
+     "description": "The name of the act.",
+     "type": "string"
+    },
+    "amendment_year": {
+     "description": "Year of amendment if any. If not provided, the latest amendment year will be considered.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "act_name",
+    "amendment_year"
+   ]
+  }
+ },
+ {
+  "name": "get_best_sushi_places",
+  "description": "Returns the best sushi places given the city, review_rate and top number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The city in which to look for the sushi places.",
+     "type": "string"
+    },
+    "top": {
+     "description": "The number of top sushi places to be returned.",
+     "type": "integer"
+    },
+    "review_rate": {
+     "description": "The review rating to filter the sushi places. Places with review ratings above this value will be returned. Default 0.00.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "city",
+    "top"
+   ]
+  }
+ },
+ {
+  "name": "get_current_loc",
+  "description": "Retrieves the current geographical location of the device, returning the coordinates as longitude and latitude values.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinate_format": {
+     "description": "The desired format for the returned coordinates, such as 'degrees' or 'DMS' (degrees, minutes, seconds).",
+     "enum": [
+      "degrees",
+      "DMS"
+     ],
+     "default": "degrees",
+     "type": "string"
+    },
+    "include_altitude": {
+     "description": "Specifies whether to include altitude information in the location data.",
+     "default": false,
+     "type": "boolean"
+    },
+    "timeout": {
+     "description": "The maximum time to wait for a location in seconds.",
+     "default": 30,
+     "type": "integer"
+    }
+   }
+  }
+ },
+ {
+  "name": "get_defense_ranking",
+  "description": "Retrieve the defence ranking of NBA teams in a specified season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "season": {
+     "description": "The NBA season to get defence ranking from.",
+     "type": "integer"
+    },
+    "top": {
+     "description": "Number of top teams in defence ranking to fetch.",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "season"
+   ]
+  }
+ },
+ {
+  "name": "get_discoverer",
+  "description": "Get the person or team who made a particular scientific discovery",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "discovery": {
+     "description": "The discovery for which the discoverer's information is needed.",
+     "type": "string"
+    },
+    "detail": {
+     "description": "Optional flag to get additional details about the discoverer, such as birth date and nationality. Defaults to false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "discovery",
+    "detail"
+   ]
+  }
+ },
+ {
+  "name": "get_instrument_details",
+  "description": "Retrieve the average price and ratings of an instrument from a particular manufacturer.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "instrument": {
+     "description": "The name of the instrument.",
+     "type": "string"
+    },
+    "manufacturer": {
+     "description": "The manufacturer of the instrument.",
+     "type": "string"
+    },
+    "features": {
+     "description": "The features to retrieve about the instrument. Default is 'price'",
+     "type": "array",
+     "items": {
+      "enum": [
+       "price",
+       "rating"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "instrument",
+    "manufacturer"
+   ]
+  }
+ },
+ {
+  "name": "get_sensor_alerts",
+  "description": "Retrieves a paginated list of alerts generated by sensors within a specific time frame, optionally filtered by network IDs, sensor serial number, and trigger metric.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "perPage": {
+     "description": "The number of alert entries per page. Must be within the range of 3 to 100.",
+     "type": "integer"
+    },
+    "startingAfter": {
+     "description": "A server-generated token representing the start of the page, typically a timestamp or an ID.",
+     "default": null,
+     "type": "string"
+    },
+    "endingBefore": {
+     "description": "A server-generated token representing the end of the page, typically a timestamp or an ID.",
+     "default": null,
+     "type": "string"
+    },
+    "t0": {
+     "description": "The start timestamp for the alert query in the format 'YYYY-MM-DD', up to 365 days from the current date. If not provided, defaults to the current date.",
+     "default": null,
+     "type": "string"
+    },
+    "t1": {
+     "description": "The end timestamp for the alert query in the format 'YYYY-MM-DD', up to 365 days from the start timestamp (t0).",
+     "default": null,
+     "type": "string"
+    },
+    "networkId": {
+     "description": "A list of network IDs to narrow down the alert query.",
+     "default": [],
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "timespan": {
+     "description": "The duration for the alert query in seconds, not to exceed 31,536,000 seconds (365 days).",
+     "default": 86400,
+     "type": "integer"
+    },
+    "sensorSerial": {
+     "description": "The specific sensor serial number to filter alerts.",
+     "default": null,
+     "type": "string"
+    },
+    "triggerMetric": {
+     "description": "The metric that triggered the alert.",
+     "enum": [
+      "apparentPower",
+      "co2",
+      "current",
+      "door",
+      "frequency",
+      "humidity",
+      "indoorAirQuality",
+      "noise",
+      "pm25",
+      "powerFactor",
+      "realPower",
+      "temperature",
+      "tvoc",
+      "upstreamPower",
+      "voltage",
+      "water"
+     ],
+     "default": null,
+     "type": "string"
+    }
+   },
+   "required": [
+    "perPage"
+   ]
+  }
+ },
+ {
+  "name": "get_weather_by_coordinates",
+  "description": "Retrieves current weather data for the specified city using its geographical coordinates.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The name of the city, such as 'New York, NY'.",
+     "type": "string"
+    },
+    "lat": {
+     "description": "The latitude of the city in decimal degrees.",
+     "type": "number"
+    },
+    "lon": {
+     "description": "The longitude of the city in decimal degrees.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "city",
+    "lat",
+    "lon"
+   ]
+  }
+ },
+ {
+  "name": "grocery_delivery.order",
+  "description": "Order grocery items from a specific location with optional delivery price limit",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location of the grocery store",
+     "type": "string"
+    },
+    "items": {
+     "description": "List of items to order",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "max_delivery_cost": {
+     "description": "The maximum delivery cost. It is optional. Default 1000000",
+     "type": "number"
+    }
+   },
+   "required": [
+    "location",
+    "items"
+   ]
+  }
+ },
+ {
+  "name": "hilton_hotel.check_availability",
+  "description": "Check hotel availability for a specific location and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city where you want to check hotel availability.",
+     "type": "string"
+    },
+    "check_in_date": {
+     "description": "The check-in date in the format YYYY-MM-DD.",
+     "type": "string"
+    },
+    "check_out_date": {
+     "description": "The check-out date in the format YYYY-MM-DD.",
+     "type": "string"
+    },
+    "no_of_adults": {
+     "description": "The number of adults for the hotel booking.",
+     "type": "integer"
+    },
+    "hotel_chain": {
+     "description": "The hotel chain where you want to book the hotel.",
+     "default": "Hilton",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "check_in_date",
+    "check_out_date",
+    "no_of_adults"
+   ]
+  }
+ },
+ {
+  "name": "hotel_booking.book",
+  "description": "Book a hotel room given the city, date, and the number of adults and children.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The city where the hotel is located.",
+     "type": "string"
+    },
+    "from_date": {
+     "description": "The start date of the booking. The format is MM-DD-YYYY.",
+     "type": "string"
+    },
+    "to_date": {
+     "description": "The end date of the booking. The format is MM-DD-YYYY.",
+     "type": "string"
+    },
+    "adults": {
+     "description": "The number of adults for the booking.",
+     "type": "integer"
+    },
+    "children": {
+     "description": "The number of children for the booking.",
+     "type": "integer"
+    },
+    "room_type": {
+     "description": "The type of the room, default is 'Standard'. Options are 'Standard', 'Deluxe', 'Suite'.",
+     "default": "Standard",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city",
+    "from_date",
+    "to_date",
+    "adults",
+    "children"
+   ]
+  }
+ },
+ {
+  "name": "identify_bird",
+  "description": "Identify a bird species based on certain characteristics.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "description": "Color of the bird.",
+     "type": "string"
+    },
+    "habitat": {
+     "description": "Habitat of the bird.",
+     "type": "string"
+    },
+    "size": {
+     "description": "Size of the bird. Default is 'small'",
+     "enum": [
+      "small",
+      "medium",
+      "large"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "color",
+    "habitat"
+   ]
+  }
+ },
+ {
+  "name": "identify_color_rgb",
+  "description": "This function identifies the RGB values of a named color.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "color_name": {
+     "description": "Name of the color.",
+     "type": "string"
+    },
+    "standard": {
+     "description": "The color standard (e.g. basic, pantone). Default is 'basic'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "color_name"
+   ]
+  }
+ },
+ {
+  "name": "instrument_price.get",
+  "description": "Retrieve the current retail price of a specific musical instrument.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "brand": {
+     "description": "The brand of the instrument.",
+     "type": "string"
+    },
+    "model": {
+     "description": "The specific model of the instrument.",
+     "type": "string"
+    },
+    "finish": {
+     "description": "The color or type of finish on the instrument.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "brand",
+    "model",
+    "finish"
+   ]
+  }
+ },
+ {
+  "name": "landscape_architect.find_specialty",
+  "description": "Search for a landscape architect based on the location and specialization",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the professional is based, e.g. Portland, OR.",
+     "type": "string"
+    },
+    "specialization": {
+     "description": "A specific area of expertise. Common areas include residential design, commercial design, urban design, and park design.",
+     "type": "string"
+    },
+    "years_experience": {
+     "description": "Number of years the professional has been practicing in their field. (optional)",
+     "default": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "specialization"
+   ]
+  }
+ },
+ {
+  "name": "language_translator.translate",
+  "description": "Translate text from a source language to a target language using an online translation service.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "source_language": {
+     "description": "The language code of the source text, such as 'en' for English or 'hi' for Hindi.",
+     "enum": [
+      "en",
+      "hi",
+      "es",
+      "fr",
+      "de"
+     ],
+     "type": "string"
+    },
+    "target_language": {
+     "description": "The language code for the desired target translation, such as 'hi' for Hindi or 'id' for Indonesian.",
+     "enum": [
+      "hi",
+      "id",
+      "es",
+      "fr",
+      "de"
+     ],
+     "type": "string"
+    },
+    "text": {
+     "description": "The text content to be translated.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "source_language",
+    "target_language",
+    "text"
+   ]
+  }
+ },
+ {
+  "name": "lawsuit.check_case",
+  "description": "Verify the details of a lawsuit case and check its status using case ID.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "case_id": {
+     "description": "The identification number of the lawsuit case.",
+     "type": "integer"
+    },
+    "closed_status": {
+     "description": "The status of the lawsuit case to be verified.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "case_id",
+    "closed_status"
+   ]
+  }
+ },
+ {
+  "name": "maps.route_times",
+  "description": "Estimates the time it will take to travel from one location to another by a specific mode of transportation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "route": {
+     "description": "The string representation of the route.",
+     "type": "string"
+    },
+    "mode": {
+     "description": "The mode of transportation (walk, bike, transit, drive).",
+     "default": "walk",
+     "type": "string"
+    }
+   },
+   "required": [
+    "route"
+   ]
+  }
+ },
+ {
+  "name": "museum.get_hours",
+  "description": "Retrieve the open hours for a museum based on its name and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the museum.",
+     "type": "string"
+    },
+    "location": {
+     "description": "The city where the museum is located.",
+     "type": "string"
+    },
+    "day": {
+     "description": "Optional: Day of the week for specific open hours. Default 'Monday'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "population_growth_estimate",
+  "description": "Estimate the future population growth of a specific location over a specified time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to estimate the population growth for.",
+     "type": "string"
+    },
+    "years": {
+     "description": "Number of years into the future for the estimate.",
+     "type": "integer"
+    },
+    "rate": {
+     "description": "Expected annual growth rate in percentage. Default is 1.2.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "location",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "probability.dice_roll",
+  "description": "Calculate the probability of rolling a certain number on a six-sided die a certain number of times in a row.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "desired_number": {
+     "description": "The number you want to roll.",
+     "type": "integer"
+    },
+    "number_of_rolls": {
+     "description": "How many times you want to roll that number in a row.",
+     "type": "integer"
+    },
+    "die_sides": {
+     "description": "The number of sides on the die (optional; default is 6).",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "desired_number",
+    "number_of_rolls"
+   ]
+  }
+ },
+ {
+  "name": "random_forest_regression",
+  "description": "Applies Random Forest Regression to a given set of independent variables to make a prediction.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "independent_var": {
+     "description": "The independent variables.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "dependent_var": {
+     "description": "The dependent variable.",
+     "type": "string"
+    },
+    "n_estimators": {
+     "description": "The number of trees in the forest. Default 1",
+     "type": "integer"
+    },
+    "forecast_period": {
+     "description": "The number of years to forecast the prices. Default 1",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "independent_var",
+    "dependent_var"
+   ]
+  }
+ },
+ {
+  "name": "restaurant_info",
+  "description": "Get restaurant information for a specific area.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "Location for which to find restaurants.",
+     "type": "string"
+    },
+    "food_type": {
+     "description": "Type of cuisine for which to find restaurants. Default 'any'",
+     "enum": [
+      "Italian",
+      "Chinese",
+      "Mexican",
+      "American"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "science_history.get_invention",
+  "description": "Retrieve the inventor and year of invention based on the invention's name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "invention_name": {
+     "description": "The name of the invention.",
+     "type": "string"
+    },
+    "want_year": {
+     "description": "Return the year of invention if set to true.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "invention_name",
+    "want_year"
+   ]
+  }
+ },
+ {
+  "name": "sculpture.create_custom",
+  "description": "Order a custom sculpture with your preferred material.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "item": {
+     "description": "The subject of the sculpture, e.g. horse",
+     "type": "string"
+    },
+    "material": {
+     "description": "Preferred material for the sculpture.",
+     "enum": [
+      "Bronze",
+      "Marble",
+      "Terracotta",
+      "Wood",
+      "Stone"
+     ],
+     "type": "string"
+    },
+    "size": {
+     "description": "The desired size for the sculpture in inches. This parameter is optional. Default 12",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "item",
+    "material"
+   ]
+  }
+ },
+ {
+  "name": "sculpture_availability.check",
+  "description": "Check the availability of a specific sculpture in the inventory.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sculpture_name": {
+     "description": "The name of the sculpture.",
+     "type": "string"
+    },
+    "material": {
+     "description": "The material of the sculpture.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sculpture_name",
+    "material"
+   ]
+  }
+ },
+ {
+  "name": "search_hotels",
+  "description": "Retrieves a list of hotels based on the specified location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location of the hotels to search for, in the format of 'City, State (abbr)' or 'City, Country', such as 'Seattle, WA' or 'Paris, France'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "soccer.get_last_match",
+  "description": "Retrieve the details of the last match played by a specified soccer club.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the soccer club.",
+     "type": "string"
+    },
+    "include_stats": {
+     "description": "If true, include match statistics like possession, shots on target etc. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "team_name"
+   ]
+  }
+ },
+ {
+  "name": "sports.match_results",
+  "description": "Returns the results of a given match between two teams.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team1": {
+     "description": "The name of the first team.",
+     "type": "string"
+    },
+    "team2": {
+     "description": "The name of the second team.",
+     "type": "string"
+    },
+    "season": {
+     "description": "The season when the match happened. Default is the current season.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "team1",
+    "team2"
+   ]
+  }
+ },
+ {
+  "name": "store.find_nearby",
+  "description": "Locate nearby stores based on specific preferences such as being pet-friendly and having disabled access facilities.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city, for example, New York City, NY",
+     "type": "string"
+    },
+    "preferences": {
+     "description": "Your preferences for the store.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Pet-friendly",
+       "Disabled Access",
+       "24 hours",
+       "Cafe Inside"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location",
+    "preferences"
+   ]
+  }
+ },
+ {
+  "name": "sum_numbers",
+  "description": "Calculates the sum of all the numbers provided in the list.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "numbers_list": {
+     "description": "A list of floating-point numbers to be summed.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "numbers_list"
+   ]
+  }
+ },
+ {
+  "name": "telemetry.flowrules.interfaceInfo.get",
+  "description": "Retrieves specified telemetry information for a network interface within a given fabric, node, and pod, filtered by the interface and information types.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "fabricName": {
+     "description": "The name of the fabric to limit the nodes pertaining to the given fabric name.",
+     "type": "string"
+    },
+    "nodeId": {
+     "description": "The identifier of the node to limit the results pertaining to the given node ID.",
+     "type": "integer"
+    },
+    "podId": {
+     "description": "The identifier of the pod to limit the results pertaining to the given pod ID.",
+     "type": "integer"
+    },
+    "interfaceType": {
+     "description": "The type of the interface to limit the results pertaining to the given interface type.",
+     "enum": [
+      "svi",
+      "ethernet",
+      "loopback",
+      "port-channel"
+     ],
+     "type": "string"
+    },
+    "infoType": {
+     "description": "The type of information to retrieve about the interface.",
+     "enum": [
+      "interfaces",
+      "status",
+      "statistics",
+      "errors"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "fabricName",
+    "nodeId",
+    "podId",
+    "interfaceType",
+    "infoType"
+   ]
+  }
+ },
+ {
+  "name": "todo_manager.handle_action",
+  "description": "Manages a to-do list by allowing the user to add, delete, update, or complete to-do items.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "description": "The action to be performed on the to-do list.",
+     "enum": [
+      "add",
+      "delete",
+      "update",
+      "complete"
+     ],
+     "type": "string"
+    },
+    "content": {
+     "description": "The content of the to-do item relevant to the action. For 'add' and 'update', it represents the new text of the item. For 'delete', it represents the identifier of the item to remove. For 'complete', it represents the identifier of the item to mark as completed.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "type",
+    "content"
+   ]
+  }
+ },
+ {
+  "name": "total_revenue",
+  "description": "Calculate the total revenue of a company over a specific period of time",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "Name of the company to get data for",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of past days to calculate total revenue for",
+     "type": "integer"
+    },
+    "data_source": {
+     "description": "Source to fetch the financial data. default is 'google finance'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "company",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "us_history.population_by_state_year",
+  "description": "Retrieve historical population data for a specific U.S. state and year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "description": "The U.S. state for which to retrieve the population.",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year for which to retrieve the population.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "state",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "weather.get",
+  "description": "Get the current weather conditions, including temperature, wind, and precipitation, for a specified city and country.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The name of the city for which the weather is requested, e.g., 'Los Angeles'.",
+     "type": "string"
+    },
+    "country": {
+     "description": "The country where the city is located, e.g., 'US' for the United States. Use ISO 3166-1 alpha-2 country codes.",
+     "type": "string"
+    },
+    "units": {
+     "description": "The units for temperature measurement.",
+     "enum": [
+      "metric",
+      "imperial"
+     ],
+     "default": "metric",
+     "type": "string"
+    },
+    "include_forecast": {
+     "description": "Whether to include a 5-day weather forecast in the response.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "city",
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "wholefoods.vegan_products",
+  "description": "Get available vegan products at specified Whole Foods store",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the Whole Foods store is located, e.g. Denver, CO",
+     "type": "string"
+    },
+    "categories": {
+     "description": "Product categories to search within. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "vegan",
+       "gluten-free"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ }
+]

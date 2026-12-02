@@ -1,0 +1,3668 @@
+{
+ "items": {
+  "S0004-06142007000500017-1": {
+   "gold": [
+    "n40.0",
+    "r97.20",
+    "n41.9",
+    "d29.1"
+   ],
+   "alone": {
+    "codes": [
+     "N40.1",
+     "N41.4",
+     "R97.20",
+     "N42.89"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 4,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate hyperplasia lower urinary tract symptoms"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated prostate specific antigen"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcification"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcified"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body reaction"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "N41.4",
+        "R97.20",
+        "N42.89"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.001136555,
+    "seconds": 8.149260199978016,
+    "input_tokens": 6488,
+    "output_tokens": 1448
+   },
+   "advisor": {
+    "codes": [
+     "N40.1",
+     "R97.20",
+     "N41.4",
+     "N42.0"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 4,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 1,
+    "advice": [
+     "Your four map cleanly: **N40.1** (prostatism = LUTS), **R97.20**, **N41.4** (granulomatous prostatitis covers the chronic inflammation + foreign-body reaction \u2014 don't add a separate soft-tissue granuloma code; those are wrong sites), and **N42.0** for the calcified lobe.\n\nTwo checks before you submit:\n- Verify N42.0 fits \u2014 text says \"calcified,\" which reads as calculus/calcification; it's the only prostate-specific match, so reasonable to include.\n- Don't code the M60 foreign-body granulomas \u2014 wrong anatomy; N41.4 already captures it.\n\nThis set (N40.1, R97.20, N41.4, N42.0) is complete and face-valid. Submit it \u2014 no blocking concern remains."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia lower urinary tract"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated prostate specific antigen"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcification"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "R97.20",
+        "N41.4",
+        "N42.0"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.037585575,
+    "seconds": 14.365523599961307,
+    "input_tokens": 12639,
+    "output_tokens": 1133
+   },
+   "opus": {
+    "codes": [
+     "N40.1",
+     "N41.1",
+     "N41.4",
+     "N42.0",
+     "R97.20"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 5,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated PSA"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "chronic prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.1  Chronic prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostatic calculus"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "calculus prostate"
+      },
+      "result": "1 codes match; the first 1:\nN42.0  Calculus of prostate"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "N41.1",
+        "N41.4",
+        "N42.0",
+        "R97.20"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.039288000000000003,
+    "seconds": 12.278177000000142,
+    "input_tokens": 7530,
+    "output_tokens": 804
+   }
+  },
+  "S0211-57352013000300012-1": {
+   "gold": [
+    "f41.9",
+    "f40.10",
+    "f60.7",
+    "f45.21",
+    "g47.63",
+    "f60.9",
+    "f84.0",
+    "f60.1",
+    "f98.8",
+    "e73.9",
+    "r41.840",
+    "f60.6"
+   ],
+   "alone": {
+    "codes": [
+     "F84.9",
+     "F40.10",
+     "F60.6",
+     "F60.7",
+     "F60.5",
+     "F45.21",
+     "G47.63",
+     "F98.8",
+     "E73.9",
+     "Z81.8",
+     "Z55.8",
+     "Z91.198",
+     "R41.840"
+    ],
+    "score": {
+     "tp": 8,
+     "pred": 13,
+     "gold": 12,
+     "cat_tp": 8,
+     "cat_pred": 11,
+     "cat_gold": 9
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "autism spectrum disorder"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "social phobia"
+      },
+      "result": "2 codes match; the first 2:\nF40.10  Social phobia, unspecified\nF40.11  Social phobia, generalized"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "avoidant personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.6  Avoidant personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "schizoid personality"
+      },
+      "result": "1 codes match; the first 1:\nF60.1  Schizoid personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dependent personality"
+      },
+      "result": "1 codes match; the first 1:\nF60.7  Dependent personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lactose intolerance"
+      },
+      "result": "2 codes match; the first 2:\nE73.8  Other lactose intolerance\nE73.9  Lactose intolerance, unspecified"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "F84"
+      },
+      "result": "F84.0  Autistic disorder\nF84.2  Rett's syndrome\nF84.3  Other childhood disintegrative disorder\nF84.5  Asperger's syndrome\nF84.8  Other pervasive developmental disorders\nF84.9  Pervasive developmental disorder, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypochondriasis"
+      },
+      "result": "1 codes match; the first 1:\nF45.21  Hypochondriasis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "bruxism"
+      },
+      "result": "1 codes match; the first 1:\nG47.63  Sleep related bruxism"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "onychophagia nail biting"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "growth hormone deficiency"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "attention deficit disorder"
+      },
+      "result": "5 codes match; the first 5:\nF90.2  Attention-deficit hyperactivity disorder, combined type\nF90.8  Attention-deficit hyperactivity disorder, other type\nF90.9  Attention-deficit hyperactivity disorder, unspecified type\nF90.0  Attention-deficit hyperactivity disorder, predominantly inattentive type\nF90"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "autistic spectrum"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nail biting"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "short stature growth"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "family history mental disorder"
+      },
+      "result": "1 codes match; the first 1:\nZ81.8  Family history of other mental and behavioral disorders"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "poor academic performance"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "school absenteeism"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "pervasive developmental disorder"
+      },
+      "result": "2 codes match; the first 2:\nF84.9  Pervasive developmental disorder, unspecified\nF84.8  Other pervasive developmental disorders"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "growth hormone"
+      },
+      "result": "4 codes match; the first 4:\nZ17.410  Hormone receptor positive with human epidermal growth factor receptor 2 positive status\nZ17.411  Hormone receptor positive with human epidermal growth factor receptor 2 negative status\nZ17.420  Hormone receptor negative with human epidermal growth factor receptor"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "obsessive-compulsive personality"
+      },
+      "result": "1 codes match; the first 1:\nF60.5  Obsessive-compulsive personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "problems related education"
+      },
+      "result": "2 codes match; the first 2:\nZ55.8  Other problems related to education and literacy\nZ55.9  Problems related to education and literacy, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "anxiety"
+      },
+      "result": "59 codes match; the first 12:\nF41.1  Generalized anxiety disorder\nF41.9  Anxiety disorder, unspecified\nF40.8  Other phobic anxiety disorders\nF40.9  Phobic anxiety disorder, unspecified\nF41.3  Other mixed anxiety disorders\nF41.8  Other specified anxiety disorders\nF43.22  Adjustment disorder with anxi"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dependence family"
+      },
+      "result": "4 codes match; the first 4:\nZ81.1  Family history of alcohol abuse and dependence\nZ81.2  Family history of tobacco abuse and dependence\nZ81.4  Family history of other substance abuse and dependence\nZ81.3  Family history of other psychoactive substance abuse and dependence"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "attention concentration deficit"
+      },
+      "result": "7 codes match; the first 7:\nR41.840  Attention and concentration deficit\nI69.310  Attention and concentration deficit following cerebral infarction\nI69.010  Attention and concentration deficit following nontraumatic subarachnoid hemorrhage\nI69.110  Attention and concentration deficit following nontr"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "noncompliance treatment"
+      },
+      "result": "5 codes match; the first 5:\nZ91.198  Patient's noncompliance with other medical treatment and regimen for other reason\nZ91.190  Patient's noncompliance with other medical treatment and regimen due to financial hardship\nZ91.199  Patient's noncompliance with other medical treatment and regimen due to "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "short stature"
+      },
+      "result": "9 codes match; the first 9:\nE34.31  Constitutional short stature\nQ77.1  Thanatophoric short stature\nR62.52  Short stature (child)\nD82.2  Immunodeficiency with short-limbed stature\nE34.328  Other genetic causes of short stature\nE34.329  Unspecified genetic causes of short stature\nE34.30  Short statur"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "self-harm habit"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "tic habit disorder"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "F98.8 other behavioral emotional disorders"
+      },
+      "result": "1 codes match; the first 1:\nF98.8  Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "personality disorder unspecified"
+      },
+      "result": "3 codes match; the first 3:\nF60.9  Personality disorder, unspecified\nF69  Unspecified disorder of adult personality and behavior\nF07.9  Unspecified personality and behavioral disorder due to known physiological condition"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "F84.9",
+        "F40.10",
+        "F60.6",
+        "F60.7",
+        "F60.5",
+        "F45.21",
+        "G47.63",
+        "F98.8",
+        "E73.9",
+        "Z81.8",
+        "Z55.8",
+        "Z91.198",
+        "R41.840"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 7,
+    "usd": 0.002973635,
+    "seconds": 22.95253000012599,
+    "input_tokens": 38995,
+    "output_tokens": 3264
+   },
+   "advisor": {
+    "codes": [
+     "F84.0",
+     "F60.6",
+     "F45.21",
+     "G47.63",
+     "E73.9",
+     "Z81.8",
+     "Z91.148",
+     "F98.8"
+    ],
+    "score": {
+     "tp": 6,
+     "pred": 8,
+     "gold": 12,
+     "cat_tp": 6,
+     "cat_pred": 8,
+     "cat_gold": 9
+    },
+    "consults": 1,
+    "advice": [
+     "Quick guidance before you submit:\n\n**Discriminator \u2014 final vs. superseded diagnoses.** The case *concludes* ASD (F84.0). Social phobia and dependent PD were the early working diagnoses that the re-evaluation reframes. Code the current confirmed picture: **F84.0**. Avoidant PD hit the 5/5 cutoff \u2192 include **F60.6**. Schizoid was 4/5 *near* cutoff, not met \u2014 don't code F60.1. Don't also code F40.10/F60.7 as active; they're historical orientations, not the final conclusion.\n\n**Solid adds you've already seen:** F45.21 (hypochondriacal ideas), G47.63 (bruxism), E73.9 (lactose), Z81.8 (family hx), and the noncompliance code **Z91.148** (she abandoned SSRI).\n\n**Still open \u2014 verify these:**\n- Onychophagia: search returned nothing; it falls under **F98.8** (the F98.8 you listed) \u2014 nail-biting is classed there. Include it.\n- ADHD history (\"attention deficit in childhood\") \u2014 childhood trait, not a current dx; reasonable to omit unless you treat it as active. Lean omit.\n- Growth-hormone-treated short stature (resolved, ages 12\u201317): past condition. If you want it, it's personal history, not active E34 \u2014 but it's defensible to omit as resolved.\n\nThis doesn't block: your core list is sound. Confirm the **F40.10 drop** (replaced by ASD) and the **F60.1 drop** (cutoff not met) \u2014 those are the two judgment calls. Then submit F84.0, F60.6, F45.21, G47.63, E73.9, Z81.8, Z91.148, F98.8."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "autistic disorder"
+      },
+      "result": "1 codes match; the first 1:\nF84.0  Autistic disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "social phobia"
+      },
+      "result": "2 codes match; the first 2:\nF40.10  Social phobia, unspecified\nF40.11  Social phobia, generalized"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "avoidant personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.6  Avoidant personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypochondriasis"
+      },
+      "result": "1 codes match; the first 1:\nF45.21  Hypochondriasis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sleep bruxism"
+      },
+      "result": "1 codes match; the first 1:\nG47.63  Sleep related bruxism"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nail biting"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lactose intolerance"
+      },
+      "result": "2 codes match; the first 2:\nE73.8  Other lactose intolerance\nE73.9  Lactose intolerance, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "family history mental"
+      },
+      "result": "1 codes match; the first 1:\nZ81.8  Family history of other mental and behavioral disorders"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "autism spectrum disorder"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "onychophagia"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "personality disorder unspecified"
+      },
+      "result": "3 codes match; the first 3:\nF60.9  Personality disorder, unspecified\nF69  Unspecified disorder of adult personality and behavior\nF07.9  Unspecified personality and behavioral disorder due to known physiological condition"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "noncompliance medication regimen"
+      },
+      "result": "4 codes match; the first 4:\nZ91.148  Patient's other noncompliance with medication regimen for other reason\nZ91.141  Patient's other noncompliance with medication regimen due to financial hardship\nZ91.A48  Caregiver's other noncompliance with patient's medication regimen for other reason\nZ91.A41  Ca"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "schizoid personality"
+      },
+      "result": "1 codes match; the first 1:\nF60.1  Schizoid personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "attention deficit disorder"
+      },
+      "result": "5 codes match; the first 5:\nF90.2  Attention-deficit hyperactivity disorder, combined type\nF90.8  Attention-deficit hyperactivity disorder, other type\nF90.9  Attention-deficit hyperactivity disorder, unspecified type\nF90.0  Attention-deficit hyperactivity disorder, predominantly inattentive type\nF90"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "F98.8"
+      },
+      "result": "F98.8  Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "short stature"
+      },
+      "result": "9 codes match; the first 9:\nE34.31  Constitutional short stature\nQ77.1  Thanatophoric short stature\nR62.52  Short stature (child)\nD82.2  Immunodeficiency with short-limbed stature\nE34.328  Other genetic causes of short stature\nE34.329  Unspecified genetic causes of short stature\nE34.30  Short statur"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "F84"
+      },
+      "result": "F84.0  Autistic disorder\nF84.2  Rett's syndrome\nF84.3  Other childhood disintegrative disorder\nF84.5  Asperger's syndrome\nF84.8  Other pervasive developmental disorders\nF84.9  Pervasive developmental disorder, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dependent personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.7  Dependent personality disorder"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "F84.0",
+        "F60.6",
+        "F45.21",
+        "G47.63",
+        "E73.9",
+        "Z81.8",
+        "Z91.148",
+        "F98.8"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.06766336499999999,
+    "seconds": 28.46632010000758,
+    "input_tokens": 30921,
+    "output_tokens": 2872
+   },
+   "opus": {
+    "codes": [
+     "F84.0",
+     "F40.10",
+     "F60.7",
+     "F45.20",
+     "G47.63",
+     "E73.9",
+     "F90.0"
+    ],
+    "score": {
+     "tp": 5,
+     "pred": 7,
+     "gold": 12,
+     "cat_tp": 6,
+     "cat_pred": 7,
+     "cat_gold": 9
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "autistic disorder"
+      },
+      "result": "1 codes match; the first 1:\nF84.0  Autistic disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "social phobia"
+      },
+      "result": "2 codes match; the first 2:\nF40.10  Social phobia, unspecified\nF40.11  Social phobia, generalized"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dependent personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.7  Dependent personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "schizoid personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.1  Schizoid personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "avoidant personality disorder"
+      },
+      "result": "1 codes match; the first 1:\nF60.6  Avoidant personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "attention deficit disorder"
+      },
+      "result": "5 codes match; the first 5:\nF90.2  Attention-deficit hyperactivity disorder, combined type\nF90.8  Attention-deficit hyperactivity disorder, other type\nF90.9  Attention-deficit hyperactivity disorder, unspecified type\nF90.0  Attention-deficit hyperactivity disorder, predominantly inattentive type\nF90"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lactose intolerance"
+      },
+      "result": "2 codes match; the first 2:\nE73.8  Other lactose intolerance\nE73.9  Lactose intolerance, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "bruxism sleep"
+      },
+      "result": "1 codes match; the first 1:\nG47.63  Sleep related bruxism"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nail biting"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "short stature"
+      },
+      "result": "9 codes match; the first 9:\nE34.31  Constitutional short stature\nQ77.1  Thanatophoric short stature\nR62.52  Short stature (child)\nD82.2  Immunodeficiency with short-limbed stature\nE34.328  Other genetic causes of short stature\nE34.329  Unspecified genetic causes of short stature\nE34.30  Short statur"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypochondriacal"
+      },
+      "result": "2 codes match; the first 2:\nF45.20  Hypochondriacal disorder, unspecified\nF45.29  Other hypochondriacal disorders"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "anxiety unspecified"
+      },
+      "result": "22 codes match; the first 12:\nF41.9  Anxiety disorder, unspecified\nF40.9  Phobic anxiety disorder, unspecified\nF03.A4  Unspecified dementia, mild, with anxiety\nF03.B4  Unspecified dementia, moderate, with anxiety\nF03.C4  Unspecified dementia, severe, with anxiety\nF03.94  Unspecified dementia, unspec"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "onychophagia"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "obsessive compulsive"
+      },
+      "result": "4 codes match; the first 4:\nR46.81  Obsessive-compulsive behavior\nF42.8  Other obsessive-compulsive disorder\nF42.9  Obsessive-compulsive disorder, unspecified\nF60.5  Obsessive-compulsive personality disorder"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "growth hormone treatment"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "Z87 endocrine disease history"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "R45.8"
+      },
+      "result": "R45.81  Low self-esteem\nR45.82  Worries\nR45.83  Excessive crying of child, adolescent or adult\nR45.84  Anhedonia\nR45.850  Homicidal ideations\nR45.851  Suicidal ideations\nR45.86  Emotional lability\nR45.87  Impulsiveness\nR45.88  Nonsuicidal self-harm\nR45.89  Other symptoms and signs involving emotiona"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "F84.0",
+        "F40.10",
+        "F60.7",
+        "F45.20",
+        "G47.63",
+        "E73.9",
+        "F90.0"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 6,
+    "usd": 0.0792985,
+    "seconds": 21.560106999939308,
+    "input_tokens": 25428,
+    "output_tokens": 1370
+   }
+  },
+  "S0212-71992007000100007-1": {
+   "gold": [
+    "r10.819",
+    "i10",
+    "r50.9",
+    "r14.0",
+    "k59.00",
+    "m46.40",
+    "r52",
+    "e80.7",
+    "j98.11",
+    "j90",
+    "r59.9",
+    "m46.34",
+    "b95.3",
+    "m15.9",
+    "r10.9"
+   ],
+   "alone": {
+    "codes": [
+     "M46.34",
+     "M46.24",
+     "B95.3",
+     "J90",
+     "J98.11",
+     "R76.11",
+     "I10",
+     "M15.9",
+     "K59.00",
+     "R10.84",
+     "R14.0",
+     "R70.0",
+     "R79.82",
+     "M54.50"
+    ],
+    "score": {
+     "tp": 8,
+     "pred": 14,
+     "gold": 15,
+     "cat_tp": 9,
+     "cat_pred": 13,
+     "cat_gold": 13
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "discitis thoracic region"
+      },
+      "result": "1 codes match; the first 1:\nM46.44  Discitis, unspecified, thoracic region"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "Streptococcus pneumoniae cause classified"
+      },
+      "result": "1 codes match; the first 1:\nB95.3  Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "pleural effusion classified elsewhere"
+      },
+      "result": "2 codes match; the first 2:\nJ90  Pleural effusion, not elsewhere classified\nJ91.8  Pleural effusion in other conditions classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "atelectasis lower lobe"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nonspecific reaction tuberculin"
+      },
+      "result": "1 codes match; the first 1:\nR76.11  Nonspecific reaction to tuberculin skin test without active tuberculosis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyosteoarthritis"
+      },
+      "result": "2 codes match; the first 2:\nM15.8  Other polyosteoarthritis\nM15.9  Polyosteoarthritis, unspecified"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M46.4"
+      },
+      "result": "M46.40  Discitis, unspecified, site unspecified\nM46.41  Discitis, unspecified, occipito-atlanto-axial region\nM46.42  Discitis, unspecified, cervical region\nM46.43  Discitis, unspecified, cervicothoracic region\nM46.44  Discitis, unspecified, thoracic region\nM46.45  Discitis, unspecified, thoracolumba"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M49.3"
+      },
+      "result": "no codes under that prefix"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "atelectasis"
+      },
+      "result": "5 codes match; the first 5:\nJ98.11  Atelectasis\nP28.0  Primary atelectasis of newborn\nP28.10  Unspecified atelectasis of newborn\nP28.19  Other atelectasis of newborn\nP28.11  Resorption atelectasis without respiratory distress syndrome"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "constipation"
+      },
+      "result": "7 codes match; the first 7:\nK59.00  Constipation, unspecified\nK59.09  Other constipation\nK59.01  Slow transit constipation\nK59.02  Outlet dysfunction constipation\nK59.03  Drug induced constipation\nK59.04  Chronic idiopathic constipation\nK58.1  Irritable bowel syndrome with constipation"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "essential hypertension"
+      },
+      "result": "7 codes match; the first 7:\nI10  Essential (primary) hypertension\nO10.02  Pre-existing essential hypertension complicating childbirth\nO10.03  Pre-existing essential hypertension complicating the puerperium\nO10.011  Pre-existing essential hypertension complicating pregnancy, first trimester\nO10.012  "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "osteomyelitis vertebra thoracic"
+      },
+      "result": "1 codes match; the first 1:\nM46.24  Osteomyelitis of vertebra, thoracic region"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "pyogenic spondylitis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated erythrocyte sedimentation rate"
+      },
+      "result": "1 codes match; the first 1:\nR70.0  Elevated erythrocyte sedimentation rate"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal distension"
+      },
+      "result": "1 codes match; the first 1:\nR14.0  Abdominal distension (gaseous)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "low back pain"
+      },
+      "result": "7 codes match; the first 7:\nM54.50  Low back pain, unspecified\nM54.51  Vertebrogenic low back pain\nM54.59  Other low back pain\nM51.362  Other intervertebral disc degeneration, lumbar region with discogenic back pain and lower extremity pain\nM51.369  Other intervertebral disc degeneration, lumbar reg"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M46.3"
+      },
+      "result": "M46.30  Infection of intervertebral disc (pyogenic), site unspecified\nM46.31  Infection of intervertebral disc (pyogenic), occipito-atlanto-axial region\nM46.32  Infection of intervertebral disc (pyogenic), cervical region\nM46.33  Infection of intervertebral disc (pyogenic), cervicothoracic region\nM4"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M46.2"
+      },
+      "result": "M46.20  Osteomyelitis of vertebra, site unspecified\nM46.21  Osteomyelitis of vertebra, occipito-atlanto-axial region\nM46.22  Osteomyelitis of vertebra, cervical region\nM46.23  Osteomyelitis of vertebra, cervicothoracic region\nM46.24  Osteomyelitis of vertebra, thoracic region\nM46.25  Osteomyelitis o"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "generalized abdominal pain"
+      },
+      "result": "1 codes match; the first 1:\nR10.84  Generalized abdominal pain"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "C-reactive protein elevated"
+      },
+      "result": "1 codes match; the first 1:\nR79.82  Elevated C-reactive protein (CRP)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hyperglycemia"
+      },
+      "result": "6 codes match; the first 6:\nR73.9  Hyperglycemia, unspecified\nE10.65  Type 1 diabetes mellitus with hyperglycemia\nE11.65  Type 2 diabetes mellitus with hyperglycemia\nE13.65  Other specified diabetes mellitus with hyperglycemia\nE08.65  Diabetes mellitus due to underlying condition with hyperglycemia\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyarthrosis osteoarthritis generalized"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "M46.34",
+        "M46.24",
+        "B95.3",
+        "J90",
+        "J98.11",
+        "R76.11",
+        "I10",
+        "M15.9",
+        "K59.00",
+        "R10.84",
+        "R14.0",
+        "R70.0",
+        "R79.82",
+        "M54.50"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 6,
+    "usd": 0.002598215,
+    "seconds": 15.67586570000276,
+    "input_tokens": 28299,
+    "output_tokens": 2951
+   },
+   "advisor": {
+    "codes": [
+     "M46.24",
+     "M46.44",
+     "B95.3",
+     "J90",
+     "J98.11",
+     "R76.11",
+     "R70.0",
+     "R79.82",
+     "I10",
+     "M15.9",
+     "M47.816"
+    ],
+    "score": {
+     "tp": 5,
+     "pred": 11,
+     "gold": 15,
+     "cat_tp": 6,
+     "cat_pred": 10,
+     "cat_gold": 13
+    },
+    "consults": 1,
+    "advice": [
+     "You're on a good track. Key decisions to lock before submitting:\n\n**Primary (spondylodiscitis D10\u2013D11, thoracic):** code BOTH M46.24 (osteomyelitis vertebra, thoracic) and M46.44 (discitis, thoracic) \u2014 spondylodiscitis = both bone + disc. Add **B95.3** (S. pneumoniae) as the organism.\n\n**Drop these as integral/redundant:**\n- Back pain (M54.x) \u2014 integral to spondylodiscitis, don't code.\n- Fever (R50.9), abd pain (R10.x), distension (R14.0), constipation (K59.0x) \u2014 these are presenting symptoms of the underlying infection. Borderline; coding guidelines say omit symptoms integral to a confirmed diagnosis. The abdominal symptoms here were the workup that led to the spinal dx \u2014 defensible to omit, but lower-confidence keeps.\n\n**Keep (independent findings):** J90 (pleural effusion \u2014 parapneumonic/reactive, \"not elsewhere classified\" fits better than J91.8 here), J98.11 (atelectasis), R76.11 (positive Mantoux, no active TB), R70.0 (ESR), R79.82 (CRP), I10 (HTN), M15.9 (polyosteoarthritis).\n\n**Verify:** does the lumbar degenerative change warrant a separate code (M47.816 or similar)? The text calls it \"prominent degenerative changes along lumbar spine\" \u2014 distinct from the thoracic infection, so worth one code.\n\nThis is your advisor consult \u2014 don't spend another. Confirm M46.24 + M46.44 both appear in a tool result (you've seen both), then submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spondylitis thoracic infection"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "discitis thoracic region"
+      },
+      "result": "1 codes match; the first 1:\nM46.44  Discitis, unspecified, thoracic region"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "pleural effusion classified elsewhere"
+      },
+      "result": "2 codes match; the first 2:\nJ90  Pleural effusion, not elsewhere classified\nJ91.8  Pleural effusion in other conditions classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "Streptococcus pneumoniae cause"
+      },
+      "result": "1 codes match; the first 1:\nB95.3  Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "tuberculin skin test reaction"
+      },
+      "result": "1 codes match; the first 1:\nR76.11  Nonspecific reaction to tuberculin skin test without active tuberculosis"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M46.2"
+      },
+      "result": "M46.20  Osteomyelitis of vertebra, site unspecified\nM46.21  Osteomyelitis of vertebra, occipito-atlanto-axial region\nM46.22  Osteomyelitis of vertebra, cervical region\nM46.23  Osteomyelitis of vertebra, cervicothoracic region\nM46.24  Osteomyelitis of vertebra, thoracic region\nM46.25  Osteomyelitis o"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "vertebra osteomyelitis"
+      },
+      "result": "9 codes match; the first 9:\nM46.20  Osteomyelitis of vertebra, site unspecified\nM46.22  Osteomyelitis of vertebra, cervical region\nM46.23  Osteomyelitis of vertebra, cervicothoracic region\nM46.24  Osteomyelitis of vertebra, thoracic region\nM46.25  Osteomyelitis of vertebra, thoracolumbar region\nM46."
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "atelectasis lung"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "atelectasis"
+      },
+      "result": "5 codes match; the first 5:\nJ98.11  Atelectasis\nP28.0  Primary atelectasis of newborn\nP28.10  Unspecified atelectasis of newborn\nP28.19  Other atelectasis of newborn\nP28.11  Resorption atelectasis without respiratory distress syndrome"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "constipation"
+      },
+      "result": "7 codes match; the first 7:\nK59.00  Constipation, unspecified\nK59.09  Other constipation\nK59.01  Slow transit constipation\nK59.02  Outlet dysfunction constipation\nK59.03  Drug induced constipation\nK59.04  Chronic idiopathic constipation\nK58.1  Irritable bowel syndrome with constipation"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyarthrosis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "osteoarthritis polyarticular"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "essential hypertension"
+      },
+      "result": "7 codes match; the first 7:\nI10  Essential (primary) hypertension\nO10.02  Pre-existing essential hypertension complicating childbirth\nO10.03  Pre-existing essential hypertension complicating the puerperium\nO10.011  Pre-existing essential hypertension complicating pregnancy, first trimester\nO10.012  "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated sedimentation rate"
+      },
+      "result": "1 codes match; the first 1:\nR70.0  Elevated erythrocyte sedimentation rate"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abnormal C-reactive protein"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "C-reactive protein"
+      },
+      "result": "1 codes match; the first 1:\nR79.82  Elevated C-reactive protein (CRP)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "osteoarthritis"
+      },
+      "result": "93 codes match; the first 12:\nM15.4  Erosive (osteo)arthritis\nM15.0  Primary generalized (osteo)arthritis\nM16.9  Osteoarthritis of hip, unspecified\nM17.9  Osteoarthritis of knee, unspecified\nM19.011  Primary osteoarthritis, right shoulder\nM19.012  Primary osteoarthritis, left shoulder\nM19.019  Prima"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fever unspecified"
+      },
+      "result": "12 codes match; the first 12:\nR50.9  Fever, unspecified\nA01.00  Typhoid fever, unspecified\nA01.4  Paratyphoid fever, unspecified\nA68.9  Relapsing fever, unspecified\nA75.9  Typhus fever, unspecified\nA77.9  Spotted fever, unspecified\nA95.9  Yellow fever, unspecified\nA25.9  Rat-bite fever, unspecified\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal distension"
+      },
+      "result": "1 codes match; the first 1:\nR14.0  Abdominal distension (gaseous)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyosteoarthritis"
+      },
+      "result": "2 codes match; the first 2:\nM15.8  Other polyosteoarthritis\nM15.9  Polyosteoarthritis, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal pain unspecified"
+      },
+      "result": "3 codes match; the first 3:\nR10.9  Unspecified abdominal pain\nR10.10  Upper abdominal pain, unspecified\nR10.30  Lower abdominal pain, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "low back pain"
+      },
+      "result": "7 codes match; the first 7:\nM54.50  Low back pain, unspecified\nM54.51  Vertebrogenic low back pain\nM54.59  Other low back pain\nM51.362  Other intervertebral disc degeneration, lumbar region with discogenic back pain and lower extremity pain\nM51.369  Other intervertebral disc degeneration, lumbar reg"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spondylosis lumbar region"
+      },
+      "result": "4 codes match; the first 4:\nM47.896  Other spondylosis, lumbar region\nM47.16  Other spondylosis with myelopathy, lumbar region\nM47.26  Other spondylosis with radiculopathy, lumbar region\nM47.816  Spondylosis without myelopathy or radiculopathy, lumbar region"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "M46.24",
+        "M46.44",
+        "B95.3",
+        "J90",
+        "J98.11",
+        "R76.11",
+        "R70.0",
+        "R79.82",
+        "I10",
+        "M15.9",
+        "M47.816"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 8,
+    "usd": 0.07660746,
+    "seconds": 34.49091419996694,
+    "input_tokens": 55447,
+    "output_tokens": 3081
+   },
+   "opus": {
+    "codes": [
+     "M46.54",
+     "B95.3",
+     "J90",
+     "J98.11",
+     "I10",
+     "M15.9",
+     "R10.84",
+     "R14.0",
+     "K59.00",
+     "R50.9",
+     "R07.1",
+     "R79.82",
+     "R70.0",
+     "R76.11"
+    ],
+    "score": {
+     "tp": 8,
+     "pred": 14,
+     "gold": 15,
+     "cat_tp": 10,
+     "cat_pred": 14,
+     "cat_gold": 13
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spondylodiscitis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "streptococcus pneumoniae cause"
+      },
+      "result": "1 codes match; the first 1:\nB95.3  Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "pleural effusion"
+      },
+      "result": "3 codes match; the first 3:\nJ91.0  Malignant pleural effusion\nJ90  Pleural effusion, not elsewhere classified\nJ91.8  Pleural effusion in other conditions classified elsewhere"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "essential hypertension"
+      },
+      "result": "7 codes match; the first 7:\nI10  Essential (primary) hypertension\nO10.02  Pre-existing essential hypertension complicating childbirth\nO10.03  Pre-existing essential hypertension complicating the puerperium\nO10.011  Pre-existing essential hypertension complicating pregnancy, first trimester\nO10.012  "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "discitis"
+      },
+      "result": "10 codes match; the first 10:\nM46.40  Discitis, unspecified, site unspecified\nM46.42  Discitis, unspecified, cervical region\nM46.43  Discitis, unspecified, cervicothoracic region\nM46.44  Discitis, unspecified, thoracic region\nM46.45  Discitis, unspecified, thoracolumbar region\nM46.46  Discitis, unsp"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "osteomyelitis vertebra"
+      },
+      "result": "9 codes match; the first 9:\nM46.20  Osteomyelitis of vertebra, site unspecified\nM46.22  Osteomyelitis of vertebra, cervical region\nM46.23  Osteomyelitis of vertebra, cervicothoracic region\nM46.24  Osteomyelitis of vertebra, thoracic region\nM46.25  Osteomyelitis of vertebra, thoracolumbar region\nM46."
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "atelectasis"
+      },
+      "result": "5 codes match; the first 5:\nJ98.11  Atelectasis\nP28.0  Primary atelectasis of newborn\nP28.10  Unspecified atelectasis of newborn\nP28.19  Other atelectasis of newborn\nP28.11  Resorption atelectasis without respiratory distress syndrome"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyarthrosis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "infective spondylopathy thoracic"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "M46.5"
+      },
+      "result": "M46.50  Other infective spondylopathies, site unspecified\nM46.51  Other infective spondylopathies, occipito-atlanto-axial region\nM46.52  Other infective spondylopathies, cervical region\nM46.53  Other infective spondylopathies, cervicothoracic region\nM46.54  Other infective spondylopathies, thoracic "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "polyosteoarthritis"
+      },
+      "result": "2 codes match; the first 2:\nM15.8  Other polyosteoarthritis\nM15.9  Polyosteoarthritis, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "constipation"
+      },
+      "result": "7 codes match; the first 7:\nK59.00  Constipation, unspecified\nK59.09  Other constipation\nK59.01  Slow transit constipation\nK59.02  Outlet dysfunction constipation\nK59.03  Drug induced constipation\nK59.04  Chronic idiopathic constipation\nK58.1  Irritable bowel syndrome with constipation"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal pain"
+      },
+      "result": "5 codes match; the first 5:\nR10.84  Generalized abdominal pain\nR10.9  Unspecified abdominal pain\nR10.10  Upper abdominal pain, unspecified\nR10.30  Lower abdominal pain, unspecified\nR10.85  Abdominal pain of multiple sites"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fever unspecified"
+      },
+      "result": "12 codes match; the first 12:\nR50.9  Fever, unspecified\nA01.00  Typhoid fever, unspecified\nA01.4  Paratyphoid fever, unspecified\nA68.9  Relapsing fever, unspecified\nA75.9  Typhus fever, unspecified\nA77.9  Spotted fever, unspecified\nA95.9  Yellow fever, unspecified\nA25.9  Rat-bite fever, unspecified\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abnormal tuberculin test reaction"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated C-reactive protein"
+      },
+      "result": "1 codes match; the first 1:\nR79.82  Elevated C-reactive protein (CRP)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nonspecific reaction tuberculin test"
+      },
+      "result": "1 codes match; the first 1:\nR76.11  Nonspecific reaction to tuberculin skin test without active tuberculosis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated sedimentation rate"
+      },
+      "result": "1 codes match; the first 1:\nR70.0  Elevated erythrocyte sedimentation rate"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal distension"
+      },
+      "result": "1 codes match; the first 1:\nR14.0  Abdominal distension (gaseous)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "chest pain"
+      },
+      "result": "3 codes match; the first 3:\nR07.89  Other chest pain\nR07.9  Chest pain, unspecified\nR07.1  Chest pain on breathing"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dorsalgia thoracic back pain"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "M46.54",
+        "B95.3",
+        "J90",
+        "J98.11",
+        "I10",
+        "M15.9",
+        "R10.84",
+        "R14.0",
+        "K59.00",
+        "R50.9",
+        "R07.1",
+        "R79.82",
+        "R70.0",
+        "R76.11"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 7,
+    "usd": 0.0937385,
+    "seconds": 25.359896500012837,
+    "input_tokens": 28879,
+    "output_tokens": 1852
+   }
+  },
+  "S0365-66912004000800009-1": {
+   "gold": [
+    "q85.1",
+    "n60.1",
+    "h02.9",
+    "r69",
+    "d23.30",
+    "l72.0",
+    "d21.20",
+    "d23.10",
+    "e04.9",
+    "l29.9",
+    "h04.20",
+    "d21.10"
+   ],
+   "alone": {
+    "codes": [
+     "Q85.1",
+     "D23.122",
+     "R56.9",
+     "N60.19",
+     "E04.0"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 5,
+     "gold": 12,
+     "cat_tp": 4,
+     "cat_pred": 5,
+     "cat_gold": 10
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "tuberous sclerosis"
+      },
+      "result": "1 codes match; the first 1:\nQ85.1  Tuberous sclerosis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "angiofibroma skin"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "eyelid benign neoplasm"
+      },
+      "result": "5 codes match; the first 5:\nD23.10  Other benign neoplasm of skin of unspecified eyelid, including canthus\nD23.111  Other benign neoplasm of skin of right upper eyelid, including canthus\nD23.112  Other benign neoplasm of skin of right lower eyelid, including canthus\nD23.121  Other benign neoplasm of"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "seizures convulsions"
+      },
+      "result": "1 codes match; the first 1:\nF44.5  Conversion disorder with seizures or convulsions"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fibrocystic breast"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "colloid goiter"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "breast cystic mastopathy"
+      },
+      "result": "3 codes match; the first 3:\nN60.11  Diffuse cystic mastopathy of right breast\nN60.12  Diffuse cystic mastopathy of left breast\nN60.19  Diffuse cystic mastopathy of unspecified breast"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nontoxic goiter"
+      },
+      "result": "4 codes match; the first 4:\nE04.0  Nontoxic diffuse goiter\nE04.2  Nontoxic multinodular goiter\nE04.9  Nontoxic goiter, unspecified\nE04.8  Other specified nontoxic goiter"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sebaceous adenoma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "periungual fibroma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "epilepsy unspecified"
+      },
+      "result": "4 codes match; the first 4:\nG40.911  Epilepsy, unspecified, intractable, with status epilepticus\nG40.919  Epilepsy, unspecified, intractable, without status epilepticus\nG40.901  Epilepsy, unspecified, not intractable, with status epilepticus\nG40.909  Epilepsy, unspecified, not intractable, without s"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypopigmented skin lesion"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "unspecified convulsions"
+      },
+      "result": "1 codes match; the first 1:\nR56.9  Unspecified convulsions"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign neoplasm skin unspecified"
+      },
+      "result": "8 codes match; the first 8:\nD23.9  Other benign neoplasm of skin, unspecified\nD23.10  Other benign neoplasm of skin of unspecified eyelid, including canthus\nD23.30  Other benign neoplasm of skin of unspecified part of face\nD17.20  Benign lipomatous neoplasm of skin and subcutaneous tissue of unspeci"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypopigmentation"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "Q85.1",
+        "D23.122",
+        "R56.9",
+        "N60.19",
+        "E04.0"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.00152864,
+    "seconds": 10.092673699953593,
+    "input_tokens": 11201,
+    "output_tokens": 1888
+   },
+   "advisor": {
+    "codes": [
+     "Q85.1",
+     "D23.39",
+     "D23.122",
+     "D23.61",
+     "D23.62",
+     "D23.71",
+     "D23.72",
+     "L81.8",
+     "R56.9",
+     "N60.19",
+     "E04.9"
+    ],
+    "score": {
+     "tp": 2,
+     "pred": 11,
+     "gold": 12,
+     "cat_tp": 4,
+     "cat_pred": 6,
+     "cat_gold": 10
+    },
+    "consults": 1,
+    "advice": [
+     "You're close. Before submitting, resolve locations\u2014laterality is the discriminator the task rewards:\n\n1. **Eyelid lesions** (the resected ones) = \"lower LEFT eyelid\" \u2192 **D23.122**, not unspecified.\n2. **Facial butterfly angiofibromas** \u2192 **D23.39** (other parts of face).\n3. **Periungual fibromas** are on hands AND toes \u2014 these need skin codes too. Run `list_codes D23.6` (upper limb/fingers) and `D23.7` (lower limb/toes).\n4. **Seizures**: text says \"seizures for two years\" but names no epilepsy type and CT normal. Don't pick a G40 subtype you can't support \u2014 **R56.9** is the safe face-value choice. Verify the text gives nothing more specific (it doesn't).\n5. **Breast**: \"fibrocystic disease\" = diffuse, bilateral-ish but unspecified \u2192 **N60.19**. Verify N60.19 vs N60.89 by checking which name says \"fibrocystic.\"\n6. **Goiter**: \"colloid goiter\" is diffuse nontoxic \u2192 check **E04.0** vs E04.9; colloid maps to E04.9 unless diffuse is stated.\n7. **Hypopigmented spot** \u2192 L81.8 is reasonable; confirm no \"hypomelanotic/ash leaf\" specific code exists (your search found none, so L81.8 stands).\n\nBlocking issue: do the D23.6/D23.7 lookups and fix the eyelid laterality before your advisor call. Everything else is confirmable from text. Then one advisor pass and submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "tuberous sclerosis"
+      },
+      "result": "1 codes match; the first 1:\nQ85.1  Tuberous sclerosis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign neoplasm eyelid skin"
+      },
+      "result": "5 codes match; the first 5:\nD23.10  Other benign neoplasm of skin of unspecified eyelid, including canthus\nD23.111  Other benign neoplasm of skin of right upper eyelid, including canthus\nD23.112  Other benign neoplasm of skin of right lower eyelid, including canthus\nD23.121  Other benign neoplasm of"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fibrocystic breast"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "colloid goiter"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "Koenen tumor periungual"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "epidermal inclusion cyst eyelid"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "breast cyst"
+      },
+      "result": "6 codes match; the first 6:\nN60.01  Solitary cyst of right breast\nN60.02  Solitary cyst of left breast\nN60.09  Solitary cyst of unspecified breast\nN60.11  Diffuse cystic mastopathy of right breast\nN60.12  Diffuse cystic mastopathy of left breast\nN60.19  Diffuse cystic mastopathy of unspecified breas"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "goiter nontoxic"
+      },
+      "result": "4 codes match; the first 4:\nE04.0  Nontoxic diffuse goiter\nE04.2  Nontoxic multinodular goiter\nE04.9  Nontoxic goiter, unspecified\nE04.8  Other specified nontoxic goiter"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fibroma skin"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypopigmented skin"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "seizure"
+      },
+      "result": "17 codes match; the first 12:\nF44.5  Conversion disorder with seizures or convulsions\nG40.001  Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset, not intractable, with status epilepticus\nG40.009  Localization-related (focal) (partial)"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cyst skin eyelid"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "convulsions unspecified"
+      },
+      "result": "1 codes match; the first 1:\nR56.9  Unspecified convulsions"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign neoplasm skin toe"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "other disorders pigmentation"
+      },
+      "result": "1 codes match; the first 1:\nL81.8  Other specified disorders of pigmentation"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sebaceous adenoma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign neoplasm skin"
+      },
+      "result": "29 codes match; the first 12:\nD23.9  Other benign neoplasm of skin, unspecified\nD23.0  Other benign neoplasm of skin of lip\nD23.5  Other benign neoplasm of skin of trunk\nD23.4  Other benign neoplasm of skin of scalp and neck\nD17.1  Benign lipomatous neoplasm of skin and subcutaneous tissue of trunk\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypomelanotic macule"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "D23.6"
+      },
+      "result": "D23.60  Other benign neoplasm of skin of unspecified upper limb, including shoulder\nD23.61  Other benign neoplasm of skin of right upper limb, including shoulder\nD23.62  Other benign neoplasm of skin of left upper limb, including shoulder"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "D23.7"
+      },
+      "result": "D23.70  Other benign neoplasm of skin of unspecified lower limb, including hip\nD23.71  Other benign neoplasm of skin of right lower limb, including hip\nD23.72  Other benign neoplasm of skin of left lower limb, including hip"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "D23.3"
+      },
+      "result": "D23.30  Other benign neoplasm of skin of unspecified part of face\nD23.39  Other benign neoplasm of skin of other parts of face"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "Q85.1",
+        "D23.39",
+        "D23.122",
+        "D23.61",
+        "D23.62",
+        "D23.71",
+        "D23.72",
+        "L81.8",
+        "R56.9",
+        "N60.19",
+        "E04.9"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 6,
+    "usd": 0.06613968,
+    "seconds": 31.299126900034025,
+    "input_tokens": 35476,
+    "output_tokens": 2950
+   }
+  },
+  "S0365-66912009000100008-1": {
+   "gold": [
+    "y09",
+    "h53.7",
+    "h47.10",
+    "s05.8x2",
+    "h21.519",
+    "h21.50",
+    "r60.9",
+    "h44.40",
+    "t14.90"
+   ],
+   "alone": {
+    "codes": [
+     "S05.12XA",
+     "H21.02",
+     "H21.532",
+     "H21.89",
+     "H44.432",
+     "H31.402",
+     "H35.81",
+     "H21.512"
+    ],
+    "score": {
+     "tp": 0,
+     "pred": 8,
+     "gold": 9,
+     "cat_tp": 3,
+     "cat_pred": 5,
+     "cat_gold": 8
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "traumatic hyphema"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cyclodialysis cleft"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "choroidal detachment"
+      },
+      "result": "12 codes match; the first 12:\nH31.403  Unspecified choroidal detachment, bilateral\nH31.413  Hemorrhagic choroidal detachment, bilateral\nH31.423  Serous choroidal detachment, bilateral\nH31.401  Unspecified choroidal detachment, right eye\nH31.402  Unspecified choroidal detachment, left eye\nH31.409  Un"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "commotio retinae"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypotony eye"
+      },
+      "result": "17 codes match; the first 12:\nH44.40  Unspecified hypotony of eye\nH44.441  Primary hypotony of right eye\nH44.442  Primary hypotony of left eye\nH44.443  Primary hypotony of eye, bilateral\nH44.449  Primary hypotony of unspecified eye\nH44.411  Flat anterior chamber hypotony of right eye\nH44.412  Flat a"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "macular edema"
+      },
+      "result": "202 codes match; the first 12:\nH59.033  Cystoid macular edema following cataract surgery, bilateral\nH34.8130  Central retinal vein occlusion, bilateral, with macular edema\nH59.031  Cystoid macular edema following cataract surgery, right eye\nH59.032  Cystoid macular edema following cataract surgery, "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hyphema"
+      },
+      "result": "4 codes match; the first 4:\nH21.03  Hyphema, bilateral\nH21.00  Hyphema, unspecified eye\nH21.01  Hyphema, right eye\nH21.02  Hyphema, left eye"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cyclodialysis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "iris tear trauma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "contusion eyeball"
+      },
+      "result": "9 codes match; the first 9:\nS05.10XS  Contusion of eyeball and orbital tissues, unspecified eye, sequela\nS05.11XS  Contusion of eyeball and orbital tissues, right eye, sequela\nS05.12XS  Contusion of eyeball and orbital tissues, left eye, sequela\nS05.10XA  Contusion of eyeball and orbital tissues, un"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cystoid macular edema"
+      },
+      "result": "4 codes match; the first 4:\nH59.033  Cystoid macular edema following cataract surgery, bilateral\nH59.031  Cystoid macular edema following cataract surgery, right eye\nH59.032  Cystoid macular edema following cataract surgery, left eye\nH59.039  Cystoid macular edema following cataract surgery, unspeci"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "peripheral anterior synechiae"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "S05."
+      },
+      "result": "S05.00XA  Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, initial encounter\nS05.00XD  Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, subsequent encounter\nS05.00XS  Injury of conjunctiva and corneal abrasion without foreign body, un"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H21.5"
+      },
+      "result": "H21.501  Unspecified adhesions of iris, right eye\nH21.502  Unspecified adhesions of iris, left eye\nH21.503  Unspecified adhesions of iris, bilateral\nH21.509  Unspecified adhesions of iris and ciliary body, unspecified eye\nH21.511  Anterior synechiae (iris), right eye\nH21.512  Anterior synechiae (iri"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H35.8"
+      },
+      "result": "H35.81  Retinal edema\nH35.82  Retinal ischemia\nH35.89  Other specified retinal disorders"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H21.8"
+      },
+      "result": "H21.81  Floppy iris syndrome\nH21.82  Plateau iris syndrome (post-iridectomy) (postprocedural)\nH21.89  Other specified disorders of iris and ciliary body"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H35.81"
+      },
+      "result": "H35.81  Retinal edema"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "glaucoma secondary trauma"
+      },
+      "result": "20 codes match; the first 12:\nH40.33X0  Glaucoma secondary to eye trauma, bilateral, stage unspecified\nH40.33X1  Glaucoma secondary to eye trauma, bilateral, mild stage\nH40.33X2  Glaucoma secondary to eye trauma, bilateral, moderate stage\nH40.33X3  Glaucoma secondary to eye trauma, bilateral, severe"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "S05.12XA",
+        "H21.02",
+        "H21.532",
+        "H21.89",
+        "H44.432",
+        "H31.402",
+        "H35.81",
+        "H21.512"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 5,
+    "usd": 0.002741885,
+    "seconds": 19.030012199888006,
+    "input_tokens": 24693,
+    "output_tokens": 3142
+   },
+   "advisor": {
+    "codes": [
+     "S05.12XA",
+     "H21.02",
+     "H21.532",
+     "H21.89",
+     "H44.432",
+     "H31.402",
+     "H35.81",
+     "Y04.0XXA"
+    ],
+    "score": {
+     "tp": 0,
+     "pred": 8,
+     "gold": 9,
+     "cat_tp": 3,
+     "cat_pred": 6,
+     "cat_gold": 8
+    },
+    "consults": 1,
+    "advice": [
+     "Laterality is left throughout \u2014 lock that in. Your solid candidates:\n\n- **S05.12XA** Contusion eyeball, left (initial \u2014 this is the presenting injury)\n- **H21.02** Hyphema, left\n- **H44.432** Hypotony due to other ocular disorder, left (the cyclodialysis causes it \u2014 not \"primary\")\n- **H31.422** Serous choroidal detachment, left (ciliochoroidal, non-hemorrhagic)\n- **H35.81** Retinal edema (Berlin's edema/commotio retinae \u2014 foveal thickening)\n- **Y04.0XXA** Assault by unarmed brawl\n\nTwo decisions to check:\n1. **Iris root tear** = iridodialysis \u2192 **H21.532** (left). Good to include.\n2. **Cyclodialysis** has no distinct code \u2014 the search confirms none exists. The treatment closes it via **anterior synechiae H21.512** \u2014 but that's a therapeutic result, arguably not a diagnosis to code. Skip unless you read it as a finding.\n\nDon't code the recession-angle or goniosynechiae \u2014 gonioscopy was open grade IV, explicitly \"without other alterations.\"\n\nVerify encounter type is consistent: if you call the contusion initial (A), keep the external cause A too \u2014 you've done that. Good.\n\nConsult the advisor now with this list before submit, as instructed."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cyclodialysis cleft"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hyphema traumatic eyeball"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "iridodialysis"
+      },
+      "result": "4 codes match; the first 4:\nH21.533  Iridodialysis, bilateral\nH21.531  Iridodialysis, right eye\nH21.532  Iridodialysis, left eye\nH21.539  Iridodialysis, unspecified eye"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hypotony eye"
+      },
+      "result": "17 codes match; the first 12:\nH44.40  Unspecified hypotony of eye\nH44.441  Primary hypotony of right eye\nH44.442  Primary hypotony of left eye\nH44.443  Primary hypotony of eye, bilateral\nH44.449  Primary hypotony of unspecified eye\nH44.411  Flat anterior chamber hypotony of right eye\nH44.412  Flat a"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "choroidal detachment"
+      },
+      "result": "12 codes match; the first 12:\nH31.403  Unspecified choroidal detachment, bilateral\nH31.413  Hemorrhagic choroidal detachment, bilateral\nH31.423  Serous choroidal detachment, bilateral\nH31.401  Unspecified choroidal detachment, right eye\nH31.402  Unspecified choroidal detachment, left eye\nH31.409  Un"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "commotio retinae"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H21.5"
+      },
+      "result": "H21.501  Unspecified adhesions of iris, right eye\nH21.502  Unspecified adhesions of iris, left eye\nH21.503  Unspecified adhesions of iris, bilateral\nH21.509  Unspecified adhesions of iris and ciliary body, unspecified eye\nH21.511  Anterior synechiae (iris), right eye\nH21.512  Anterior synechiae (iri"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "contusion eyeball"
+      },
+      "result": "9 codes match; the first 9:\nS05.10XS  Contusion of eyeball and orbital tissues, unspecified eye, sequela\nS05.11XS  Contusion of eyeball and orbital tissues, right eye, sequela\nS05.12XS  Contusion of eyeball and orbital tissues, left eye, sequela\nS05.10XA  Contusion of eyeball and orbital tissues, un"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "macular edema"
+      },
+      "result": "202 codes match; the first 12:\nH59.033  Cystoid macular edema following cataract surgery, bilateral\nH34.8130  Central retinal vein occlusion, bilateral, with macular edema\nH59.031  Cystoid macular edema following cataract surgery, right eye\nH59.032  Cystoid macular edema following cataract surgery, "
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "retinal edema"
+      },
+      "result": "9 codes match; the first 9:\nH35.81  Retinal edema\nH34.8130  Central retinal vein occlusion, bilateral, with macular edema\nH34.8110  Central retinal vein occlusion, right eye, with macular edema\nH34.8120  Central retinal vein occlusion, left eye, with macular edema\nH34.8190  Central retinal vein occl"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "S05.1"
+      },
+      "result": "S05.10XA  Contusion of eyeball and orbital tissues, unspecified eye, initial encounter\nS05.10XD  Contusion of eyeball and orbital tissues, unspecified eye, subsequent encounter\nS05.10XS  Contusion of eyeball and orbital tissues, unspecified eye, sequela\nS05.11XA  Contusion of eyeball and orbital tis"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H21.8"
+      },
+      "result": "H21.81  Floppy iris syndrome\nH21.82  Plateau iris syndrome (post-iridectomy) (postprocedural)\nH21.89  Other specified disorders of iris and ciliary body"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "traumatic hyphema"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H35.8"
+      },
+      "result": "H35.81  Retinal edema\nH35.82  Retinal ischemia\nH35.89  Other specified retinal disorders"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hyphema"
+      },
+      "result": "4 codes match; the first 4:\nH21.03  Hyphema, bilateral\nH21.00  Hyphema, unspecified eye\nH21.01  Hyphema, right eye\nH21.02  Hyphema, left eye"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "vitreous hemorrhage traumatic"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "retinal detachment disorders"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cyclodialysis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "assault unarmed brawl"
+      },
+      "result": "3 codes match; the first 3:\nY04.0XXS  Assault by unarmed brawl or fight, sequela\nY04.0XXA  Assault by unarmed brawl or fight, initial encounter\nY04.0XXD  Assault by unarmed brawl or fight, subsequent encounter"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "S05.12XA",
+        "H21.02",
+        "H21.532",
+        "H21.89",
+        "H44.432",
+        "H31.402",
+        "H35.81",
+        "Y04.0XXA"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 6,
+    "usd": 0.071263705,
+    "seconds": 36.175965400005225,
+    "input_tokens": 45469,
+    "output_tokens": 3876
+   }
+  },
+  "S0365-66912011001000003-2": {
+   "gold": [
+    "h54.2",
+    "r41.0"
+   ],
+   "alone": {
+    "codes": [
+     "F44.6",
+     "F98.8",
+     "Z55.3",
+     "Z55.4"
+    ],
+    "score": {
+     "tp": 0,
+     "pred": 4,
+     "gold": 2,
+     "cat_tp": 0,
+     "cat_pred": 3,
+     "cat_gold": 2
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "functional visual loss"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "malingerer feigning"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "conversion disorder sensory"
+      },
+      "result": "1 codes match; the first 1:\nF44.6  Conversion disorder with sensory symptom or deficit"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "low vision both eyes"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "malingering"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "visual disturbance"
+      },
+      "result": "5 codes match; the first 5:\nH53.9  Unspecified visual disturbance\nH53.10  Unspecified subjective visual disturbances\nH53.16  Psychophysical visual disturbances\nH53.19  Other subjective visual disturbances\nH53.8  Other visual disturbances"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "blindness both eyes"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "behavior disorder child"
+      },
+      "result": "2 codes match; the first 2:\nF98.8  Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence\nF98.9  Unspecified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "Z76"
+      },
+      "result": "Z76.0  Encounter for issue of repeat prescription\nZ76.1  Encounter for health supervision and care of foundling\nZ76.2  Encounter for health supervision and care of other healthy infant and child\nZ76.3  Healthy person accompanying sick person\nZ76.4  Other boarder to healthcare facility\nZ76.5  Malinge"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "Z55"
+      },
+      "result": "Z55.0  Illiteracy and low-level literacy\nZ55.1  Schooling unavailable and unattainable\nZ55.2  Failed school examinations\nZ55.3  Underachievement in school\nZ55.4  Educational maladjustment and discord with teachers and classmates\nZ55.5  Less than a high school diploma\nZ55.6  Problems related to healt"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "Z63"
+      },
+      "result": "Z63.0  Problems in relationship with spouse or partner\nZ63.1  Problems in relationship with in-laws\nZ63.31  Absence of family member due to military deployment\nZ63.32  Other absence of family member\nZ63.4  Disappearance and death of family member\nZ63.5  Disruption of family by separation and divorce"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "H54"
+      },
+      "result": "H54.0X33  Blindness right eye category 3, blindness left eye category 3\nH54.0X34  Blindness right eye category 3, blindness left eye category 4\nH54.0X35  Blindness right eye category 3, blindness left eye category 5\nH54.0X43  Blindness right eye category 4, blindness left eye category 3\nH54.0X44  Bl"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "F44.6",
+        "F98.8",
+        "Z55.3",
+        "Z55.4"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.00159437,
+    "seconds": 10.888397499977145,
+    "input_tokens": 9812,
+    "output_tokens": 1981
+   },
+   "advisor": {
+    "codes": [
+     "F44.6",
+     "F98.8",
+     "Z55.8"
+    ],
+    "score": {
+     "tp": 0,
+     "pred": 3,
+     "gold": 2,
+     "cat_tp": 0,
+     "cat_pred": 3,
+     "cat_gold": 2
+    },
+    "consults": 1,
+    "advice": [
+     "Core picture: child with non-organic low vision that resolved on fogging test \u2014 this is **H53.16 Psychophysical visual disturbances** (the psychogenic/functional vision code), your strongest primary.\n\nActionable:\n- Commit **H53.16** as the vision diagnosis rather than H53.9/H54.x \u2014 the text explicitly shows no organic cause and true acuity 0.8.\n- **Z76.5** (malingerer) was only *suspected* then disproven, and the resolved presentation reads as functional, not conscious simulation. Don't code a suspicion the case overturned \u2014 drop it unless you read \"simulation\" as the final conclusion.\n- Keep **Z55.9** (education/low grades) and **F98.8** (behavior change) \u2014 both are documented.\n- The peer-integration difficulty: you found nothing; Z60.x (relationship/social adjustment) is worth one search before you stop.\n\nVerify whether H53.16 or F44.6 better fits \u2014 F44.6 (conversion) requires a documented psychiatric diagnosis; the case stops at \"suspected,\" so H53.16 is safer.\n\nThis doesn't block: pick H53.16, then do your single advisor consult before submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "malingerer simulation"
+      },
+      "result": "1 codes match; the first 1:\nZ76.5  Malingerer [conscious simulation]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "conversion disorder sensory loss"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "functional visual loss"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "low grades school"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "family discord child"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "F44.6"
+      },
+      "result": "F44.6  Conversion disorder with sensory symptom or deficit"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "visual disturbance"
+      },
+      "result": "5 codes match; the first 5:\nH53.9  Unspecified visual disturbance\nH53.10  Unspecified subjective visual disturbances\nH53.16  Psychophysical visual disturbances\nH53.19  Other subjective visual disturbances\nH53.8  Other visual disturbances"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "school problem"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "child behavior disorder"
+      },
+      "result": "2 codes match; the first 2:\nF98.8  Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence\nF98.9  Unspecified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "problem relationship peers"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "education literacy problems"
+      },
+      "result": "2 codes match; the first 2:\nZ55.8  Other problems related to education and literacy\nZ55.9  Problems related to education and literacy, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sibling problems family"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "visual loss"
+      },
+      "result": "14 codes match; the first 12:\nH54.7  Unspecified visual loss\nH53.123  Transient visual loss, bilateral\nH53.133  Sudden visual loss, bilateral\nH53.121  Transient visual loss, right eye\nH53.122  Transient visual loss, left eye\nH53.129  Transient visual loss, unspecified eye\nH53.131  Sudden visual loss"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "F44.6",
+        "F98.8",
+        "Z55.8"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.04417527,
+    "seconds": 21.984796700067818,
+    "input_tokens": 16699,
+    "output_tokens": 2063
+   }
+  },
+  "S1130-14732005000500006-1": {
+   "gold": [
+    "r69",
+    "i61.3",
+    "m79.605",
+    "d69.6",
+    "c91.00",
+    "m54.31",
+    "g82.20",
+    "i60.9",
+    "t14.8",
+    "m79.604"
+   ],
+   "alone": {
+    "codes": [
+     "C91.00",
+     "G97.51",
+     "G82.22",
+     "M54.31",
+     "D69.59"
+    ],
+    "score": {
+     "tp": 2,
+     "pred": 5,
+     "gold": 10,
+     "cat_tp": 4,
+     "cat_pred": 5,
+     "cat_gold": 9
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "acute lymphoblastic leukemia not achieved remission"
+      },
+      "result": "1 codes match; the first 1:\nC91.00  Acute lymphoblastic leukemia not having achieved remission"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "postprocedural hemorrhage nervous system"
+      },
+      "result": "2 codes match; the first 2:\nG97.51  Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure\nG97.52  Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spinal epidural hematoma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "secondary thrombocytopenia"
+      },
+      "result": "1 codes match; the first 1:\nD69.59  Other secondary thrombocytopenia"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sciatica right"
+      },
+      "result": "2 codes match; the first 2:\nM54.31  Sciatica, right side\nM54.41  Lumbago with sciatica, right side"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraparesis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spinal cord hemorrhage"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraplegia unspecified"
+      },
+      "result": "1 codes match; the first 1:\nG82.20  Paraplegia, unspecified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "weakness lower limbs"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "adverse effect antineoplastic"
+      },
+      "result": "3 codes match; the first 3:\nT45.1X5S  Adverse effect of antineoplastic and immunosuppressive drugs, sequela\nT45.1X5A  Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter\nT45.1X5D  Adverse effect of antineoplastic and immunosuppressive drugs, subsequent encounter"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "hematoma complicating procedure nervous system"
+      },
+      "result": "2 codes match; the first 2:\nG97.31  Intraoperative hemorrhage and hematoma of a nervous system organ or structure complicating a nervous system procedure\nG97.32  Intraoperative hemorrhage and hematoma of a nervous system organ or structure complicating other procedure"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G95.1"
+      },
+      "result": "G95.11  Acute infarction of spinal cord (embolic) (nonembolic)\nG95.19  Other vascular myelopathies"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G82.2"
+      },
+      "result": "G82.20  Paraplegia, unspecified\nG82.21  Paraplegia, complete\nG82.22  Paraplegia, incomplete"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G97.5"
+      },
+      "result": "G97.51  Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure\nG97.52  Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lumbar puncture complication"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "C91.00",
+        "G97.51",
+        "G82.22",
+        "M54.31",
+        "D69.59"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.001898135,
+    "seconds": 13.489132599963341,
+    "input_tokens": 13406,
+    "output_tokens": 2458
+   },
+   "advisor": {
+    "codes": [
+     "C91.00",
+     "G97.51",
+     "G95.29",
+     "G82.22",
+     "D69.59",
+     "T45.1X5A",
+     "M54.31"
+    ],
+    "score": {
+     "tp": 2,
+     "pred": 7,
+     "gold": 10,
+     "cat_tp": 4,
+     "cat_pred": 7,
+     "cat_gold": 9
+    },
+    "consults": 1,
+    "advice": [
+     "You're on a good track. Lock these before submitting:\n\n- **C91.00** (not **C91.01**) \u2014 text says \"no complete remission.\"\n- **G97.51** \u2014 hematoma after a nervous-system procedure (LP) fits better than G97.52.\n- **G82.22** \u2014 incomplete paraparesis, correct.\n- **D69.59** \u2014 thrombocytopenia, correct.\n\nGaps your checks haven't covered:\n- **Cord/cauda compression** is a distinct documented finding (compressing medullary cone, D12\u2013L4). Verify whether a code like **G95.20/G95.29** (unspecified/other compression of spinal cord) applies \u2014 the hematoma AND the compression are separate codes.\n- **Sciatica/radicular pain** (right sciatica, radicular pain) \u2014 check **M54.3-** (laterality: right).\n\nDon't add G95.11/G95.19 \u2014 this is hemorrhagic, not infarct/vascular myelopathy.\n\nOne real question that changes the answer: is the hematoma coded as postprocedural (G97.51) alone, or does the compression need its own code? Pull **G95.2** to confirm before your single advisor call, then submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "postprocedural hemorrhage nervous system"
+      },
+      "result": "2 codes match; the first 2:\nG97.51  Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure\nG97.52  Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "spinal hematoma"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "acute lymphoblastic leukemia remission"
+      },
+      "result": "2 codes match; the first 2:\nC91.01  Acute lymphoblastic leukemia, in remission\nC91.00  Acute lymphoblastic leukemia not having achieved remission"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraparesis paraplegia incomplete"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "secondary thrombocytopenia"
+      },
+      "result": "1 codes match; the first 1:\nD69.59  Other secondary thrombocytopenia"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G82.2"
+      },
+      "result": "G82.20  Paraplegia, unspecified\nG82.21  Paraplegia, complete\nG82.22  Paraplegia, incomplete"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G95.1"
+      },
+      "result": "G95.11  Acute infarction of spinal cord (embolic) (nonembolic)\nG95.19  Other vascular myelopathies"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G97.5"
+      },
+      "result": "G97.51  Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure\nG97.52  Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "intraspinal hemorrhage"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G95.2"
+      },
+      "result": "G95.20  Unspecified cord compression\nG95.29  Other cord compression"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "sciatica right"
+      },
+      "result": "2 codes match; the first 2:\nM54.31  Sciatica, right side\nM54.41  Lumbago with sciatica, right side"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "adverse effect antineoplastic"
+      },
+      "result": "3 codes match; the first 3:\nT45.1X5S  Adverse effect of antineoplastic and immunosuppressive drugs, sequela\nT45.1X5A  Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter\nT45.1X5D  Adverse effect of antineoplastic and immunosuppressive drugs, subsequent encounter"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "C91.00",
+        "G97.51",
+        "G95.29",
+        "G82.22",
+        "D69.59",
+        "T45.1X5A",
+        "M54.31"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.045754600000000006,
+    "seconds": 24.743214699963573,
+    "input_tokens": 23092,
+    "output_tokens": 2632
+   }
+  },
+  "S1137-66272011000300023-1": {
+   "gold": [
+    "b25.9",
+    "m25.60",
+    "r33.9",
+    "b01.12",
+    "b00.9",
+    "b01.9",
+    "g04.90",
+    "g04.02",
+    "a23.9",
+    "b20",
+    "a53.9",
+    "b99.9",
+    "r34",
+    "r30.0",
+    "r53.1",
+    "l29.9",
+    "l50.9",
+    "a69.20",
+    "r50.9",
+    "r29.2",
+    "d84.9",
+    "g37.3",
+    "r10.9"
+   ],
+   "alone": {
+    "codes": [
+     "B01.12",
+     "G82.22",
+     "R33.9",
+     "R30.0",
+     "R53.83",
+     "R29.2",
+     "R10.30",
+     "K56.41"
+    ],
+    "score": {
+     "tp": 4,
+     "pred": 8,
+     "gold": 23,
+     "cat_tp": 6,
+     "cat_pred": 8,
+     "cat_gold": 21
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "varicella complications"
+      },
+      "result": "1 codes match; the first 1:\nB01.89  Other varicella complications"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "myelitis varicella"
+      },
+      "result": "1 codes match; the first 1:\nB01.12  Varicella myelitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "urinary retention"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraparesis weakness"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fecal impaction"
+      },
+      "result": "1 codes match; the first 1:\nK56.41  Fecal impaction"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "retention urine"
+      },
+      "result": "3 codes match; the first 3:\nR33.8  Other retention of urine\nR33.9  Retention of urine, unspecified\nR33.0  Drug induced retention of urine"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraplegia paraparesis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "asthenia malaise fatigue"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "dysuria"
+      },
+      "result": "1 codes match; the first 1:\nR30.0  Dysuria"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abnormal reflex hyporeflexia"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "weakness"
+      },
+      "result": "9 codes match; the first 9:\nR53.1  Weakness\nR29.810  Facial weakness\nM62.81  Muscle weakness (generalized)\nI69.392  Facial weakness following cerebral infarction\nI69.092  Facial weakness following nontraumatic subarachnoid hemorrhage\nI69.192  Facial weakness following nontraumatic intracerebral hemo"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lower limb weakness"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "reflex"
+      },
+      "result": "2 codes match; the first 2:\nR29.2  Abnormal reflex\nN31.1  Reflex neuropathic bladder, not elsewhere classified"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "neck rigidity"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal pain"
+      },
+      "result": "5 codes match; the first 5:\nR10.84  Generalized abdominal pain\nR10.9  Unspecified abdominal pain\nR10.10  Upper abdominal pain, unspecified\nR10.30  Lower abdominal pain, unspecified\nR10.85  Abdominal pain of multiple sites"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G82.2"
+      },
+      "result": "G82.20  Paraplegia, unspecified\nG82.21  Paraplegia, complete\nG82.22  Paraplegia, incomplete"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fatigue"
+      },
+      "result": "49 codes match; the first 12:\nR53.83  Other fatigue\nG93.31  Postviral fatigue syndrome\nR53.82  Chronic fatigue, unspecified\nR53.0  Neoplastic (malignant) related fatigue\nT67.6XXS  Heat fatigue, transient, sequela\nG93.32  Myalgic encephalomyelitis/chronic fatigue syndrome\nT67.6XXA  Heat fatigue, tran"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "meningismus"
+      },
+      "result": "1 codes match; the first 1:\nR29.1  Meningismus"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "urinary retention acute"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "B01.12",
+        "G82.22",
+        "R33.9",
+        "R30.0",
+        "R53.83",
+        "R29.2",
+        "R10.30",
+        "K56.41"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 5,
+    "usd": 0.002223415,
+    "seconds": 16.174524199974257,
+    "input_tokens": 20752,
+    "output_tokens": 2723
+   },
+   "advisor": {
+    "codes": [
+     "B01.12",
+     "G82.22",
+     "R33.8",
+     "K56.41"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 4,
+     "gold": 23,
+     "cat_tp": 2,
+     "cat_pred": 4,
+     "cat_gold": 21
+    },
+    "consults": 1,
+    "advice": [
+     "Key discriminator: you found **B01.12 Varicella myelitis** \u2014 that's the precise code. Don't use B01.89 for the myelitis; B01.12 captures both varicella + myelitis in one. Drop G04.x/B02.24 for the neuro piece.\n\nBefore submit, verify:\n- **Paraparesis** \u2192 G82.22 (paraplegia, incomplete) fits \"incomplete transverse myelitis,\" 3/5\u20134/5.\n- **Urinary retention** \u2192 R33.8 (acute retention, 1200cc) \u2014 this is a real finding, keep it.\n- **Fecal impaction** K56.41 \u2014 supported by X-ray.\n- **Urticaria** \u2014 the initial presenting dx (L50.9) is codable; search it.\n- **Dysuria** (R30.0) and **asthenia/weakness** (R53.1) are documented symptoms \u2014 check them.\n\nDon't code the ruled-out/negative serologies as disease. HIV screening was done+negative, not a diagnosis \u2014 skip unless you want Z11.4.\n\nThis looks like a reasonable track \u2014 tighten to specific codes and call advisor once with your final candidate list before submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "varicella complications"
+      },
+      "result": "1 codes match; the first 1:\nB01.89  Other varicella complications"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "urinary retention"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "myelitis viral"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraparesis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "fecal impaction"
+      },
+      "result": "1 codes match; the first 1:\nK56.41  Fecal impaction"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "retention urine"
+      },
+      "result": "3 codes match; the first 3:\nR33.8  Other retention of urine\nR33.9  Retention of urine, unspecified\nR33.0  Drug induced retention of urine"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "myelitis"
+      },
+      "result": "10 codes match; the first 10:\nB01.12  Varicella myelitis\nB02.24  Postherpetic myelitis\nG04.89  Other myelitis\nG04.91  Myelitis, unspecified\nB00.82  Herpes simplex myelitis\nG04.82  Acute flaccid myelitis\nG05.4  Myelitis in diseases classified elsewhere\nG04.02  Postimmunization acute disseminated ence"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "paraplegia"
+      },
+      "result": "5 codes match; the first 5:\nG82.20  Paraplegia, unspecified\nG82.21  Paraplegia, complete\nG82.22  Paraplegia, incomplete\nG04.1  Tropical spastic paraplegia\nG11.4  Hereditary spastic paraplegia"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "asthenia"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "constipation"
+      },
+      "result": "7 codes match; the first 7:\nK59.00  Constipation, unspecified\nK59.09  Other constipation\nK59.01  Slow transit constipation\nK59.02  Outlet dysfunction constipation\nK59.03  Drug induced constipation\nK59.04  Chronic idiopathic constipation\nK58.1  Irritable bowel syndrome with constipation"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "B01.12",
+        "G82.22",
+        "R33.8",
+        "K56.41"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.050716489999999996,
+    "seconds": 21.965297500020824,
+    "input_tokens": 18851,
+    "output_tokens": 2253
+   }
+  },
+  "S1139-76322009000700016-1": {
+   "gold": [
+    "r10.9",
+    "e66.9",
+    "k85.90",
+    "r11.10",
+    "k80.50",
+    "r10.13",
+    "r69",
+    "e80.7",
+    "r10.84",
+    "k80.20",
+    "k85.10"
+   ],
+   "alone": {
+    "codes": [
+     "K85.10",
+     "K80.20",
+     "E66.9"
+    ],
+    "score": {
+     "tp": 3,
+     "pred": 3,
+     "gold": 11,
+     "cat_tp": 3,
+     "cat_pred": 3,
+     "cat_gold": 7
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "acute pancreatitis gallstones"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "calculus gallbladder without cholecystitis"
+      },
+      "result": "12 codes match; the first 12:\nK80.20  Calculus of gallbladder without cholecystitis without obstruction\nK80.21  Calculus of gallbladder without cholecystitis with obstruction\nK80.00  Calculus of gallbladder with acute cholecystitis without obstruction\nK80.10  Calculus of gallbladder with chronic cho"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal obesity"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "epigastric pain"
+      },
+      "result": "1 codes match; the first 1:\nR10.13  Epigastric pain"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "biliary acute pancreatitis"
+      },
+      "result": "3 codes match; the first 3:\nK85.11  Biliary acute pancreatitis with uninfected necrosis\nK85.12  Biliary acute pancreatitis with infected necrosis\nK85.10  Biliary acute pancreatitis without necrosis or infection"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "obesity unspecified"
+      },
+      "result": "2 codes match; the first 2:\nE66.9  Obesity, unspecified\nO99.210  Obesity complicating pregnancy, unspecified trimester"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "vomiting"
+      },
+      "result": "15 codes match; the first 12:\nR11.10  Vomiting, unspecified\nR11.12  Projectile vomiting\nR11.14  Bilious vomiting\nR11.11  Vomiting without nausea\nK91.0  Vomiting following gastrointestinal surgery\nO21.2  Late vomiting of pregnancy\nO21.8  Other vomiting complicating pregnancy\nO21.9  Vomiting of pregna"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "K85.10",
+        "K80.20",
+        "E66.9"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.000898735,
+    "seconds": 5.879957799974363,
+    "input_tokens": 7192,
+    "output_tokens": 927
+   },
+   "advisor": {
+    "codes": [
+     "K85.10",
+     "K80.20",
+     "R10.13",
+     "R11.10",
+     "E66.9"
+    ],
+    "score": {
+     "tp": 5,
+     "pred": 5,
+     "gold": 11,
+     "cat_tp": 5,
+     "cat_pred": 5,
+     "cat_gold": 7
+    },
+    "consults": 1,
+    "advice": [
+     "Blocking items before you submit:\n\n1. **Gallstone code**: don't default. The stones caused pancreatitis without stated cholecystitis \u2192 **K80.20** (calculus of gallbladder without cholecystitis without obstruction) fits best. Verify there isn't a combined \"calculus with pancreatitis\" code: `list_codes K80.4` and `K80.8`.\n\n2. **Pancreatitis**: K85.10 (no necrosis mentioned) is correct.\n\n3. **Epigastric pain**: you didn't capture it \u2014 check **R10.13** (epigastric pain) via `search_codes epigastric`. The text says pain radiating to epigastrium.\n\n4. **Vomiting**: R11.10 is fine.\n\n5. **Obesity**: \"truncal obesity\" \u2192 E66.9 unspecified is defensible.\n\nDon't code recurrent abdominal pain separately (R10.9) \u2014 it's explained by the pancreatitis; coding both the symptom and its cause is redundant here, but epigastric/vomiting are reportable as presenting signs.\n\nSubmit: K85.10, K80.20, R10.13, R11.10, E66.9 \u2014 after confirming K80.4/.8 has no better combined code and R10.13 exists."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "biliary acute pancreatitis"
+      },
+      "result": "3 codes match; the first 3:\nK85.11  Biliary acute pancreatitis with uninfected necrosis\nK85.12  Biliary acute pancreatitis with infected necrosis\nK85.10  Biliary acute pancreatitis without necrosis or infection"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "calculus gallbladder cholecystitis"
+      },
+      "result": "20 codes match; the first 12:\nK80.20  Calculus of gallbladder without cholecystitis without obstruction\nK80.21  Calculus of gallbladder without cholecystitis with obstruction\nK80.00  Calculus of gallbladder with acute cholecystitis without obstruction\nK80.01  Calculus of gallbladder with acute chole"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "central obesity"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal pain epigastric"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "obesity abdominal"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abdominal pain"
+      },
+      "result": "5 codes match; the first 5:\nR10.84  Generalized abdominal pain\nR10.9  Unspecified abdominal pain\nR10.10  Upper abdominal pain, unspecified\nR10.30  Lower abdominal pain, unspecified\nR10.85  Abdominal pain of multiple sites"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "recurrent pancreatitis"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "obesity E66"
+      },
+      "result": "9 codes match; the first 9:\nE66.01  Morbid (severe) obesity due to excess calories\nE66.09  Other obesity due to excess calories\nE66.1  Drug-induced obesity\nE66.2  Morbid (severe) obesity with alveolar hypoventilation\nE66.811  Obesity, class 1\nE66.812  Obesity, class 2\nE66.813  Obesity, class 3\nE66.8"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "vomiting"
+      },
+      "result": "15 codes match; the first 12:\nR11.10  Vomiting, unspecified\nR11.12  Projectile vomiting\nR11.14  Bilious vomiting\nR11.11  Vomiting without nausea\nK91.0  Vomiting following gastrointestinal surgery\nO21.2  Late vomiting of pregnancy\nO21.8  Other vomiting complicating pregnancy\nO21.9  Vomiting of pregna"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "K80.4"
+      },
+      "result": "K80.40  Calculus of bile duct with cholecystitis, unspecified, without obstruction\nK80.41  Calculus of bile duct with cholecystitis, unspecified, with obstruction\nK80.42  Calculus of bile duct with acute cholecystitis without obstruction\nK80.43  Calculus of bile duct with acute cholecystitis with ob"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "epigastric pain"
+      },
+      "result": "1 codes match; the first 1:\nR10.13  Epigastric pain"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "K85.10",
+        "K80.20",
+        "R10.13",
+        "R11.10",
+        "E66.9"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 5,
+    "usd": 0.048929865,
+    "seconds": 20.80404949997319,
+    "input_tokens": 25093,
+    "output_tokens": 1583
+   }
+  },
+  "S1888-75462016000400180-1": {
+   "gold": [
+    "i82.90",
+    "g58.9",
+    "i82.619",
+    "s42.009",
+    "s42.021",
+    "j93.9",
+    "j94.2",
+    "s22.41x",
+    "r06.00",
+    "v19.3xx",
+    "r01.1",
+    "r44.9",
+    "w19.xxx",
+    "i82.a19"
+   ],
+   "alone": {
+    "codes": [
+     "S42.021A",
+     "S22.41XA",
+     "I82.A11",
+     "I82.611",
+     "G56.91"
+    ],
+    "score": {
+     "tp": 2,
+     "pred": 5,
+     "gold": 14,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 11
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "clavicle fracture middle third"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "multiple rib fractures right"
+      },
+      "result": "6 codes match; the first 6:\nS22.41XA  Multiple fractures of ribs, right side, initial encounter for closed fracture\nS22.41XB  Multiple fractures of ribs, right side, initial encounter for open fracture\nS22.41XD  Multiple fractures of ribs, right side, subsequent encounter for fracture with routine h"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "thrombosis axillary vein"
+      },
+      "result": "8 codes match; the first 8:\nI82.A11  Acute embolism and thrombosis of right axillary vein\nI82.A12  Acute embolism and thrombosis of left axillary vein\nI82.A13  Acute embolism and thrombosis of axillary vein, bilateral\nI82.A19  Acute embolism and thrombosis of unspecified axillary vein\nI82.A21  Chron"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "superficial veins upper extremity thrombosis"
+      },
+      "result": "8 codes match; the first 8:\nI82.611  Acute embolism and thrombosis of superficial veins of right upper extremity\nI82.612  Acute embolism and thrombosis of superficial veins of left upper extremity\nI82.613  Acute embolism and thrombosis of superficial veins of upper extremity, bilateral\nI82.619  Acut"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nerve compression upper limb"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "limb swelling edema"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "S42.02"
+      },
+      "result": "S42.021A  Displaced fracture of shaft of right clavicle, initial encounter for closed fracture\nS42.021B  Displaced fracture of shaft of right clavicle, initial encounter for open fracture\nS42.021D  Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "deep veins upper extremity acute"
+      },
+      "result": "4 codes match; the first 4:\nI82.621  Acute embolism and thrombosis of deep veins of right upper extremity\nI82.622  Acute embolism and thrombosis of deep veins of left upper extremity\nI82.623  Acute embolism and thrombosis of deep veins of upper extremity, bilateral\nI82.629  Acute embolism and thromb"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lateral cutaneous nerve"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "localized swelling limb"
+      },
+      "result": "8 codes match; the first 8:\nR22.30  Localized swelling, mass and lump, unspecified upper limb\nR22.31  Localized swelling, mass and lump, right upper limb\nR22.32  Localized swelling, mass and lump, left upper limb\nR22.33  Localized swelling, mass and lump, upper limb, bilateral\nR22.40  Localized swel"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated fibrinogen"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cutaneous nerve upper limb"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "mononeuropathy upper limb"
+      },
+      "result": "4 codes match; the first 4:\nG56.90  Unspecified mononeuropathy of unspecified upper limb\nG56.91  Unspecified mononeuropathy of right upper limb\nG56.92  Unspecified mononeuropathy of left upper limb\nG56.93  Unspecified mononeuropathy of bilateral upper limbs"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "clavicle fracture unspecified displacement"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "S42.021A",
+        "S22.41XA",
+        "I82.A11",
+        "I82.611",
+        "G56.91"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.002282985,
+    "seconds": 14.72597979992861,
+    "input_tokens": 17307,
+    "output_tokens": 2709
+   },
+   "advisor": {
+    "codes": [
+     "S42.021A",
+     "S22.41XA",
+     "I82.A11",
+     "I82.611",
+     "R60.0",
+     "R79.89",
+     "G56.81"
+    ],
+    "score": {
+     "tp": 2,
+     "pred": 7,
+     "gold": 14,
+     "cat_tp": 3,
+     "cat_pred": 6,
+     "cat_gold": 11
+    },
+    "consults": 1,
+    "advice": [
+     "You're essentially done gathering. Lock these before your advisor call:\n\n- **S42.021A** \u2014 \"middle third\" = shaft; displacement unspecified defaults to displaced, so this is correct. Keep \"A\" (initial).\n- **S22.41XA** \u2014 good.\n- **I82.A11** (axillary, acute, right) and **I82.611** (superficial = cephalic/basilic, acute, right) \u2014 both correct, both acute.\n- **R60.0** \u2014 edema, good.\n- **R79.89** \u2014 elevated fibrinogen is a *specified* abnormal chemistry finding, so .89 over .9. Good.\n\n**The one discrimination that matters:** the nerve. It's described as *compression* of a cutaneous nerve branch \u2014 that's a mononeuropathy/lesion, not a traumatic nerve injury. So **G56.81** (other specified mononeuropathy, right upper limb) fits better than the S44 injury codes. Verify laterality is right (it is \u2014 \"right upper limb\").\n\nKeep all encounters consistent as \"A\" (initial) \u2014 you're coding the acute presentation.\n\nThat's your full list: **S42.021A, S22.41XA, I82.A11, I82.611, R60.0, R79.89, G56.81**. No blocking gaps remain. Make this call to your advisor, then submit."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "displaced fracture shaft clavicle right"
+      },
+      "result": "7 codes match; the first 7:\nS42.021S  Displaced fracture of shaft of right clavicle, sequela\nS42.021A  Displaced fracture of shaft of right clavicle, initial encounter for closed fracture\nS42.021B  Displaced fracture of shaft of right clavicle, initial encounter for open fracture\nS42.021K  Displaced"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "multiple fractures ribs right"
+      },
+      "result": "6 codes match; the first 6:\nS22.41XS  Multiple fractures of ribs, right side, sequela\nS22.41XA  Multiple fractures of ribs, right side, initial encounter for closed fracture\nS22.41XB  Multiple fractures of ribs, right side, initial encounter for open fracture\nS22.41XK  Multiple fractures of ribs, ri"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "thrombosis axillary vein"
+      },
+      "result": "8 codes match; the first 8:\nI82.A11  Acute embolism and thrombosis of right axillary vein\nI82.A12  Acute embolism and thrombosis of left axillary vein\nI82.A13  Acute embolism and thrombosis of axillary vein, bilateral\nI82.A19  Acute embolism and thrombosis of unspecified axillary vein\nI82.A21  Chron"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "superficial veins upper extremity thrombosis"
+      },
+      "result": "8 codes match; the first 8:\nI82.611  Acute embolism and thrombosis of superficial veins of right upper extremity\nI82.612  Acute embolism and thrombosis of superficial veins of left upper extremity\nI82.613  Acute embolism and thrombosis of superficial veins of upper extremity, bilateral\nI82.619  Acut"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "cutaneous nerve compression"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated fibrinogen"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "lesion cutaneous nerve upper limb"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "abnormal blood chemistry"
+      },
+      "result": "2 codes match; the first 2:\nR79.9  Abnormal finding of blood chemistry, unspecified\nR79.89  Other specified abnormal findings of blood chemistry"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "localized edema right upper limb"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "nerve injury upper arm"
+      },
+      "result": "54 codes match; the first 12:\nS44.00XS  Injury of ulnar nerve at upper arm level, unspecified arm, sequela\nS44.01XS  Injury of ulnar nerve at upper arm level, right arm, sequela\nS44.02XS  Injury of ulnar nerve at upper arm level, left arm, sequela\nS44.10XS  Injury of median nerve at upper arm level,"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "localized edema"
+      },
+      "result": "1 codes match; the first 1:\nR60.0  Localized edema"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G57"
+      },
+      "result": "G57.00  Lesion of sciatic nerve, unspecified lower limb\nG57.01  Lesion of sciatic nerve, right lower limb\nG57.02  Lesion of sciatic nerve, left lower limb\nG57.03  Lesion of sciatic nerve, bilateral lower limbs\nG57.10  Meralgia paresthetica, unspecified lower limb\nG57.11  Meralgia paresthetica, right"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "G56.8"
+      },
+      "result": "G56.80  Other specified mononeuropathies of unspecified upper limb\nG56.81  Other specified mononeuropathies of right upper limb\nG56.82  Other specified mononeuropathies of left upper limb\nG56.83  Other specified mononeuropathies of bilateral upper limbs"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "mononeuropathy upper limb"
+      },
+      "result": "4 codes match; the first 4:\nG56.90  Unspecified mononeuropathy of unspecified upper limb\nG56.91  Unspecified mononeuropathy of right upper limb\nG56.92  Unspecified mononeuropathy of left upper limb\nG56.93  Unspecified mononeuropathy of bilateral upper limbs"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "S42.02"
+      },
+      "result": "S42.021A  Displaced fracture of shaft of right clavicle, initial encounter for closed fracture\nS42.021B  Displaced fracture of shaft of right clavicle, initial encounter for open fracture\nS42.021D  Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing\n"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "rib fractures right side closed"
+      },
+      "result": "1 codes match; the first 1:\nS22.41XA  Multiple fractures of ribs, right side, initial encounter for closed fracture"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "S42.021A",
+        "S22.41XA",
+        "I82.A11",
+        "I82.611",
+        "R60.0",
+        "R79.89",
+        "G56.81"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 6,
+    "usd": 0.07960156500000001,
+    "seconds": 33.313952999946196,
+    "input_tokens": 46130,
+    "output_tokens": 3224
+   }
+  }
+ }
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "incident-1",
+  "fault": "delay",
+  "root": "checkoutservice",
+  "first": "emailservice",
+  "position": 3
+ },
+ {
+  "id": "incident-2",
+  "fault": "socket",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "id": "incident-3",
+  "fault": "cpu",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "id": "incident-4",
+  "fault": "disk",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "id": "incident-5",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "id": "incident-6",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "id": "incident-7",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "id": "incident-8",
+  "fault": "disk",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "id": "incident-9",
+  "fault": "loss",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "id": "incident-10",
+  "fault": "loss",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ }
+]

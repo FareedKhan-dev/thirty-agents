@@ -1,0 +1,6 @@
+%% md
+# Part H. Operations
+
+The two agents in this part look after systems that are already running. One investigates an incident after it
+happens, checking one explanation at a time against the system's own telemetry. The other wakes on a schedule with
+nobody asking, finds what changed since its last run, and acts on each new event exactly once.

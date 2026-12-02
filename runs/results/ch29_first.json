@@ -1,0 +1,445 @@
+{
+ "items": {
+  "incident-1": {
+   "id": "incident-1",
+   "case": "re2ob_checkoutservice_delay_1",
+   "root": "checkoutservice",
+   "fault": "delay",
+   "stats_right": false,
+   "stats": [
+    "emailservice",
+    "shippingservice",
+    "paymentservice"
+   ],
+   "single": {
+    "answer": [
+     "checkoutservice",
+     "paymentservice",
+     "emailservice"
+    ],
+    "reason": "checkoutservice's p90 latency rose by about 4.1 s (0.22 to 4.33 s) and its p50 by about 2.1 s, while its callees' rises are at most about 0.215 s each (paymentservice and emailservice p90), and their medians barely moved, so their latency cannot explain checkout's slowdown and the fault most likely sits in checkout itself. Paymentservice and emailservice show the next-largest rises, but they are callees whose tail latency moved without a CPU or memory change, so they are secondary suspects; no service logged any error-like lines.",
+    "calls": [
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "checkoutservice"
+      },
+      "result": "checkoutservice_latency-90: before 0.2233, after 4.333, z +421.1\ncheckoutservice_latency-50: before 0.1039, after 2.188, z +85.1\ncheckoutservice_cpu: before 0.4289, after 0.4869, z +0.9\ncheckoutservice_mem: before 1.176e+07, after 1.180e+07, z +0.3\ncheckoutservice_workload: before 1, after 0.933, z -0.2\ncheckoutservice_socket: before 9, after 9, z +0.0"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "paymentservice"
+      },
+      "result": "paymentservice_latency-90: before 0.004979, after 0.22, z +491.2\npaymentservice_latency-50: before 0.003211, after 0.0075, z +29.7\npaymentservice_mem: before 4.425e+07, after 4.431e+07, z +0.2\npaymentservice_cpu: before 0.712, after 0.7038, z -0.1\npaymentservice_diskio: before 0, after 0, z +0.0\npaymentservice_socket: before 3, after 3, z +0.0\npaymentservice_workload: before 1, after 1, z +0.0"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "emailservice"
+      },
+      "result": "emailservice_latency-90: before 0.0046, after 0.22, z +5902.1\nemailservice_latency-50: before 0.003, after 0.005, z +98.6\nemailservice_mem: before 4.350e+07, after 4.350e+07, z +0.7\nemailservice_workload: before 1, after 0.933, z -0.2\nemailservice_cpu: before 0.3257, after 0.3234, z -0.1\nemailservice_diskio: before 0, after 0, z +0.0\nemailservice_socket: before 3, after 3, z +0.0"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "shippingservice"
+      },
+      "result": "shippingservice_latency-90: before 0.004628, after 0.1338, z +3400.0\nshippingservice_latency-50: before 0.002924, after 0.003215, z +8.7\nshippingservice_mem: before 8.819e+06, after 8.917e+06, z +0.8\nshippingservice_workload: before 7.733, after 7.4, z -0.3\nshippingservice_cpu: before 0.2842, after 0.2797, z -0.2\nshippingservice_socket: before 2, after 2, z +0.0"
+     },
+     {
+      "name": "log_changes",
+      "args": {
+       "service": "checkoutservice"
+      },
+      "result": "log lines per minute: 89.8 before, 88.5 after\nerror-like lines: 0 before, 0 after"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "currencyservice"
+      },
+      "result": "currencyservice_mem: before 4.502e+07, after 4.458e+07, z -0.8\ncurrencyservice_latency-90: before 0.04903, after 0.05216, z +0.5\ncurrencyservice_workload: before 79, after 76.93, z -0.5\ncurrencyservice_cpu: before 33.06, after 33.38, z +0.4\ncurrencyservice_latency-50: before 0.003997, after 0.004008, z +0.1\ncurrencyservice_diskio: before 0, after 0, z +0.0\ncurrencyservice_socket: before 3, after 3"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "productcatalogservice"
+      },
+      "result": "productcatalogservice_latency-90: before 0.004388, after 0.004419, z +1.4\nproductcatalogservice_cpu: before 3.761, after 3.626, z -1.1\nproductcatalogservice_mem: before 1.025e+07, after 1.034e+07, z +0.3\nproductcatalogservice_latency-50: before 0.001861, after 0.001837, z -0.3\nproductcatalogservice_workload: before 141.7, after 140.5, z -0.1\nproductcatalogservice_diskio: before 0, after 0, z +0.0\n"
+     },
+     {
+      "name": "metric_changes",
+      "args": {
+       "service": "redis"
+      },
+      "result": "redis_cpu: before 0.2978, after 0.2973, z -0.0\nredis_mem: before 2.941e+06, after 2.941e+06, z +0.0\nredis_diskio: before 0, after 0, z +0.0\nredis_socket: before 4, after 4, z +0.0"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "services": [
+        "checkoutservice",
+        "paymentservice",
+        "emailservice"
+       ],
+       "reason": "checkoutservice's p90 latency rose by about 4.1 s (0.22 to 4.33 s) and its p50 by about 2.1 s, while its callees' rises are at most about 0.215 s each (paymentservice and emailservice p90), and their medians barely moved, so their latency cannot explain checkout's slowdown and the fault most likely sits in checkout itself. Paymentservice and emailservice show the next-largest rises, but they are callees whose tail latency moved without a CPU or memory change, so they are secondary suspects; no service logged any error-like lines."
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.001540235,
+    "seconds": 11.682205599965528,
+    "input_tokens": 9507,
+    "output_tokens": 1867
+   },
+   "tree": {
+    "answer": [
+     "checkoutservice",
+     "paymentservice",
+     "emailservice"
+    ],
+    "reason": "checkoutservice p90 rose about 4.11s (0.22s to 4.33s) while its callees explain at most about 0.35s combined, and its own CPU moved little, so the fault most likely started inside checkoutservice (internal blocking or pool exhaustion). The cartservice hypothesis is refuted because cartservice's own latency barely changed. Paymentservice and emailservice each rose about 0.21s, which is a real but small shared symptom and too small to be the origin; they are ranked next only as secondary candidates to check.",
+    "proposed": [
+     "checkoutservice",
+     "cartservice",
+     "emailservice",
+     "paymentservice"
+    ],
+    "ledger": [
+     {
+      "service": "checkoutservice",
+      "failure": "Internal saturation or blocking inside checkoutservice (CPU exhaustion, thread or connection pool exhaustion, or lock contention). Its p90 latency rose by about 4.11s, while its traced callees rose by at most about 0.22s each, so they cannot explain most of the slowdown. No error logs appear, which fits a slowdown rather than a crash.",
+      "status": "supported",
+      "for": "checkoutservice p90 rose 0.22s to 4.33s (+4.11s) and p50 rose 0.10s to 2.19s, while its CPU moved only 0.43 to 0.49 (z +0.9) and its workload was flat. Every service it calls explains far less: paymentservice and emailservice p90 each rose about 0.21s, currencyservice and productcatalogservice are flat, and the untraced shippingservice p90 rose about 0.13s (cartservice and redis are flat). Even summing these would reach only about 0.35s, so most of the 4.11s is inside checkoutservice.",
+      "against": "Its caller frontend is flat (p90 0.204s to 0.218s, z +1.3, errors 0), so the slowdown is not being passed up from a caller. Checkout logs show 0 error-like lines before and after, consistent with a blocking slowdown rather than a crash.",
+      "next": [],
+      "calls": [
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "checkoutservice_latency-90: before 0.2233, after 4.333, z +421.1\ncheckoutservice_latency-50: before 0.1039, after 2.188, z +85.1\ncheckoutservice_cpu: before 0.4289, after 0.4869, z +0.9\ncheckoutservice_mem: before 1.176e+07, after 1.180e+07, z +0.3\ncheckoutservice_workload: before 1, after 0.933, z -0.2\ncheckoutservice_socket: before 9, after 9, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "currencyservice"
+        },
+        "result": "currencyservice_mem: before 4.502e+07, after 4.458e+07, z -0.8\ncurrencyservice_latency-90: before 0.04903, after 0.05216, z +0.5\ncurrencyservice_workload: before 79, after 76.93, z -0.5\ncurrencyservice_cpu: before 33.06, after 33.38, z +0.4\ncurrencyservice_latency-50: before 0.003997, after 0.004008, z +0.1\ncurrencyservice_diskio: before 0, after 0, z +0.0\ncurrencyservice_socket: before 3, after 3"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "emailservice"
+        },
+        "result": "emailservice_latency-90: before 0.0046, after 0.22, z +5902.1\nemailservice_latency-50: before 0.003, after 0.005, z +98.6\nemailservice_mem: before 4.350e+07, after 4.350e+07, z +0.7\nemailservice_workload: before 1, after 0.933, z -0.2\nemailservice_cpu: before 0.3257, after 0.3234, z -0.1\nemailservice_diskio: before 0, after 0, z +0.0\nemailservice_socket: before 3, after 3, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "paymentservice"
+        },
+        "result": "paymentservice_latency-90: before 0.004979, after 0.22, z +491.2\npaymentservice_latency-50: before 0.003211, after 0.0075, z +29.7\npaymentservice_mem: before 4.425e+07, after 4.431e+07, z +0.2\npaymentservice_cpu: before 0.712, after 0.7038, z -0.1\npaymentservice_diskio: before 0, after 0, z +0.0\npaymentservice_socket: before 3, after 3, z +0.0\npaymentservice_workload: before 1, after 1, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "productcatalogservice"
+        },
+        "result": "productcatalogservice_latency-90: before 0.004388, after 0.004419, z +1.4\nproductcatalogservice_cpu: before 3.761, after 3.626, z -1.1\nproductcatalogservice_mem: before 1.025e+07, after 1.034e+07, z +0.3\nproductcatalogservice_latency-50: before 0.001861, after 0.001837, z -0.3\nproductcatalogservice_workload: before 141.7, after 140.5, z -0.1\nproductcatalogservice_diskio: before 0, after 0, z +0.0\n"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "frontend"
+        },
+        "result": "frontend_latency-90: before 0.2043, after 0.2183, z +1.3\nfrontend_latency-50: before 0.0532, after 0.05034, z -0.7\nfrontend_mem: before 1.591e+07, after 1.601e+07, z +0.5\nfrontend_workload: before 13.17, after 12.8, z -0.4\nfrontend-external_workload: before 13.33, after 12.87, z -0.4\nfrontend_cpu: before 8.333, after 8.311, z -0.1\nfrontend_diskio: before 0, after 0, z +0.0\nfrontend_socket: before "
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "cartservice"
+        },
+        "result": "cartservice_latency-90: before 0.004849, after 0.004927, z +1.2\ncartservice_latency-50: before 0.003139, after 0.003181, z +1.2\ncartservice_cpu: before 2.435, after 2.2, z -0.7\ncartservice_mem: before 4.464e+07, after 4.461e+07, z -0.5\ncartservice_workload: before 25.53, after 24.87, z -0.4\ncartservice_diskio: before 0, after 0, z +0.0\ncartservice_socket: before 4, after 4, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "shippingservice"
+        },
+        "result": "shippingservice_latency-90: before 0.004628, after 0.1338, z +3400.0\nshippingservice_latency-50: before 0.002924, after 0.003215, z +8.7\nshippingservice_mem: before 8.819e+06, after 8.917e+06, z +0.8\nshippingservice_workload: before 7.733, after 7.4, z -0.3\nshippingservice_cpu: before 0.2842, after 0.2797, z -0.2\nshippingservice_socket: before 2, after 2, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "redis"
+        },
+        "result": "redis_cpu: before 0.2978, after 0.2973, z -0.0\nredis_mem: before 2.941e+06, after 2.941e+06, z +0.0\nredis_diskio: before 0, after 0, z +0.0\nredis_socket: before 4, after 4, z +0.0"
+       },
+       {
+        "name": "log_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "log lines per minute: 89.8 before, 88.5 after\nerror-like lines: 0 before, 0 after"
+       },
+       {
+        "name": "verdict",
+        "args": {
+         "status": "supported",
+         "evidence_for": "checkoutservice p90 rose 0.22s to 4.33s (+4.11s) and p50 rose 0.10s to 2.19s, while its CPU moved only 0.43 to 0.49 (z +0.9) and its workload was flat. Every service it calls explains far less: paymentservice and emailservice p90 each rose about 0.21s, currencyservice and productcatalogservice are flat, and the untraced shippingservice p90 rose about 0.13s (cartservice and redis are flat). Even summing these would reach only about 0.35s, so most of the 4.11s is inside checkoutservice.",
+         "evidence_against": "Its caller frontend is flat (p90 0.204s to 0.218s, z +1.3, errors 0), so the slowdown is not being passed up from a caller. Checkout logs show 0 error-like lines before and after, consistent with a blocking slowdown rather than a crash.",
+         "next_to_check": []
+        },
+        "result": "done"
+       }
+      ]
+     },
+     {
+      "service": "cartservice",
+      "failure": "Slow or stalled calls from checkoutservice to cartservice, which sends no traces so its calls are invisible. Cartservice's own latency barely moved (0.004849 to 0.004927), so the delay would have to sit on the checkout side of that call or in a path cartservice does not report, making this a weaker candidate.",
+      "status": "refuted",
+      "for": "Checkoutservice p90 jumped 0.223s to 4.333s (+4.11s), the largest change in the incident. Cartservice's own latency barely moved (p90 0.004849 to 0.004927, +0.00008s), so it cannot explain a 4-second caller slowdown.",
+      "against": "Cartservice's own change is about 0.00008s against checkout's +4.11s, and redis, which cartservice depends on, is flat (CPU 0.2978 to 0.2973). Checkout's visible callees explain only a fraction: paymentservice p90 rose +0.215s and emailservice +0.214s, and currency and productcatalog are flat. Checkout's own CPU rose only 0.43 to 0.49 and its logs are unchanged, so the 4-second delay is not accounted for by cartservice or its visible callees.",
+      "next": [
+       "checkoutservice",
+       "paymentservice"
+      ],
+      "calls": [
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "cartservice"
+        },
+        "result": "cartservice_latency-90: before 0.004849, after 0.004927, z +1.2\ncartservice_latency-50: before 0.003139, after 0.003181, z +1.2\ncartservice_cpu: before 2.435, after 2.2, z -0.7\ncartservice_mem: before 4.464e+07, after 4.461e+07, z -0.5\ncartservice_workload: before 25.53, after 24.87, z -0.4\ncartservice_diskio: before 0, after 0, z +0.0\ncartservice_socket: before 4, after 4, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "checkoutservice_latency-90: before 0.2233, after 4.333, z +421.1\ncheckoutservice_latency-50: before 0.1039, after 2.188, z +85.1\ncheckoutservice_cpu: before 0.4289, after 0.4869, z +0.9\ncheckoutservice_mem: before 1.176e+07, after 1.180e+07, z +0.3\ncheckoutservice_workload: before 1, after 0.933, z -0.2\ncheckoutservice_socket: before 9, after 9, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "redis"
+        },
+        "result": "redis_cpu: before 0.2978, after 0.2973, z -0.0\nredis_mem: before 2.941e+06, after 2.941e+06, z +0.0\nredis_diskio: before 0, after 0, z +0.0\nredis_socket: before 4, after 4, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "paymentservice"
+        },
+        "result": "paymentservice_latency-90: before 0.004979, after 0.22, z +491.2\npaymentservice_latency-50: before 0.003211, after 0.0075, z +29.7\npaymentservice_mem: before 4.425e+07, after 4.431e+07, z +0.2\npaymentservice_cpu: before 0.712, after 0.7038, z -0.1\npaymentservice_diskio: before 0, after 0, z +0.0\npaymentservice_socket: before 3, after 3, z +0.0\npaymentservice_workload: before 1, after 1, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "currencyservice"
+        },
+        "result": "currencyservice_mem: before 4.502e+07, after 4.458e+07, z -0.8\ncurrencyservice_latency-90: before 0.04903, after 0.05216, z +0.5\ncurrencyservice_workload: before 79, after 76.93, z -0.5\ncurrencyservice_cpu: before 33.06, after 33.38, z +0.4\ncurrencyservice_latency-50: before 0.003997, after 0.004008, z +0.1\ncurrencyservice_diskio: before 0, after 0, z +0.0\ncurrencyservice_socket: before 3, after 3"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "emailservice"
+        },
+        "result": "emailservice_latency-90: before 0.0046, after 0.22, z +5902.1\nemailservice_latency-50: before 0.003, after 0.005, z +98.6\nemailservice_mem: before 4.350e+07, after 4.350e+07, z +0.7\nemailservice_workload: before 1, after 0.933, z -0.2\nemailservice_cpu: before 0.3257, after 0.3234, z -0.1\nemailservice_diskio: before 0, after 0, z +0.0\nemailservice_socket: before 3, after 3, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "productcatalogservice"
+        },
+        "result": "productcatalogservice_latency-90: before 0.004388, after 0.004419, z +1.4\nproductcatalogservice_cpu: before 3.761, after 3.626, z -1.1\nproductcatalogservice_mem: before 1.025e+07, after 1.034e+07, z +0.3\nproductcatalogservice_latency-50: before 0.001861, after 0.001837, z -0.3\nproductcatalogservice_workload: before 141.7, after 140.5, z -0.1\nproductcatalogservice_diskio: before 0, after 0, z +0.0\n"
+       },
+       {
+        "name": "log_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "log lines per minute: 89.8 before, 88.5 after\nerror-like lines: 0 before, 0 after"
+       },
+       {
+        "name": "verdict",
+        "args": {
+         "status": "refuted",
+         "evidence_for": "Checkoutservice p90 jumped 0.223s to 4.333s (+4.11s), the largest change in the incident. Cartservice's own latency barely moved (p90 0.004849 to 0.004927, +0.00008s), so it cannot explain a 4-second caller slowdown.",
+         "evidence_against": "Cartservice's own change is about 0.00008s against checkout's +4.11s, and redis, which cartservice depends on, is flat (CPU 0.2978 to 0.2973). Checkout's visible callees explain only a fraction: paymentservice p90 rose +0.215s and emailservice +0.214s, and currency and productcatalog are flat. Checkout's own CPU rose only 0.43 to 0.49 and its logs are unchanged, so the 4-second delay is not accounted for by cartservice or its visible callees.",
+         "next_to_check": [
+          "checkoutservice",
+          "paymentservice"
+         ]
+        },
+        "result": "done"
+       }
+      ]
+     },
+     {
+      "service": "emailservice",
+      "failure": "Latency degradation in emailservice, whose p90 rose from 0.0046s to 0.22s with no error logs. This is a real but small contributor, worth about 0.2s of the checkout delay rather than the 4.1s observed.",
+      "status": "refuted",
+      "for": "emailservice p90 did rise (0.0046s to 0.22s, +0.215s) with flat CPU, memory and workload, and no error-like lines were reported for it.",
+      "against": "Emailservice's rise of about 0.215s can explain at most 0.215s of checkoutservice's p90 rise (0.22s to 4.33s, +4.11s). The remaining ~3.9s is in checkoutservice itself, since its callees currencyservice (+0.003s) and productcatalogservice (+0.00003s) are flat. Paymentservice rose by a similar 0.215s, so it does not explain the gap either. Checkoutservice's own CPU rose only 0.43 to 0.49 and its logs show no errors, so the cause of its extra latency is not visible in these tools.",
+      "next": [
+       "checkoutservice",
+       "paymentservice"
+      ],
+      "calls": [
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "emailservice"
+        },
+        "result": "emailservice_latency-90: before 0.0046, after 0.22, z +5902.1\nemailservice_latency-50: before 0.003, after 0.005, z +98.6\nemailservice_mem: before 4.350e+07, after 4.350e+07, z +0.7\nemailservice_workload: before 1, after 0.933, z -0.2\nemailservice_cpu: before 0.3257, after 0.3234, z -0.1\nemailservice_diskio: before 0, after 0, z +0.0\nemailservice_socket: before 3, after 3, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "checkoutservice_latency-90: before 0.2233, after 4.333, z +421.1\ncheckoutservice_latency-50: before 0.1039, after 2.188, z +85.1\ncheckoutservice_cpu: before 0.4289, after 0.4869, z +0.9\ncheckoutservice_mem: before 1.176e+07, after 1.180e+07, z +0.3\ncheckoutservice_workload: before 1, after 0.933, z -0.2\ncheckoutservice_socket: before 9, after 9, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "frontend"
+        },
+        "result": "frontend_latency-90: before 0.2043, after 0.2183, z +1.3\nfrontend_latency-50: before 0.0532, after 0.05034, z -0.7\nfrontend_mem: before 1.591e+07, after 1.601e+07, z +0.5\nfrontend_workload: before 13.17, after 12.8, z -0.4\nfrontend-external_workload: before 13.33, after 12.87, z -0.4\nfrontend_cpu: before 8.333, after 8.311, z -0.1\nfrontend_diskio: before 0, after 0, z +0.0\nfrontend_socket: before "
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "paymentservice"
+        },
+        "result": "paymentservice_latency-90: before 0.004979, after 0.22, z +491.2\npaymentservice_latency-50: before 0.003211, after 0.0075, z +29.7\npaymentservice_mem: before 4.425e+07, after 4.431e+07, z +0.2\npaymentservice_cpu: before 0.712, after 0.7038, z -0.1\npaymentservice_diskio: before 0, after 0, z +0.0\npaymentservice_socket: before 3, after 3, z +0.0\npaymentservice_workload: before 1, after 1, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "currencyservice"
+        },
+        "result": "currencyservice_mem: before 4.502e+07, after 4.458e+07, z -0.8\ncurrencyservice_latency-90: before 0.04903, after 0.05216, z +0.5\ncurrencyservice_workload: before 79, after 76.93, z -0.5\ncurrencyservice_cpu: before 33.06, after 33.38, z +0.4\ncurrencyservice_latency-50: before 0.003997, after 0.004008, z +0.1\ncurrencyservice_diskio: before 0, after 0, z +0.0\ncurrencyservice_socket: before 3, after 3"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "productcatalogservice"
+        },
+        "result": "productcatalogservice_latency-90: before 0.004388, after 0.004419, z +1.4\nproductcatalogservice_cpu: before 3.761, after 3.626, z -1.1\nproductcatalogservice_mem: before 1.025e+07, after 1.034e+07, z +0.3\nproductcatalogservice_latency-50: before 0.001861, after 0.001837, z -0.3\nproductcatalogservice_workload: before 141.7, after 140.5, z -0.1\nproductcatalogservice_diskio: before 0, after 0, z +0.0\n"
+       },
+       {
+        "name": "log_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "log lines per minute: 89.8 before, 88.5 after\nerror-like lines: 0 before, 0 after"
+       },
+       {
+        "name": "verdict",
+        "args": {
+         "status": "refuted",
+         "evidence_for": "emailservice p90 did rise (0.0046s to 0.22s, +0.215s) with flat CPU, memory and workload, and no error-like lines were reported for it.",
+         "evidence_against": "Emailservice's rise of about 0.215s can explain at most 0.215s of checkoutservice's p90 rise (0.22s to 4.33s, +4.11s). The remaining ~3.9s is in checkoutservice itself, since its callees currencyservice (+0.003s) and productcatalogservice (+0.00003s) are flat. Paymentservice rose by a similar 0.215s, so it does not explain the gap either. Checkoutservice's own CPU rose only 0.43 to 0.49 and its logs show no errors, so the cause of its extra latency is not visible in these tools.",
+         "next_to_check": [
+          "checkoutservice",
+          "paymentservice"
+         ]
+        },
+        "result": "done"
+       }
+      ]
+     },
+     {
+      "service": "paymentservice",
+      "failure": "Latency degradation in paymentservice, whose p90 rose from 0.004979s to 0.22s with no error logs. Like emailservice, it accounts for only a small part of the checkout slowdown, but it is a plausible shared-dependency symptom to check.",
+      "status": "refuted",
+      "for": "paymentservice p90 did rise (0.004979s to 0.22s, +0.215s), and it is a checkoutservice callee, so it is a real but small contributor.",
+      "against": "checkoutservice p90 rose 0.2233s to 4.333s (+4.11s), and paymentservice explains at most 0.215s of that. emailservice rose by about the same (+0.214s), and currencyservice (+0.003s) and productcatalogservice (+0.000s) are flat. Nearly 3.9s of checkout's rise is unexplained by any callee, and checkoutservice's own CPU barely moved (0.43 to 0.49), so the fault points at checkoutservice itself. Paymentservice has no error logs and flat CPU and memory, and it is not the origin.",
+      "next": [
+       "checkoutservice"
+      ],
+      "calls": [
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "paymentservice"
+        },
+        "result": "paymentservice_latency-90: before 0.004979, after 0.22, z +491.2\npaymentservice_latency-50: before 0.003211, after 0.0075, z +29.7\npaymentservice_mem: before 4.425e+07, after 4.431e+07, z +0.2\npaymentservice_cpu: before 0.712, after 0.7038, z -0.1\npaymentservice_diskio: before 0, after 0, z +0.0\npaymentservice_socket: before 3, after 3, z +0.0\npaymentservice_workload: before 1, after 1, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "checkoutservice"
+        },
+        "result": "checkoutservice_latency-90: before 0.2233, after 4.333, z +421.1\ncheckoutservice_latency-50: before 0.1039, after 2.188, z +85.1\ncheckoutservice_cpu: before 0.4289, after 0.4869, z +0.9\ncheckoutservice_mem: before 1.176e+07, after 1.180e+07, z +0.3\ncheckoutservice_workload: before 1, after 0.933, z -0.2\ncheckoutservice_socket: before 9, after 9, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "frontend"
+        },
+        "result": "frontend_latency-90: before 0.2043, after 0.2183, z +1.3\nfrontend_latency-50: before 0.0532, after 0.05034, z -0.7\nfrontend_mem: before 1.591e+07, after 1.601e+07, z +0.5\nfrontend_workload: before 13.17, after 12.8, z -0.4\nfrontend-external_workload: before 13.33, after 12.87, z -0.4\nfrontend_cpu: before 8.333, after 8.311, z -0.1\nfrontend_diskio: before 0, after 0, z +0.0\nfrontend_socket: before "
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "currencyservice"
+        },
+        "result": "currencyservice_mem: before 4.502e+07, after 4.458e+07, z -0.8\ncurrencyservice_latency-90: before 0.04903, after 0.05216, z +0.5\ncurrencyservice_workload: before 79, after 76.93, z -0.5\ncurrencyservice_cpu: before 33.06, after 33.38, z +0.4\ncurrencyservice_latency-50: before 0.003997, after 0.004008, z +0.1\ncurrencyservice_diskio: before 0, after 0, z +0.0\ncurrencyservice_socket: before 3, after 3"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "emailservice"
+        },
+        "result": "emailservice_latency-90: before 0.0046, after 0.22, z +5902.1\nemailservice_latency-50: before 0.003, after 0.005, z +98.6\nemailservice_mem: before 4.350e+07, after 4.350e+07, z +0.7\nemailservice_workload: before 1, after 0.933, z -0.2\nemailservice_cpu: before 0.3257, after 0.3234, z -0.1\nemailservice_diskio: before 0, after 0, z +0.0\nemailservice_socket: before 3, after 3, z +0.0"
+       },
+       {
+        "name": "metric_changes",
+        "args": {
+         "service": "productcatalogservice"
+        },
+        "result": "productcatalogservice_latency-90: before 0.004388, after 0.004419, z +1.4\nproductcatalogservice_cpu: before 3.761, after 3.626, z -1.1\nproductcatalogservice_mem: before 1.025e+07, after 1.034e+07, z +0.3\nproductcatalogservice_latency-50: before 0.001861, after 0.001837, z -0.3\nproductcatalogservice_workload: before 141.7, after 140.5, z -0.1\nproductcatalogservice_diskio: before 0, after 0, z +0.0\n"
+       },
+       {
+        "name": "verdict",
+        "args": {
+         "status": "refuted",
+         "evidence_for": "paymentservice p90 did rise (0.004979s to 0.22s, +0.215s), and it is a checkoutservice callee, so it is a real but small contributor.",
+         "evidence_against": "checkoutservice p90 rose 0.2233s to 4.333s (+4.11s), and paymentservice explains at most 0.215s of that. emailservice rose by about the same (+0.214s), and currencyservice (+0.003s) and productcatalogservice (+0.000s) are flat. Nearly 3.9s of checkout's rise is unexplained by any callee, and checkoutservice's own CPU barely moved (0.43 to 0.49), so the fault points at checkoutservice itself. Paymentservice has no error logs and flat CPU and memory, and it is not the origin.",
+         "next_to_check": [
+          "checkoutservice"
+         ]
+        },
+        "result": "done"
+       }
+      ]
+     }
+    ],
+    "requests": 16,
+    "usd": 0.007551614999999999,
+    "seconds": 53.96744410000974,
+    "input_tokens": 44909,
+    "output_tokens": 9629
+   },
+   "stats_hit": [
+    false,
+    false
+   ],
+   "single_hit": [
+    true,
+    true
+   ],
+   "tree_hit": [
+    true,
+    true
+   ]
+  }
+ }
+}

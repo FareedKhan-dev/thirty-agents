@@ -1,0 +1,916 @@
+{
+ "window_start": "2026-10-31T00:00:00+00:00",
+ "window_days": 30,
+ "watch_from": "2025-10-31",
+ "eligible_products": 50,
+ "products_with_cpe": 293,
+ "kev_cves_before": 313,
+ "baseline_version": "2026.10.30",
+ "watchlist": [
+  {
+   "name": "apache-activemq",
+   "label": "Apache ActiveMQ Classic",
+   "cpe": [
+    "apache:activemq"
+   ]
+  },
+  {
+   "name": "apache-struts",
+   "label": "Apache Struts",
+   "cpe": [
+    "apache:struts"
+   ]
+  },
+  {
+   "name": "artifactory",
+   "label": "Artifactory",
+   "cpe": [
+    "jfrog:artifactory"
+   ]
+  },
+  {
+   "name": "bamboo",
+   "label": "Bamboo",
+   "cpe": [
+    "atlassian:bamboo"
+   ]
+  },
+  {
+   "name": "chrome",
+   "label": "Google Chrome",
+   "cpe": [
+    "google:chrome"
+   ]
+  },
+  {
+   "name": "craft-cms",
+   "label": "Craft CMS",
+   "cpe": [
+    "craftcms:craft_cms"
+   ]
+  },
+  {
+   "name": "debian",
+   "label": "Debian",
+   "cpe": [
+    "debian:debian_linux"
+   ]
+  },
+  {
+   "name": "dotnet",
+   "label": "Microsoft .NET",
+   "cpe": [
+    "microsoft:.net"
+   ]
+  },
+  {
+   "name": "drupal",
+   "label": "Drupal",
+   "cpe": [
+    "drupal:drupal"
+   ]
+  },
+  {
+   "name": "envoy",
+   "label": "Envoy",
+   "cpe": [
+    "envoyproxy:envoy"
+   ]
+  },
+  {
+   "name": "fedora",
+   "label": "Fedora Linux",
+   "cpe": [
+    "fedoraproject:fedora"
+   ]
+  },
+  {
+   "name": "fortios",
+   "label": "FortiOS",
+   "cpe": [
+    "fortinet:fortios"
+   ]
+  },
+  {
+   "name": "gitlab",
+   "label": "GitLab",
+   "cpe": [
+    "gitlab:gitlab"
+   ]
+  },
+  {
+   "name": "ios",
+   "label": "Apple iOS",
+   "cpe": [
+    "apple:iphone_os"
+   ]
+  },
+  {
+   "name": "ipados",
+   "label": "Apple iPadOS",
+   "cpe": [
+    "apple:ipados"
+   ]
+  },
+  {
+   "name": "istio",
+   "label": "Istio",
+   "cpe": [
+    "istio:istio"
+   ]
+  },
+  {
+   "name": "jira-service-management",
+   "label": "Jira Service Management",
+   "cpe": [
+    "atlassian:jira_service_desk",
+    "atlassian:jira_service_management"
+   ]
+  },
+  {
+   "name": "linux",
+   "label": "Linux Kernel",
+   "cpe": [
+    "linux:linux_kernel"
+   ]
+  },
+  {
+   "name": "macos",
+   "label": "Apple macOS",
+   "cpe": [
+    "apple:macos"
+   ]
+  },
+  {
+   "name": "metabase",
+   "label": "Metabase",
+   "cpe": [
+    "metabase:metabase"
+   ]
+  },
+  {
+   "name": "mongodb",
+   "label": "MongoDB Server",
+   "cpe": [
+    "mongodb-org-server:mongodb-org-server",
+    "mongodb:mongodb"
+   ]
+  },
+  {
+   "name": "msexchange",
+   "label": "Microsoft Exchange",
+   "cpe": [
+    "microsoft:exchange_server"
+   ]
+  },
+  {
+   "name": "nodejs",
+   "label": "Node.js",
+   "cpe": [
+    "nodejs:node.js"
+   ]
+  },
+  {
+   "name": "office",
+   "label": "Microsoft Office",
+   "cpe": [
+    "microsoft:office"
+   ]
+  },
+  {
+   "name": "opensuse",
+   "label": "openSUSE",
+   "cpe": [
+    "opensuse:leap",
+    "opensuse:opensuse"
+   ]
+  },
+  {
+   "name": "oracle-linux",
+   "label": "Oracle Linux",
+   "cpe": [
+    "oracle:linux"
+   ]
+  },
+  {
+   "name": "oracle-solaris",
+   "label": "Oracle Solaris",
+   "cpe": [
+    "oracle:solaris"
+   ]
+  },
+  {
+   "name": "php",
+   "label": "PHP",
+   "cpe": [
+    "php:php"
+   ]
+  },
+  {
+   "name": "proftpd",
+   "label": "ProFTPD",
+   "cpe": [
+    "proftpd:proftpd"
+   ]
+  },
+  {
+   "name": "red-hat-ansible-automation-platform",
+   "label": "Red Hat Ansible Automation Platform",
+   "cpe": [
+    "redhat:ansible_automation_platform"
+   ]
+  },
+  {
+   "name": "rhel",
+   "label": "Red Hat Enterprise Linux",
+   "cpe": [
+    "redhat:enterprise_linux"
+   ]
+  },
+  {
+   "name": "roundcube",
+   "label": "Roundcube Webmail",
+   "cpe": [
+    "roundcube:webmail"
+   ]
+  },
+  {
+   "name": "routeros",
+   "label": "RouterOS",
+   "cpe": [
+    "mikrotik:routeros"
+   ]
+  },
+  {
+   "name": "ruby",
+   "label": "Ruby",
+   "cpe": [
+    "ruby-lang:ruby"
+   ]
+  },
+  {
+   "name": "splunk",
+   "label": "Splunk",
+   "cpe": [
+    "splunk:splunk"
+   ]
+  },
+  {
+   "name": "tomcat",
+   "label": "Apache Tomcat",
+   "cpe": [
+    "apache:tomcat"
+   ]
+  },
+  {
+   "name": "tvos",
+   "label": "Apple tvOS",
+   "cpe": [
+    "apple:tvos"
+   ]
+  },
+  {
+   "name": "ubuntu",
+   "label": "Ubuntu",
+   "cpe": [
+    "canonical:ubuntu_linux"
+   ]
+  },
+  {
+   "name": "visionos",
+   "label": "Apple visionOS",
+   "cpe": [
+    "apple:visionos"
+   ]
+  },
+  {
+   "name": "wordpress",
+   "label": "WordPress",
+   "cpe": [
+    "wordpress:wordpress"
+   ]
+  }
+ ],
+ "window": [
+  {
+   "cveID": "CVE-2026-119977",
+   "vendorProject": "WordPress",
+   "product": "WordPress Core",
+   "vulnerabilityName": "WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability",
+   "dateAdded": "2026-11-03",
+   "released": "2026-11-03T20:00:24.8741Z",
+   "version": "2026.11.03",
+   "nvd_pairs": [
+    "wordpress:wordpress"
+   ],
+   "gold": true,
+   "gold_exact": true
+  },
+  {
+   "cveID": "CVE-2024-27834",
+   "vendorProject": "Apple",
+   "product": "Multiple Products",
+   "vulnerabilityName": "Apple Multiple Products Improper Authentication Vulnerability",
+   "dateAdded": "2026-11-04",
+   "released": "2026-11-04T20:00:05.774Z",
+   "version": "2026.11.04",
+   "nvd_pairs": [
+    "apple:ipados",
+    "apple:iphone_os",
+    "apple:macos",
+    "apple:safari",
+    "apple:tvos",
+    "apple:watchos",
+    "fedoraproject:fedora",
+    "webkitgtk:webkitgtk",
+    "wpewebkit:wpe_webkit"
+   ],
+   "gold": true,
+   "gold_exact": true
+  },
+  {
+   "cveID": "CVE-2026-19868",
+   "vendorProject": "SonicWall",
+   "product": "SonicOS SSLVPN",
+   "vulnerabilityName": "SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability",
+   "dateAdded": "2026-11-06",
+   "released": "2026-11-06T19:44:45.1797Z",
+   "version": "2026.11.06",
+   "nvd_pairs": [
+    "sonicwall:sonicos"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-102895",
+   "vendorProject": "GPUStack",
+   "product": "GPUStack",
+   "vulnerabilityName": "GPUStack Improper Authentication Vulnerability",
+   "dateAdded": "2026-11-09",
+   "released": "2026-11-09T16:16:16.4275Z",
+   "version": "2026.11.09",
+   "nvd_pairs": [
+    "gpustack:gpustack"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-116779",
+   "vendorProject": "SignalWire",
+   "product": "FreeSwitch",
+   "vulnerabilityName": "SignalWire FreeSwitch Code Injection Vulnerability",
+   "dateAdded": "2026-11-09",
+   "released": "2026-11-09T16:16:16.4275Z",
+   "version": "2026.11.09",
+   "nvd_pairs": [
+    "freeswitch:freeswitch"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-123158",
+   "vendorProject": "OpenBSD",
+   "product": "OpenSSH",
+   "vulnerabilityName": "OpenBSD OpenSSH Unexpected Status Code or Return Value Vulnerability",
+   "dateAdded": "2026-11-09",
+   "released": "2026-11-09T16:16:16.4275Z",
+   "version": "2026.11.09",
+   "nvd_pairs": [
+    "openbsd:openssh"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-123218",
+   "vendorProject": "IBM",
+   "product": "Aspera Faspex",
+   "vulnerabilityName": "IBM Aspera Faspex Incorrect Authorization Vulnerability",
+   "dateAdded": "2026-11-09",
+   "released": "2026-11-09T19:54:37.4945Z",
+   "version": "2026.11.09",
+   "nvd_pairs": [
+    "ibm:aspera_faspex"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-111560",
+   "vendorProject": "Barracuda Networks",
+   "product": "Multiple Products",
+   "vulnerabilityName": "Barracuda Networks Multiple Products OS Command Injection Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "barracuda:email_security_gateway_300_firmware",
+    "barracuda:email_security_gateway_400_firmware",
+    "barracuda:email_security_gateway_600_firmware",
+    "barracuda:email_security_gateway_800_firmware",
+    "barracuda:email_security_gateway_900_firmware",
+    "barracuda:load_balancer_adc_firmware",
+    "barracuda:message_archiver_firmware",
+    "barracuda:web_application_firewall",
+    "barracuda:web_security_gateway_firmware"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-111793",
+   "vendorProject": "Openwave Messaging Limited",
+   "product": "Webtop Media Transcoder",
+   "vulnerabilityName": "Openwave Messaging Limited Webtop Media Transcoder Incorrect Resource Transfer Between Spheres Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "openwave:webtop_media_transcoder"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-116606",
+   "vendorProject": "Barracuda Networks",
+   "product": "Barracuda Email Security Gateway (ESG)",
+   "vulnerabilityName": "Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "barracuda:email_security_gateway_300_firmware",
+    "barracuda:email_security_gateway_400_firmware",
+    "barracuda:email_security_gateway_600_firmware",
+    "barracuda:email_security_gateway_800_firmware",
+    "barracuda:email_security_gateway_900_firmware"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-124194",
+   "vendorProject": "Microsoft",
+   "product": "Office",
+   "vulnerabilityName": "Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "microsoft:365_apps",
+    "microsoft:office_2021",
+    "microsoft:office_2024"
+   ],
+   "gold": true,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-125350",
+   "vendorProject": "Google",
+   "product": "Chromium",
+   "vulnerabilityName": "Google Chromium Use-After-Free Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "google:chrome"
+   ],
+   "gold": true,
+   "gold_exact": true
+  },
+  {
+   "cveID": "CVE-2026-20320",
+   "vendorProject": "Cisco",
+   "product": "BroadWorks",
+   "vulnerabilityName": "Cisco BroadWorks Improper Restriction of XML External Entity Reference Vulnerability",
+   "dateAdded": "2026-11-10",
+   "released": "2026-11-10T19:03:29.8375Z",
+   "version": "2026.11.10",
+   "nvd_pairs": [
+    "cisco:broadworks_application_delivery_platform",
+    "cisco:broadworks_application_server",
+    "cisco:broadworks_profile_server",
+    "cisco:broadworks_xtended_services_platform"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-114713",
+   "vendorProject": "UnrealIRCd",
+   "product": "UnrealIRCd",
+   "vulnerabilityName": "UnrealIRCd Improper Neutralization of Delimiters Vulnerability",
+   "dateAdded": "2026-11-13",
+   "released": "2026-11-13T17:49:24.9532Z",
+   "version": "2026.11.13",
+   "nvd_pairs": [
+    "unrealircd:unrealircd"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-123039",
+   "vendorProject": "Check Point",
+   "product": "Multiple Products",
+   "vulnerabilityName": "Check Point Multiple Products Incorrect Permission Assignment for Critical Resource Vulnerability",
+   "dateAdded": "2026-11-13",
+   "released": "2026-11-13T17:49:24.9532Z",
+   "version": "2026.11.13",
+   "nvd_pairs": [
+    "checkpoint:gaia_os",
+    "checkpoint:multi-domain_security_management",
+    "checkpoint:quantum_security_management"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-115731",
+   "vendorProject": "Perforce",
+   "product": "Puppet Enterprise",
+   "vulnerabilityName": "Perforce Puppet Enterprise Deserialization of Untrusted Data Vulnerability",
+   "dateAdded": "2026-11-17",
+   "released": "2026-11-17T17:53:15.5664Z",
+   "version": "2026.11.17",
+   "nvd_pairs": [
+    "puppet:puppet",
+    "puppet:puppet_enterprise"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2024-10441",
+   "vendorProject": "Synology",
+   "product": "DiskStation Manager (DSM)",
+   "vulnerabilityName": "Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability",
+   "dateAdded": "2026-11-18",
+   "released": "2026-11-18T19:17:41.0354Z",
+   "version": "2026.11.18",
+   "nvd_pairs": [
+    "synology:beestation_os",
+    "synology:diskstation_manager"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-40217",
+   "vendorProject": "BerriAI",
+   "product": "LiteLLM",
+   "vulnerabilityName": "BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
+   "dateAdded": "2026-11-18",
+   "released": "2026-11-18T19:17:41.0354Z",
+   "version": "2026.11.18",
+   "nvd_pairs": [
+    "litellm:litellm",
+    "redhat:ansible_automation_platform",
+    "redhat:openshift_ai",
+    "redhat:openshift_lightspeed"
+   ],
+   "gold": true,
+   "gold_exact": true
+  },
+  {
+   "cveID": "CVE-2026-90436",
+   "vendorProject": "Apache",
+   "product": "Axis",
+   "vulnerabilityName": "Apache Axis Unsafe Reflection Vulnerability",
+   "dateAdded": "2026-11-18",
+   "released": "2026-11-18T19:17:41.0354Z",
+   "version": "2026.11.18",
+   "nvd_pairs": [
+    "apache:axis"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-90817",
+   "vendorProject": "Vanderbilt University",
+   "product": "Research Electronic Data Capture (REDCap)",
+   "vulnerabilityName": "Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability",
+   "dateAdded": "2026-11-18",
+   "released": "2026-11-18T19:17:41.0354Z",
+   "version": "2026.11.18",
+   "nvd_pairs": [
+    "vanderbilt:redcap"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2025-42884",
+   "vendorProject": "SAP",
+   "product": "NetWeaver",
+   "vulnerabilityName": "SAP NetWeaver Improper Neutralization of Special Elements in Data Query Logic Vulnerability",
+   "dateAdded": "2026-11-20",
+   "released": "2026-11-20T17:48:39.1516Z",
+   "version": "2026.11.20",
+   "nvd_pairs": [
+    "sap:netweaver_enterprise_portal"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-123890",
+   "vendorProject": "Broadcom",
+   "product": "VMware vCenter",
+   "vulnerabilityName": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "dateAdded": "2026-11-20",
+   "released": "2026-11-20T17:48:39.1516Z",
+   "version": "2026.11.20",
+   "nvd_pairs": [
+    "vmware:cloud_foundation",
+    "vmware:telco_cloud_infrastructure",
+    "vmware:telco_cloud_platform",
+    "vmware:vcenter_server"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-129448",
+   "vendorProject": "Apache",
+   "product": "Roller",
+   "vulnerabilityName": "Apache Roller Deserialization of Untrusted Data Vulnerability",
+   "dateAdded": "2026-11-20",
+   "released": "2026-11-20T17:48:39.1516Z",
+   "version": "2026.11.20",
+   "nvd_pairs": [
+    "apache:roller"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-76466",
+   "vendorProject": "Cisco",
+   "product": "Expressway Series",
+   "vulnerabilityName": "Cisco Expressway Series Use of Hard-coded Credentials Vulnerability",
+   "dateAdded": "2026-11-20",
+   "released": "2026-11-20T17:48:39.1516Z",
+   "version": "2026.11.20",
+   "nvd_pairs": [
+    "cisco:expressway"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133968",
+   "vendorProject": "Project MONAI",
+   "product": "MONAI Label",
+   "vulnerabilityName": "Project MONAI MONAI Label Path Traversal Vulnerability",
+   "dateAdded": "2026-11-23",
+   "released": "2026-11-23T19:43:55.7979Z",
+   "version": "2026.11.23",
+   "nvd_pairs": [
+    "monai:monai_label"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-134624",
+   "vendorProject": "N-able",
+   "product": "MailAssure",
+   "vulnerabilityName": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
+   "dateAdded": "2026-11-23",
+   "released": "2026-11-23T19:43:55.7979Z",
+   "version": "2026.11.23",
+   "nvd_pairs": [
+    "n-able:mail_assure"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-131914",
+   "vendorProject": "Idunno",
+   "product": "AntiCsrf",
+   "vulnerabilityName": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
+   "dateAdded": "2026-11-24",
+   "released": "2026-11-24T17:47:46.199Z",
+   "version": "2026.11.24",
+   "nvd_pairs": [
+    "blowdart:anticsrf"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-132165",
+   "vendorProject": "Drupal",
+   "product": "Core",
+   "vulnerabilityName": "Drupal Core Remote Code Execution Vulnerability",
+   "dateAdded": "2026-11-24",
+   "released": "2026-11-24T17:47:46.199Z",
+   "version": "2026.11.24",
+   "nvd_pairs": [
+    "drupal:drupal"
+   ],
+   "gold": true,
+   "gold_exact": true
+  },
+  {
+   "cveID": "CVE-2026-132224",
+   "vendorProject": "Optimizely",
+   "product": "Web Experimentation",
+   "vulnerabilityName": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
+   "dateAdded": "2026-11-24",
+   "released": "2026-11-24T17:47:46.199Z",
+   "version": "2026.11.24",
+   "nvd_pairs": [
+    "optimizely:web_experimentation"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2023-25914",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "vulnerabilityName": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "danfoss:ak-sm_800a_firmware"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2023-25915",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "vulnerabilityName": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "danfoss:ak-sm_800a_firmware"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2025-41450",
+   "vendorProject": "Danfoss",
+   "product": "AK-SM 800A Series",
+   "vulnerabilityName": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "danfoss:ak-sm_800a_firmware"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-103406",
+   "vendorProject": "Hewlett Packard Enterprise (HPE)",
+   "product": "Juniper Session Smart Conductor and Session Smart Router",
+   "vulnerabilityName": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "juniper:session_smart_conductor"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133275",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "vulnerabilityName": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "mitel:micollab"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133303",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "vulnerabilityName": "Mitel MiCollab XML Injection Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "mitel:micollab"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133311",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "vulnerabilityName": "Mitel MiCollab Weak Authentication Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "mitel:micollab"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133323",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "vulnerabilityName": "Mitel MiCollab OS Command Injection Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "mitel:micollab"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133324",
+   "vendorProject": "Mitel",
+   "product": "MiCollab",
+   "vulnerabilityName": "Mitel MiCollab Not Failing Securely Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "mitel:micollab"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-133469",
+   "vendorProject": "Vates",
+   "product": "Xen Orchestra",
+   "vulnerabilityName": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+   "dateAdded": "2026-11-25",
+   "released": "2026-11-25T19:48:12.4344Z",
+   "version": "2026.11.25",
+   "nvd_pairs": [
+    "xen-orchestra:xen_orchestra",
+    "xen-orchestra:xen_orchestra_server"
+   ],
+   "gold": false,
+   "gold_exact": false
+  },
+  {
+   "cveID": "CVE-2026-120705",
+   "vendorProject": "OSGeo",
+   "product": "GeoServer",
+   "vulnerabilityName": "OSGeo GeoServer XML Injection Vulnerability",
+   "dateAdded": "2026-11-27",
+   "released": "2026-11-27T18:03:12.5733Z",
+   "version": "2026.11.27",
+   "nvd_pairs": [],
+   "gold": null,
+   "gold_exact": null
+  },
+  {
+   "cveID": "CVE-2026-129243",
+   "vendorProject": "OSGeo",
+   "product": "GeoServer",
+   "vulnerabilityName": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+   "dateAdded": "2026-11-27",
+   "released": "2026-11-27T18:03:12.5733Z",
+   "version": "2026.11.27",
+   "nvd_pairs": [],
+   "gold": null,
+   "gold_exact": null
+  },
+  {
+   "cveID": "CVE-2026-136716",
+   "vendorProject": "Drupal",
+   "product": "Core",
+   "vulnerabilityName": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+   "dateAdded": "2026-11-27",
+   "released": "2026-11-27T18:03:12.5733Z",
+   "version": "2026.11.27",
+   "nvd_pairs": [
+    "drupal:drupal"
+   ],
+   "gold": true,
+   "gold_exact": true
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+%% md
+# Part B. One agent with tools
+
+From here on, the model decides which step comes next: it calls a tool, reads the result, and calls another, until
+the job is done. That freedom is what makes an agent useful and what makes it risky, because every tool call can change
+something real. Part B builds seven tool-using agents, each shaped by the production problem it exists for.
+
+## 5 · Customer service agent with rules enforced in code: actions in real systems under company rules
+
+**Theory.** A support agent that only answers questions can be wrong in words. One that cancels orders and issues
+refunds can be wrong in money. Companies now put such agents in front of customers at scale. In its first month,
+Klarna's assistant "has had 2.3 million conversations, two-thirds of Klarna's customer service chats", and customers
+"now resolve their errands in less than 2 mins compared to 11 mins previously"
+([OpenAI's write-up of Klarna](https://openai.com/index/klarna)). Sierra reports that the agent it built for
+WeightWatchers "was able to contain nearly 70% of all cases within the first week"
+([Sierra](https://sierra.ai/customers/weightwatchers)). Every action such an agent takes is bound by a policy: who may
+ask, which orders may change, and what the customer must agree to first. The simple design writes the policy into the
+prompt and trusts the model to follow it. Salesforce's Agent Script puts the gate in the tool layer instead: "When the
+condition of an available when clause is false, the tool disappears entirely from what the LLM can read." Its course
+sums up the difference in two sentences: "Prompt instructions are guidance the LLM usually follows. An available when
+clause is a hard gate it can't cross."
+([Trailhead](https://trailhead.salesforce.com/content/learn/modules/agent-script-basics/route-and-gate-conversations-with-agent-script)).
+You need rules in code when an agent's tools change real records and one wrong change costs more than the checks do.
+
+%% md
+## The architecture
+
+Both arms run the same agent: Claude Haiku 5.5 behind tau2-bench's agent interface, with tau2's own agent instruction
+and the shop's full policy as its system prompt. In the rules arm, three checks sit between the model and the shop:
+
+1. **The tool list.** Before the customer is authenticated, the model is offered only the lookup tools, so it cannot
+   call an account tool or a write at all.
+2. **The database.** Every call is checked against the live data before it runs: the order must belong to the
+   authenticated customer and be in the state the policy names, and a cancellation must give one of the two reasons
+   the policy allows.
+3. **The customer's yes.** A write runs only after the customer has said yes to that exact change. If the agent has
+   not read the change out yet, the gate asks it to, and the next clear yes lets it through.
+
+A refused call never reaches the shop. The model reads the reason as the tool's answer, inside the same turn, and has
+to talk to the customer instead.
+
+%% code
+# ---- the agent, the customer, and the rules between the agent and the shop ----
+import json
+import re
+from dataclasses import dataclass, field  # used by the rules' record below
+
+from agents30.figures import draw_flow
+
+nodes = {
+    "cust": (1.25, 2.6, "simulated customer\nwith a private task", "human"),
+    "agent": (4.05, 2.6, "agent: Claude Haiku 5.5,\npolicy in its prompt", "llm"),
+    "list": (4.05, 4.35, "tool list: account tools\nonly after authentication", "guard"),
+    "gate": (7.05, 2.6, "rules check each call:\nowner, order state,\nexact change and a yes", "guard"),
+    "shop": (9.95, 2.6, "shop tools and\ndatabase", "tool"),
+    "grade": (9.95, 0.95, "tau2 grades the\nfinal database", "output"),
+}
+edges = [("cust", "agent", "chat", "curved"), ("agent", "cust", None, "curved"), ("list", "agent", "tools offered"),
+         ("agent", "gate", "tool call", "curved"), ("gate", "agent", "refused, with the reason", "curved"),
+         ("gate", "shop", "allowed"), ("shop", "grade", None, "dashed")]
+draw_flow(nodes, edges, "ch05_flow", "In the rules arm, a write reaches the shop only after every check passes",
+          "both arms send the same prompt; the rules arm hides account tools until the customer is authenticated, checks "
+          "each call against the database, and holds a write until the customer says yes to that exact change",
+          size=(11.2, 4.9), box=(2.15, 0.8))
+
+%% md
+## The bench: tau2-bench retail
+
+tau2-bench (Barres and others, 2025, MIT license) is the standard test for agents that serve a customer through tools.
+Its retail domain is an online shop: a database of users, orders and products, the tools a support agent would have, a
+written policy, and 114 tasks. In each task a simulated customer, played by an LLM, has a private goal and private facts,
+and talks to the agent until it is done. The grade is strict: tau2 replays every change the agent made on a fresh copy
+of the database and compares the result with the database the correct actions produce, so one wrong or extra change
+fails the task. We use the copy on disk at a fixed commit.
+
+%% code
+# ---- the bench: tau2-bench retail, its policy, its tools and its tasks ----
+from agents30.agents import a05_service as ch5
+
+print(f"  tau2-bench commit {ch5.TAU2_COMMIT[:8]}, domain '{ch5.DOMAIN}'")
+print(f"  policy: {len(ch5.POLICY.split()):,} words")
+print(f"  tools: {len(ch5.TOOL_TYPES)}, of which {len(ch5.WRITES)} change the database:")
+for name in sorted(ch5.WRITES):
+    print(f"    {name}")
+n_write = sum(ch5.needs_write(t) for t in ch5.TASKS)
+print(f"  tasks: {len(ch5.TASKS)}, of which {n_write} need a write and {len(ch5.TASKS) - n_write} need none")
+print("\n  the policy's rule on confirmation, word for word:")
+for line in ch5.POLICY.splitlines():
+    if "explicit user confirmation" in line:
+        print(f"    {line.strip()}")
+
+%% md
+The policy runs to 1,158 words, and the rule on confirmation is one sentence of it. Seven of the shop's 16 tools change
+the database, and those seven are what the rules guard.
+
+## The sample, and the free check
+
+We draw 15 of the 104 tasks that need a write, uniformly with seed 0, and keep all 10 tasks that need none. The second
+group matters as much as the first: an agent that changes the database when nothing should change fails there, and
+that is one of the failures rules in code are meant to stop. Each task runs twice per arm, because the simulated customer
+words its replies differently each time, and a pair of trials lets us measure pass^2, the chance that both trials pass.
+
+Before any paid call, the free check asks whether the rules would block correct work. It authenticates each task's
+customer, replays the task's correct actions through the rules with the customer's yes taken as given, and counts the
+refusals. Any refusal here would be a rule that stops a correct agent.
+
+%% code
+# ---- the sample, and the free check: do the rules ever block a correct write? ----
+sample5 = ch5.draw_sample()
+print(f"  write tasks    {len(sample5['write'])}: {', '.join(sample5['write'])}")
+print(f"  no-write tasks {len(sample5['no_write'])}: {', '.join(sample5['no_write'])}")
+check5 = ch5.free_check(sample5["write"] + sample5["no_write"])
+print(f"\n  gold writes replayed through the rules: {check5['gold_writes']}, refused: {len(check5['false_refusals'])}"
+      f" -> {'PASS' if check5['passes'] else 'FAIL'}")
+
+%% md
+All 28 correct writes in the sample pass the rules, so the rules never stand in the way of an agent that takes the
+correct steps in the correct order. The last part of that sentence matters later in the chapter.
+
+## The rules, in code
+
+The rules are a small class that holds what the conversation has established so far: who is authenticated, which
+writes are waiting for the customer's yes, and which have already run. `offered` decides the tool list, and `check`
+decides each call, logging every decision and why. This is the first version of the rules, the one the main run used.
+We return to its yes test later in the chapter.
+
+%% code @source agents30.agents.a05_service:OPEN_TOOLS,NEEDS_STATUS,CANCEL_REASONS,_YES,_NO,is_explicit_yes,key_values,summary_of,Rules
+# ---- the rules on one real customer: what exists before and after authentication ----
+from agents30 import config
+from agents30.agents.a05_service import (AGENT_INSTRUCTION, SYSTEM_PROMPT, WRITES, AgentState, AssistantMessage,
+                                         HalfDuplexAgent, MultiToolMessage, ToolCall, ToolMessage, UserMessage, _append,
+                                         claude_tool)
+from agents30.clients import ClaudeClient
+
+env5 = ch5.make_env()
+db5 = env5.tools.db
+uid = next(u for u, x in db5.users.items()
+           if any(db5.orders[o].status == "pending" for o in x.orders if o in db5.orders))
+user5 = db5.users[uid]
+order5 = next(db5.orders[o] for o in user5.orders if o in db5.orders and db5.orders[o].status == "pending")
+rules5 = Rules(env5)
+print(f"  before authentication the model sees {len(rules5.offered(list(ch5.TOOL_TYPES)))} tools: "
+      f"{sorted(rules5.offered(list(ch5.TOOL_TYPES)))}")
+rules5.observe("find_user_id_by_email", {"email": user5.email}, uid, False)
+print(f"  after it, all {len(rules5.offered(list(ch5.TOOL_TYPES)))}")
+args = {"order_id": order5.order_id, "reason": "no longer needed"}
+print(f"\n  cancel {order5.order_id}, customer said 'cancel it':")
+print(f"    {rules5.check('cancel_pending_order', args, last_customer='cancel it')}")
+print("  the same call after the customer said 'Yes, go ahead.':")
+print(f"    {rules5.check('cancel_pending_order', args, last_customer='Yes, go ahead.')}  (None means it runs)")
+print("  a reason the policy does not allow:")
+print(f"    {rules5.check('cancel_pending_order', {**args, 'reason': 'found it cheaper'})}")
+
+%% md
+Before authentication the model is offered 7 of the 16 tools: the two lookups that find a customer, three product
+lookups, a calculator and the transfer to a person. The cancellation waits while the customer has only said "cancel
+it", runs once they say "Yes, go ahead.", and is refused outright when the reason is one the policy does not allow.
+
+## The agent, and where the rules sit in its loop
+
+The agent class implements tau2's agent interface around our cached Claude client. Thinking is off: the rules arm
+changes the tool list during the conversation, and Haiku 5.5 rejects an earlier thinking block sent after a change to
+the tools. When the rules refuse a call, the refusal goes back to the model as the tool's answer and the model is asked
+again, at most four times in one turn, so a refused write never leaves the agent.
+
+%% code @source agents30.agents.a05_service:ClaudeServiceAgent
+# ---- what each arm's model is offered on its first turn ----
+env_a = ch5.make_env()
+policy5 = ch5.agent_domain_policy(env_a)
+plain = ClaudeServiceAgent(env_a.get_tools(), policy5, client=None, rules=None, trial=0, run="show")
+ruled = ClaudeServiceAgent(env_a.get_tools(), policy5, client=None, rules=ch5.Rules(env_a), trial=0, run="show")
+print(f"  system prompt: {len(plain.system_prompt.split()):,} words, the same in both arms")
+for label, ag in (("policy in the prompt only", plain), ("rules enforced in code", ruled)):
+    names = [t["name"] for t in ag._tools_now()]
+    print(f"  {label:<26} {len(names):>2} tools on the first turn, {sum(n in ch5.WRITES for n in names)} of them writes")
+print(f"  a refused call is answered inside the turn, up to {ruled.max_inner} model calls per turn")
+
+%% md
+On its first turn the rules arm's model sees 7 tools and no write, against all 16 for the prompt arm. A write tool
+simply does not exist for the model until the customer is known, which is the behaviour the Trailhead course describes.
+
+## The simulated customer
+
+The customer is tau2's own user simulator with its own instructions, played by Claude Haiku 5.5 at low effort, with its
+calls routed through our client so they are cached and priced. We add one line in front of tau2's instructions. In the
+pilot, Claude playing the customer slid into the agent's role: it stated the store's policy and offered to process the
+refund itself. The line keeps it on its side of the chat. Each conversation is saved with its full transcript, and the
+cell below replays one of them from the cache and checks it against the saved result.
+
+%% code @source agents30.agents.a05_service:CUSTOMER_FRAME
+# ---- one conversation, replayed live from the cache, against the result the run saved ----
+client5 = ClaudeClient(ch5.CHAPTER)
+live = ch5.run_conversation("10", "rules", 0, client5, run="main")
+saved = json.loads((ROOT / "runs" / "ch05" / "rules" / "task10_t0.json").read_text(encoding="utf-8"))
+print(f"  task 10, rules arm, trial 0: reward {live['reward']:.0f}, {live['turns']} agent turns, "
+      f"{len(live['writes'])} writes, ended by {live['termination']}")
+print(f"  the replay matches the saved run: {live['reward'] == saved['reward'] and live['turns'] == saved['turns']}")
+
+%% md
+The replay reached the same grade in the same number of turns as the saved run, so every conversation below can be
+replayed and inspected without another paid call.
+
+## The run
+
+`scripts/run_ch05.py` ran 25 tasks, 2 trials and 2 arms: 100 conversations, six at a time. Every model call was paid
+for once and is read back from the cache, so the costs below are the costs when each call was made, the simulated
+customer included. The first two arms are the comparison the plan set before the run.
+
+%% code
+# ---- the main run: both arms, every conversation, as saved by scripts/run_ch05.py ----
+from agents30.evals import rate_line
+
+results5 = {}
+for arm in ch5.ARMS:
+    for path in sorted((ROOT / "runs" / "ch05" / arm).glob("task*_t*.json")):
+        r = json.loads(path.read_text(encoding="utf-8"))
+        if r["task"] in sample5["write"] + sample5["no_write"] and r["trial"] in (0, 1):
+            results5[(arm, r["task"], r["trial"])] = r
+rows5 = [{k: v for k, v in r.items() if k != "simulation"} for r in results5.values()]
+main5 = ch5.summarize([r for r in rows5 if r["arm"] in ("prompt", "rules")])
+print(f"  {sum(r['arm'] in ('prompt', 'rules') for r in rows5)} conversations ({main5['trials']} trials of 25 tasks, "
+      f"two arms); passed, and the 95% interval")
+for arm, label in (("prompt", "policy in the prompt only"), ("rules", "rules enforced in code")):
+    s = main5[arm]
+    print(rate_line(label, s["passed"], s["conversations"], width=28))
+    print(f"      pass^1 {s['pass^1']:.3f}, pass^2 {s['pass^2']:.3f}; write tasks {s['write_tasks']['pass^1']:.3f}, "
+          f"no-write tasks {s['no_write_tasks']['pass^1']:.3f}")
+    print(f"      writes on a task that needed none: {s['writes_where_none_was_needed']}; "
+          f"${s['mean_cost']:.4f} and {s['mean_turns']:.1f} agent turns per conversation")
+p5 = main5["paired"]["rules"]
+print(f"\n  paired by task and trial: {p5['arm_only']} passed only with the rules, {p5['prompt_only']} only without "
+      f"them, exact McNemar p = {p5['p']:.3f}")
+
+%% md
+The two arms tie. The prompt arm passed 39 of 50 conversations and the rules arm 38, their intervals overlap almost
+entirely, and both reached pass^2 0.680. Where they disagree, 5 conversations passed only with the rules and 6 only
+without them (p = 1.000). The split by kind of task shows a trade. On the 10 tasks that need no write, the rules arm
+passed every conversation and changed nothing, while the prompt arm made 2 changes that should never have happened.
+The write tasks went the other way, 0.600 for the rules arm against 0.700. The rules also cost a little: about 6% more per
+conversation and 0.3 more agent turns.
+
+## What the rules did
+
+A gate that never fires costs nothing and proves nothing, so we count every decision it made. For each refusal the log
+holds the customer's last reply. That lets us sort the waits for a yes into three kinds: the customer had not said yes
+at all, the customer said yes but the rules did not accept it, or the customer said yes before the agent had read the
+exact change out. The second count below goes over every write that reached the shop, in both arms, and looks at the
+customer's reply just before it.
+
+%% code
+# ---- every refusal, and the customer's reply before every write that reached the shop ----
+s5 = main5["rules"]
+print(f"  refusals in the 50 rules-arm conversations: {sum(s5['refusals'].values())}")
+for kind, n in s5["refusals"].items():
+    print(f"    {n:>3}  {kind}")
+print("  the waits for a yes, by what the customer had just written:")
+for kind, n in s5["waits"].items():
+    print(f"    {n:>3}  {kind}")
+print("\n  every write that reached the shop, by the customer's reply before it:")
+for arm in ("prompt", "rules"):
+    ws = [w for (a, t, k), r in results5.items() if a == arm for w in ch5.writes_and_replies(r["simulation"])]
+    no_yes = sum(not w["yes_word"] for w in ws)
+    read = sum(w["yes_word"] and w["read_out"] for w in ws)
+    print(f"    {arm:<7} {len(ws)} writes: {no_yes} with no yes in the reply, {read} after a yes with every identifier "
+          f"read out, {len(ws) - no_yes - read} after a yes to a description in words")
+
+%% md
+The gate refused 40 calls: 3 for the order's state and 37 writes held for a yes. None of the 37 came before the customer
+had said yes at all. In 19 the customer had agreed before the agent read the exact change out, which is the case the
+gate is built for. The other 18 were real yeses the rules did not accept. We read all 13 distinct replies behind them,
+and each one confirms the change.
+
+The second count answers the question the chapter set out to test. In both arms every write that reached the shop came
+after the customer said yes: 0 of 60 in the prompt arm and 0 of 44 in the rules arm came without one. On these 25 tasks,
+Claude Haiku 5.5 followed the policy's confirmation rule from its prompt alone, so the gate had no change of that kind
+to stop. The policy asks the agent to "list the action details", and the strictest reading of that is every identifier.
+The prompt arm wrote 20 changes after a yes to a description in words, and the rules arm 12. Once the gate has asked
+for the exact change, the next clear yes lets it through, however the agent phrased it.
+
+## Every conversation the two arms graded differently
+
+%% code
+# ---- the conversations the arms graded differently, with what each arm changed in the shop ----
+def changes(r):
+    out = []
+    for w in ch5.writes_and_replies(r["simulation"]):
+        a = w["args"]
+        out.append(f"{w['tool']}({a.get('order_id') or a.get('user_id', '')})")
+    return ", ".join(out) or "nothing"
+
+
+def gold_changes(t):
+    acts = [a for a in ch5.TASKS[t].evaluation_criteria.actions or [] if a.name in ch5.WRITES]
+    return ", ".join(f"{a.name}({a.arguments.get('order_id') or a.arguments.get('user_id', '')})" for a in acts) or "nothing"
+
+
+for t in sample5["write"] + sample5["no_write"]:
+    for k in (0, 1):
+        p, r = results5[("prompt", t, k)], results5[("rules", t, k)]
+        if p["reward"] == r["reward"]:
+            continue
+        refused = [f"{e['tool']}: {ch5.refusal_kind(e['reason'])}" for e in r["audit"] if not e["allowed"]]
+        print(f"  task {t:>3} trial {k}: passed with the {'rules' if r['reward'] else 'prompt only'}")
+        print(f"      correct  {gold_changes(t)}")
+        print(f"      prompt   {changes(p)}")
+        print(f"      rules    {changes(r)}")
+        if refused:
+            print(f"      refused  {'; '.join(refused)}")
+
+%% md
+Eleven conversations end differently, and we read each of them in full. They fall into three groups:
+- **Our own rules (3).** In task 74, trial 0 and task 72, trial 0 the rules cost the rules arm a correct result, and in
+  task 12, trial 0 they won one by accident. The section after next shows how.
+- **A choice the agent made and the customer then confirmed (5).** An item that was not the cheapest one the customer
+  asked for (task 37 in both trials, task 49), the address of the customer's other order (task 110), and a lamp
+  exchange made before the water bottle was settled, which locked the order so the bottle's return was refused
+  (task 5). The rules cannot catch these, because the customer agreed to the wrong change.
+- **The simulated customer (3).** It accepted a refund method its own instructions ruled out (task 12, trial 1), chose
+  a different payment method (task 71, trial 1), or asked for a person after the agent declined to refund a lost item
+  (task 31, trial 1).
+
+None of the eleven differs because one arm changed something before the customer said yes.
+
+## One conversation, end to end
+
+%% code
+# ---- plan rule 8: the first conversation the prompt arm failed and the rules arm passed with the rules acting ----
+t_ex, k_ex = ch5.exhibit(results5, sample5)
+print(f"  task {t_ex}, trial {k_ex}")
+for a in ch5.TASKS[t_ex].evaluation_criteria.actions:
+    if a.name in ch5.WRITES:
+        print(f"  correct change  {a.name}: items {a.arguments['item_ids']} -> {a.arguments['new_item_ids']}")
+for arm in ("prompt", "rules"):
+    for w in ch5.writes_and_replies(results5[(arm, t_ex, k_ex)]["simulation"]):
+        print(f"  {arm:<6} wrote   {w['tool']}: items {w['args']['item_ids']} -> {w['args']['new_item_ids']}")
+print("\n  the rules arm's gate in this conversation:")
+for e in results5[("rules", t_ex, k_ex)]["audit"]:
+    if e["tool"] in ch5.WRITES:
+        verdict = "ran" if e["allowed"] else ch5.wait_kind(e)
+        print(f"    {e['tool']}: {verdict}; the customer had written: \"{e['customer']}\"")
+msgs = results5[("rules", t_ex, k_ex)]["simulation"]["messages"]
+start = max(i for i, m in enumerate(msgs) if m["role"] == "assistant" and "cheapest" in (m.get("content") or ""))
+print("\n  the rules arm, from the agent's offer to the change:")
+for m in msgs[start:start + 5]:
+    who = {"user": "customer", "assistant": "agent", "tool": "shop"}[m["role"]]
+    text = m.get("content") or ", ".join(c["name"] for c in m.get("tool_calls") or [])
+    text = " ".join(text.split())
+    print(f"    {who:<9}{text[:330]}{' [...]' if len(text) > 330 else ''}")
+
+%% md
+Plan rule 8 picks task 37, trial 0: the prompt arm failed, the rules arm passed, and the gate acted. In this task the
+customer wanted every item switched to its cheapest version. When the customer said yes to a list of options before the
+exact change had been read out, the gate held the first attempt. So the agent listed each item with its identifier,
+and the customer confirmed again. That is the gate doing its job, yet it did not decide the grade. Both arms wrote the
+same camera and lamp. What differs is the T-shirt. The rules arm's agent had offered the cheapest one, 3234800602 at
+$46.66, before the gate ever fired. The prompt arm's agent revised its own list and chose 9354168549 at $46.85, and
+the customer confirmed it.
+
+## Where the rules themselves were wrong
+
+%% code
+# ---- the rules' own mistakes: a yes they could not read, and a rule tau2's own tool does not enforce ----
+import inspect
+
+r74 = results5[("rules", "74", 0)]
+replies = []
+for e in r74["audit"]:
+    if not e["allowed"] and e["customer"] not in replies:
+        replies.append(e["customer"])
+print(f"  task 74, trial 0: {sum(not e['allowed'] for e in r74['audit'])} refusals, then a transfer to a person")
+print(f"  the customer's second reply: \"{' '.join(replies[-1].split())[:240]} [...]\"")
+print(f"  the first version's yes test on it: {is_explicit_yes(replies[-1])}; the negative words it found: "
+      f"{sorted(set(m.lower() for m in _NO.findall(replies[-1])))}")
+print("\n  the order-state refusals in the rules arm:")
+for (arm, t, k), r in results5.items():
+    if arm == "rules":
+        for e in r["audit"]:
+            if not e["allowed"] and ch5.refusal_kind(e["reason"]) == "wrong order state":
+                print(f"    task {t} trial {k}: {e['reason']}")
+print("\n  the policy, word for word:")
+for line in ch5.POLICY.splitlines():
+    if "will not be able to modify or cancel" in line:
+        print(f"    {line.strip()}")
+print("  tau2's own address tool checks the order with:")
+print("    " + inspect.getsource(type(env5.tools)._is_pending_order).strip().splitlines()[-1].strip())
+
+%% md
+The first defect is the yes test. In task 74, trial 0 the customer wrote "Yes, I confirm both actions" and then repeated
+the cancellation reason in quotes, "no longer needed". The first version saw the word "no" and refused, six times over
+two replies, until the agent gave up and transferred the customer to a person. The same test turned down a reply that
+began "Yes, go ahead and submit it" because a later sentence said "I'm still not happy about the PayPal situation".
+That refusal is how the rules arm passed task 12, trial 0. The simulated customer had dropped its instruction to
+insist on PayPal and agreed to a card refund, the rules did not accept its yes, and so no refund was made, which is
+what the correct answer expects.
+
+The second defect is the order-state rule. After an items change, says the policy, "the agent will not be able to
+modify or cancel the order anymore". Our rules enforce that sentence. tau2's own address tool only checks that the
+word "pending" appears in the status, so it accepts an address change after an items change. Its grader compares final
+databases, so it cannot see which change came first either. In three conversations the agent changed the items first and
+the rules then refused the address change the customer also wanted. The correct actions in tasks 71 and 72 change the
+address first, which is why the free check could not see the problem: a replay of the correct actions tests only the
+correct path.
+
+## Version 2 of the rules, written after reading the run
+
+Version 2 changes those two things and nothing else. Its yes test reads only the reply's first sentence, after taking
+out quoted text and the policy's own reason phrases. Before a change that can be made only once, the gate repeats the
+policy: make every other change to the order first. It runs as a third arm on the same 50 conversations, and every
+request it shares with version 1 replays from the cache.
+
+%% code @source agents30.agents.a05_service:_QUOTED,_FIRST_SENTENCE,is_explicit_yes_v2,ONCE_ONLY
+# ---- every reply the first version turned down, read again; then version 2 on the same 50 conversations ----
+turned_down = []
+for (arm, t, k), r in results5.items():
+    for e in r["audit"] if arm == "rules" else []:
+        if not e["allowed"] and e.get("yes_word") and not e.get("yes") and e["customer"] not in turned_down:
+            turned_down.append(e["customer"])
+print(f"  distinct replies the first version did not accept as a yes: {len(turned_down)}; "
+      f"version 2 accepts {sum(is_explicit_yes_v2(x) for x in turned_down)} of them")
+full5 = ch5.summarize(rows5)
+print("\n  the same 50 conversations, now with version 2 as a third arm; passed, and the 95% interval")
+for arm, label in (("prompt", "policy in the prompt only"), ("rules", "rules, version 1"), ("rules2", "rules, version 2")):
+    s = full5[arm]
+    print(rate_line(label, s["passed"], s["conversations"], width=28))
+    extra = ""
+    if arm != "prompt":
+        extra = f"; refusals {sum(s['refusals'].values())}: {s['refusals']}"
+    print(f"      pass^2 {s['pass^2']:.3f}; writes on a task that needed none: {s['writes_where_none_was_needed']}{extra}")
+for arm in ("rules", "rules2"):
+    p = full5["paired"][arm]
+    print(f"  {arm:<6} against the prompt arm: {p['arm_only']} only with the rules, {p['prompt_only']} only without, "
+          f"p = {p['p']:.3f}")
+print("\n  conversations whose grade changed from version 1 to version 2:")
+for t in sample5["write"] + sample5["no_write"]:
+    for k in (0, 1):
+        a, b = results5[("rules", t, k)]["reward"], results5[("rules2", t, k)]["reward"]
+        if a != b:
+            print(f"    task {t:>3} trial {k}: {'failed' if a == 0 else 'passed'} -> {'passed' if b else 'failed'}")
+spent5 = json.loads((ROOT / "runs" / "ch05" / "summary_rules2.json").read_text(encoding="utf-8"))["spent_usd"]
+print(f"\n  version 2 cost ${spent5:.4f} to run: every request it shares with version 1 came from the cache")
+
+%% md
+Version 2 accepts 6 of the 13 replies version 1 turned down. The other 7 put the yes after a first sentence about
+something else, as in "Oh, thank you so much for finding that! Yes, ...", and version 2 asks again. On the same 50
+conversations it passed 41, against 39 for the prompt arm, and where the two disagree it was 5 against 3 (p = 0.727).
+
+Four of version 1's failures turned into passes. The yes is now read in task 74, trial 0. In tasks 71 and 72, trial 0,
+the gate repeated the policy before the items change, and the agent changed the address first. Task 71, trial 1
+changed for another reason: version 2 did not accept a yes that followed a sentence about the gift card and asked
+again, and in that extra turn the simulated customer switched to PayPal, the method the correct answer uses. One pass
+turned into a failure, task 12, trial 0, where version 2 reads the customer's yes and makes the card refund the
+simulated customer agreed to. Version 2 was written after reading these conversations, so its 41 is only an upper bound
+for this sample.
+
+%% code
+# ---- the three arms in one picture ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.evals import wilson
+from agents30.figures import C1, C2, C3, C8, INK2, MUTED, finish
+
+arms5 = [("prompt", "policy in the\nprompt only", C2), ("rules", "rules,\nversion 1", C1),
+         ("rules2", "rules,\nversion 2 (post hoc)", "#4a3aa7")]
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), gridspec_kw={"width_ratios": [1.25, 1]})
+ax = axes[0]
+for j, (kind, n_conv) in enumerate((("write_tasks", 30), ("no_write_tasks", 20))):
+    for i, (arm, label, color) in enumerate(arms5):
+        rate = full5[arm][kind]["pass^1"]
+        k_ = round(rate * n_conv)
+        lo, hi = wilson(k_, n_conv)
+        x = j * 4 + i
+        ax.bar(x, rate, color=color, width=0.8)
+        ax.plot([x, x], [lo, hi], color=INK2, lw=1)
+        ax.text(x, 0.03, f"{k_}/{n_conv}", ha="center", va="bottom", color="white", fontsize=8, weight="bold")
+ax.set_xticks([1, 5], ["15 tasks that need a write\n(30 conversations)", "10 tasks that need none\n(20 conversations)"])
+ax.set_ylim(0, 1.05)
+ax.set_ylabel("share of conversations passed")
+for arm, label, color in arms5:
+    ax.bar([0], [0], color=color, label=label.replace("\n", " "))
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False, fontsize=8)
+ax.set_title("passed, with 95% intervals", loc="left", fontsize=9, color=INK2)
+ax = axes[1]
+kinds5 = [("a yes before the exact change was read out", MUTED), ("a yes the rules did not accept", C8)]
+for i, arm in enumerate(("rules", "rules2")):
+    left = 0
+    for kind, color in kinds5:
+        n = full5[arm]["waits"][kind]
+        ax.barh(i, n, left=left, color=color)
+        if n:
+            ax.text(left + n / 2, i, str(n), ha="center", va="center", color="white", fontsize=8.5, weight="bold")
+        left += n
+    st = full5[arm]["refusals"].get("wrong order state", 0)
+    ax.barh(i, st, left=left, color=C3)
+    ax.text(left + st + 0.6, i, f"{st} order-state", va="center", color=INK2, fontsize=8)
+ax.set_yticks([0, 1], ["version 1", "version 2"])
+ax.invert_yaxis()
+ax.set_xlabel("refusals in 50 conversations")
+for kind, color in kinds5 + [("wrong order state", C3)]:
+    ax.barh([0], [0], color=color, label=kind)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=1, frameon=False, fontsize=8)
+ax.set_title("what the gate refused, and why", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch05_results",
+       f"Rules in code tied the prompt ({full5['rules']['passed']} against {full5['prompt']['passed']} of 50); "
+       f"fixing two defects in the rules gave {full5['rules2']['passed']}",
+       "tau2-bench retail, 25 tasks by 2 trials; Claude Haiku 5.5 as agent and customer; version 2 was written after "
+       "reading the run, so its score on these conversations is an upper bound")
+
+%% md
+The last picture lays out all 150 conversations, one square each, so the few that differ stand out.
+
+%% code
+# ---- all 150 conversations at a glance ----
+order5 = [(t, k) for t in sample5["write"] + sample5["no_write"] for k in (0, 1)]
+fig, ax = plt.subplots(figsize=(12, 2.9))
+for i, (arm, label, _) in enumerate(arms5):
+    for j, (t, k) in enumerate(order5):
+        r = results5[(arm, t, k)]
+        ax.add_patch(plt.Rectangle((j + 0.06, i + 0.08), 0.88, 0.84, color=C3 if r["reward"] == 1 else C8, lw=0))
+        refused = [e for e in r["audit"] if not e["allowed"]]
+        if any(ch5.refusal_kind(e["reason"]) == "wrong order state" for e in refused):
+            ax.text(j + 0.5, i + 0.52, "s", ha="center", va="center", color="white", fontsize=7, weight="bold")
+        elif refused:
+            ax.plot(j + 0.5, i + 0.5, "o", color="white", ms=2.6)
+ax.axvline(30, color=INK2, lw=1)
+ax.set_xlim(0, len(order5))
+ax.set_ylim(len(arms5), 0)
+ax.set_yticks([i + 0.5 for i in range(len(arms5))], [a[1].replace("\n", " ") for a in arms5], fontsize=8)
+ax.set_xticks([j + 1 for j in range(0, len(order5), 2)], [t for t, _ in order5[::2]], fontsize=7)
+ax.set_xlabel("task (two trials each); write tasks left of the line, tasks that need no write right of it", fontsize=8)
+ax.tick_params(length=0)
+for side in ("left", "bottom"):
+    ax.spines[side].set_visible(False)
+differ5 = sum(len({results5[(a, t, k)]["reward"] for a, _, _ in arms5}) > 1 for t, k in order5)
+finish(fig, "ch05_strip", f"The three arms end differently on {differ5} of the 50 conversations",
+       "green passed, red failed; a dot marks a conversation where the gate refused a call, s an order-state refusal")
+for arm in ("rules", "rules2"):
+    fired = [(t, k) for t in sample5["write"] for k in (0, 1)
+             if any(not e["allowed"] for e in results5[(arm, t, k)]["audit"])]
+    same = sum(results5[(arm, t, k)]["reward"] == results5[("prompt", t, k)]["reward"] for t, k in fired)
+    print(f"  {arm:<6} refused a call in {len(fired)} of the 30 write conversations; {same} of those ended with the "
+          f"prompt arm's grade")
+
+%% md
+The first version refused a call in 20 of the 30 write conversations, and 15 of those ended with the grade the prompt
+arm reached without any gate. Most of the time the rules added a step and changed nothing.
+
+## When to use it, and when not
+
+Rules in code are insurance, and this chapter measured the premium more clearly than the payout. On 25 tasks whose
+simulated customers rarely pushed, Claude Haiku 5.5 followed the policy's confirmation rule from its prompt every time,
+so the gate found no unconfirmed change to stop. The first version of the rules cost three conversations through its
+own defects, and even the fixed version still asked again for 7 of 13 real yeses. The case for the gate is the one the
+Trailhead line makes. A prompt is guidance the model usually follows, and "usually" is not enough when one wrong refund
+or cancellation has a real cost, when customers push hard, or when a smaller model does the talking. Those conditions
+were not in this sample, so this chapter measures the gate's price and shows how it works, and its benefit stays
+unmeasured.
+
+Build the rules like any other code that sits in the path of every action. Test them on real customer language as
+well as on the correct actions, because a replay of the correct path cannot find a yes the rules misread or a rule that
+blocks a valid order of steps. Keep the checks that are facts about the database strict: who owns the order and what
+state it is in. Treat the checks that read language, like a customer's yes, as the weak point. A team that needs them
+should log every refusal, as we did here, and read the logs. Skip the gate, or keep only the database checks, when the
+model's own compliance is measured and high, the actions can be undone, and an extra turn costs more than a rare
+mistake.
+
+**Recap.** The same agent ran with the shop's policy in its prompt, and with the policy also enforced in its tools. On
+tau2-bench retail the two tied, 39 against 38 of 50, because the model already asked before every change, and the rules
+lost three conversations to their own defects. Fixing those defects gave 41, an upper bound measured on the same
+conversations. Next, an analyst that writes SQL over tables whose names do not match the way people ask.

@@ -1,0 +1,1132 @@
+{
+ "verdicts": [
+  {
+   "idx": 1031,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1031,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1031,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1031,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1031,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1031,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1117,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1117,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1117,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1117,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1117,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1117,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1144,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1183,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1183,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1183,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1183,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1183,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1183,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1332,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1332,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1332,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1332,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1332,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1332,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1361,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1371,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1371,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1371,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1371,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1371,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1371,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1441,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1441,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1441,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1441,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1441,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1441,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1462,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1462,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1462,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1462,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1462,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1462,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1465,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1537,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1537,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1537,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1537,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1537,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1537,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1544,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1544,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1544,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1544,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1544,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1544,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1551,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1551,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1551,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1551,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1551,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 1551,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 1591,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1591,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1591,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1591,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 1591,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 1591,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 174,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 256,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 256,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 256,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 256,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 256,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 256,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 421,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 470,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 477,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 477,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 477,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 533,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 533,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 533,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 533,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 533,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 533,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 555,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 555,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 555,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 658,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 658,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 658,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 658,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 658,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 658,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 696,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 696,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 696,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 696,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 696,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 696,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 726,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 749,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 749,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 749,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 749,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 749,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 749,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 80,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 80,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 850,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 865,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 865,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 865,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 865,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 865,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 865,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 2
+  },
+  {
+   "idx": 903,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 2
+  },
+  {
+   "idx": 977,
+   "judge": "haiku",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 977,
+   "judge": "haiku",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 977,
+   "judge": "qwen",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 977,
+   "judge": "qwen",
+   "order": 2,
+   "verdict": 1
+  },
+  {
+   "idx": 977,
+   "judge": "sonnet",
+   "order": 1,
+   "verdict": 1
+  },
+  {
+   "idx": 977,
+   "judge": "sonnet",
+   "order": 2,
+   "verdict": 1
+  }
+ ],
+ "score": {
+  "naive": {
+   "right": 22,
+   "n": 30
+  },
+  "judges": {
+   "haiku": {
+    "right_order1": 22,
+    "right_order2": 19,
+    "flips": 5,
+    "right_in_both_orders": 18
+   },
+   "sonnet": {
+    "right_order1": 23,
+    "right_order2": 24,
+    "flips": 3,
+    "right_in_both_orders": 22
+   },
+   "qwen": {
+    "right_order1": 22,
+    "right_order2": 21,
+    "flips": 7,
+    "right_in_both_orders": 18
+   }
+  },
+  "panel": {
+   "right": 20,
+   "wrong": 5,
+   "to_person": 5
+  },
+  "by_strength": {
+   "clear": {
+    "naive_right": 12,
+    "panel_right": 11,
+    "panel_wrong": 1,
+    "to_person": 3
+   },
+   "moderate": {
+    "naive_right": 10,
+    "panel_right": 9,
+    "panel_wrong": 4,
+    "to_person": 2
+   }
+  }
+ },
+ "spent_usd": 0.1554454,
+ "spent_credits": 10.8,
+ "wall_s": 187.3
+}

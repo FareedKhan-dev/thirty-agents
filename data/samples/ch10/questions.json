@@ -1,0 +1,498 @@
+[
+ {
+  "id": "demand-increase-1",
+  "type": "demand-increase",
+  "question": "What would happen if demand at cafe cafe3 increased by 24%?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "both",
+    "factor": 1.24
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2868.0
+ },
+ {
+  "id": "demand-increase-2",
+  "type": "demand-increase",
+  "question": "What is the outcome of a 9% increase in demand at cafe cafe2?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe2",
+    "roast": "both",
+    "factor": 1.09
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2514.0
+ },
+ {
+  "id": "demand-increase-3",
+  "type": "demand-increase",
+  "question": "What would happen if demand at cafe cafe3 increased by 9%?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "both",
+    "factor": 1.09
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2622.0
+ },
+ {
+  "id": "demand-increase-4",
+  "type": "demand-increase",
+  "question": "What would be the outcome if cafe cafe2 experienced a 29% rise in demand?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe2",
+    "roast": "both",
+    "factor": 1.29
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2612.0
+ },
+ {
+  "id": "demand-increase-5",
+  "type": "demand-increase",
+  "question": "What are the implications of a 13% demand increase at Cafe Cafe3?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "both",
+    "factor": 1.13
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2692.0
+ },
+ {
+  "id": "demand-increase-light-1",
+  "type": "demand-increase-light",
+  "question": "What if demand for light coffee at cafe cafe3 increased by 24%?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "light",
+    "factor": 1.24
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2580.0
+ },
+ {
+  "id": "demand-increase-light-2",
+  "type": "demand-increase-light",
+  "question": "What if the demand for light coffee at cafe cafe2 went up by 9%?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe2",
+    "roast": "light",
+    "factor": 1.09
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2494.0
+ },
+ {
+  "id": "demand-increase-light-3",
+  "type": "demand-increase-light",
+  "question": "What if demand for light coffee at cafe cafe3 increased by 9%?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "light",
+    "factor": 1.09
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2514.0
+ },
+ {
+  "id": "demand-increase-light-4",
+  "type": "demand-increase-light",
+  "question": "What would happen if cafe2 experienced a 29% increase in demand for light coffee?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe2",
+    "roast": "light",
+    "factor": 1.29
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2542.0
+ },
+ {
+  "id": "demand-increase-light-5",
+  "type": "demand-increase-light",
+  "question": "In what ways would cafe cafe3 be affected by a 13% growth in demand for light coffee?",
+  "ops": [
+   {
+    "op": "scale_demand",
+    "cafe": "cafe3",
+    "roast": "light",
+    "factor": 1.13
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2536.0
+ },
+ {
+  "id": "supplier-roastery-shipping-1",
+  "type": "supplier-roastery-shipping",
+  "question": "The per-unit cost from supplier supplier3 to roasting facility roastery2 is now 2. How does that affect the total cost?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier3",
+    "roastery": "roastery2",
+    "value": 2
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2450.0
+ },
+ {
+  "id": "supplier-roastery-shipping-2",
+  "type": "supplier-roastery-shipping",
+  "question": "The per-unit cost from supplier supplier1 to roasting facility roastery2 is now 7. How does that affect the total cost?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier1",
+    "roastery": "roastery2",
+    "value": 7
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2710.0
+ },
+ {
+  "id": "supplier-roastery-shipping-3",
+  "type": "supplier-roastery-shipping",
+  "question": "When the per-unit cost of supplier3 to roastery2 is now 1, what effect does this have on the overall cost?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier3",
+    "roastery": "roastery2",
+    "value": 1
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2420.0
+ },
+ {
+  "id": "supplier-roastery-shipping-4",
+  "type": "supplier-roastery-shipping",
+  "question": "How is the total cost impacted by the per-unit cost from supplier1 to roastery2 now being 6?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier1",
+    "roastery": "roastery2",
+    "value": 6
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2630.0
+ },
+ {
+  "id": "supplier-roastery-shipping-5",
+  "type": "supplier-roastery-shipping",
+  "question": "How will the total cost be influenced by the per-unit cost from supplier2 to roastery2 increasing to 7?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier2",
+    "roastery": "roastery2",
+    "value": 7
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2520.0
+ },
+ {
+  "id": "supplier-roastery-shipping-6",
+  "type": "supplier-roastery-shipping",
+  "question": "How does the per-unit cost of 7 from supplier3 to roastery1 influence the overall cost?",
+  "ops": [
+   {
+    "op": "set_supply_cost",
+    "supplier": "supplier3",
+    "roastery": "roastery1",
+    "value": 7
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2780.0
+ },
+ {
+  "id": "exclusive-roastery-cafe-1",
+  "type": "exclusive-roastery-cafe",
+  "question": "What role does the exclusivity between cafe2 and roastery1 play in the final outcome?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe3"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe2"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2570.0
+ },
+ {
+  "id": "exclusive-roastery-cafe-2",
+  "type": "exclusive-roastery-cafe",
+  "question": "How does the exclusive relationship between cafe1 as the sole buyer of coffee from roastery2 and roastery2 as the exclusive supplier to cafe1 affect their outcome?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe2"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe3"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe1"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2950.0
+ },
+ {
+  "id": "exclusive-roastery-cafe-3",
+  "type": "exclusive-roastery-cafe",
+  "question": "In what ways does the exclusive relationship between cafe2 purchasing coffee from roastery2 and roastery2 selling coffee to cafe2 affect the final results?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe3"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe2"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 3090.0
+ },
+ {
+  "id": "exclusive-roastery-cafe-4",
+  "type": "exclusive-roastery-cafe",
+  "question": "How does cafe3's exclusive coffee supply from roastery1 and roastery1's restricted sales to cafe3 affect the overall situation?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe2"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe3"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 3070.0
+ },
+ {
+  "id": "incompatible-roastery-cafes-1",
+  "type": "incompatible-roastery-cafes",
+  "question": "Imagine a scenario where roastery1 can only be employed for cafe cafe2; what would be the outcome?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe3"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2570.0
+ },
+ {
+  "id": "incompatible-roastery-cafes-2",
+  "type": "incompatible-roastery-cafes",
+  "question": "What if cafe1 becomes the only establishment that can utilize roastery2's services?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe2"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe3"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2950.0
+ },
+ {
+  "id": "incompatible-roastery-cafes-3",
+  "type": "incompatible-roastery-cafes",
+  "question": "Suppose roastery2 is restricted for cafe2's use only; what would be the outcome?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery2",
+    "cafe": "cafe3"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 3010.0
+ },
+ {
+  "id": "incompatible-roastery-cafes-4",
+  "type": "incompatible-roastery-cafes",
+  "question": "Is it possible that roastery1 is exclusively dedicated to serving cafe cafe3?",
+  "ops": [
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe1"
+   },
+   {
+    "op": "close_delivery",
+    "roastery": "roastery1",
+    "cafe": "cafe2"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2850.0
+ },
+ {
+  "id": "supply-roastery-1",
+  "type": "supply-roastery",
+  "question": "Why was supplier1 selected as the supplier for the roasting facility roastery2?",
+  "ops": [
+   {
+    "op": "close_supply",
+    "supplier": "supplier1",
+    "roastery": "roastery2"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2760.0
+ },
+ {
+  "id": "supply-roastery-2",
+  "type": "supply-roastery",
+  "question": "Why are we using supplier supplier3 for roasting facility roastery1?",
+  "ops": [
+   {
+    "op": "close_supply",
+    "supplier": "supplier3",
+    "roastery": "roastery1"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2810.0
+ },
+ {
+  "id": "supply-roastery-3",
+  "type": "supply-roastery",
+  "question": "Why did we decide to engage supplier2 for our roasting facility at roastery2?",
+  "ops": [
+   {
+    "op": "close_supply",
+    "supplier": "supplier2",
+    "roastery": "roastery2"
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2520.0
+ },
+ {
+  "id": "supplier-capacity-1",
+  "type": "supplier-capacity",
+  "question": "What would happen if supplier2 can only deliver 50% of the requested quantity?",
+  "ops": [
+   {
+    "op": "scale_capacity",
+    "supplier": "supplier2",
+    "factor": 0.5
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2495.0
+ },
+ {
+  "id": "supplier-capacity-2",
+  "type": "supplier-capacity",
+  "question": "In case supplier1 is only able to deliver half the amount, what are the implications?",
+  "ops": [
+   {
+    "op": "scale_capacity",
+    "supplier": "supplier1",
+    "factor": 0.5
+   }
+  ],
+  "gold_status": "infeasible",
+  "gold_cost": null
+ },
+ {
+  "id": "supplier-capacity-3",
+  "type": "supplier-capacity",
+  "question": "What would be the impact if supplier3 can now furnish only half of the originally agreed quantity?",
+  "ops": [
+   {
+    "op": "scale_capacity",
+    "supplier": "supplier3",
+    "factor": 0.5
+   }
+  ],
+  "gold_status": "optimal",
+  "gold_cost": 2570.0
+ }
+]

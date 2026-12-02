@@ -1,0 +1,291 @@
+{
+ "items": {
+  "pr1345": {
+   "one_shot": {
+    "edits": 2,
+    "edit_problems": [],
+    "summary": "numeric_range.__eq__ and __hash__ now use the arbitrary-precision cached _len instead of len(), so lengths above sys.maxsize no longer raise OverflowError. Explicit len(r) still raises as before.",
+    "calls": [],
+    "requests": 1,
+    "input_tokens": 87687,
+    "output_tokens": 566,
+    "usd": 0.009051700000000001,
+    "seconds": 109.26,
+    "score": {
+     "resolved": true,
+     "f2p_passed": 2,
+     "f2p": 2,
+     "p2p_lost": [],
+     "patch_lines": 6,
+     "files_changed": [
+      "more_itertools/more.py"
+     ]
+    },
+    "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -2377,6 +2377,6 @@\n             return True\n \n-        len_self = len(self)\n-        if len_self != len(other):\n+        len_self = self._len\n+        if len_self != other._len:\n             return False\n \n@@ -2412,5 +2412,5 @@\n         # hashing.\n         # https://github.com/python/cpython/blob/f5c4880151b609e0a0a0b05c292d36b18038c061/Objects/rangeobject.c#L570\n-        len_self = len(self)\n+        len_self = self._len\n         if not len_self:\n             return hash((len_self, None, None))"
+   },
+   "agent": {
+    "test": "",
+    "calls": [
+     {
+      "request": 1,
+      "name": "grep",
+      "args": {
+       "pattern": "class numeric_range|def __eq__|def __hash__|_len|def __len__",
+       "path": "more_itertools/more.py"
+      },
+      "result": "more_itertools/more.py:149: 'run_length',\nmore_itertools/more.py:482: cache_len = len(self._cache)\nmore_itertools/more.py:483: if n >= cache_len:\nmore_itertools/more.py:484: self._cache.extend(islice(self._it, n - cache_len))\nmore_itertools/more.py:492: cache_len = len(self._cache)\nmore_itertools/more.py:495: elif index >= cache_len:\nmore_itertools/more.py:496: self._cache.extend(islice(self._it, "
+     },
+     {
+      "request": 2,
+      "name": "read_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "start": 2360,
+       "end": 2440
+      },
+      "result": " 2360              return self._start > self._stop\n 2361  \n 2362      def __contains__(self, elem):\n 2363          try:\n 2364              self.index(elem)\n 2365          except ValueError:\n 2366              return False\n 2367          return True\n 2368  \n 2369      def __eq__(self, other):\n 2370          # numeric_range object equality is intended to mirror the built-in range\n 2371          # ob"
+     },
+     {
+      "request": 3,
+      "name": "edit_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "old": "        len_self = len(self)\n        if len_self != len(other):\n            return False\n\n        if not len_self:\n            return True\n\n        if self._start != other._start:",
+       "new": "        len_self = self._len\n        if len_self != other._len:\n            return False\n\n        if not len_self:\n            return True\n\n        if self._start != other._start:"
+      },
+      "result": "edited more_itertools/more.py"
+     },
+     {
+      "request": 3,
+      "name": "edit_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "old": "        len_self = len(self)\n        if not len_self:\n            return hash((len_self, None, None))",
+       "new": "        len_self = self._len\n        if not len_self:\n            return hash((len_self, None, None))"
+      },
+      "result": "edited more_itertools/more.py"
+     },
+     {
+      "request": 3,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/test_more.py",
+       "keyword": "numeric_range"
+      },
+      "result": "no tests ran\n\n\n624 deselected in 0.31s\n"
+     },
+     {
+      "request": 4,
+      "name": "edit_file",
+      "args": {
+       "path": "tests/test_numeric_range_large.py",
+       "old": "",
+       "new": "from unittest import TestCase\n\nfrom more_itertools import numeric_range\n\n\nclass NumericRangeLargeLengthTests(TestCase):\n    def test_eq_above_maxsize(self):\n        self.assertEqual(numeric_range(10**..."
+      },
+      "result": "edited tests/test_numeric_range_large.py"
+     },
+     {
+      "request": 4,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/",
+       "doctests": true
+      },
+      "result": "934 passed, 3 failed, 0 errors, 5 skipped\nNot passing: tests/test_more.py::tests.test_more.IterOnlyRange, tests/test_numeric_range_large.py::NumericRangeLargeLengthTests::test_equivalent_stops, tests/test_recipes.py::PrimeFunctionTests::test_primes\n\nuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 81%]\nuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+     },
+     {
+      "request": 5,
+      "name": "edit_file",
+      "args": {
+       "path": "tests/test_numeric_range_large.py",
+       "old": "from unittest import TestCase\n\nfrom more_itertools import numeric_range",
+       "new": "from fractions import Fraction\nfrom unittest import TestCase\n\nfrom more_itertools import numeric_range"
+      },
+      "result": "edited tests/test_numeric_range_large.py"
+     },
+     {
+      "request": 5,
+      "name": "edit_file",
+      "args": {
+       "path": "tests/test_numeric_range_large.py",
+       "old": "        self.assertEqual(numeric_range(0, 10**30, 1), numeric_range(0, 10**30 + 0.5, 1))",
+       "new": "        self.assertEqual(\n            numeric_range(0, 10**30, 1),\n            numeric_range(0, 10**30 - 1 + Fraction(1, 2), 1),\n        )"
+      },
+      "result": "edited tests/test_numeric_range_large.py"
+     },
+     {
+      "request": 5,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/test_numeric_range_large.py tests/test_more.py::tests.test_more.IterOnlyRange"
+      },
+      "result": "no tests ran\n\n\nno tests ran in 0.24s\nERROR: not found: /tmp/w/tests/test_more.py::tests.test_more.IterOnlyRange\n(no match in any of [<Module test_more.py>])\n\n"
+     },
+     {
+      "request": 6,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/test_numeric_range_large.py tests/test_more.py",
+       "keyword": "NumericRange or IterOnlyRange or numeric_range"
+      },
+      "result": "27 passed, 0 failed, 0 errors, 0 skipped"
+     },
+     {
+      "request": 7,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/"
+      },
+      "result": "772 passed, 1 failed, 0 errors, 0 skipped\nNot passing: tests/test_recipes.py::PrimeFunctionTests::test_primes\n\n........................................... [  5%]\n........................ [  8%]\n........................................................... [ 16%]\n............................................................................................................. [ 30%]\n......................"
+     },
+     {
+      "request": 8,
+      "name": "finish",
+      "args": {
+       "summary": "`numeric_range.__eq__` and `__hash__` called `len()`, which is capped at `sys.maxsize`, so they raised OverflowError for huge ranges. I switched both to the arbitrary-precision `self._len` (and `other..."
+      },
+      "result": "accepted"
+     }
+    ],
+    "accepted": false,
+    "finished": true,
+    "rounds": 0,
+    "checks": [],
+    "reproduced": false,
+    "test_runs": 5,
+    "summary": "`numeric_range.__eq__` and `__hash__` called `len()`, which is capped at `sys.maxsize`, so they raised OverflowError for huge ranges. I switched both to the arbitrary-precision `self._len` (and `other._len` in `__eq__`) in more_itertools/more.py, and added tests/test_numeric_range_large.py covering large equality, inequality, hashing, equivalent stops, and dict-key lookup. The new tests and the numeric_range tests pass; the one remaining failure, test_primes, is a sandbox timeout in an unrelated recipe.",
+    "requests": 8,
+    "input_tokens": 48785,
+    "output_tokens": 2683,
+    "usd": 0.003968360000000001,
+    "seconds": 31.44,
+    "score": {
+     "resolved": true,
+     "f2p_passed": 2,
+     "f2p": 2,
+     "p2p_lost": [],
+     "patch_lines": 6,
+     "files_changed": [
+      "more_itertools/more.py"
+     ]
+    },
+    "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -2377,6 +2377,6 @@\n             return True\n \n-        len_self = len(self)\n-        if len_self != len(other):\n+        len_self = self._len\n+        if len_self != other._len:\n             return False\n \n@@ -2412,5 +2412,5 @@\n         # hashing.\n         # https://github.com/python/cpython/blob/f5c4880151b609e0a0a0b05c292d36b18038c061/Objects/rangeobject.c#L570\n-        len_self = len(self)\n+        len_self = self._len\n         if not len_self:\n             return hash((len_self, None, None))"
+   },
+   "repro": {
+    "test": "from more_itertools import numeric_range\n\n\ndef test_huge_length_eq_and_hash():\n    assert numeric_range(10**30) == numeric_range(10**30)\n    assert hash(numeric_range(10**30)) == hash(numeric_range(10**30))\n    assert numeric_range(10**30) != numeric_range(10**30 + 1)\n",
+    "calls": [
+     {
+      "request": 1,
+      "name": "grep",
+      "args": {
+       "pattern": "class numeric_range|def __eq__|def __hash__|_len|def __len__",
+       "path": "more_itertools/more.py"
+      },
+      "result": "more_itertools/more.py:149: 'run_length',\nmore_itertools/more.py:482: cache_len = len(self._cache)\nmore_itertools/more.py:483: if n >= cache_len:\nmore_itertools/more.py:484: self._cache.extend(islice(self._it, n - cache_len))\nmore_itertools/more.py:492: cache_len = len(self._cache)\nmore_itertools/more.py:495: elif index >= cache_len:\nmore_itertools/more.py:496: self._cache.extend(islice(self._it, "
+     },
+     {
+      "request": 2,
+      "name": "read_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "start": 2365,
+       "end": 2440
+      },
+      "result": " 2365          except ValueError:\n 2366              return False\n 2367          return True\n 2368  \n 2369      def __eq__(self, other):\n 2370          # numeric_range object equality is intended to mirror the built-in range\n 2371          # object's equality.\n 2372          # https://github.com/python/cpython/blob/f5c4880151b609e0a0a0b05c292d36b18038c061/Objects/rangeobject.c#L499\n 2373          "
+     },
+     {
+      "request": 3,
+      "name": "edit_file",
+      "args": {
+       "path": "tests/test_issue.py",
+       "old": "",
+       "new": "from more_itertools import numeric_range\n\n\ndef test_huge_length_eq_and_hash():\n    assert numeric_range(10**30) == numeric_range(10**30)\n    assert hash(numeric_range(10**30)) == hash(numeric_range(10..."
+      },
+      "result": "edited tests/test_issue.py"
+     },
+     {
+      "request": 3,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/test_issue.py"
+      },
+      "result": "0 passed, 1 failed, 0 errors, 0 skipped\nNot passing: tests/test_issue.py::test_huge_length_eq_and_hash\n\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_huge_length_eq_and_hash _________________________\ntests/test_issue.py:5: in test_huge_length_eq_and_hash"
+     },
+     {
+      "request": 4,
+      "name": "edit_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "old": "        len_self = len(self)\n        if len_self != len(other):\n            return False",
+       "new": "        len_self = self._len\n        if len_self != other._len:\n            return False"
+      },
+      "result": "edited more_itertools/more.py"
+     },
+     {
+      "request": 4,
+      "name": "edit_file",
+      "args": {
+       "path": "more_itertools/more.py",
+       "old": "        len_self = len(self)\n        if not len_self:\n            return hash((len_self, None, None))",
+       "new": "        len_self = self._len\n        if not len_self:\n            return hash((len_self, None, None))"
+      },
+      "result": "edited more_itertools/more.py"
+     },
+     {
+      "request": 4,
+      "name": "run_tests",
+      "args": {
+       "doctests": true
+      },
+      "result": "932 passed, 2 failed, 0 errors, 5 skipped\nNot passing: tests/test_more.py::tests.test_more.IterOnlyRange, tests/test_recipes.py::PrimeFunctionTests::test_primes\n\n........................................... [ 37%]\n........................................................................... [ 45%]\n....................................................... [ 51%]\n........................................."
+     },
+     {
+      "request": 5,
+      "name": "run_tests",
+      "args": {
+       "tests": "tests/"
+      },
+      "result": "769 passed, 1 failed, 0 errors, 0 skipped\nNot passing: tests/test_recipes.py::PrimeFunctionTests::test_primes\n\n................................................................... [  8%]\n........................................................... [ 16%]\n............................................................................................................. [ 30%]\n.............................."
+     },
+     {
+      "request": 6,
+      "name": "finish",
+      "args": {
+       "summary": "numeric_range.__eq__ and __hash__ called len(), which raises OverflowError for lengths above sys.maxsize. Both now use the arbitrary-precision self._len / other._len, so they match built-in range. Add..."
+      },
+      "result": "accepted: the check passed"
+     }
+    ],
+    "accepted": true,
+    "finished": true,
+    "rounds": 1,
+    "checks": [
+     []
+    ],
+    "reproduced": true,
+    "test_runs": 3,
+    "summary": "numeric_range.__eq__ and __hash__ called len(), which raises OverflowError for lengths above sys.maxsize. Both now use the arbitrary-precision self._len / other._len, so they match built-in range. Added tests/test_issue.py regression test, which failed before the change and passes after. The only remaining failure, test_primes, is a timing-based timeout in the prime sieve, which doesn't use numeric_range and varies between runs.",
+    "requests": 6,
+    "input_tokens": 27730,
+    "output_tokens": 1634,
+    "usd": 0.0019439149999999998,
+    "seconds": 11.5,
+    "score": {
+     "resolved": true,
+     "f2p_passed": 2,
+     "f2p": 2,
+     "p2p_lost": [],
+     "patch_lines": 6,
+     "files_changed": [
+      "more_itertools/more.py"
+     ],
+     "repro_passes_on_fix": true
+    },
+    "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -2377,6 +2377,6 @@\n             return True\n \n-        len_self = len(self)\n-        if len_self != len(other):\n+        len_self = self._len\n+        if len_self != other._len:\n             return False\n \n@@ -2412,5 +2412,5 @@\n         # hashing.\n         # https://github.com/python/cpython/blob/f5c4880151b609e0a0a0b05c292d36b18038c061/Objects/rangeobject.c#L570\n-        len_self = len(self)\n+        len_self = self._len\n         if not len_self:\n             return hash((len_self, None, None))"
+   }
+  }
+ },
+ "sample": [
+  "pr1345"
+ ]
+}

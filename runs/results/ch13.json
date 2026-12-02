@@ -1,0 +1,2532 @@
+{
+ "rows": [
+  {
+   "id": "Python/9",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 675,
+    "output_tokens": 9,
+    "usd": 7.2e-05,
+    "seconds": 2.15,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2127,
+    "output_tokens": 173,
+    "usd": 0.0002992,
+    "seconds": 3.94,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2127,
+    "output_tokens": 173,
+    "usd": 0.0002992,
+    "seconds": 3.94,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/10",
+   "kind": "buggy",
+   "bug_lines": [
+    25
+   ],
+   "one": {
+    "posted": [
+     25
+    ],
+    "findings": [
+     {
+      "line": 25,
+      "problem": "The loop tests is_palindrome on the whole string instead of the candidate suffix string[beginning_of_suffix:], and beginning_of_suffix is never used in the check. The string never changes, so the loop never ends for any non-palindrome input. The condition should be while not is_palindrome(string[beginning_of_suffix:]).",
+      "example": "make_palindrome('cat') loops forever; it should return 'catac'",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 787,
+    "output_tokens": 392,
+    "usd": 0.0002747,
+    "seconds": 4.15,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     25
+    ],
+    "findings": [
+     {
+      "line": 25,
+      "problem": "The loop tests the whole string instead of the current suffix. beginning_of_suffix is incremented but never used in the check, so the while condition never changes and the function loops forever for any non-palindrome. The check should test string[beginning_of_suffix:].",
+      "example": "make_palindrome('cat') never returns, because is_palindrome('cat') stays False and beginning_of_suffix only grows. With the fix it tests 'cat', 'at', then 't', and returns 'catac'.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2463,
+    "output_tokens": 1811,
+    "usd": 0.0011518,
+    "seconds": 11.05,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     25
+    ],
+    "checks": [
+     {
+      "line": 25,
+      "problem": "The loop tests the whole string instead of the current suffix. beginning_of_suffix is incremented but never used in the check, so the while condition never changes and the function loops forever for any non-palindrome. The check should test string[beginning_of_suffix:].",
+      "example": "make_palindrome('cat') never returns, because is_palindrome('cat') stays False and beginning_of_suffix only grows. With the fix it tests 'cat', 'at', then 't', and returns 'catac'.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Confirmed by execution. make_palindrome('') returns '' as documented, but make_palindrome('cat') does not return: is_palindrome(string) is evaluated on the full string, which never changes, so the while loop spins forever (killed by timeout after 5s, exit 124). The docstring requires 'catac' for 'cat' and 'catac' for 'cata', so any non-palindrome input breaks the docstring. The reviewer's diagnosis is correct: the check should test string[beginning_of_suffix:] (and the loop should be bounded by the string length).",
+       "input": "make_palindrome('cat')"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7777,
+      "output_tokens": 691,
+      "usd": 0.0011232,
+      "seconds": 9.76
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10240,
+    "output_tokens": 2502,
+    "usd": 0.002275,
+    "seconds": 20.810000000000002,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/12",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 677,
+    "output_tokens": 125,
+    "usd": 0.0001302,
+    "seconds": 2.59,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2133,
+    "output_tokens": 348,
+    "usd": 0.0003873,
+    "seconds": 5.42,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2133,
+    "output_tokens": 348,
+    "usd": 0.0003873,
+    "seconds": 5.42,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/19",
+   "kind": "buggy",
+   "bug_lines": [
+    23
+   ],
+   "one": {
+    "posted": [
+     23
+    ],
+    "findings": [
+     {
+      "line": 23,
+      "problem": "The function never sorts the words. It only splits on spaces, drops empty tokens and rejoins, so the input order is preserved. The fix belongs here: sort the tokens by their value_map number, e.g. sorted((x for x in numbers.split(' ') if x), key=lambda x: value_map[x]).",
+      "example": "sort_numbers('three one five') returns 'three one five' but the docstring requires 'one three five'",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 749,
+    "output_tokens": 301,
+    "usd": 0.0002254,
+    "seconds": 2.63,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     23
+    ],
+    "findings": [
+     {
+      "line": 23,
+      "problem": "The function never sorts the words. It only splits on spaces, drops empty strings and joins them back in input order. The value_map built on lines 11-22 is never used. The return should sort the words by their value_map numbers, e.g. sorted(..., key=lambda x: value_map[x]).",
+      "example": "sort_numbers('three one five') returns 'three one five' but the docstring requires 'one three five'",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2349,
+    "output_tokens": 956,
+    "usd": 0.0007129,
+    "seconds": 7.98,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     23
+    ],
+    "checks": [
+     {
+      "line": 23,
+      "problem": "The function never sorts the words. It only splits on spaces, drops empty strings and joins them back in input order. The value_map built on lines 11-22 is never used. The return should sort the words by their value_map numbers, e.g. sorted(..., key=lambda x: value_map[x]).",
+      "example": "sort_numbers('three one five') returns 'three one five' but the docstring requires 'one three five'",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The function returns the words in input order without sorting. Running sort_numbers('three one five') gives 'three one five', but the docstring requires 'one three five'. Also sort_numbers('nine zero') returns 'nine zero' instead of 'zero nine'. value_map is built but never used, so the docstring's sorting requirement is not met.",
+       "input": "sort_numbers('three one five')"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7500,
+      "output_tokens": 481,
+      "usd": 0.0009905,
+      "seconds": 3.3
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9849,
+    "output_tokens": 1437,
+    "usd": 0.0017034,
+    "seconds": 11.280000000000001,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/20",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 882,
+    "output_tokens": 128,
+    "usd": 0.00015219999999999999,
+    "seconds": 1.96,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2748,
+    "output_tokens": 670,
+    "usd": 0.0006098,
+    "seconds": 6.39,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2748,
+    "output_tokens": 670,
+    "usd": 0.0006098,
+    "seconds": 6.39,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/36",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 670,
+    "output_tokens": 420,
+    "usd": 0.000277,
+    "seconds": 3.31,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     13
+    ],
+    "findings": [
+     {
+      "line": 13,
+      "problem": "The loop only covers range(n), which is empty for negative n, so the function never considers negative integers. The docstring asks for integers less than n, and negative integers qualify, so a negative n should count 7s in the negative multiples of 11 or 13 below it.",
+      "example": "fizz_buzz(-70) returns 0, but -77 is divisible by 11, is less than -70, and contains two 7s, so the expected result is 2.",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2112,
+    "output_tokens": 1704,
+    "usd": 0.0010632,
+    "seconds": 10.71,
+    "score": {
+     "found": null,
+     "comments": 1,
+     "on_bug": 0,
+     "off_bug": 1
+    }
+   },
+   "refuted": {
+    "posted": [
+     13
+    ],
+    "checks": [
+     {
+      "line": 13,
+      "problem": "The loop only covers range(n), which is empty for negative n, so the function never considers negative integers. The docstring asks for integers less than n, and negative integers qualify, so a negative n should count 7s in the negative multiples of 11 or 13 below it.",
+      "example": "fizz_buzz(-70) returns 0, but -77 is divisible by 11, is less than -70, and contains two 7s, so the expected result is 2.",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The docstring says \"integers less than n which are divisible by 11 or 13\" with no non-negativity restriction. The loop `for i in range(n)` is empty for any negative n, so negative candidates are never considered. I ran fizz_buzz(-70) and got 0, but -77 is divisible by 11, is less than -70, and contains two 7s, so the docstring implies 2. fizz_buzz(-76) and fizz_buzz(-78) also return 0 where a brute-force count over all integers below n gives nonzero results. The three docstring doctests pass, so the defect is only on negative inputs. The docstring's examples are all positive, so the author may have intended non-negative integers, but the docstring as written does not say that.",
+       "input": "fizz_buzz(-70)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8390,
+      "output_tokens": 1770,
+      "usd": 0.001724,
+      "seconds": 9.32
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10502,
+    "output_tokens": 3474,
+    "usd": 0.0027872,
+    "seconds": 20.03,
+    "score": {
+     "found": null,
+     "comments": 1,
+     "on_bug": 0,
+     "off_bug": 1
+    }
+   }
+  },
+  {
+   "id": "Python/40",
+   "kind": "buggy",
+   "bug_lines": [
+    20
+   ],
+   "one": {
+    "posted": [
+     20
+    ],
+    "findings": [
+     {
+      "line": 20,
+      "problem": "The outer loop starts at index 1, so any triple that uses the element at index 0 is never checked. The function can return False when a qualifying triple exists.",
+      "example": "triples_sum_to_zero([-1, 0, 1]) returns False, but the docstring says it should return True because -1 + 0 + 1 == 0.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 786,
+    "output_tokens": 377,
+    "usd": 0.00026710000000000004,
+    "seconds": 3.31,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     20
+    ],
+    "findings": [
+     {
+      "line": 20,
+      "problem": "The outer loop starts at index 1, so index 0 is never used as the first element of a triple. Any zero-sum triple that includes element 0 is missed. This also makes the docstring example [1, 3, -2, 1] return False, though 1 + (-2) + 1 = 0 uses indices 0, 2, 3. The loop should start at 0.",
+      "example": "triples_sum_to_zero([-3, 1, 2]) returns False, but -3 + 1 + 2 = 0 so it should return True",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2460,
+    "output_tokens": 1922,
+    "usd": 0.0012070000000000002,
+    "seconds": 13.1,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     20
+    ],
+    "checks": [
+     {
+      "line": 20,
+      "problem": "The outer loop starts at index 1, so index 0 is never used as the first element of a triple. Any zero-sum triple that includes element 0 is missed. This also makes the docstring example [1, 3, -2, 1] return False, though 1 + (-2) + 1 = 0 uses indices 0, 2, 3. The loop should start at 0.",
+      "example": "triples_sum_to_zero([-3, 1, 2]) returns False, but -3 + 1 + 2 = 0 so it should return True",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The outer loop starts at index 1, so any triple that uses index 0 is never checked. Running the function confirms the defect: [-3, 1, 2] returns False (should be True), and the docstring example [1, 3, -2, 1] returns False when the docstring expects True. The docstring example [2, 4, -5, 3, 9, 7] also returns False instead of True, since its zero-sum triple (2, 3, -5) uses index 0. The reviewer's claim holds. The fix is to start the outer loop at 0.",
+       "input": "triples_sum_to_zero([-3, 1, 2])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7932,
+      "output_tokens": 747,
+      "usd": 0.0011667000000000001,
+      "seconds": 4.39
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10392,
+    "output_tokens": 2669,
+    "usd": 0.0023737000000000003,
+    "seconds": 17.49,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/43",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 763,
+    "output_tokens": 523,
+    "usd": 0.0003378,
+    "seconds": 3.52,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2391,
+    "output_tokens": 1385,
+    "usd": 0.0009316,
+    "seconds": 9.94,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2391,
+    "output_tokens": 1385,
+    "usd": 0.0009316,
+    "seconds": 9.94,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/62",
+   "kind": "buggy",
+   "bug_lines": [
+    12
+   ],
+   "one": {
+    "posted": [
+     12
+    ],
+    "findings": [
+     {
+      "line": 12,
+      "problem": "The list comprehension includes the constant term, so the result has a leading 0 (i=0 gives 0*xs[0]=0) and is one element too long. The derivative should start from the x^1 coefficient, e.g. enumerate(xs[1:], 1) or range(1, len(xs)).",
+      "example": "derivative([1, 2, 3]) returns [0, 2, 6] but the docstring requires [2, 6]",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 617,
+    "output_tokens": 336,
+    "usd": 0.0002297,
+    "seconds": 2.21,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     12
+    ],
+    "findings": [
+     {
+      "line": 12,
+      "problem": "The comprehension enumerates from index 0, so it includes the constant term, which yields a leading 0, and it multiplies each coefficient by its index instead of its power-reduced index. It should iterate over the coefficients from index 1 onward, e.g. enumerate(xs[1:], start=1) or range(1, len(xs)).",
+      "example": "derivative([3, 1, 2, 4, 5]) returns [0, 1, 4, 12, 20] but the docstring expects [1, 4, 12, 20]",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 1953,
+    "output_tokens": 1010,
+    "usd": 0.0007003000000000001,
+    "seconds": 7.8,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     12
+    ],
+    "checks": [
+     {
+      "line": 12,
+      "problem": "The comprehension enumerates from index 0, so it includes the constant term, which yields a leading 0, and it multiplies each coefficient by its index instead of its power-reduced index. It should iterate over the coefficients from index 1 onward, e.g. enumerate(xs[1:], start=1) or range(1, len(xs)).",
+      "example": "derivative([3, 1, 2, 4, 5]) returns [0, 1, 4, 12, 20] but the docstring expects [1, 4, 12, 20]",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Running the function confirms the defect. derivative([3, 1, 2, 4, 5]) returns [0, 1, 4, 12, 20] instead of the docstring's [1, 4, 12, 20], and derivative([1, 2, 3]) returns [0, 2, 6] instead of [2, 6]. The comprehension enumerates from index 0, so the constant term contributes a spurious leading 0. Fixing it requires iterating from index 1 (e.g. enumerate(xs[1:], start=1)), as the reviewer suggested.",
+       "input": "derivative([3, 1, 2, 4, 5]) -> [0, 1, 4, 12, 20] (docstring expects [1, 4, 12, 20])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7327,
+      "output_tokens": 595,
+      "usd": 0.0010302,
+      "seconds": 3.99
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9280,
+    "output_tokens": 1605,
+    "usd": 0.0017305,
+    "seconds": 11.79,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/73",
+   "kind": "buggy",
+   "bug_lines": [
+    15
+   ],
+   "one": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The comparison uses the counter `ans` instead of the element `arr[i]`. It should compare the mirrored pair `arr[i]` and `arr[len(arr) - i - 1]`. As written, the function counts mismatches incorrectly and returns wrong results.",
+      "example": "smallest_change([1, 2, 3, 2, 1]) returns 1 because ans (0) is compared with arr[4] (1), but the docstring says it should return 0.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 702,
+    "output_tokens": 297,
+    "usd": 0.00021869999999999998,
+    "seconds": 2.32,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The comparison uses the running counter `ans` instead of the element `arr[i]`, so it compares the count with an array value rather than checking whether the mirrored pair differs. It should be `arr[i] != arr[len(arr) - i - 1]`.",
+      "example": "smallest_change([1, 1]) returns 1 because 0 != arr[1] is true, but the docstring implies 0 since the array is already palindromic.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2208,
+    "output_tokens": 1590,
+    "usd": 0.0010157999999999999,
+    "seconds": 10.37,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     15
+    ],
+    "checks": [
+     {
+      "line": 15,
+      "problem": "The comparison uses the running counter `ans` instead of the element `arr[i]`, so it compares the count with an array value rather than checking whether the mirrored pair differs. It should be `arr[i] != arr[len(arr) - i - 1]`.",
+      "example": "smallest_change([1, 1]) returns 1 because 0 != arr[1] is true, but the docstring implies 0 since the array is already palindromic.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Line 15 compares the running counter `ans` against the mirrored element instead of comparing the pair arr[i] and arr[len-i-1]. I ran the function: smallest_change([1,1]) returns 1 (expected 0), and the docstring example smallest_change([1,2,3,2,1]) returns 2 (expected 0). It also fails the docstring example [1,2,3,4,3,2,2], returning 3 instead of 1. Only the first docstring example happens to pass. The reviewer's claim and the proposed fix are correct.",
+       "input": "smallest_change([1, 1])  # returns 1, docstring implies 0; smallest_change([1,2,3,2,1]) returns 2, expected 0"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7773,
+      "output_tokens": 867,
+      "usd": 0.0012108000000000002,
+      "seconds": 5.04
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9981,
+    "output_tokens": 2457,
+    "usd": 0.0022266,
+    "seconds": 15.41,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/75",
+   "kind": "buggy",
+   "bug_lines": [
+    11
+   ],
+   "one": {
+    "posted": [
+     11
+    ],
+    "findings": [
+     {
+      "line": 11,
+      "problem": "The primality loop starts at 0, so j=0 reaches n%j and raises ZeroDivisionError for every n. The function never returns True or False as the docstring requires. The loop should start at 2 (range(2,n)).",
+      "example": "is_multiply_prime(30) raises ZeroDivisionError instead of returning True, because is_prime(2) evaluates 2%0.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 712,
+    "output_tokens": 675,
+    "usd": 0.0004087,
+    "seconds": 4.28,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     11,
+     12
+    ],
+    "findings": [
+     {
+      "line": 11,
+      "problem": "is_prime iterates over range(0,n), so j starts at 0 and n%j raises ZeroDivisionError. It should start at 2 (range(2,n)). As written, is_prime fails for every n, so the function never returns a result.",
+      "example": "is_multiply_prime(30) raises ZeroDivisionError at line 12 (30%0) instead of returning True.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "contract"
+      ]
+     },
+     {
+      "line": 12,
+      "problem": "is_prime iterates j over range(0,n), so j=0 is included and n%0 raises ZeroDivisionError. The first call is is_prime(2), so the function crashes for every input instead of returning True or False. The range should start at 2.",
+      "example": "is_multiply_prime(30) raises ZeroDivisionError at is_prime(2) (2%0), where it should return True.",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2238,
+    "output_tokens": 2492,
+    "usd": 0.0014698,
+    "seconds": 14.31,
+    "score": {
+     "found": true,
+     "comments": 2,
+     "on_bug": 1,
+     "off_bug": 1
+    }
+   },
+   "refuted": {
+    "posted": [
+     11,
+     12
+    ],
+    "checks": [
+     {
+      "line": 11,
+      "problem": "is_prime iterates over range(0,n), so j starts at 0 and n%j raises ZeroDivisionError. It should start at 2 (range(2,n)). As written, is_prime fails for every n, so the function never returns a result.",
+      "example": "is_multiply_prime(30) raises ZeroDivisionError at line 12 (30%0) instead of returning True.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Confirmed by execution. is_prime iterates over range(0,n), so j=0 is reached for every n >= 1 and n%0 raises ZeroDivisionError. is_multiply_prime(30) raises instead of returning True, as the docstring example requires. The same error occurs for every input tested (30, 2, 4, 1, 99), so the function never returns a valid boolean. The reviewer's diagnosis (range should start at 2) is correct.",
+       "input": "is_multiply_prime(30)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7600,
+      "output_tokens": 623,
+      "usd": 0.0010715,
+      "seconds": 4.5
+     },
+     {
+      "line": 12,
+      "problem": "is_prime iterates j over range(0,n), so j=0 is included and n%0 raises ZeroDivisionError. The first call is is_prime(2), so the function crashes for every input instead of returning True or False. The range should start at 2.",
+      "example": "is_multiply_prime(30) raises ZeroDivisionError at is_prime(2) (2%0), where it should return True.",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Confirmed by running the code. is_prime iterates j over range(0,n), so j=0 is tested and n%0 raises ZeroDivisionError. The first call is is_prime(2), which hits 2%0 immediately, so is_multiply_prime(30) raises ZeroDivisionError instead of returning True as the docstring requires. Since every input reaches is_prime(2), the function crashes on every input and never returns the documented True/False. The fix is to start the range at 2.",
+       "input": "is_multiply_prime(30)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7530,
+      "output_tokens": 637,
+      "usd": 0.0010715,
+      "seconds": 3.69
+     }
+    ],
+    "requests": 5,
+    "input_tokens": 17368,
+    "output_tokens": 3752,
+    "usd": 0.0036128,
+    "seconds": 22.5,
+    "score": {
+     "found": true,
+     "comments": 2,
+     "on_bug": 1,
+     "off_bug": 1
+    }
+   }
+  },
+  {
+   "id": "Python/78",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 924,
+    "output_tokens": 175,
+    "usd": 0.0001799,
+    "seconds": 1.82,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2874,
+    "output_tokens": 483,
+    "usd": 0.0005289,
+    "seconds": 5.05,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2874,
+    "output_tokens": 483,
+    "usd": 0.0005289,
+    "seconds": 5.05,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/88",
+   "kind": "buggy",
+   "bug_lines": [
+    17
+   ],
+   "one": {
+    "posted": [
+     17
+    ],
+    "findings": [
+     {
+      "line": 17,
+      "problem": "The reverse flag is inverted. The docstring says to sort ascending when first+last is odd and descending when it is even, but reverse=(sum)%2 != 0 reverses (sorts descending) when the sum is odd. The condition should be reverse=(array[0]+array[-1]) % 2 == 0.",
+      "example": "sort_array([2, 4, 3, 0, 1, 5]) returns [5, 4, 3, 2, 1, 0] but the docstring expects [0, 1, 2, 3, 4, 5], since 2+5=7 is odd and should sort ascending.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 753,
+    "output_tokens": 468,
+    "usd": 0.00030930000000000004,
+    "seconds": 2.89,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     17
+    ],
+    "findings": [
+     {
+      "line": 17,
+      "problem": "The reverse flag is inverted. The docstring says to sort ascending when first+last is odd and descending when it is even, but reverse is True when the sum is odd, so the code sorts descending for odd sums. It should be reverse=(array[0]+array[-1]) % 2 == 0.",
+      "example": "sort_array([2, 4, 3, 0, 1, 5]) returns [5, 4, 3, 2, 1, 0], but the docstring expects [0, 1, 2, 3, 4, 5] because 2+5=7 is odd.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2361,
+    "output_tokens": 1276,
+    "usd": 0.0008741,
+    "seconds": 7.91,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     17
+    ],
+    "checks": [
+     {
+      "line": 17,
+      "problem": "The reverse flag is inverted. The docstring says to sort ascending when first+last is odd and descending when it is even, but reverse is True when the sum is odd, so the code sorts descending for odd sums. It should be reverse=(array[0]+array[-1]) % 2 == 0.",
+      "example": "sort_array([2, 4, 3, 0, 1, 5]) returns [5, 4, 3, 2, 1, 0], but the docstring expects [0, 1, 2, 3, 4, 5] because 2+5=7 is odd.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The reverse flag is inverted. reverse is True when first+last is odd, so odd sums sort descending, while the docstring says odd sums sort ascending. Running the code confirms it: sort_array([2,4,3,0,1,5]) returns [5,4,3,2,1,0], but the docstring expects [0,1,2,3,4,5] (2+5=7 is odd). The docstring's fourth example also fails: sort_array([2,4,3,0,1,5,6]) returns [0,1,2,3,4,5,6], but the docstring expects [6,5,4,3,2,1,0] (2+6=8 is even, so descending). The reviewer's proposed fix, reverse=(array[0]+array[-1]) % 2 == 0, matches the docstring.",
+       "input": "sort_array([2, 4, 3, 0, 1, 5])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7844,
+      "output_tokens": 870,
+      "usd": 0.0012194,
+      "seconds": 4.69
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10205,
+    "output_tokens": 2146,
+    "usd": 0.0020935,
+    "seconds": 12.600000000000001,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/90",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 638,
+    "output_tokens": 255,
+    "usd": 0.00019130000000000001,
+    "seconds": 1.91,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2016,
+    "output_tokens": 785,
+    "usd": 0.0005941,
+    "seconds": 7.0,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2016,
+    "output_tokens": 785,
+    "usd": 0.0005941,
+    "seconds": 7.0,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/105",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 1030,
+    "output_tokens": 424,
+    "usd": 0.000315,
+    "seconds": 3.08,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 3192,
+    "output_tokens": 1054,
+    "usd": 0.0008462,
+    "seconds": 8.71,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 3192,
+    "output_tokens": 1054,
+    "usd": 0.0008462,
+    "seconds": 8.71,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/106",
+   "kind": "buggy",
+   "bug_lines": [
+    15
+   ],
+   "one": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The factorial loop multiplies by i instead of j, so it computes i**i rather than i!. For even i this gives the wrong value, e.g. i=2 yields 4 instead of 2 and i=4 yields 256 instead of 24.",
+      "example": "f(2) returns [1, 4] but the docstring requires [1, 2]; f(5) returns [1, 4, 6, 256, 15] instead of [1, 2, 6, 24, 15].",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 724,
+    "output_tokens": 280,
+    "usd": 0.0002124,
+    "seconds": 2.3,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The factorial loop multiplies by i on every iteration instead of by j, so it computes i**i rather than i!. Even indices are therefore wrong.",
+      "example": "f(4) returns [1, 2, 6, 16] where the docstring requires [1, 2, 6, 24]; for i=2 the loop gives 2*2=4 instead of 1*2=2.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2274,
+    "output_tokens": 1048,
+    "usd": 0.0007513999999999999,
+    "seconds": 7.85,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     15
+    ],
+    "checks": [
+     {
+      "line": 15,
+      "problem": "The factorial loop multiplies by i on every iteration instead of by j, so it computes i**i rather than i!. Even indices are therefore wrong.",
+      "example": "f(4) returns [1, 2, 6, 16] where the docstring requires [1, 2, 6, 24]; for i=2 the loop gives 2*2=4 instead of 1*2=2.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The defect is real: line 15 multiplies x by i on every iteration instead of by j, so even indices compute i**i rather than i!. Running the code: f(5) returns [1, 4, 6, 256, 15], not the docstring's [1, 2, 6, 24, 15], so the docstring example fails. The reviewer's stated outputs are slightly off (f(4) actually returns [1, 4, 6, 256], not [1, 2, 6, 16]; for i=2 the loop gives 1*2*2=4), but the core claim about the wrong factorial at even indices is correct.",
+       "input": "f(5)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7853,
+      "output_tokens": 960,
+      "usd": 0.0012653000000000002,
+      "seconds": 5.22
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10127,
+    "output_tokens": 2008,
+    "usd": 0.0020167,
+    "seconds": 13.07,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/108",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 738,
+    "output_tokens": 282,
+    "usd": 0.00021480000000000002,
+    "seconds": 2.41,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2316,
+    "output_tokens": 877,
+    "usd": 0.0006701000000000001,
+    "seconds": 7.29,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2316,
+    "output_tokens": 877,
+    "usd": 0.0006701000000000001,
+    "seconds": 7.29,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/112",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 694,
+    "output_tokens": 92,
+    "usd": 0.0001154,
+    "seconds": 1.56,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2184,
+    "output_tokens": 502,
+    "usd": 0.0004694,
+    "seconds": 5.57,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2184,
+    "output_tokens": 502,
+    "usd": 0.0004694,
+    "seconds": 5.57,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/114",
+   "kind": "buggy",
+   "bug_lines": [
+    19
+   ],
+   "one": {
+    "posted": [
+     19
+    ],
+    "findings": [
+     {
+      "line": 19,
+      "problem": "The function returns the negative of the largest single element, not the minimum sub-array sum. It ignores the Kadane result on lines 10-16 and the fallback on line 18. The result should be the negated maximum sub-array sum of the negated values, i.e. return -max_sum, using a non-empty sub-array.",
+      "example": "minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 but the docstring expects 1 (the sub-array [1]).",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 690,
+    "output_tokens": 1317,
+    "usd": 0.0007275,
+    "seconds": 7.11,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     19,
+     20
+    ],
+    "findings": [
+     {
+      "line": 19,
+      "problem": "The function computes the answer with min(-i for i in nums), which just takes the negated minimum element. It ignores the sub-array sums that the Kadane-style loop computed. The result should be -max_sum (the negation of the best sub-array sum of negated values), and the code returns min_sum instead.",
+      "example": "minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 but the docstring expects 1; minSubArraySum([-1, -2, -3]) returns 1 but the docstring expects -6",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges"
+      ]
+     },
+     {
+      "line": 20,
+      "problem": "The function returns min_sum, which is -max(nums), not the minimum sub-array sum. The Kadane pass on negated values already computes the answer in max_sum (negated), so the result should be -max_sum. Line 19 is unused and should be removed.",
+      "example": "minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 but the docstring requires 1",
+      "lens": "contract",
+      "lenses": [
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2172,
+    "output_tokens": 3054,
+    "usd": 0.0017442,
+    "seconds": 17.05,
+    "score": {
+     "found": true,
+     "comments": 2,
+     "on_bug": 1,
+     "off_bug": 1
+    }
+   },
+   "refuted": {
+    "posted": [
+     19,
+     20
+    ],
+    "checks": [
+     {
+      "line": 19,
+      "problem": "The function computes the answer with min(-i for i in nums), which just takes the negated minimum element. It ignores the sub-array sums that the Kadane-style loop computed. The result should be -max_sum (the negation of the best sub-array sum of negated values), and the code returns min_sum instead.",
+      "example": "minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 but the docstring expects 1; minSubArraySum([-1, -2, -3]) returns 1 but the docstring expects -6",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Ran the function. It returns -4 for [2,3,4,1,2,4] (docstring expects 1) and 1 for [-1,-2,-3] (docstring expects -6). Line 19 returns -max(nums) regardless of the Kadane-style computation, so the result is wrong for the docstring examples. The reviewer's diagnosis is correct: the answer should come from the sub-array search, not the negated global minimum.",
+       "input": "minSubArraySum([2, 3, 4, 1, 2, 4])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7604,
+      "output_tokens": 649,
+      "usd": 0.0010849000000000002,
+      "seconds": 4.18
+     },
+     {
+      "line": 20,
+      "problem": "The function returns min_sum, which is -max(nums), not the minimum sub-array sum. The Kadane pass on negated values already computes the answer in max_sum (negated), so the result should be -max_sum. Line 19 is unused and should be removed.",
+      "example": "minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 but the docstring requires 1",
+      "lens": "contract",
+      "lenses": [
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The function returns min(-i for i in nums), which equals -max(nums), so it does not compute the minimum sub-array sum. Running it fails both docstring examples: minSubArraySum([2, 3, 4, 1, 2, 4]) returns -4 (docstring requires 1), and minSubArraySum([-1, -2, -3]) returns 1 (docstring requires -6). The Kadane pass result in max_sum (on negated values) is computed but never used for the return value, and line 19 is the culprit, as the reviewer said.",
+       "input": "minSubArraySum([2, 3, 4, 1, 2, 4])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7473,
+      "output_tokens": 738,
+      "usd": 0.0011163000000000002,
+      "seconds": 4.07
+     }
+    ],
+    "requests": 5,
+    "input_tokens": 17249,
+    "output_tokens": 4441,
+    "usd": 0.0039454,
+    "seconds": 25.3,
+    "score": {
+     "found": true,
+     "comments": 2,
+     "on_bug": 1,
+     "off_bug": 1
+    }
+   }
+  },
+  {
+   "id": "Python/118",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 825,
+    "output_tokens": 760,
+    "usd": 0.0004625,
+    "seconds": 4.5,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2577,
+    "output_tokens": 1824,
+    "usd": 0.0011697,
+    "seconds": 10.51,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2577,
+    "output_tokens": 1824,
+    "usd": 0.0011697,
+    "seconds": 10.51,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/119",
+   "kind": "buggy",
+   "bug_lines": [
+    30
+   ],
+   "one": {
+    "posted": [
+     30
+    ],
+    "findings": [
+     {
+      "line": 30,
+      "problem": "The docstring requires the return values 'Yes' and 'No' (capitalized), but the code returns 'yes' and 'no'. Any caller comparing against the documented values gets a mismatch.",
+      "example": "match_parens(['()(', ')']) returns 'yes' but the docstring says it should return 'Yes'; match_parens([')', ')']) returns 'no' instead of 'No'.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 850,
+    "output_tokens": 266,
+    "usd": 0.000218,
+    "seconds": 1.83,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     30
+    ],
+    "findings": [
+     {
+      "line": 30,
+      "problem": "The docstring requires the return values 'Yes' and 'No', but the code returns lowercase 'yes' and 'no', so the result does not match the specified output.",
+      "example": "match_parens(['()(', ')']) returns 'yes' but the docstring says it should return 'Yes'.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2652,
+    "output_tokens": 862,
+    "usd": 0.0006962,
+    "seconds": 6.59,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     30
+    ],
+    "checks": [
+     {
+      "line": 30,
+      "problem": "The docstring requires the return values 'Yes' and 'No', but the code returns lowercase 'yes' and 'no', so the result does not match the specified output.",
+      "example": "match_parens(['()(', ')']) returns 'yes' but the docstring says it should return 'Yes'.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Ran the function: match_parens(['()(', ')']) returns 'yes' and match_parens([')', ')']) returns 'no'. The docstring explicitly requires 'Yes' and 'No' (its examples assert == 'Yes' and == 'No'), so the lowercase return values violate the documented output. The logic (balanced check over both concatenation orders) is correct; the defect is the output casing.",
+       "input": "match_parens(['()(', ')'])  # returns 'yes', docstring requires 'Yes'"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7718,
+      "output_tokens": 618,
+      "usd": 0.0010808000000000003,
+      "seconds": 4.37
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10370,
+    "output_tokens": 1480,
+    "usd": 0.0017770000000000004,
+    "seconds": 10.96,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/128",
+   "kind": "buggy",
+   "bug_lines": [
+    15
+   ],
+   "one": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The sign product is computed as (-1) ** 2 * count_of_negatives, which is just the number of negatives. The product of signs should be (-1) raised to the number of negatives, i.e. (-1) ** len(negatives). The constant exponent 2 is wrong, and the count is multiplied in when it should be the exponent.",
+      "example": "prod_signs([1, 2, 2, -4]) returns 9 but the docstring requires -9 (one negative sign gives a product of -1, and 9 * -1 = -9).",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 694,
+    "output_tokens": 446,
+    "usd": 0.00029239999999999995,
+    "seconds": 3.75,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     15
+    ],
+    "findings": [
+     {
+      "line": 15,
+      "problem": "The sign product is computed as (-1) ** 2 * count_of_negatives. The docstring requires the product of the signs, which is (-1) raised to the number of negatives. The exponent should be the negative count, and the code multiplies by the count instead of using it as the exponent. The result is also a count rather than a sign, so the sign is wrong whenever there is an odd number of negatives.",
+      "example": "prod_signs([1, 2, 2, -4]) returns 9 but should return -9 (one negative gives sign -1, and the magnitude sum is 9).",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2184,
+    "output_tokens": 1381,
+    "usd": 0.0009089,
+    "seconds": 8.96,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     15
+    ],
+    "checks": [
+     {
+      "line": 15,
+      "problem": "The sign product is computed as (-1) ** 2 * count_of_negatives. The docstring requires the product of the signs, which is (-1) raised to the number of negatives. The exponent should be the negative count, and the code multiplies by the count instead of using it as the exponent. The result is also a count rather than a sign, so the sign is wrong whenever there is an odd number of negatives.",
+      "example": "prod_signs([1, 2, 2, -4]) returns 9 but should return -9 (one negative gives sign -1, and the magnitude sum is 9).",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Ran the function. For [1, 2, 2, -4] it returns 9, but the docstring requires -9 (one negative gives sign -1, magnitude sum 9). The bug is at line 15: (-1) ** 2 is always 1, and the negative count is multiplied in instead of being used as an exponent, so the result is a count-scaled magnitude sum with no sign. Other cases also fail: [-1, -2] returns 6 (should be 3), [-1] returns 1 (should be -1). The 0 and empty-array docstring examples pass.",
+       "input": "prod_signs([1, 2, 2, -4])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7663,
+      "output_tokens": 707,
+      "usd": 0.0011198000000000002,
+      "seconds": 4.05
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9847,
+    "output_tokens": 2088,
+    "usd": 0.0020287000000000005,
+    "seconds": 13.010000000000002,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/141",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [
+     24,
+     26
+    ],
+    "findings": [
+     {
+      "line": 24,
+      "problem": "The docstring requires the first character to be a Latin letter ('a'-'z', 'A'-'Z'), but str.isalpha() also accepts non-Latin letters such as '\u00e9' or '\u0416', so such names are wrongly reported as 'Yes'.",
+      "example": "file_name_check(\"\u00e9lan.txt\") returns 'Yes' but should return 'No'",
+      "lens": "one"
+     },
+     {
+      "line": 26,
+      "problem": "The docstring counts digits '0'-'9' only, but str.isdigit() also counts other Unicode digits such as superscripts, so names with extra such characters can be wrongly rejected as having more than three digits.",
+      "example": "file_name_check(\"a\u00b2\u00b3\u2074\u2075.txt\") returns 'No' but should return 'Yes' (it has no ASCII digits)",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 938,
+    "output_tokens": 611,
+    "usd": 0.0003993,
+    "seconds": 3.7,
+    "score": {
+     "found": null,
+     "comments": 2,
+     "on_bug": 0,
+     "off_bug": 2
+    }
+   },
+   "finders_only": {
+    "posted": [
+     24,
+     26
+    ],
+    "findings": [
+     {
+      "line": 24,
+      "problem": "str.isalpha() also accepts non-Latin Unicode letters, but the docstring requires the first character to be a Latin letter ('a'-'z' or 'A'-'Z'). A name starting with a non-Latin letter is wrongly accepted.",
+      "example": "file_name_check(\"\u00e9xample.txt\") returns 'Yes' but the docstring requires 'No'",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     },
+     {
+      "line": 26,
+      "problem": "str.isdigit() accepts Unicode digits such as superscripts, but the docstring counts only '0'-'9'. This can make a valid name fail the digit limit.",
+      "example": "file_name_check(\"a\u00b2\u00b2\u00b2\u00b2.txt\") returns 'No' but should return 'Yes' (no ASCII digits)",
+      "lens": "edges",
+      "lenses": [
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2916,
+    "output_tokens": 2027,
+    "usd": 0.0013051,
+    "seconds": 13.33,
+    "score": {
+     "found": null,
+     "comments": 2,
+     "on_bug": 0,
+     "off_bug": 2
+    }
+   },
+   "refuted": {
+    "posted": [
+     24,
+     26
+    ],
+    "checks": [
+     {
+      "line": 24,
+      "problem": "str.isalpha() also accepts non-Latin Unicode letters, but the docstring requires the first character to be a Latin letter ('a'-'z' or 'A'-'Z'). A name starting with a non-Latin letter is wrongly accepted.",
+      "example": "file_name_check(\"\u00e9xample.txt\") returns 'Yes' but the docstring requires 'No'",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Confirmed by running the function. Line 24 uses str.isalpha(), which accepts non-Latin Unicode letters. The docstring requires the first character to be a Latin letter ('a'-'z', 'A'-'Z'), so names starting with such letters must return 'No'. The function returns 'Yes' for \"\u00e9xample.txt\", \"\u00dftest.exe\" and \"\u03a9mega.dll\", all of which violate the docstring. The other docstring examples behave correctly.",
+       "input": "file_name_check(\"\u00e9xample.txt\")"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8194,
+      "output_tokens": 832,
+      "usd": 0.0012354,
+      "seconds": 4.71
+     },
+     {
+      "line": 26,
+      "problem": "str.isdigit() accepts Unicode digits such as superscripts, but the docstring counts only '0'-'9'. This can make a valid name fail the digit limit.",
+      "example": "file_name_check(\"a\u00b2\u00b2\u00b2\u00b2.txt\") returns 'No' but should return 'Yes' (no ASCII digits)",
+      "lens": "edges",
+      "lenses": [
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Confirmed by running the function. Line 26 uses str.isdigit(), which is True for Unicode digits such as superscript '\u00b2'. The reviewer's input \"a\u00b2\u00b2\u00b2\u00b2.txt\" has zero ASCII digits, one dot, a letter first, and suffix 'txt', so every docstring condition holds and the answer should be 'Yes'. The function instead counts 4 \"digits\" and returns 'No'. The docstring explicitly restricts digits to '0'-'9', so this is a real violation. A related issue also exists: str.isalpha() accepts non-Latin letters, though that was not needed to uphold the claim.",
+       "input": "a\u00b2\u00b2\u00b2\u00b2.txt"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8227,
+      "output_tokens": 932,
+      "usd": 0.0012887,
+      "seconds": 6.03
+     }
+    ],
+    "requests": 5,
+    "input_tokens": 19337,
+    "output_tokens": 3791,
+    "usd": 0.0038292,
+    "seconds": 24.07,
+    "score": {
+     "found": null,
+     "comments": 2,
+     "on_bug": 0,
+     "off_bug": 2
+    }
+   }
+  },
+  {
+   "id": "Python/146",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 720,
+    "output_tokens": 311,
+    "usd": 0.0002275,
+    "seconds": 2.44,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2262,
+    "output_tokens": 1354,
+    "usd": 0.0009032,
+    "seconds": 9.53,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2262,
+    "output_tokens": 1354,
+    "usd": 0.0009032,
+    "seconds": 9.53,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/147",
+   "kind": "buggy",
+   "bug_lines": [
+    16
+   ],
+   "one": {
+    "posted": [
+     16
+    ],
+    "findings": [
+     {
+      "line": 16,
+      "problem": "The array is built as i*i, but the docstring specifies a[i] = i*i - i + 1. The values are wrong, so the mod-3 counts are wrong too.",
+      "example": "n=5: the code uses [1,4,9,16,25], whose residues mod 3 are 1,1,0,1,1, giving 4 valid triples (the three-1s triples). The docstring's array [1,3,7,13,21] gives the expected output 1. Fix: A = [i*i - i + 1 for i in range(1,n+1)]",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 793,
+    "output_tokens": 573,
+    "usd": 0.0003658,
+    "seconds": 3.59,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     16
+    ],
+    "findings": [
+     {
+      "line": 16,
+      "problem": "The array is built as i*i for i in 1..n, but the docstring defines a[i] = i*i - i + 1. The formula is missing the '- i + 1' term, so every value is wrong and the triple count changes.",
+      "example": "n = 5: the docstring gives a = [1, 3, 7, 13, 21] and expects 1. The code builds [1, 4, 9, 16, 25], whose residues mod 3 are 1,1,0,1,1, so it counts 4 triples and returns 4.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2481,
+    "output_tokens": 1798,
+    "usd": 0.0011471,
+    "seconds": 10.96,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     16
+    ],
+    "checks": [
+     {
+      "line": 16,
+      "problem": "The array is built as i*i for i in 1..n, but the docstring defines a[i] = i*i - i + 1. The formula is missing the '- i + 1' term, so every value is wrong and the triple count changes.",
+      "example": "n = 5: the docstring gives a = [1, 3, 7, 13, 21] and expects 1. The code builds [1, 4, 9, 16, 25], whose residues mod 3 are 1,1,0,1,1, so it counts 4 triples and returns 4.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The docstring defines a[i] = i*i - i + 1, but line 16 builds A = [i*i for i in range(1,n+1)], dropping the \"- i + 1\" term. Running the function on the docstring example n=5 returns 4, while the docstring expects 1. Using the docstring's formula gives 1 for n=5, confirming the fix. The formula error changes the count for other n too (e.g., n=8 gives 20 instead of 11). The reviewer's residue analysis (residues 1,1,0,1,1 yielding 4 triples) is correct.",
+       "input": "n = 5"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8116,
+      "output_tokens": 996,
+      "usd": 0.0013096,
+      "seconds": 5.36
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10597,
+    "output_tokens": 2794,
+    "usd": 0.0024567,
+    "seconds": 16.32,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/149",
+   "kind": "buggy",
+   "bug_lines": [
+    22
+   ],
+   "one": {
+    "posted": [
+     17
+    ],
+    "findings": [
+     {
+      "line": 17,
+      "problem": "The sort uses default alphabetical ordering and ignores the required ascending-by-length order. Words of different lengths come out in the wrong order. It should sort by length, then alphabetically for ties, e.g. lst.sort(key=lambda s: (len(s), s)).",
+      "example": "sorted_list_sum([\"zz\", \"aaaa\"]) returns [\"aaaa\", \"zz\"], but the docstring requires ascending length, so [\"zz\", \"aaaa\"] is expected.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 791,
+    "output_tokens": 718,
+    "usd": 0.0004381,
+    "seconds": 4.64,
+    "score": {
+     "found": false,
+     "comments": 1,
+     "on_bug": 0,
+     "off_bug": 1
+    }
+   },
+   "finders_only": {
+    "posted": [
+     17,
+     2
+    ],
+    "findings": [
+     {
+      "line": 17,
+      "problem": "The list is sorted only alphabetically, not by length. The docstring requires ascending order by length, with alphabetical order only as a tie-breaker. Use a key such as lst.sort(key=lambda s: (len(s), s)).",
+      "example": "sorted_list_sum([\"aaaa\", \"ab\"]) returns [\"aaaa\", \"ab\"] but should return [\"ab\", \"aaaa\"]",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     },
+     {
+      "line": 2,
+      "problem": "The docstring's examples call list_sort, but the function is defined as sorted_list_sum. Calling the name used in the examples raises NameError.",
+      "example": "list_sort([\"aa\", \"a\", \"aaa\"]) raises NameError, while the docstring says it should return [\"aa\"].",
+      "lens": "contract",
+      "lenses": [
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2475,
+    "output_tokens": 2332,
+    "usd": 0.0014135,
+    "seconds": 12.93,
+    "score": {
+     "found": false,
+     "comments": 2,
+     "on_bug": 0,
+     "off_bug": 2
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [
+     {
+      "line": 17,
+      "problem": "The list is sorted only alphabetically, not by length. The docstring requires ascending order by length, with alphabetical order only as a tie-breaker. Use a key such as lst.sort(key=lambda s: (len(s), s)).",
+      "example": "sorted_list_sum([\"aaaa\", \"ab\"]) returns [\"aaaa\", \"ab\"] but should return [\"ab\", \"aaaa\"]",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": false,
+      "verdict": {
+       "upheld": false,
+       "reason": "I ran the reviewer's input and it does return [\"aaaa\", \"ab\"], so the observed behavior is real. But that input violates the docstring's explicit precondition: \"You may assume that all words will have the same length.\" Under that assumption, alphabetical sorting is exactly the required order, since the length rule is trivially satisfied and the tie-break is alphabetical. The docstring's examples pass: [\"aa\",\"a\",\"aaa\"] gives [\"aa\"] and [\"ab\",\"a\",\"aaa\",\"cd\"] gives [\"ab\",\"cd\"]. Several valid equal-length inputs also come out correctly, e.g. [\"bb\",\"aa\",\"cc\",\"a\"] gives [\"aa\",\"bb\",\"cc\"]. The missing key in lst.sort() only matters for inputs the docstring says we may assume away, so the function does not break its docstring on in-contract inputs. The reviewer's suggested fix is harmless but not required by the spec. Note the docstring's examples use the name list_sort while the function is sorted_list_sum, but that is a naming inconsistency, not the claimed defect.",
+       "input": "sorted_list_sum([\"aaaa\", \"ab\"])"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8118,
+      "output_tokens": 1533,
+      "usd": 0.0015783000000000001,
+      "seconds": 8.82
+     },
+     {
+      "line": 2,
+      "problem": "The docstring's examples call list_sort, but the function is defined as sorted_list_sum. Calling the name used in the examples raises NameError.",
+      "example": "list_sort([\"aa\", \"a\", \"aaa\"]) raises NameError, while the docstring says it should return [\"aa\"].",
+      "lens": "contract",
+      "lenses": [
+       "contract"
+      ],
+      "upheld": false,
+      "verdict": {
+       "upheld": false,
+       "reason": "The claimed defect is a naming mismatch in the docstring examples (they call list_sort, the function is sorted_list_sum). That is an inconsistency in the docstring, not a case where the function's behavior breaks the docstring. When the examples' logic is applied to the function, it returns the expected results: [\"aa\",\"a\",\"aaa\"] -> ['aa'] and [\"ab\",\"a\",\"aaa\",\"cd\"] -> ['ab','cd']. The NameError is real only if one literally calls list_sort. The function does have a genuine docstring violation that the reviewer missed: it calls lst.sort() (alphabetical) and never sorts by length, so sorted_list_sum(['aaaa','bb']) returns ['aaaa','bb'], while the docstring requires ascending length order, which gives ['bb','aaaa'].",
+       "input": "sorted_list_sum(['aaaa', 'bb']) returns ['aaaa', 'bb']; the docstring requires ['bb', 'aaaa'] (ascending by length). The claimed NameError input list_sort([\"aa\",\"a\",\"aaa\"]) only fails because the name does not exist."
+      },
+      "code_runs": 2,
+      "requests": 1,
+      "input_tokens": 13228,
+      "output_tokens": 2282,
+      "usd": 0.0024638000000000004,
+      "seconds": 12.06
+     }
+    ],
+    "requests": 5,
+    "input_tokens": 23821,
+    "output_tokens": 6147,
+    "usd": 0.0054556000000000006,
+    "seconds": 33.81,
+    "score": {
+     "found": false,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/151",
+   "kind": "buggy",
+   "bug_lines": [
+    14
+   ],
+   "one": {
+    "posted": [
+     14,
+     14
+    ],
+    "findings": [
+     {
+      "line": 14,
+      "problem": "The code never checks that the number is odd, so even positive integers are included in the sum. The docstring requires summing only odd numbers. The fix is to add an odd check such as `i % 2 == 1`.",
+      "example": "double_the_difference([1, 3, 2, 0]) returns 14 (1+9+4+0), but the docstring requires 10.",
+      "lens": "one"
+     },
+     {
+      "line": 14,
+      "problem": "Non-integer floats written in exponent notation contain no '.' in their str() form, so they pass the filter and are squared. The docstring says to ignore non-integers.",
+      "example": "double_the_difference([1e-05]) returns 1e-10 instead of 0.",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 668,
+    "output_tokens": 1115,
+    "usd": 0.0006242999999999999,
+    "seconds": 6.45,
+    "score": {
+     "found": true,
+     "comments": 2,
+     "on_bug": 2,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     14
+    ],
+    "findings": [
+     {
+      "line": 14,
+      "problem": "The filter never checks whether a number is odd, so even positive integers are squared and added to the sum. The fix belongs in the comprehension condition, e.g. adding `i % 2 == 1`.",
+      "example": "double_the_difference([2]) returns 4, but the docstring requires 0 because 2 is not odd.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "edges",
+       "contract",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2106,
+    "output_tokens": 1670,
+    "usd": 0.0010456,
+    "seconds": 10.98,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     14
+    ],
+    "checks": [
+     {
+      "line": 14,
+      "problem": "The filter never checks whether a number is odd, so even positive integers are squared and added to the sum. The fix belongs in the comprehension condition, e.g. adding `i % 2 == 1`.",
+      "example": "double_the_difference([2]) returns 4, but the docstring requires 0 because 2 is not odd.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "edges",
+       "contract",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The docstring says to sum squares of odd numbers only. The comprehension has no odd check, so even positive integers are included. Running the code confirms this: [2] returns 4 (docstring requires 0), and the docstring's own example [1, 3, 2, 0] returns 14 instead of the stated 10. The reviewer's example is correct, and the claimed fix (adding an odd check such as i % 2 == 1) is the right location.",
+       "input": "[2]"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7346,
+      "output_tokens": 559,
+      "usd": 0.0010141,
+      "seconds": 3.63
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9452,
+    "output_tokens": 2229,
+    "usd": 0.0020597000000000002,
+    "seconds": 14.61,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/156",
+   "kind": "buggy",
+   "bug_lines": [
+    23
+   ],
+   "one": {
+    "posted": [
+     23
+    ],
+    "findings": [
+     {
+      "line": 23,
+      "problem": "The inner loop `while div:` never decrements `div`, so it appends the symbol forever and the function never returns. The fix is to decrement `div` after each append.",
+      "example": "int_to_mini_roman(19) never returns; it should give 'xix'",
+      "lens": "one"
+     }
+    ],
+    "requests": 1,
+    "input_tokens": 806,
+    "output_tokens": 1334,
+    "usd": 0.0007476000000000001,
+    "seconds": 6.77,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     23
+    ],
+    "findings": [
+     {
+      "line": 23,
+      "problem": "The inner while loop never decrements div, so once div is nonzero the loop appends sym[i] forever. The fix is to decrement div (div -= 1) inside the loop. As written, any input that needs a symbol to repeat, such as 19 (which needs X), never terminates.",
+      "example": "int_to_mini_roman(19) never returns because the inner loop with div=1 runs forever.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2520,
+    "output_tokens": 2343,
+    "usd": 0.0014234999999999999,
+    "seconds": 13.52,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [
+     23
+    ],
+    "checks": [
+     {
+      "line": 23,
+      "problem": "The inner while loop never decrements div, so once div is nonzero the loop appends sym[i] forever. The fix is to decrement div (div -= 1) inside the loop. As written, any input that needs a symbol to repeat, such as 19 (which needs X), never terminates.",
+      "example": "int_to_mini_roman(19) never returns because the inner loop with div=1 runs forever.",
+      "lens": "logic",
+      "lenses": [
+       "logic",
+       "edges",
+       "contract"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "The inner loop `while div:` appends sym[i] but never decrements div, so any nonzero div loops forever. I ran a copy of the function with a runaway guard added (the guard only stops the loop so it can be observed). Every input that reaches a nonzero div failed, including 19 (the reviewer's example), and also 1 and 4. The docstring examples (19, 152, 426) all require a nonzero div, so the function cannot satisfy its docstring. The reviewer's diagnosis and the proposed fix (decrement div inside the loop) are correct.</reason>\n<parameter name=\"input\">int_to_mini_roman(19)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 8102,
+      "output_tokens": 1078,
+      "usd": 0.0013492,
+      "seconds": 8.36
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 10622,
+    "output_tokens": 3421,
+    "usd": 0.0027727,
+    "seconds": 21.88,
+    "score": {
+     "found": true,
+     "comments": 1,
+     "on_bug": 1,
+     "off_bug": 0
+    }
+   }
+  },
+  {
+   "id": "Python/157",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 638,
+    "output_tokens": 270,
+    "usd": 0.0001988,
+    "seconds": 2.35,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [
+     12
+    ],
+    "findings": [
+     {
+      "line": 12,
+      "problem": "The function does not reject zero or negative side lengths, so degenerate or impossible inputs return True. Three zero-length sides do not form a triangle, so the result contradicts the docstring's claim that True means the sides form a right-angled triangle.",
+      "example": "right_angle_triangle(0, 0, 0) returns True",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ]
+     }
+    ],
+    "requests": 3,
+    "input_tokens": 2016,
+    "output_tokens": 1756,
+    "usd": 0.0010796,
+    "seconds": 11.21,
+    "score": {
+     "found": null,
+     "comments": 1,
+     "on_bug": 0,
+     "off_bug": 1
+    }
+   },
+   "refuted": {
+    "posted": [
+     12
+    ],
+    "checks": [
+     {
+      "line": 12,
+      "problem": "The function does not reject zero or negative side lengths, so degenerate or impossible inputs return True. Three zero-length sides do not form a triangle, so the result contradicts the docstring's claim that True means the sides form a right-angled triangle.",
+      "example": "right_angle_triangle(0, 0, 0) returns True",
+      "lens": "edges",
+      "lenses": [
+       "edges"
+      ],
+      "upheld": true,
+      "verdict": {
+       "upheld": true,
+       "reason": "Ran the function. right_angle_triangle(0, 0, 0) returns True, and so does right_angle_triangle(-5, 3, 4), and (0, 3, 3). The docstring says True means the three sides form a right-angled triangle. Zero-length or negative sides cannot form any triangle, so these True results contradict the docstring. The docstring's examples (3,4,5 -> True, 1,2,3 -> False) pass, so the defect is limited to degenerate and impossible inputs. The docstring's opening sentence frames the input as sides of a triangle, which is a mild argument that the caller is responsible; I still treat the True return as a violation because the docstring defines True in terms of the sides forming a right-angled triangle.",
+       "input": "right_angle_triangle(0, 0, 0)"
+      },
+      "code_runs": 1,
+      "requests": 1,
+      "input_tokens": 7555,
+      "output_tokens": 1137,
+      "usd": 0.001324,
+      "seconds": 7.35
+     }
+    ],
+    "requests": 4,
+    "input_tokens": 9571,
+    "output_tokens": 2893,
+    "usd": 0.0024036,
+    "seconds": 18.560000000000002,
+    "score": {
+     "found": null,
+     "comments": 1,
+     "on_bug": 0,
+     "off_bug": 1
+    }
+   }
+  },
+  {
+   "id": "Python/159",
+   "kind": "clean",
+   "bug_lines": [],
+   "one": {
+    "posted": [],
+    "findings": [],
+    "requests": 1,
+    "input_tokens": 922,
+    "output_tokens": 169,
+    "usd": 0.00017669999999999999,
+    "seconds": 1.54,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "finders_only": {
+    "posted": [],
+    "findings": [],
+    "requests": 3,
+    "input_tokens": 2868,
+    "output_tokens": 525,
+    "usd": 0.0005493,
+    "seconds": 5.55,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   },
+   "refuted": {
+    "posted": [],
+    "checks": [],
+    "requests": 3,
+    "input_tokens": 2868,
+    "output_tokens": 525,
+    "usd": 0.0005493,
+    "seconds": 5.55,
+    "score": {
+     "found": null,
+     "comments": 0,
+     "on_bug": 0,
+     "off_bug": 0
+    }
+   }
+  }
+ ],
+ "spent_usd": 0.06107850000000001,
+ "wall_s": 129.1
+}

@@ -1,0 +1,632 @@
+[
+ {
+  "case": "re2ob_checkoutservice_cpu_1",
+  "fault": "cpu",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_cpu_2",
+  "fault": "cpu",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_cpu_3",
+  "fault": "cpu",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_delay_1",
+  "fault": "delay",
+  "root": "checkoutservice",
+  "first": "emailservice",
+  "position": 4
+ },
+ {
+  "case": "re2ob_checkoutservice_delay_2",
+  "fault": "delay",
+  "root": "checkoutservice",
+  "first": "emailservice",
+  "position": 3
+ },
+ {
+  "case": "re2ob_checkoutservice_delay_3",
+  "fault": "delay",
+  "root": "checkoutservice",
+  "first": "emailservice",
+  "position": 3
+ },
+ {
+  "case": "re2ob_checkoutservice_disk_1",
+  "fault": "disk",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_disk_2",
+  "fault": "disk",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_disk_3",
+  "fault": "disk",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_loss_1",
+  "fault": "loss",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_loss_2",
+  "fault": "loss",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_loss_3",
+  "fault": "loss",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_mem_1",
+  "fault": "mem",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_mem_2",
+  "fault": "mem",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_mem_3",
+  "fault": "mem",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_socket_1",
+  "fault": "socket",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_socket_2",
+  "fault": "socket",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_checkoutservice_socket_3",
+  "fault": "socket",
+  "root": "checkoutservice",
+  "first": "checkoutservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_cpu_1",
+  "fault": "cpu",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_cpu_2",
+  "fault": "cpu",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_cpu_3",
+  "fault": "cpu",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_delay_1",
+  "fault": "delay",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_delay_2",
+  "fault": "delay",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_delay_3",
+  "fault": "delay",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_disk_1",
+  "fault": "disk",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_disk_2",
+  "fault": "disk",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_disk_3",
+  "fault": "disk",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_loss_1",
+  "fault": "loss",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_loss_2",
+  "fault": "loss",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_loss_3",
+  "fault": "loss",
+  "root": "currencyservice",
+  "first": "recommendationservice",
+  "position": 2
+ },
+ {
+  "case": "re2ob_currencyservice_mem_1",
+  "fault": "mem",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_mem_2",
+  "fault": "mem",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_mem_3",
+  "fault": "mem",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_socket_1",
+  "fault": "socket",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_socket_2",
+  "fault": "socket",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_currencyservice_socket_3",
+  "fault": "socket",
+  "root": "currencyservice",
+  "first": "currencyservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_cpu_1",
+  "fault": "cpu",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_cpu_2",
+  "fault": "cpu",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_cpu_3",
+  "fault": "cpu",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_delay_1",
+  "fault": "delay",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_delay_2",
+  "fault": "delay",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_delay_3",
+  "fault": "delay",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_disk_1",
+  "fault": "disk",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_disk_2",
+  "fault": "disk",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_disk_3",
+  "fault": "disk",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_loss_1",
+  "fault": "loss",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_loss_2",
+  "fault": "loss",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_loss_3",
+  "fault": "loss",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_mem_1",
+  "fault": "mem",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_mem_2",
+  "fault": "mem",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_mem_3",
+  "fault": "mem",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_socket_1",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_socket_2",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_emailservice_socket_3",
+  "fault": "socket",
+  "root": "emailservice",
+  "first": "emailservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_cpu_1",
+  "fault": "cpu",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_cpu_2",
+  "fault": "cpu",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_cpu_3",
+  "fault": "cpu",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_delay_1",
+  "fault": "delay",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_delay_2",
+  "fault": "delay",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_delay_3",
+  "fault": "delay",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_disk_1",
+  "fault": "disk",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_disk_2",
+  "fault": "disk",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_disk_3",
+  "fault": "disk",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_loss_1",
+  "fault": "loss",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_loss_2",
+  "fault": "loss",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_loss_3",
+  "fault": "loss",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_mem_1",
+  "fault": "mem",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_mem_2",
+  "fault": "mem",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_mem_3",
+  "fault": "mem",
+  "root": "productcatalogservice",
+  "first": "recommendationservice",
+  "position": 2
+ },
+ {
+  "case": "re2ob_productcatalogservice_socket_1",
+  "fault": "socket",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_socket_2",
+  "fault": "socket",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_productcatalogservice_socket_3",
+  "fault": "socket",
+  "root": "productcatalogservice",
+  "first": "productcatalogservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_cpu_1",
+  "fault": "cpu",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_cpu_2",
+  "fault": "cpu",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_cpu_3",
+  "fault": "cpu",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_delay_1",
+  "fault": "delay",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_delay_2",
+  "fault": "delay",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_delay_3",
+  "fault": "delay",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_disk_1",
+  "fault": "disk",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_disk_2",
+  "fault": "disk",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_disk_3",
+  "fault": "disk",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_loss_1",
+  "fault": "loss",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_loss_2",
+  "fault": "loss",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_loss_3",
+  "fault": "loss",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_mem_1",
+  "fault": "mem",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_mem_2",
+  "fault": "mem",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_mem_3",
+  "fault": "mem",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_socket_1",
+  "fault": "socket",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_socket_2",
+  "fault": "socket",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ },
+ {
+  "case": "re2ob_recommendationservice_socket_3",
+  "fault": "socket",
+  "root": "recommendationservice",
+  "first": "recommendationservice",
+  "position": 1
+ }
+]

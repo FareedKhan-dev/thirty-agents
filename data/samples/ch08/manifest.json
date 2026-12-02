@@ -1,0 +1,76 @@
+{
+ "files": {
+  "BFCL_v4_simple_python.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+   "bytes": 283274,
+   "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:45+00:00",
+   "note": "BFCL v4 questions and functions"
+  },
+  "answer_BFCL_v4_simple_python.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+   "bytes": 63627,
+   "sha256": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:45+00:00",
+   "note": "BFCL v4 possible answers"
+  },
+  "BFCL_v4_multiple.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_multiple.json",
+   "bytes": 316583,
+   "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:46+00:00",
+   "note": "BFCL v4 questions and functions"
+  },
+  "answer_BFCL_v4_multiple.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_multiple.json",
+   "bytes": 32254,
+   "sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:47+00:00",
+   "note": "BFCL v4 possible answers"
+  },
+  "BFCL_v4_live_simple.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_live_simple.json",
+   "bytes": 260140,
+   "sha256": "1af2ac87dca47556db7b7e37e51e28b459a38b594e3c7b3c792b4903598ca0c4",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:47+00:00",
+   "note": "BFCL v4 questions and functions"
+  },
+  "answer_BFCL_v4_live_simple.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_live_simple.json",
+   "bytes": 46972,
+   "sha256": "fec9cfa9744a936f9126981e85a2023da1e63e273eafebc81923a1162fad70ce",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:48+00:00",
+   "note": "BFCL v4 possible answers"
+  },
+  "BFCL_data_README.md": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+   "bytes": 20277,
+   "sha256": "93119d83df28fee0a9f3ea41b0c6a947aad9f7ba4334ae89fef41c74b67b208d",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:08:48+00:00",
+   "note": "the data folder README"
+  },
+  "catalog.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval",
+   "bytes": 709397,
+   "sha256": "aacb419f38878700abca78021c1afff22112310a44e52e0540725b23c534e37d",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:15:54+00:00",
+   "note": "511 functions defined one way only, dealt to 8 servers with seed 0"
+  },
+  "questions.json": {
+   "url": "https://raw.githubusercontent.com/ShishirPatil/gorilla/f7cf7359b7ac615a0b294831c5ba2bc95ee4a000/berkeley-function-call-leaderboard/bfcl_eval",
+   "bytes": 15041,
+   "sha256": "b99639c756b7e847bf8b88ba7f0dda6e3ac6f2d13ade4d2df9c5594192a1c4b1",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T11:15:54+00:00",
+   "note": "10 single-call questions per file, seed 0"
+  }
+ }
+}

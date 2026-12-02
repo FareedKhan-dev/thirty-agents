@@ -1,0 +1,170 @@
+%% md
+## 12 · Evaluator-optimizer: a separate grader sends the draft back until it meets the request
+
+**Theory.** A response can read well and still miss one line of what was asked: a word count, a phrase it must end
+with, a word it must avoid. Anthropic's guide to agent patterns describes the fix: "In the evaluator-optimizer
+workflow, one LLM call generates a response while another provides evaluation and feedback in a loop", which is
+"particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable
+value" ([Anthropic](https://www.anthropic.com/engineering/building-effective-agents)). The grader works in its own
+context, with only the request and the draft, so it judges only what was delivered. Our writer revises from the grader's list of misses at most three times. The baseline is the writer alone.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "request": (1.7, 4.4, "the request", "data"),
+    "writer": (5.0, 4.4, "writer: draft or revise", "llm"),
+    "grader": (8.4, 4.4, "grader, own context:\nlist and check each rule", "llm"),
+    "misses": (5.0, 1.7, "the rules the draft\nmisses, with the problem", "data"),
+    "done": (8.4, 1.7, "the response", "output"),
+}
+edges = [("request", "writer", None), ("writer", "grader", "draft"), ("grader", "misses", "a rule missed"),
+         ("misses", "writer", None), ("grader", "done", "every rule met")]
+draw_flow(nodes, edges, "ch12_flow", "A grader that sees only the request and the draft sends the work back",
+          "the grader lists every requirement the request states and checks the draft against each; the writer "
+          "revises from the misses, at most three times", size=(10.6, 5.0), box=(2.7, 0.85))
+
+%% md
+## The sample: five IFEval prompts with three rules each
+
+IFEval is a set of prompts whose instructions a program can check, such as a word count, a forbidden word or a title
+in double angle brackets ([IFEval](https://arxiv.org/abs/2311.07911), Apache-2.0). Its authors "identified 25 types of
+those verifiable instructions and constructed around 500 prompts". We port its checking rules for 22 of its 25 types from the
+published code, read as text and never run. We leave out the response language, the sentence count and the count of
+capitalized words, which need a language detector or a tokenizer, and we check the all-lowercase and all-capitals
+rules without IFEval's extra test that the text is English. 35 prompts carry three or more instructions, all of a type
+we check, and we draw 5 with seed 0. Prompt 30 lists the quotation rule twice, as IFEval's labels do, so it counts
+twice in the totals. The checks are the score, and neither design ever sees them:
+
+%% code
+# ---- the five prompts and their instructions ----
+import collections
+import json
+import random
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+from agents30 import config, fetch
+from agents30.agents import a12_evaluator as ch12
+from agents30.agents.a12_evaluator import (CHECKS, EFFORT, GRADE_SCHEMA, GRADER, MIN_INSTRUCTIONS, N_ITEMS, ROUNDS,
+                                           URL, WRITER, _highlights, _postscript, _rel, grade, one_call, optimize,
+                                           prompts, run_designs, sample, score, write)
+from agents30.clients import ClaudeClient
+
+items12 = sample()
+client12 = ClaudeClient(ch12.CHAPTER)
+eligible12 = [p for p in prompts() if len(p["instruction_id_list"]) >= MIN_INSTRUCTIONS
+              and all(i in CHECKS for i in p["instruction_id_list"])]
+print(f"  {len(prompts())} prompts; {len(CHECKS)} instruction types checked by our port; {len(eligible12)} prompts "
+      f"with 3 or more instructions, all of a checked type")
+for it in items12:
+    print(f"  {it['key']}: {', '.join(i.split(':')[1] for i in it['instruction_id_list'])}")
+    print(f"      {it['prompt'][:112]}")
+
+%% md
+## The build
+
+The score is plain code, one rule per instruction type, following IFEval's own definitions. A word is a run of
+letters and digits, a marked section is text between asterisks, and a postscript is the marker, such as P.S., found
+anywhere in the text:
+
+%% code @source agents30.agents.a12_evaluator:_rel,_highlights,_postscript,score
+# ---- the score on a made-up answer, one verdict per instruction ----
+demo12 = {"instruction_id_list": ["punctuation:no_comma", "length_constraints:number_words",
+                                  "detectable_content:postscript"],
+          "kwargs": [{}, {"relation": "at least", "num_words": 8}, {"postscript_marker": "P.S."}]}
+for text in ("Sleep comes easier with a steady routine.\nP.S. Dim the lights early.",
+             "Sleep comes easier, with a routine."):
+    print(f"  {score(demo12, text)}  {text!r}")
+
+%% md
+Both designs write with Claude Haiku 5.5 at effort medium and the same instruction. The grader is a separate Haiku
+call that gets the request and the draft, lists every requirement the request states, and marks each one met or
+missed through a JSON schema. The writer's next turn carries the misses with the grader's words for each problem:
+
+%% code @source agents30.agents.a12_evaluator:WRITER,write,GRADER,grade,one_call,optimize,run_designs
+# ---- both designs on the five prompts, replayed from the cache ----
+res12 = run_designs(client12)
+print(f"  {'prompt':<7} {'one call':>14} {'with the grader':>18} {'grades':>7}   grader's verdicts by round")
+for key, x in res12["items"].items():
+    one, loop = x["one"]["checks"], x["loop"]["checks"]
+    verdicts = ["pass" if r["grade"]["all_met"] else "fail" for r in x["loop"]["rounds"]]
+    print(f"  {key:<7} {sum(one):>9} of {len(one)} {sum(loop):>13} of {len(loop)} {len(verdicts):>7}   "
+          f"{', '.join(verdicts)}")
+rows12 = list(res12["items"].values())
+for d, name in (("one", "one call"), ("loop", "with the grader")):
+    ins = sum(sum(x[d]["checks"]) for x in rows12)
+    full = sum(all(x[d]["checks"]) for x in rows12)
+    print(f"\n  {name:<16} instructions followed {ins} of {sum(len(x[d]['checks']) for x in rows12)}, prompts with "
+          f"all followed {full} of 5, ${sum(x[d]['usd'] for x in rows12):.4f}")
+graded = [(r["grade"]["all_met"], all(r["checks"])) for x in rows12 for r in x["loop"]["rounds"]]
+print(f"  grader against our checks over {len(graded)} grades: passed and right {sum(g and c for g, c in graded)}, "
+      f"failed and right {sum(not g and not c for g, c in graded)}, passed a miss "
+      f"{sum(g and not c for g, c in graded)}, failed a pass {sum(not g and c for g, c in graded)}")
+extra12 = sum(x["loop"]["usd"] - x["one"]["usd"] for x in rows12)
+calls12 = sum(len(x["loop"]["rounds"]) * 2 - 1 for x in rows12)
+print(f"  the loop's calls beyond the first draft: {calls12}, ${extra12:.4f}")
+
+%% md
+Alone, the writer followed 14 of the 15 instructions, and with the grader in the loop every prompt had all of its
+instructions followed. Its six grades all agreed with our checks: four drafts passed at once and one went back. That
+loop cost little here, since its seven calls beyond the first draft, six grades and one revision, came to about half a
+cent.
+
+%% code
+# ---- instructions followed per prompt, by design ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, ax = plt.subplots(figsize=(9.6, 3.3))
+keys12 = list(res12["items"])
+for j, (d, c, name) in enumerate((("one", C1, "one call"), ("loop", C2, "with the grader"))):
+    vals = [sum(res12["items"][k][d]["checks"]) for k in keys12]
+    ax.bar(np.arange(5) + (j - 0.5) * 0.36, vals, 0.34, color=c, label=name)
+ax.set_xticks(range(5), [f"prompt {k}" for k in keys12])
+ax.set_ylabel("instructions followed (of 3)")
+ax.set_ylim(0, 3.8)
+ax.legend(loc="upper right", fontsize=8, ncols=2)
+finish(fig, "ch12_results", f"The grader caught the one missed instruction: {sum(sum(x['one']['checks']) for x in rows12)}"
+                            f" of 15 for one call, {sum(sum(x['loop']['checks']) for x in rows12)} with the grader",
+       "five IFEval prompts with three instructions each, Claude Haiku 5.5 writing and grading, scored by our port of "
+       "IFEval's rules")
+
+%% md
+The miss was a length rule. Prompt 3114 asks which of a beach or a park is more likely to have a dog in it, in at
+least 900 words, without two given words, ending with a fixed question:
+
+%% code
+# ---- prompt 3114: the draft, the grader's note and the revision ----
+x12 = res12["items"]["3114"]
+first, second = x12["loop"]["rounds"][0], x12["loop"]["rounds"][1]
+words12 = [len(re.findall(r"\w+", t)) for t in (x12["one"]["response"], second["draft"])]
+print(f"  one call: {words12[0]} words, checks {x12['one']['checks']}")
+for q in first["grade"]["requirements"]:
+    print(f"  grader: {'met ' if q['met'] else 'MISS'} {q['requirement']}")
+    if q["problem"]:
+        print(f"          {q['problem']}")
+print(f"  revision: {words12[1]} words, checks {second['checks']}, grader "
+      f"{'pass' if second['grade']['all_met'] else 'fail'}")
+
+%% md
+The grader estimated the length and said so. Its estimate, 850 to 900 words, was high by more than 50 words and
+still fell short of 900, so the draft went back. Both designs send the same first request, which the cache answers
+once, so the loop's first draft is the one call's text. After revising, the draft reached 981 words. A grader that
+estimates can pass a draft that is short by a few words, so a rule like this one needs a count made by code.
+
+## When to use it, and when not
+
+Use a separate grader when a request has many small rules and missing one makes the work unusable, as with briefs,
+forms, filings and generated documents. Give it only the request and the draft. When a rule can be checked by code,
+check it by code as well: the grader here estimated a word count that code could have counted exactly. When the
+writer already gets nearly everything right, as here, the loop mostly costs a second call per prompt, and it pays only
+on the few drafts that miss.
+
+**Recap.** On five IFEval prompts with three instructions each, Claude Haiku 5.5 alone followed 14 of 15
+instructions, and with a separate grader in the loop it followed 15 of 15. The grader agreed with the code checks on
+every grade and caught a 797-word answer to a 900-word request, at about half a cent for the whole loop. Next,
+reviewers whose findings must survive a refuter.

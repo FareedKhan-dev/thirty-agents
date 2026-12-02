@@ -1,0 +1,21 @@
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp4", "tool": "create_player_profile", "arguments": {"player_name": "StarPlayer", "_class": "Mage", "starting_level": 5}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "lawyer.get_experience", "arguments": {"name": "John Doe", "law_type": "Bankruptcy"}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}
+{"server": "mcp5", "tool": "sports_ranking.get_team_position", "arguments": {"team": "Golden State Warriors", "season": "2022-2023", "detailed": true}}

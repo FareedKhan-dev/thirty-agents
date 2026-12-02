@@ -1,0 +1,1689 @@
+[
+ {
+  "name": "MBTI.analyse",
+  "description": "Analyse personality based on the Myers-Briggs Type Indicator (MBTI) which sorts for preferences and generates a 4-letter personality type.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "thinking_vs_feeling": {
+     "description": "Preference of user between thinking and feeling.",
+     "type": "string"
+    },
+    "introverted_vs_extroverted": {
+     "description": "Preference of user between introverted and extroverted.",
+     "type": "string"
+    },
+    "judging_vs_perceiving": {
+     "description": "Preference of user between judging and perceiving.",
+     "type": "string"
+    },
+    "sensing_vs_intuition": {
+     "description": "Preference of user between sensing and intuition.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "thinking_vs_feeling",
+    "introverted_vs_extroverted",
+    "judging_vs_perceiving",
+    "sensing_vs_intuition"
+   ]
+  }
+ },
+ {
+  "name": "calculate.weight_in_space",
+  "description": "Calculate your weight on different planets given your weight on earth",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "weight_earth_kg": {
+     "description": "Your weight on Earth in Kilograms.",
+     "type": "integer"
+    },
+    "planet": {
+     "description": "The planet you want to know your weight on.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "weight_earth_kg",
+    "planet"
+   ]
+  }
+ },
+ {
+  "name": "calculate_electric_field_strength",
+  "description": "Calculate the electric field strength at a certain distance from a point charge.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "charge": {
+     "description": "The charge in Coulombs.",
+     "type": "number"
+    },
+    "distance": {
+     "description": "The distance from the charge in meters.",
+     "type": "integer"
+    },
+    "medium": {
+     "description": "The medium in which the charge and the point of calculation is located. Default is 'vacuum'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "charge",
+    "distance"
+   ]
+  }
+ },
+ {
+  "name": "calculate_integral",
+  "description": "Calculate the definite integral of a single-variable function.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "func": {
+     "description": "The function to be integrated.",
+     "type": "string"
+    },
+    "a": {
+     "description": "The lower bound of the integration.",
+     "type": "integer"
+    },
+    "b": {
+     "description": "The upper bound of the integration.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "func",
+    "a",
+    "b"
+   ]
+  }
+ },
+ {
+  "name": "calculate_mass",
+  "description": "Calculate the mass of a gas given its quantity and molar mass.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "quantity": {
+     "description": "The quantity of the gas.",
+     "type": "integer"
+    },
+    "molar_mass": {
+     "description": "The molar mass of the gas.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quantity",
+    "molar_mass"
+   ]
+  }
+ },
+ {
+  "name": "capacitance_calculator.calculate",
+  "description": "Calculate the capacitance of a parallel plate capacitor based on the area, distance and dielectric constant using the equation C = \u03b5\u2080KA/d.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "A": {
+     "description": "The area of one plate of the capacitor in square meters.",
+     "type": "integer"
+    },
+    "d": {
+     "description": "The distance between the two plates in meters.",
+     "type": "number"
+    },
+    "K": {
+     "description": "The dielectric constant (default is 1.0 for free space, optional).",
+     "type": "number"
+    }
+   },
+   "required": [
+    "A",
+    "d"
+   ]
+  }
+ },
+ {
+  "name": "circle.area",
+  "description": "Calculate the area of a circle with given radius",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "description": "Radius of the circle",
+     "type": "number"
+    },
+    "isDiameter": {
+     "description": "Whether the given length is the diameter of the circle, default is false",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "city_distance.find_shortest",
+  "description": "Calculates the shortest distance between two cities via available public transportation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_city": {
+     "description": "The city you are starting from. The parameter is in the format of city name.",
+     "type": "string"
+    },
+    "end_city": {
+     "description": "The city you are heading to.The parameter is in the format of city name.",
+     "type": "string"
+    },
+    "transportation": {
+     "description": "Preferred mode of public transportation. Default is 'bus'.",
+     "type": "string"
+    },
+    "allow_transfer": {
+     "description": "Allows transfer between different transportation if true. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "start_city",
+    "end_city"
+   ]
+  }
+ },
+ {
+  "name": "connectBluetooth",
+  "description": "Establishes a connection to a Bluetooth device using its name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "device_name": {
+     "description": "The name of the Bluetooth device to connect to.",
+     "type": "string"
+    },
+    "timeout": {
+     "description": "The number of seconds to attempt a connection before timing out.",
+     "default": 30,
+     "type": "integer"
+    },
+    "auto_reconnect": {
+     "description": "Whether to automatically attempt to reconnect if the connection is lost.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "device_name"
+   ]
+  }
+ },
+ {
+  "name": "cosine_similarity.calculate",
+  "description": "Calculate the cosine similarity between two vectors.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "vector1": {
+     "description": "The first vector for calculating cosine similarity.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "vector2": {
+     "description": "The second vector for calculating cosine similarity.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "rounding": {
+     "description": "Optional: The number of decimals to round off the result. Default 0",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "vector1",
+    "vector2"
+   ]
+  }
+ },
+ {
+  "name": "current_weather_condition",
+  "description": "Get the current weather conditions of a specific city including temperature and humidity.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The city that you want to get the current weather conditions for.",
+     "type": "string"
+    },
+    "country": {
+     "description": "The country of the city you specified.",
+     "type": "string"
+    },
+    "measurement": {
+     "description": "You can specify which unit to display the temperature in, 'c' for Celsius, 'f' for Fahrenheit. Default is 'c'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city",
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "deck_of_cards.odds",
+  "description": "Compute the probability of drawing a specific suit from a given deck of cards.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "suit": {
+     "description": "The card suit. Valid values include: 'spades', 'clubs', 'hearts', 'diamonds'.",
+     "type": "string"
+    },
+    "deck_type": {
+     "description": "Type of deck, normal deck includes joker, and without_joker deck excludes joker.",
+     "default": "normal",
+     "type": "string"
+    }
+   },
+   "required": [
+    "suit",
+    "deck_type"
+   ]
+  }
+ },
+ {
+  "name": "detect_beats_and_filter",
+  "description": "Analyzes an audio file to detect beats and filters them based on confidence levels and timing. Returns a list of times in seconds, each representing the occurrence of a significant beat within the audio file.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "capture_percentage": {
+     "description": "Filters beats by excluding those below a specified confidence percentile. Values range from 0 to 100 (inclusive).",
+     "type": "integer"
+    },
+    "confidence_window_size": {
+     "description": "Selects the highest confidence beat within a given time window in seconds (e.g., 0.5), to ensure distinct beats are chosen in that period.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "capture_percentage",
+    "confidence_window_size"
+   ]
+  }
+ },
+ {
+  "name": "doctor.search",
+  "description": "Search for a doctor based on area of expertise and location",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Los Angeles, CA",
+     "type": "string"
+    },
+    "specialization": {
+     "description": "Medical specialization. For example, 'Cardiology', 'Orthopedics', 'Gynecology'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "specialization"
+   ]
+  }
+ },
+ {
+  "name": "draw_rectangle",
+  "description": "Draw a rectangle given its width and height.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "width": {
+     "description": "The width of the rectangle.",
+     "type": "integer"
+    },
+    "height": {
+     "description": "The height of the rectangle.",
+     "type": "integer"
+    },
+    "color": {
+     "description": "The color of the rectangle. Default is 'black'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "width",
+    "height"
+   ]
+  }
+ },
+ {
+  "name": "electromagnetism.ampere_law",
+  "description": "Calculate magnetic field strength using Ampere's Circuital Law. Input the current enclosed by a circular path and the distance from the center of the circle. Can be applied to a cylindrical or spherical symmetry of consistent magnetic field. ",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "enclosed_current": {
+     "description": "The total current enclosed by the loop. In Amperes.",
+     "type": "number"
+    },
+    "radius": {
+     "description": "The radius of the circle or the distance from the center of the circular path. In meters.",
+     "type": "number"
+    },
+    "mu0": {
+     "description": "Permeability of free space. Its value is default approximated to be 0.000001256 H/m. Optional",
+     "type": "number"
+    }
+   },
+   "required": [
+    "enclosed_current",
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "electromagnetism.biot_savart_law",
+  "description": "Calculate magnetic field strength using Biot-Savart law. Input the current in Ampere and the distance in meters.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "current": {
+     "description": "The current in the conductor, in Amperes.",
+     "type": "integer"
+    },
+    "distance": {
+     "description": "Distance from the current carrying conductor, in meters.",
+     "type": "integer"
+    },
+    "mu0": {
+     "description": "Permeability of free space. Its value is default approximated to be 0.000001256 H/m. Optional",
+     "type": "number"
+    }
+   },
+   "required": [
+    "current",
+    "distance"
+   ]
+  }
+ },
+ {
+  "name": "entropy_change.calculate",
+  "description": "Calculate the change in entropy for a mass of a specific substance under set initial and final conditions.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "substance": {
+     "description": "The substance for which the change in entropy is calculated.",
+     "type": "string"
+    },
+    "mass": {
+     "description": "The mass of the substance in kg.",
+     "type": "integer"
+    },
+    "initial_temperature": {
+     "description": "The initial temperature of the substance in degree Celsius.",
+     "type": "integer"
+    },
+    "final_temperature": {
+     "description": "The final temperature of the substance in degree Celsius.",
+     "type": "integer"
+    },
+    "pressure": {
+     "description": "The pressure the substance is under in atmospheres.",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "substance",
+    "mass",
+    "initial_temperature",
+    "final_temperature"
+   ]
+  }
+ },
+ {
+  "name": "events.find_event",
+  "description": "Find events suitable for groups based on specified criteria such as location and event type.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Seattle, WA",
+     "type": "string"
+    },
+    "event_type": {
+     "description": "Type of event. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Concert",
+       "Sports",
+       "Exhibition",
+       "Festival"
+      ],
+      "type": "string"
+     }
+    },
+    "group_size": {
+     "description": "Size of the group that the event should accommodate.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "group_size"
+   ]
+  }
+ },
+ {
+  "name": "extract_parameters_v1",
+  "description": "Extracts parameters for generating a database query to answer a user's question, identifying demographics, target entities, metrics, country, and date range.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "demographics": {
+     "description": "Array of strings indicating demographics, geographic, or psychographic characteristics, e.g., 'wealthy', 'women'. If no demographics inferred, return empty array.",
+     "default": [],
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "targets": {
+     "description": "Array of target entities and types. Each entry is a string combining 'target' and 'target_type', such as 'brand:Nike' or 'country:USA'.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "metrics": {
+     "description": "Array of strings for attitudinal metrics about target entities, e.g., 'trust', 'usage frequency'.",
+     "enum": [
+      "favorability",
+      "admired employer",
+      "buzz",
+      "community impact",
+      "purchasing consideration",
+      "trust",
+      "usage frequency",
+      "value",
+      "promoter",
+      "view"
+     ],
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "country": {
+     "description": "Country related to the demographics of interest. If unspecified, default is null.",
+     "default": null,
+     "type": "string"
+    },
+    "min_date": {
+     "description": "Start date of the date range in YYYY-MM-DD format. Default is null, representing no specific start date.",
+     "default": null,
+     "type": "string"
+    },
+    "max_date": {
+     "description": "End date of the date range in YYYY-MM-DD format. Default is null, representing no specific end date.",
+     "default": null,
+     "type": "string"
+    },
+    "interval": {
+     "description": "Aggregation interval for data reporting, e.g., 'daily', 'monthly'. If unspecified, default is null.",
+     "enum": [
+      "day",
+      "week",
+      "month",
+      "quarter",
+      "year"
+     ],
+     "default": null,
+     "type": "string"
+    }
+   },
+   "required": [
+    "targets",
+    "metrics"
+   ]
+  }
+ },
+ {
+  "name": "fMRI.analyze",
+  "description": "This function takes in fMRI data to output analyzed data.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "data_source": {
+     "description": "The path where the data is stored.",
+     "type": "string"
+    },
+    "sequence_type": {
+     "description": "Type of fMRI sequence",
+     "type": "string"
+    },
+    "smooth": {
+     "description": "Spatial smoothing FWHM. In mm.",
+     "type": "integer"
+    },
+    "voxel_size": {
+     "description": "Size of isotropic voxels in mm.",
+     "default": 3,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "data_source",
+    "sequence_type",
+    "smooth"
+   ]
+  }
+ },
+ {
+  "name": "finance.property_depreciation",
+  "description": "Calculates the depreciated value of a property given its initial cost, depreciation rate, and the number of years.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_cost": {
+     "description": "The initial cost of the property.",
+     "type": "integer"
+    },
+    "depreciation_rate": {
+     "description": "The annual depreciation rate in percentage.",
+     "type": "integer"
+    },
+    "years": {
+     "description": "The number of years for which to calculate the depreciation.",
+     "type": "integer"
+    },
+    "monthly": {
+     "description": "If set to true, it will calculate monthly depreciation instead of annually. (optional)",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "initial_cost",
+    "depreciation_rate",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "financial.simple_interest",
+  "description": "Calculates simple interest.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "principle": {
+     "description": "The initial amount of money that interest is being calculated for.",
+     "type": "number"
+    },
+    "rate": {
+     "description": "The annual interest rate, as a decimal. E.g., an annual interest rate of 5% would be represented as 0.05.",
+     "type": "number"
+    },
+    "time": {
+     "description": "The amount of time, in years, that the money is to be compounded for.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "principle",
+    "rate",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "financial_ratios.calculate_ROE",
+  "description": "Calculate the return on equity (ROE) for a company.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "net_income": {
+     "description": "Net income for the period.",
+     "type": "number"
+    },
+    "shareholder_equity": {
+     "description": "Average shareholder equity for the period.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "net_income",
+    "shareholder_equity"
+   ]
+  }
+ },
+ {
+  "name": "find_concert",
+  "description": "Locate a concert in a specified location within a certain budget.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city where you are looking for a concert. In the format City, State.",
+     "type": "string"
+    },
+    "price": {
+     "description": "Maximum ticket price.",
+     "type": "integer"
+    },
+    "genre": {
+     "description": "Music genre of the concert. Default to 'Jazz'. ",
+     "enum": [
+      "Rock",
+      "Pop",
+      "Country",
+      "Jazz",
+      "Classical"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "price"
+   ]
+  }
+ },
+ {
+  "name": "find_restaurant",
+  "description": "Locate nearby restaurants based on user defined criteria",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location where user wants to search for a restaurant.",
+     "type": "string"
+    },
+    "type": {
+     "description": "The type of the cuisine/restaurant.",
+     "type": "string"
+    },
+    "diet_option": {
+     "description": "Special dietary preferences.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "type",
+    "diet_option"
+   ]
+  }
+ },
+ {
+  "name": "game_valuation",
+  "description": "Get the current market value of a vintage video game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game_name": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "release_year": {
+     "description": "The year the game was released.",
+     "type": "integer"
+    },
+    "condition": {
+     "description": "The condition of the game. Default is 'Used'.",
+     "enum": [
+      "New",
+      "Like New",
+      "Used",
+      "Fair",
+      "Poor"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "game_name",
+    "release_year"
+   ]
+  }
+ },
+ {
+  "name": "games.price.find",
+  "description": "Find the current price for a specific game on a specified gaming platform.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The gaming platform, e.g. Xbox, Playstation, PC.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "platform"
+   ]
+  }
+ },
+ {
+  "name": "genetics.calculate_similarity",
+  "description": "Calculates the genetic similarity between two species based on their DNA sequences.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species1": {
+     "description": "The first species to compare.",
+     "type": "string"
+    },
+    "species2": {
+     "description": "The second species to compare.",
+     "type": "string"
+    },
+    "format": {
+     "description": "The format of the result (percentage or fraction). Default is percentage.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "species1",
+    "species2"
+   ]
+  }
+ },
+ {
+  "name": "geometry.circumference",
+  "description": "Calculate the circumference of a circle given the radius.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "description": "The radius of the circle.",
+     "type": "integer"
+    },
+    "units": {
+     "description": "Units for the output circumference measurement. Default is 'cm'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "geometry_square.calculate",
+  "description": "Calculates the area and perimeter of a square given the side length.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "side": {
+     "description": "The length of a side of the square.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "side"
+   ]
+  }
+ },
+ {
+  "name": "get_bigfive_scores",
+  "description": "Retrieve Big Five Personality trait scores based on individual's behavioural characteristics.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "characteristics": {
+     "description": "List of user's behavioural characteristics.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "scale": {
+     "description": "The scoring scale of traits (default is medium).",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "characteristics"
+   ]
+  }
+ },
+ {
+  "name": "get_bureau_statistics",
+  "description": "Retrieve statistical data for a specific year and statistical category",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "description": "The year for which to retrieve the statistical data",
+     "type": "integer"
+    },
+    "category": {
+     "description": "The statistical category (e.g., employment, crime, health)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "year",
+    "category"
+   ]
+  }
+ },
+ {
+  "name": "get_demographics",
+  "description": "Retrieve demographic data for a specific year and demographic category",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "description": "The year for which to retrieve the demographic data",
+     "type": "integer"
+    },
+    "category": {
+     "description": "The demographic category (e.g., gender, race, age)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "year",
+    "category"
+   ]
+  }
+ },
+ {
+  "name": "get_exchange_rate_with_fee",
+  "description": "Retrieve the exchange rate between two currencies including transaction fee.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "base_currency": {
+     "description": "The base currency.",
+     "type": "string"
+    },
+    "target_currency": {
+     "description": "The target currency.",
+     "type": "string"
+    },
+    "fee": {
+     "description": "The transaction fee in percentage. Default is 0%.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "base_currency",
+    "target_currency",
+    "fee"
+   ]
+  }
+ },
+ {
+  "name": "get_game_item_stats",
+  "description": "Retrieve the statistics of a specific item in a specific video game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The game to retrieve information from.",
+     "type": "string"
+    },
+    "item": {
+     "description": "The name of the item in the game.",
+     "type": "string"
+    },
+    "stat": {
+     "description": "Specific statistic required.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "item",
+    "stat"
+   ]
+  }
+ },
+ {
+  "name": "get_instrument_info",
+  "description": "Retrieve the details about a specific musical instrument based on its name, maker, and manufacturing year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the instrument.",
+     "type": "string"
+    },
+    "maker": {
+     "description": "The name of the maker who created the instrument.",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year the instrument was made.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "name",
+    "maker",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "get_metal_price",
+  "description": "Retrieve the current price for a specified metal and measure.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "metal": {
+     "description": "The metal whose price needs to be fetched.",
+     "type": "string"
+    },
+    "measure": {
+     "description": "The measure unit for price, like 'ounce' or 'kg'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "metal",
+    "measure"
+   ]
+  }
+ },
+ {
+  "name": "get_sport_ranking",
+  "description": "Retrieve the current world ranking of a sportsperson based on the sport and player's name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sport": {
+     "description": "Name of the sport.",
+     "type": "string"
+    },
+    "player_name": {
+     "description": "Name of the player.",
+     "type": "string"
+    },
+    "gender": {
+     "description": "Gender of the player. This is optional. The possible values are male or female.",
+     "default": "all",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sport",
+    "player_name"
+   ]
+  }
+ },
+ {
+  "name": "get_team_ranking",
+  "description": "Retrieve the FIFA ranking of a specific soccer team for a certain year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the soccer team.",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year for which the ranking is to be retrieved.",
+     "type": "integer"
+    },
+    "gender": {
+     "description": "The gender of the team. It can be either 'men' or 'women'. Default is 'men'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "team_name",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "get_tickets",
+  "description": "Retrieve a list of tickets for a specified customer based on the company name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "customer": {
+     "description": "The name of the company for which to retrieve tickets.",
+     "type": "string"
+    },
+    "status": {
+     "description": "The status of the tickets to be retrieved.",
+     "enum": [
+      "open",
+      "closed",
+      "pending",
+      "resolved"
+     ],
+     "default": "open",
+     "type": "string"
+    },
+    "limit": {
+     "description": "The maximum number of tickets to retrieve.",
+     "default": 50,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "customer"
+   ]
+  }
+ },
+ {
+  "name": "get_vegan_recipe",
+  "description": "Retrieve a vegan soup recipe based on the provided cooking time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "dish_type": {
+     "description": "The type of dish, e.g. soup, dessert, etc.",
+     "enum": [
+      "soup",
+      "main dish",
+      "dessert",
+      "salad"
+     ],
+     "type": "string"
+    },
+    "cooking_time": {
+     "description": "The maximum cooking time for the recipe in minutes.",
+     "type": "integer"
+    },
+    "ingredient_preference": {
+     "description": "Preferred ingredients to be included in the recipe, if any. Default to not use it if not provided.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "dish_type",
+    "cooking_time"
+   ]
+  }
+ },
+ {
+  "name": "guitar_price.find",
+  "description": "Retrieve the price of a specific used guitar model based on its condition and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "model": {
+     "description": "The model of the guitar.",
+     "type": "string"
+    },
+    "condition": {
+     "description": "The condition of the guitar.",
+     "enum": [
+      "Poor",
+      "Good",
+      "Excellent"
+     ],
+     "type": "string"
+    },
+    "location": {
+     "description": "The location where the guitar is being sold.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "model",
+    "condition",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "house_price_forecast",
+  "description": "Predict the house prices for a specific location and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the house price prediction for.",
+     "type": "string"
+    },
+    "months": {
+     "description": "Number of future months for the prediction.",
+     "type": "integer"
+    },
+    "features": {
+     "description": "Additional features considered for prediction. Not required. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "SqFt",
+       "Bedrooms",
+       "Bathrooms",
+       "Location"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location",
+    "months"
+   ]
+  }
+ },
+ {
+  "name": "integrate",
+  "description": "Calculate the area under a curve for a specified function between two x values.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "function": {
+     "description": "The function to integrate, represented as a string. For example, 'x^3'",
+     "type": "string"
+    },
+    "start_x": {
+     "description": "The starting x-value to integrate over.",
+     "type": "integer"
+    },
+    "end_x": {
+     "description": "The ending x-value to integrate over.",
+     "type": "integer"
+    },
+    "method": {
+     "description": "The method of numerical integration to use. Choices are 'trapezoid' or 'simpson'. Default is 'trapezoid'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "function",
+    "start_x",
+    "end_x"
+   ]
+  }
+ },
+ {
+  "name": "investment.predictProfit",
+  "description": "Predict the profit for given investment after specified number of years.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "investment_amount": {
+     "description": "The amount invested in dollars.",
+     "type": "integer"
+    },
+    "annual_return": {
+     "description": "The annual return rate of the investment.",
+     "type": "number"
+    },
+    "years": {
+     "description": "The time period in years for which the investment is made.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "investment_amount",
+    "annual_return",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "math.roots.cubic",
+  "description": "Calculate the roots of a cubic equation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "description": "Coefficient of the third-degree term.",
+     "type": "number"
+    },
+    "b": {
+     "description": "Coefficient of the second-degree term.",
+     "type": "number"
+    },
+    "c": {
+     "description": "Coefficient of the first-degree term.",
+     "type": "number"
+    },
+    "d": {
+     "description": "Constant term.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  }
+ },
+ {
+  "name": "math_roots.quadratic",
+  "description": "Calculate the roots of a quadratic equation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "description": "Coefficient of the second-degree term.",
+     "type": "integer"
+    },
+    "b": {
+     "description": "Coefficient of the first-degree term.",
+     "type": "integer"
+    },
+    "c": {
+     "description": "Constant term.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ },
+ {
+  "name": "park_search.find",
+  "description": "Search for parks based on facilities and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "facilities": {
+     "description": "List of facilities in the park.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "location": {
+     "description": "Location or city where the park is.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "facilities",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "patient.get_mri_report",
+  "description": "Fetch the brain MRI report of the patient for a given status.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "patient_id": {
+     "description": "The patient identifier.",
+     "type": "string"
+    },
+    "mri_type": {
+     "description": "Type of the MRI. Default to be 'brain'.",
+     "enum": [
+      "brain",
+      "spinal",
+      "chest",
+      "abdominal"
+     ],
+     "type": "string"
+    },
+    "status": {
+     "description": "Status of the report, could be 'in progress', 'concluded' or 'draft'.",
+     "enum": [
+      "in progress",
+      "concluded",
+      "draft"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "patient_id",
+    "status"
+   ]
+  }
+ },
+ {
+  "name": "play_sound_wave",
+  "description": "This function is for playing a sound wave file.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "wave_file": {
+     "description": "The filename of the sound wave file to be played.",
+     "type": "string"
+    },
+    "volume": {
+     "description": "The volume level at which the sound is to be played (1 is 100%).",
+     "default": 1,
+     "type": "number"
+    }
+   },
+   "required": [
+    "wave_file"
+   ]
+  }
+ },
+ {
+  "name": "poker_probability.full_house",
+  "description": "Calculate the probability of getting a full house in a poker game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "deck_size": {
+     "description": "The size of the deck. Default is 52.",
+     "type": "integer"
+    },
+    "hand_size": {
+     "description": "The size of the hand. Default is 5.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "deck_size",
+    "hand_size"
+   ]
+  }
+ },
+ {
+  "name": "prime_factorize",
+  "description": "Calculate the prime factorization of a given integer.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number": {
+     "description": "The number for which to calculate the prime factorization.",
+     "type": "integer"
+    },
+    "return_type": {
+     "description": "Determines the format of the returned prime factorization. Can be 'list' for a list of all prime factors or 'dictionary' for a count of each prime factor. Default is 'list'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "number"
+   ]
+  }
+ },
+ {
+  "name": "property_records.get",
+  "description": "Fetch property records based on location, parcel number and county.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "address": {
+     "description": "Address of the property.",
+     "type": "string"
+    },
+    "parcel_number": {
+     "description": "Parcel number of the property.",
+     "type": "string"
+    },
+    "county": {
+     "description": "County where the property is located.",
+     "type": "string"
+    },
+    "include_owner": {
+     "description": "Include owner's name in the property record. Default is false.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "address",
+    "parcel_number",
+    "county"
+   ]
+  }
+ },
+ {
+  "name": "religion_history.get_schisms",
+  "description": "Retrieves a list of major schisms in a specified religion.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion": {
+     "description": "Name of the religion for which to retrieve the schisms.",
+     "type": "string"
+    },
+    "count": {
+     "description": "Number of top schisms to retrieve.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "religion",
+    "count"
+   ]
+  }
+ },
+ {
+  "name": "restaurant.find",
+  "description": "Locate restaurants based on specific criteria such as cuisine and price range",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "cuisine": {
+     "description": "The type of cuisine preferred.",
+     "type": "string"
+    },
+    "price": {
+     "description": "Price range of the restaurant in format ['low', 'mid', 'high']. Default ['low', 'mid', 'high']",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "cuisine"
+   ]
+  }
+ },
+ {
+  "name": "ride_hailing.get_rides",
+  "description": "Find ride from source to destination with an optional cost limit",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "description": "The starting point of the journey",
+     "type": "string"
+    },
+    "destination": {
+     "description": "The endpoint of the journey",
+     "type": "string"
+    },
+    "max_cost": {
+     "description": "The maximum cost of the ride. It is optional. Default is 1000000",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "source",
+    "destination"
+   ]
+  }
+ },
+ {
+  "name": "sports_data.basketball.most_points_career",
+  "description": "Returns the record for the most points scored by a player in his career in NBA, including the player name, total points scored, and career span.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "league": {
+     "description": "The specific basketball league for which to fetch the record. In this case, 'NBA'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "league"
+   ]
+  }
+ },
+ {
+  "name": "sports_data.basketball.most_points_single_game",
+  "description": "Returns the record for the most points scored by a single player in one game of NBA, including the player name, points scored, and game date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "league": {
+     "description": "The specific basketball league for which to fetch the record. In this case, 'NBA'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "league"
+   ]
+  }
+ },
+ {
+  "name": "sum",
+  "description": "Calculate the sum of two numeric values.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "description": "The first operand in the summation; a floating-point number.",
+     "type": "number"
+    },
+    "b": {
+     "description": "The second operand in the summation; a floating-point number.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "a",
+    "b"
+   ]
+  }
+ },
+ {
+  "name": "thermo.calculate_energy",
+  "description": "Calculate the energy required or released during a phase change using mass, the phase transition temperature and the specific latent heat.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "mass": {
+     "description": "Mass of the substance in grams.",
+     "type": "integer"
+    },
+    "phase_transition": {
+     "description": "Phase transition. Can be 'melting', 'freezing', 'vaporization', 'condensation'.",
+     "type": "string"
+    },
+    "substance": {
+     "description": "The substance which is undergoing phase change, default is 'water'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "mass",
+    "phase_transition"
+   ]
+  }
+ },
+ {
+  "name": "todo_add",
+  "description": "Adds a new item to the to-do list for tracking and further processing.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "content": {
+     "description": "The text description of the to-do item.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "content"
+   ]
+  }
+ },
+ {
+  "name": "tourist_spot_info",
+  "description": "Retrieve information about a specific tourist spot.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "spot": {
+     "description": "The name of the tourist spot you want to get information for.",
+     "type": "string"
+    },
+    "city": {
+     "description": "The city where the tourist spot is located.",
+     "type": "string"
+    },
+    "details": {
+     "description": "Details of the tourist spot to get information on. For multiple details, separate them by comma.",
+     "default": "timing, attractions",
+     "type": "array",
+     "items": {
+      "enum": [
+       "timing",
+       "attractions",
+       "tickets",
+       "accessibility",
+       "history"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "spot",
+    "city"
+   ]
+  }
+ },
+ {
+  "name": "unit_conversion",
+  "description": "Convert a value from one unit to another.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "description": "The value to be converted.",
+     "type": "number"
+    },
+    "from_unit": {
+     "description": "The unit to convert from.",
+     "type": "string"
+    },
+    "to_unit": {
+     "description": "The unit to convert to.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value",
+    "from_unit",
+    "to_unit"
+   ]
+  }
+ }
+]

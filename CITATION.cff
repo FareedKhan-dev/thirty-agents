@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "Thirty AI agents, each tested against a simple design"
+abstract: "Thirty agent architectures that teams run in production, each built on the problem it exists for and run on a small sample of public data beside the simplest design a team would try first: one tested package, one course notebook with every output, and every model answer cached so the course replays at no cost."
+authors:
+  - family-names: Khan
+    given-names: Fareed
+repository-code: "https://github.com/FareedKhan-dev/thirty-agents"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-02"
+keywords:
+  - ai-agents
+  - agentic-ai
+  - agent-architectures
+  - evaluation
+  - claude
+  - qwen

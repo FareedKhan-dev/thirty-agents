@@ -1,0 +1,254 @@
+%% md
+## 29 · Root-cause investigation: one incident, many noisy signals
+
+**Theory.** When one service fails, its trouble spreads to the services it calls and to the services that call it,
+so the loudest signal on the dashboard is often not where the fault started. Datadog's investigation agent
+"dynamically generates multiple root cause hypotheses and tests them by querying data across your environment and
+reasoning over the results" ([Datadog](https://www.datadoghq.com/blog/bits-ai-sre/)), and "When a sub-hypothesis is
+supported by evidence, the agent digs deeper" ([Datadog](https://www.datadoghq.com/blog/building-bits-ai-sre/)).
+Microsoft reports that "35,000+ incidents have been handled autonomously by Azure SRE Agent" over nine months
+([Microsoft](https://techcommunity.microsoft.com/blog/appsonazureblog/how-we-build-and-use-azure-sre-agent-with-agentic-workflows/4508753)),
+and its investigator "spawned parallel subagents for each task, each operating in its own context window"
+([Microsoft](https://techcommunity.microsoft.com/blog/appsonazureblog/the-agent-that-investigates-itself/4500073)).
+Our agent is such a tree: it proposes hypotheses, checks each one in a short context of its own with read-only
+tools, follows each check to the services it names, and ranks the causes from a ledger of verdicts. The baseline is
+one agent with the same tools in one context.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "start": (1.7, 4.6, "incident: services, call graph,\nlargest change per service", "data"),
+    "propose": (5.0, 4.6, "propose 3 to 5 hypotheses:\na service and a failure", "llm"),
+    "queue": (8.4, 4.6, "code: queue of hypotheses,\nat most 8 checks", "code"),
+    "check": (8.4, 2.8, "check one hypothesis in its\nown context, read-only tools", "llm"),
+    "ledger": (5.0, 2.8, "code: ledger of verdicts\nwith their evidence", "code"),
+    "rank": (1.7, 2.8, "rank up to three services\nfrom the ledger", "llm"),
+    "answer": (1.7, 1.1, "root cause, ranked", "output"),
+}
+edges = [("start", "propose", None), ("propose", "queue", "hypotheses"), ("queue", "check", "next one"),
+         ("check", "ledger", "verdict"), ("ledger", "queue", "services to check next", "dashed"),
+         ("ledger", "rank", None), ("rank", "answer", None)]
+draw_flow(nodes, edges, "ch29_flow", "Each hypothesis is checked on its own, and the evidence decides what comes next",
+          "a model proposes where the fault started, each guess is checked in a short context of its own with "
+          "read-only tools, the checks name services to look at next, and a final call ranks the causes from the "
+          "ledger", size=(10.6, 5.6), box=(2.7, 0.85))
+
+%% md
+## The sample: ten Online Boutique incidents
+
+RCAEval injects faults into Online Boutique, a demo shop, and records the metrics and logs of its ten services and
+its Redis cache around each fault ([RCAEval](https://github.com/phamquiluan/RCAEval), MIT). Its second suite has 90
+incidents: five services, six kinds of fault, three runs each. The free check ranks the services by their largest
+robust z score, a simple statistical ranking, and it names the root cause first in 85 of the 90. So we take the 5
+incidents it gets wrong and 5 of the 85 it gets right, drawn with seed 0. In the first half an investigation is
+needed, and in the second it must not undo a right answer. The case folders are named after their answers, so the
+agents only ever see an incident number.
+
+%% code
+# ---- the free check on all 90 incidents, and the ten sampled ----
+import json
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from typing import Literal
+
+from agents30 import config
+from agents30.agents import a29_rca as ch29
+from agents30.agents.a29_rca import (CALLS, CHECK_REQUESTS, EFFORT, ERRORISH, MAX_CHECKS, MAX_REQUESTS,
+                                     PROPOSE_SCHEMA, RANK_SCHEMA, Incident, _num, _usage, _z, canon, files, sample,
+                                     service_of, statistical_ranking)
+from agents30.clients import ClaudeClient
+from agents30.tools import Toolset, tool
+
+all29 = json.loads((config.SAMPLES / "ch29" / "free_check_all.json").read_text(encoding="utf-8"))
+print(f"  {'fault':<7} {'incidents':>9} {'ranking first right':>20}")
+for fault in sorted({r["fault"] for r in all29}):
+    rs = [r for r in all29 if r["fault"] == fault]
+    print(f"  {fault:<7} {len(rs):>9} {sum(r['position'] == 1 for r in rs):>20}")
+items29 = sample()
+by_case29 = {r["case"]: r for r in all29}
+print(f"\n  {'incident':<12} {'fault':<7} {'root cause':<22} {'ranking puts first':<22} {'root at':>7}")
+for it in items29:
+    r = by_case29[it["case"]]
+    print(f"  {it['id']:<12} {it['fault']:<7} {it['root']:<22} {r['first']:<22} {r['position']:>7}")
+client29 = ClaudeClient(ch29.CHAPTER)
+
+%% md
+## The build
+
+Both designs start from the same message: the services, who calls whom as measured from one incident's traces,
+when the incident began, and every service's largest metric change with its error-like log lines. The robust z score
+measures a change against the service's own noise before the fault, so a quiet service with a small change can
+outscore a busy one with a large change:
+
+%% code @source agents30.agents.a29_rca:robust_z,ranking,opening,overview
+# ---- the robust score, the free ranking, and what both designs are shown first ----
+inc29 = Incident(items29[0]["case"])
+print(opening(inc29) + "\n")
+print(overview(inc29))
+
+%% md
+In this incident emailservice moved the most by z score, while checkoutservice, which calls it, moved the most in
+seconds. The tools are read-only questions an engineer asks of the telemetry: one service's metric changes, its log
+changes, and a search of its logs. Both designs use the same functions, and only the tool that ends the work
+differs, an answer for the single agent and a verdict for a check:
+
+%% code @source agents30.agents.a29_rca:toolset
+# ---- the read-only tools, shared by both designs ----
+tools29 = toolset(inc29, {}, "answer")
+print(tools29.run("metric_changes", {"service": "checkoutservice"})[0])
+print(tools29.run("log_changes", {"service": "emailservice"})[0])
+
+%% md
+The baseline is one agent with those tools in one context, at most 16 requests. The instruction both designs share
+explains how a fault spreads along calls:
+
+%% code @source agents30.agents.a29_rca:SRE,SINGLE,loop,single
+# ---- the baseline: one agent, every tool, one context ----
+one29 = single(client29, inc29, "main-single")
+print(f"  {items29[0]['id']}: answer {one29['answer']} in {one29['requests']} requests")
+print(f"  reason: {one29['reason']}")
+
+%% md
+On the first incident the single agent asked for three services' numbers at once and answered in three requests.
+The tree proposes three to five hypotheses, checks each in its own short context of at most six requests, adds the
+services each check points to, stops at eight checks, and ranks the causes from the ledger:
+
+%% code @source agents30.agents.a29_rca:PROPOSE,CHECK,RANK,tree
+# ---- the agent: hypotheses checked one by one, each in its own context ----
+tree29 = tree(client29, inc29, "main-tree")
+print(f"  {items29[0]['id']}: proposed {tree29['proposed']}")
+for x in tree29["ledger"]:
+    print(f"    {x['service']:<22} {x['status']:<12} next {x['next']}")
+print(f"  answer {tree29['answer']} in {tree29['requests']} requests")
+
+%% md
+## The run and the score
+
+The score compares each answer with RCAEval's own record of the root cause: is it named first, and is it among the
+first three. On item 1 the first version of the tree refuted the right service with a wrong comparison. So before
+the main run, the shared instruction gained one rule: a slower callee explains at most as much of its caller's
+slowdown as its own latency rose, in seconds (D41).
+
+%% code @source agents30.agents.a29_rca:hit,run_designs
+# ---- both designs on the ten incidents, replayed from the cache ----
+res29 = run_designs(client29)
+ids29 = [it["id"] for it in items29]
+
+
+def mark29(h):
+    """'first', 'top 3' or 'missed', from a (first, top three) pair."""
+    return "first" if h[0] else ("top 3" if h[1] else "missed")
+
+
+print(f"  {'incident':<12} {'fault':<7} {'root cause':<22} {'statistics':<11} {'one agent':<10} {'tree':<7} "
+      f"{'requests: one tree':>18}")
+for v in ids29:
+    r = res29["items"][v]
+    print(f"  {v:<12} {r['fault']:<7} {r['root']:<22} {mark29(r['stats_hit']):<11} {mark29(r['single_hit']):<10} "
+          f"{mark29(r['tree_hit']):<7} {r['single']['requests']:>14} {r['tree']['requests']:>4}")
+for d, name in (("stats", "statistics"), ("single", "one agent"), ("tree", "tree")):
+    hits = [res29["items"][v][f"{d}_hit"] for v in ids29]
+    hard = [res29["items"][v][f"{d}_hit"][0] for v in ids29 if not res29["items"][v]["stats_right"]]
+    line = f"\n  {name:<10} first {sum(h[0] for h in hits)} of 10 ({sum(hard)} of the 5 the statistics miss), " \
+           f"first three {sum(h[1] for h in hits)}"
+    if d != "stats":
+        xs = [res29["items"][v][d] for v in ids29]
+        line += (f"; {sum(x['requests'] for x in xs)} requests, {sum(x['input_tokens'] for x in xs):,} input and "
+                 f"{sum(x['output_tokens'] for x in xs):,} output tokens, ${sum(x['usd'] for x in xs):.4f}, "
+                 f"{sum(x['seconds'] for x in xs):.0f} s")
+    print(line)
+led29 = [x for v in ids29 for x in res29["items"][v]["tree"]["ledger"]]
+print(f"\n  tree checks {len(led29)}: " + ", ".join(f"{s} {sum(x['status'] == s for x in led29)}"
+                                              for s in ("supported", "refuted", "inconclusive")))
+print("  incidents where a check refuted the real root cause: "
+      + ", ".join(v for v in ids29 if any(x["service"] == res29["items"][v]["root"] and x["status"] == "refuted"
+                                         for x in res29["items"][v]["tree"]["ledger"])))
+
+%% md
+
+One agent named the root cause first in 9 of the 10 incidents, the tree in 7, and both had it in their first three
+every time. On the five incidents the statistics get wrong, the single agent found all five and the tree four. The
+tree also cost far more: 176 requests against 30, $0.097 against $0.015, and 681 seconds against 104. Its 53 checks
+refuted 38 hypotheses, and three of those refutations hit the real root cause.
+
+%% code
+# ---- who named the root cause, incident by incident, and what it cost in requests ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, MUTED, finish
+
+x29 = np.arange(len(ids29))
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10.6, 4.8), sharex=True, gridspec_kw={"height_ratios": [1.2, 1]})
+for v_i, v in enumerate(ids29):
+    if not res29["items"][v]["stats_right"]:
+        for ax in (ax1, ax2):
+            ax.axvspan(v_i - 0.5, v_i + 0.5, color="#ecebe6", zorder=0)
+rows29 = [("stats", "statistics", MUTED), ("single", "one agent", C1), ("tree", "hypothesis tree", C2)]
+for k, (d, name, c) in enumerate(rows29):
+    for v_i, v in enumerate(ids29):
+        first, top3 = res29["items"][v][f"{d}_hit"]
+        if first:
+            ax1.scatter(v_i, k, s=110, color=c, zorder=3)
+        elif top3:
+            ax1.scatter(v_i, k, s=110, facecolors="none", edgecolors=c, linewidths=1.6, zorder=3)
+        else:
+            ax1.scatter(v_i, k, s=70, marker="x", color=INK2, zorder=3)
+ax1.set_yticks(range(3), [n for _, n, _ in rows29], fontsize=8)
+ax1.set_ylim(2.6, -0.6)
+ax1.set_title("filled: named first; ring: in the first three; cross: missed; shaded: the statistics miss it",
+              fontsize=8, color=INK2, loc="left")
+for j, (d, c, name) in enumerate((("single", C1, "one agent"), ("tree", C2, "hypothesis tree"))):
+    ax2.bar(x29 + (j - 0.5) * 0.38, [res29["items"][v][d]["requests"] for v in ids29], 0.36, color=c, label=name)
+ax2.set_ylabel("requests")
+ax2.legend(loc="upper left", ncol=2, fontsize=7.5)
+ax2.set_xticks(x29, [f"{v.split('-')[1]}\n{res29['items'][v]['fault']}" for v in ids29], fontsize=7.5)
+first29 = {d: sum(res29["items"][v][f"{d}_hit"][0] for v in ids29) for d in ("stats", "single", "tree")}
+finish(fig, "ch29_results", f"One agent named the root cause first in {first29['single']} of 10 incidents, the "
+                            f"hypothesis tree in {first29['tree']}, the statistics in {first29['stats']}",
+       "ten RCAEval Online Boutique incidents, five that a statistical ranking gets wrong and five it gets right; "
+       "Claude Haiku 5.5 in both designs, with the same read-only tools")
+
+%% md
+All three of the tree's misses are on the product catalog, which every page calls many times: in one incident's
+traces, the frontend called it 122 times as often as it called checkout. Each refutation leaned on the rule added
+after item 1, and here the rule is false, since a caller that calls a service many times for one request can slow
+down many times as much as the service did. The isolated checks applied the rule as written. The single agent made
+the same comparison but weighed it against the one service whose own resources had changed.
+
+%% code
+# ---- the first incident where the two designs differ: what each check concluded ----
+ex29 = next(v for v in ids29 if res29["items"][v]["single_hit"][0] != res29["items"][v]["tree_hit"][0])
+x = res29["items"][ex29]
+print(f"  {ex29}: {x['fault']} fault, root cause {x['root']}; the statistics put {x['stats'][0]} first\n")
+for c in x["tree"]["ledger"]:
+    if c["service"] in (x["root"], x["tree"]["answer"][0]):
+        print(f"  tree check of {c['service']}: {c['status']}")
+        print(f"    for:     {c['for']}")
+        print(f"    against: {c['against']}\n")
+print(f"  tree ranked {x['tree']['answer']}")
+print(f"  one agent answered {x['single']['answer']}: {x['single']['reason']}")
+
+%% md
+On incident 9, the tree's check of the product catalog wrote down its CPU rising from 3.9 to 19.9 and its memory
+twelvefold, and still refuted it, because its p90 rose only 0.30 s while its callers rose 1.22 s and 1.55 s. By the
+same rule, checkout's rise looked larger than its callees could explain, so its check supported it. In one context,
+the single agent read the same numbers and put the product catalog first, as "the only service whose own resources
+changed sharply".
+
+## When to use it, and when not
+
+A tree of checks pays when one incident's evidence is too large for a single context: many services, long logs,
+traces and deploy history, where each hypothesis needs a careful look of its own. A ledger of verdicts with their
+evidence also makes an investigation easy to audit. Here every service's telemetry fit in a few requests, so
+isolating the checks took away what each check needed, the other services' numbers. A check also inherits every flaw
+in its instructions with nothing to overrule it, as the rule from item 1 showed. Start with one agent, give the final
+step the raw numbers along with the verdicts, and split the work only when one context can no longer hold it.
+
+**Recap.** On ten RCAEval incidents, five of which a statistical ranking gets wrong, one agent with
+read-only tools named the root cause first nine times and a hypothesis tree seven times, at six times the cost. The
+tree refuted the true root three times by applying, in isolation, a rule that fails when a caller calls a service
+many times. Next, the last chapter: an agent that runs on a schedule with nobody asking.

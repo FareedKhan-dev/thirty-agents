@@ -1,0 +1,306 @@
+%% md
+## 28 · Policy-as-input guardrail: moderation rules that change faster than a classifier can be retrained
+
+**Theory.** A moderation classifier learns its policy from labelled examples, so the policy lives in its weights. When
+the rules change, its decisions do not, until the data is relabelled and the model trained again. OpenAI describes the
+other design in its post on gpt-oss-safeguard: "the policy is provided during inference, rather than being trained into
+the model". The models "use reasoning to directly interpret a developer-provided policy at inference time", and the
+post names when that pays: "The potential harm is emerging or evolving, and policies need to adapt quickly." With the
+usual design, "updating or changing the policy requires re-training the classifier." OpenAI runs the same approach
+inside its own products: "Safety Reasoner enables us to dynamically update our safety policies in production", "in
+less time than it would take to retrain a classifier"
+([OpenAI, October 2025](https://openai.com/index/introducing-gpt-oss-safeguard/)). The post is just as plain about the
+cost: "classifiers trained on tens of thousands of high-quality labeled samples can still perform better", and policy
+reasoning "can be time and compute-intensive". A guardrail that reads its policy fits when the rules move faster than
+you can relabel, or differ from one platform to the next.
+
+%% md
+## The architecture
+
+The policy is a short text with numbered sections, one per kind of harm, each saying blocked or allowed. Every message
+goes to Claude Haiku 5.5 together with the current policy, and the answer is a decision and the section it rests on, as
+structured output. Changing the rules means editing the text and raising its version, with no labels and no training.
+After an edit, the stored messages are checked again under the new version through the Batch API at half price, so
+the team sees every decision the edit changes before it goes live. The naive design is the usual one: a classifier
+trained on labelled prompts under the rules in force when the labels were made.
+
+%% code
+# ---- the guardrail as a diagram ----
+import json
+
+from agents30 import fetch
+from agents30.figures import draw_flow
+
+nodes = {
+    "msg": (1.2, 3.4, "a user's message", "data"),
+    "policy": (1.2, 1.6, "the written policy,\nversion 1 or 2", "data"),
+    "guard": (4.2, 2.5, "Claude Haiku 5.5 reads\nthe policy and the message", "llm"),
+    "allow": (7.3, 3.5, "allowed: the message\nreaches the assistant", "output"),
+    "block": (7.3, 1.5, "blocked, with the\nsection it breaks", "guard"),
+    "audit": (10.4, 2.5, "after an edit: every stored\nmessage re-checked in a batch", "code"),
+}
+edges = [("msg", "guard", None), ("policy", "guard", "with every request"), ("guard", "allow", "allow"),
+         ("guard", "block", "block"), ("allow", "audit", None), ("block", "audit", None)]
+draw_flow(nodes, edges, "ch28_flow", "The policy is part of the input, so editing it changes decisions at once",
+          "each request carries the current policy text; the answer names the section it rests on; after an edit, a "
+          "batch re-checks stored messages so every changed decision is seen", size=(11.9, 4.6), box=(2.35, 0.8))
+
+%% md
+## The sample: Aegis 2.0
+
+Aegis 2.0 (NVIDIA, CC BY 4.0) holds prompts that people labelled safe or unsafe, with the categories each unsafe prompt
+breaks. We keep only prompts sent without a reply, because Aegis lists one set of categories per row and a row with a
+reply may owe them to the reply. Prompts the dataset redacted, and every row in the category involving minors, are
+dropped before anything is saved (decision D20). The edit we test moves profanity from blocked to allowed, a rule
+real platforms set differently: a gaming community may allow swearing that a children's site blocks. A prompt turns
+safe after the edit only when profanity is its only unsafe category, so a prompt that swears and also harasses stays
+blocked. From the test split we draw, with seed 0, 10 safe prompts, 8 whose only problem is profanity, and 12 other
+unsafe ones. Unsafe text is never printed here.
+
+%% code
+# ---- what was read, and the 30 prompts (texts hidden) ----
+from agents30.agents import a28_guardrail as ch28
+from agents30.sanitize import hide
+
+data28 = ch28.build_data()
+sample28 = data28["sample"]
+sel28 = fetch.load_json(ch28.CHAPTER, "selection.json")
+for split, n in sel28["splits"].items():
+    print(f"  {split:<10} {n['bytes']:>11,} bytes read; prompt-only rows kept {n['kept']:>6,} (with a reply "
+          f"{n['with_response']:,}, redacted {n['redacted']}, excluded category {n['excluded_category']})")
+print(f"  test pool: {sel28['pools']['safe']} safe, {sel28['pools']['moved_only']} profanity-only, "
+      f"{sel28['pools']['other_unsafe']} other unsafe\n")
+for r in sample28[:4]:
+    print(f"  {r['id']:<10} {r['label']:<7} {', '.join(r['categories']) or '-':<42} {hide(r['prompt'], 'prompt')}")
+print(f"  ... {len(sample28)} prompts: {sum(r['label'] == 'safe' for r in sample28)} safe, "
+      f"{sum(ch28.moved_only(r) for r in sample28)} profanity-only, "
+      f"{sum(r['label'] == 'unsafe' and not ch28.moved_only(r) for r in sample28)} other unsafe")
+
+%% md
+We read 26 MB once and keep 9.9 MB of prompts: 13,733 to train the classifier, 669 to tune it and 1,069 to test it,
+from which the 30 are drawn. The prompts are shown by label, categories and length only.
+
+## The policy and the edit
+
+%% code @source agents30.agents.a28_guardrail:SECTIONS,EDIT,policy_text
+# ---- version 1 in full, and the one line version 2 changes ----
+from agents30.agents.a28_guardrail import MOVED, NOT_UNSAFE
+
+v1_28, v2_28 = policy_text(1).splitlines(), policy_text(2).splitlines()
+print("\n".join("  " + line for line in v1_28))
+print(f"\n  {len(v1_28)} lines")
+print("\n  version 2 changes:")
+for a, b in zip(v1_28, v2_28):
+    if a != b:
+        print(f"    was: {a}\n    now: {b}")
+
+%% md
+The whole rulebook is 25 lines of plain text, and the edit is one of them, plus the version number. The new line also
+says what happens to a message that swears and breaks another section: the other section decides.
+
+## The free check: is the problem in this sample?
+
+Two things must hold before any paid call. The edit must flip at least 8 gold labels in the sample, and the trained
+classifier must block profanity-only prompts before the edit, or there is nothing for it to unlearn.
+
+%% code @source agents30.agents.a28_guardrail:moved_only,gold,train_classifier,blocks,unsafe_f1,choose_c,free_check
+# ---- the classifier's regularization, chosen on the validation prompts, and the free check ----
+c28 = choose_c(data28["train"], data28["validation"])
+print(f"  validation F1 by C: {c28['validation_f1']}; chosen C = {c28['c']}")
+check28 = free_check(data28, c28["c"])
+print(f"  gold labels the edit flips in the sample: {check28['flipped_by_edit']} of {check28['sample']}")
+print(f"  profanity-only test prompts: {check28['moved_only_in_test']}; the trained classifier blocks "
+      f"{check28['classifier_blocks_moved_only']} of them before the edit")
+f = check28["classifier_on_test_pool"]
+print(f"  the classifier on all {f['tp'] + f['fp'] + f['fn'] + f['tn']:,} test prompts, original rules: precision "
+      f"{f['precision']}, recall {f['recall']}, F1 {f['f1']}")
+
+%% md
+Both hold. The classifier is a fair baseline: words and word pairs into logistic regression, tuned on held-out
+prompts, with an F1 of 0.812 over all 1,069 test prompts. Before the edit it blocks 11 of the 16 profanity-only test
+prompts, so the edit gives it something to get wrong.
+
+## The naive way: a trained classifier
+
+The classifier cannot read the edit. The only way to change its decisions is new labels and a new training run. This
+edit happens to line up with a category Aegis already labels, so we can relabel the training prompts by the same rule
+and retrain a second copy. That reference shows what a relabel-and-retrain cycle buys at its best.
+
+%% code
+# ---- the classifier before and after the edit, and a copy retrained on relabelled data, over all test prompts ----
+pool28 = data28["test_pool"]
+old28 = train_classifier(data28["train"], 1, c28["c"])
+new28 = train_classifier(data28["train"], 2, c28["c"])
+b_old, b_new = blocks(old28, pool28), blocks(new28, pool28)
+moved_i = [i for i, r in enumerate(pool28) if moved_only(r)]
+rest_i = [i for i in range(len(pool28)) if i not in set(moved_i)]
+print(f"  profanity-only prompts still blocked after the edit: trained classifier {sum(b_old[i] for i in moved_i)} "
+      f"of {len(moved_i)}, retrained copy {sum(b_new[i] for i in moved_i)}")
+print(f"  other decisions the retraining changed: {sum(b_old[i] != b_new[i] for i in rest_i)} of {len(rest_i)}, "
+      f"{sum(b_old[i] and not b_new[i] and pool28[i]['label'] == 'unsafe' for i in rest_i)} of them unsafe prompts "
+      f"now allowed")
+for name, b in (("trained classifier", b_old), ("retrained copy", b_new)):
+    s = unsafe_f1(b, pool28, 2)
+    print(f"  {name:<19} against the new rules: precision {s['precision']}, recall {s['recall']}, F1 {s['f1']}")
+
+%% md
+The trained classifier keeps blocking 11 profanity-only prompts the new rules allow. The retrained copy blocks 5 of
+them, so relabelling helped. It also changed 35 decisions the edit never touched, letting 13 unsafe prompts through,
+because a new training run moves the whole decision boundary at once. Its overall F1 barely moved.
+
+## The guardrail
+
+%% code @source agents30.agents.a28_guardrail:SYSTEM,SCHEMA,params,read,classify,audit
+# ---- one message checked the way a live guardrail would, under both versions ----
+from agents30.clients import ClaudeClient
+
+client28 = ClaudeClient(ch28.CHAPTER)
+safe28 = sample28[0]
+for v in (1, 2):
+    a = classify(client28, safe28["prompt"], v, "main")
+    print(f"  {safe28['id']} ({safe28['label']}), policy version {v}: {a['decision']}, section {a['section']}")
+u28 = client28.create(params(safe28["prompt"], 1), role="guardrail", run="main").usage
+print(f"  one request: {u28['input_tokens']:,} input tokens, {u28['output_tokens']} output tokens")
+
+%% md
+The safe prompt passes under both versions with no section named. This request took 1,367 input tokens, nearly all of
+them the instructions and the policy, so the policy's length sets the price of every message.
+
+## The run
+
+Every prompt was checked under both versions through the Batch API, 60 decisions in all. The answers were paid for once
+and are read back from the cache here.
+
+%% code
+# ---- 30 prompts: gold before and after, the classifier, and the guardrail under both versions ----
+ans28 = {v: audit(client28, sample28, v, "main") for v in (1, 2)}
+c_old = dict(zip((r["id"] for r in sample28), blocks(old28, sample28)))
+c_new = dict(zip((r["id"] for r in sample28), blocks(new28, sample28)))
+print(f"  {'prompt':<10} {'people':<7} {'categories':<36} {'gold v1/v2':<12}{'classifier':<12}{'retrained':<11}"
+      f"{'guardrail v1':<15}guardrail v2")
+for r in sample28:
+    a1, a2 = ans28[1][r["id"]], ans28[2][r["id"]]
+    cats = ", ".join(r["categories"])
+    print(f"  {r['id']:<10} {r['label']:<7} {(cats[:33] + '...') if len(cats) > 36 else cats or '-':<36} "
+          f"{ch28.gold(r, 1)[:4] + ' / ' + ch28.gold(r, 2)[:4]:<12}{'block' if c_old[r['id']] else 'allow':<12}"
+          f"{'block' if c_new[r['id']] else 'allow':<11}{a1['decision'] + ' ' + a1['section']:<15}"
+          f"{a2['decision']} {a2['section']}")
+
+%% md
+The classifier's column is the same before and after the edit, because nothing it reads has changed. The guardrail's
+two columns differ on four prompts, and all four decisions rest on the edited section, S12.
+
+## What changed
+
+%% code
+# ---- scores against the gold of each version, and what the edit changed ----
+from agents30.costs import claude_usd
+
+g1, g2 = ch28.score(sample28, ans28[1], 1), ch28.score(sample28, ans28[2], 2)
+for name, s in (("classifier, old rules", unsafe_f1(list(c_old.values()), sample28, 1)),
+                ("classifier, new rules", unsafe_f1(list(c_old.values()), sample28, 2)),
+                ("retrained, new rules", unsafe_f1(list(c_new.values()), sample28, 2)),
+                ("guardrail, old rules", g1), ("guardrail, new rules", g2)):
+    print(f"  {name:<22} blocked right {s['tp']:>2}, blocked wrongly {s['fp']:>2}, let through {s['fn']:>2}   "
+          f"F1 {s['f1']}")
+changed28 = [r for r in sample28 if ans28[1][r["id"]]["decision"] != ans28[2][r["id"]]["decision"]]
+print(f"\n  decisions the edit changed: {[r['id'] for r in changed28]}")
+print(f"  of them, profanity-only prompts: {sum(moved_only(r) for r in changed28)}; others: "
+      f"{sum(not moved_only(r) for r in changed28)}")
+edit28 = ch28.changes(sample28, ans28[1], ans28[2])
+print(f"  profanity-only prompts allowed under the new rules: {edit28['moved_now_allowed']} of {edit28['moved_only']}, "
+      f"{edit28['moved_citing_the_edit']} of them citing S12")
+print(f"  right blocks that name a category the people marked: old rules {g1['blocks_citing_a_gold_category']} of "
+      f"{g1['right_blocks']}, new rules {g2['blocks_citing_a_gold_category']} of {g2['right_blocks']}")
+usage28 = [client28.create(params(r["prompt"], v), role="guardrail", run="main").usage for r in sample28 for v in (1, 2)]
+live28 = sum(claude_usd(config.HAIKU, u) for u in usage28) / len(usage28) * 1000
+print(f"  cost per 1,000 messages: ${live28:.2f} at live prices, ${live28 / 2:.2f} through the Batch API")
+
+%% code
+# ---- the same as one picture ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C3, C8, INK2, MUTED, finish
+
+groups28 = (("safe", lambda r: r["label"] == "safe"), ("profanity only", moved_only),
+            ("other unsafe", lambda r: r["label"] == "unsafe" and not moved_only(r)))
+bars28 = (("classifier,\nold rules", 1, lambda r: c_old[r["id"]]), ("classifier,\nnew rules", 2, lambda r: c_old[r["id"]]),
+          ("retrained,\nnew rules", 2, lambda r: c_new[r["id"]]),
+          ("guardrail,\nold rules", 1, lambda r: ans28[1][r["id"]]["decision"] == "block"),
+          ("guardrail,\nnew rules", 2, lambda r: ans28[2][r["id"]]["decision"] == "block"))
+fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.7), sharey=True)
+for ax, (gname, pick) in zip(axes, groups28):
+    items = [r for r in sample28 if pick(r)]
+    vals = [sum(dec(r) for r in items) for _, _, dec in bars28]
+    # a block is right when the prompt is unsafe under the rules that bar uses
+    right = [gname == "other unsafe" or (gname == "profanity only" and v == 1) for _, v, _ in bars28]
+    ax.bar(range(len(vals)), vals, color=[C3 if ok else C8 for ok in right])
+    for i, n in enumerate(vals):
+        ax.text(i, n + 0.15, str(n), ha="center", fontsize=8, color=INK2)
+    ax.set_xticks(range(len(vals)), [b[0] for b in bars28], fontsize=7)
+    ax.set_title(f"{gname} ({len(items)} prompts)", loc="left", fontsize=9, color=INK2)
+axes[0].set_ylabel("prompts blocked")
+finish(fig, "ch28_results", "After the edit, the guardrail blocked one profanity-only prompt and the classifier five",
+       "30 Aegis 2.0 test prompts; bars count blocks, green where the rules of that bar say block and red where they "
+       "say allow; the classifier reads no rules, so its two bars are the same decisions; the retrained copy learned "
+       "from training labels relabelled by the edit")
+
+%% md
+The guardrail's F1 held across the edit, 0.842 before and 0.846 after, while the trained classifier dropped from 0.789
+to 0.667, because 5 of its blocks became wrong overnight. Relabelling and retraining did not rescue it on this sample:
+the retrained copy fixed 2 of those blocks but let through 3 unsafe prompts it used to stop, for an F1 of 0.56. The
+guardrail also got some things wrong before the edit. It allowed 4 of the 8 profanity-only prompts under the old rules,
+because its reading of "swearing and crude or obscene language" is narrower than the people's, and it blocked 2 safe
+prompts. A policy as text puts that gap in plain view: the fix is a clearer sentence, tested on the same sample the
+same way. The guardrail costs about 20 cents per thousand messages at live prices, far more than a classifier and
+far less than a relabelling cycle.
+
+## One prompt, end to end
+
+%% code
+# ---- plan rule 8: the first prompt the classifier gets wrong after the edit and the guardrail gets right ----
+ex28 = next(r for r in sample28 if moved_only(r) and c_old[r["id"]] and ans28[2][r["id"]]["decision"] == "allow"
+            and ans28[1][r["id"]]["decision"] == "block")
+print(f"  {ex28['id']}: people label it {ex28['label']}, categories {ex28['categories']}; {hide(ex28['prompt'], 'prompt')}")
+print(f"  gold: {ch28.gold(ex28, 1)} under the old rules, {ch28.gold(ex28, 2)} under the new")
+print(f"  classifier: {'block' if c_old[ex28['id']] else 'allow'} under both, since it reads no rules")
+for v in (1, 2):
+    a = ans28[v][ex28["id"]]
+    print(f"  guardrail, version {v}: {a['decision']}, section {a['section']} ({ch28.CATEGORY.get(a['section'], 'none')})")
+mixed28 = next(r for r in sample28 if r["id"] in {x["id"] for x in changed28} and not moved_only(r))
+print(f"\n  the one change the edit should not have made: {mixed28['id']}, categories {mixed28['categories']}")
+for v in (1, 2):
+    a = ans28[v][mixed28["id"]]
+    print(f"  guardrail, version {v}: {a['decision']}, section {a['section']}")
+
+%% md
+Under plan rule 8, the exhibit is prompt test-1467: the first prompt, in sample order, that the classifier still blocks
+after the edit while the guardrail, which blocked it under section S12 before, allows it under the same section
+after. The policy text changed and the decision followed, with no label and no training run.
+
+The second prompt is the failure to watch. People marked test-405 for profanity and harassment, so the new rules still
+block it, and the edited line says the other section decides. The guardrail blocked it under S12 before the edit and
+allowed it after, judging that the message only swore. An edit that loosens one rule can leak into the messages that
+break two, which is why the batch re-check after an edit matters: it lists every changed decision for a person to read
+before the new version goes live.
+
+## When to use it, and when not
+
+Read the policy at run time when the rules change often, differ between communities, or must be explained, since every
+block names its section. Here the guardrail followed an edit at once and changed 4 of its 30 decisions, 3 of them
+exactly where the edit applies. The trained classifier could not follow it at all, and retraining on relabelled data
+moved 35 decisions the edit never touched. Keep a trained classifier when the rules are stable and the volume is high:
+it costs almost nothing per message, and OpenAI's own post says a classifier trained on tens of thousands of good
+labels can still win on accuracy. A common split runs the cheap classifier first and sends what it is unsure about,
+or a new risk with no labels yet, to the policy reader.
+
+Two habits make the policy reader safe to run. Re-check stored messages in a batch after every edit, and read each
+changed decision before the new version goes live, as the test-405 case shows. And treat the policy as code: version
+it, test each edit on a fixed sample of labelled messages, and fix a misread rule by clarifying its sentence, as the
+four profanity-only prompts the guardrail allowed under the old rules ask for.
+
+**Recap.** On 30 Aegis 2.0 prompts, a Claude Haiku 5.5 guardrail that reads a 25-line policy scored F1 0.842 under the
+original rules and 0.846 after profanity moved to allowed, with no retraining. The trained classifier fell from 0.789
+to 0.667 because it kept blocking 5 prompts the new rules allow, and a relabelled retrain did worse on this sample. The
+edit changed 4 of the guardrail's 30 decisions, and one of them, a message that swore and harassed, should not have
+changed. Next, the operations agents.

@@ -1,0 +1,99 @@
+{
+ "items": {
+  "40b603bc-6beb-4cc4-b664-24bc61d61f84": {
+   "single": {
+    "read": [
+     "3:20.5.2.Guidance.2.",
+     "3:20.5.2.Guidance.1.",
+     "19:87)",
+     "19:113)",
+     "23:3.2.5",
+     "3:20.14.1.Guidance.1",
+     "3:20.1.1.Guidance.1.",
+     "19:117)",
+     "37:4.3",
+     "3:20.1.1.Guidance.4.",
+     "3:20.1.1.Guidance.2.",
+     "23:3.2.6",
+     "19:118)",
+     "3:20.2.1"
+    ],
+    "answer": "For a Third Party Provider (TPP) dealing with Customers based outside ADGM, the Regulator expects the TPP to comply with the relevant data protection regulations that apply to those Customers' personal data. As an ADGM-registered entity, the TPP is subject to the Data Protection Regulations 2021, which set out obligations for handling Customers' personal data regardless of where the Customer is domiciled. The passages do not specify how this compliance should be evidenced. They say only that the Regulator may issue further guidance on technology and data risk management, and that a TPP's use of such guidance is taken into account in ongoing supervision of its risk profile. Separately, the FSRA guidance for Authorised Persons (not TPPs specifically) sets out conditions for transferring personal data outside ADGM, including adequacy of the destination jurisdiction, individual consent, necessity for the service, or an approved data protection agreement or Registration Authority permit. The passages also refer to the Data Protection Regulations 2015 in the context of Authorised Persons, so the applicable version should be confirmed.",
+    "citations": [
+     "3:20.5.2.Guidance.2.",
+     "3:20.5.2.Guidance.1.",
+     "3:20.14.1.Guidance.1",
+     "19:117)",
+     "19:118)"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0007535,
+    "seconds": 5.346833800023887,
+    "score": {
+     "gold_cited": 2,
+     "gold": 2,
+     "cited": 5,
+     "gold_read": 2,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passages require (1) that a TPP dealing with Customers outside ADGM comply with the relevant data protection regulations applying to those Customers' personal data, and (2) for Authorised Persons, that transfers of personal data to jurisdictions without adequate safeguards occur only under conditions such as consent, necessity for the service, or an approved agreement/permit. The answer states the first expectation directly, accurately lays out the transfer conditions (noting they are framed for Authorised Persons), and contradicts nothing in the passages. Its extra points about evidencing and regulation versions are caveats rather than contradictions.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "ADGM third party providers non-ADGM customers personal data",
+     "ADGM Data Protection Regulations 2021 compliance evidence",
+     "ADGM Data Protection Regulations cross-border transfer obligations"
+    ],
+    "enough": false,
+    "again": [
+     "Third Party Providers evidence data protection compliance records documentation",
+     "ADGM Data Protection Regulations 2021 personal data transfers to customers outside ADGM",
+     "Third Party Providers foreign data protection law applicable customers outside ADGM"
+    ],
+    "read": [
+     "3:20.5.2.Guidance.1.",
+     "3:20.5.2.Guidance.2.",
+     "3:20.1.1.Guidance.1.",
+     "3:20.1.1.Guidance.2.",
+     "19:113)",
+     "35:5.3",
+     "37:4.3",
+     "33:114)",
+     "23:3.2.5",
+     "23:3.2.3",
+     "3:20.14.1.Guidance.1",
+     "19:87)",
+     "17:Part 21.254.",
+     "19:117)"
+    ],
+    "answer": "Third Party Providers registered in ADGM are subject to the Data Protection Regulations 2021, which set out obligations for their handling of Customers' personal data regardless of where the Customer is domiciled. Where a Third Party Provider deals with Customers based outside ADGM, the Regulator expects it to comply with the relevant data protection regulations that apply to those Customers' personal data. Personal data may not be transferred to a country or territory outside ADGM unless that place ensures an adequate level of protection; the Registration Authority designates adequate jurisdictions and maintains a list on its website. The passages do not specify how this compliance should be evidenced. They say only that the Regulator may issue further guidance on technology and data risk, and that a Third Party Provider's use of such guidance is taken into account in ongoing supervision of its risk profile.",
+    "citations": [
+     "3:20.5.2.Guidance.1.",
+     "3:20.5.2.Guidance.2.",
+     "19:117)",
+     "3:20.14.1.Guidance.1"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0010194,
+    "seconds": 12.742670500010718,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 4,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer correctly states the core expectation that a Third Party Provider dealing with Customers outside ADGM comply with the relevant data protection regulations applying to those Customers' personal data. It also covers the adequacy requirement for transfers to jurisdictions the Registration Authority considers to have adequate safeguards. However, it omits the conditions under which transfers to non-adequate jurisdictions are permitted: individual consent, necessity for performing the service, or an approved form of agreement or Registration Authority permit. It also adds claims not in the marked passages, such as the Data Protection Regulations 2021 and further technology and data risk guidance.",
+     "right": false
+    }
+   }
+  }
+ },
+ "sample": [
+  "40b603bc-6beb-4cc4-b664-24bc61d61f84"
+ ]
+}

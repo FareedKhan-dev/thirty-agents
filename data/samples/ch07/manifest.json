@@ -1,0 +1,28 @@
+{
+ "files": {
+  "all_tasks.json": {
+   "url": "https://github.com/xingyaoww/code-act/tree/d607f56c9cfe9e8632ebaf65dcaf2b4b7fe1c6f8/scripts/eval/m3tooleval",
+   "bytes": 18628,
+   "sha256": "735526618640125cb616b1d0ea012797d76a62bb620999a07a077ad6e80b9afb",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T10:12:50+00:00",
+   "note": "every task of the three domains, read from the files without running them"
+  },
+  "tasks.json": {
+   "url": "https://github.com/xingyaoww/code-act/tree/d607f56c9cfe9e8632ebaf65dcaf2b4b7fe1c6f8/scripts/eval/m3tooleval",
+   "bytes": 12946,
+   "sha256": "94377f96f1805f5e9872e719f2d7f5e1721b7bd9d201c4e26b0ba88c08016e46",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T10:12:50+00:00",
+   "note": "25 of the 27 tasks whose expected answer takes 4 or more tool calls, seed 0"
+  },
+  "travel.json": {
+   "url": "https://github.com/xingyaoww/code-act/tree/d607f56c9cfe9e8632ebaf65dcaf2b4b7fe1c6f8/scripts/eval/m3tooleval",
+   "bytes": 4794,
+   "sha256": "c14f6b127eec62463d0f8f4d49b4fe0cf7ce1b04e974a242b4774922d152f6f4",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T10:12:50+00:00",
+   "note": "flights and hotels"
+  }
+ }
+}

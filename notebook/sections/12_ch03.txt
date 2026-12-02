@@ -1,0 +1,420 @@
+%% md
+## 3 · Parallel sectioning over a playbook: one long contract, many independent checks
+
+**Theory.** A legal team reads every incoming contract against its playbook, the list of clauses it must find or
+push back on: a non-compete, a cap on liability, a change-of-control clause and many more. A commercial contract runs
+to tens of thousands of words, and one model call asked about every rule at once has to keep all of them in mind while
+it reads. Sectioning splits the work in code: one call per rule, each over the whole contract, run side by side, with
+the answers merged at the end. Harvey's playbook review works this way. Its system "spawns a team of subagents to
+review each playbook rule, running up to dozens in parallel", and "collisions of two rules touching the same text are
+escalated for the lead agent to resolve". Against its earlier pipeline of fixed calls, Harvey reports risk
+classification up from 59% to 77% and its redline rubric up from 53% to 87%, scored by a committee of three models.
+Average latency rose from 2.6 to 3.8 minutes. Because "each rule reviews much of the same underlying document",
+it also shaped its prompts "to optimize for prefix cache hits"
+([Harvey, September 2026](https://www.harvey.ai/blog/rebuilding-playbook-review-as-a-multi-agent-system)). Sectioning
+fits when one document must pass many independent checks and each check deserves a reader of its own.
+
+%% md
+## The architecture
+
+The playbook fixes the split before any model call. Each rule gets a worker, and every worker reads the whole contract
+with only its own rule. The contract sits at the start of each worker's prompt and is marked for the prompt cache. The
+first worker on a contract writes it to the cache, and the other nineteen read it from there at a tenth of the input
+price. Each worker answers yes or no and quotes the clause, code checks that every quote is in the contract, and the
+answers are merged into one review. The naive design sends the contract once with all twenty rules and asks for every
+answer in one reply.
+
+%% code
+# ---- the workers as a diagram ----
+import json
+import statistics
+
+from agents30 import fetch
+from agents30.figures import draw_flow
+
+nodes = {
+    "doc": (1.25, 3.45, "the contract", "data"),
+    "prefix": (3.85, 3.45, "cached prefix:\nworker instructions\n+ the contract", "code"),
+    "w1": (7.3, 5.1, "worker for rule 1\nNon-Compete", "llm"),
+    "w2": (7.3, 4.0, "worker for rule 2\nExclusivity", "llm"),
+    "wm": (7.3, 2.9, "17 more workers,\none rule each", "llm"),
+    "w20": (7.3, 1.8, "worker for rule 20\nCovenant Not to Sue", "llm"),
+    "check": (10.15, 3.45, "quote check: is each\nquote in the contract?", "guard"),
+    "review": (12.75, 3.45, "one review,\n20 answers", "output"),
+}
+edges = [("doc", "prefix", None), ("prefix", "w1", "writes the cache"), ("prefix", "w2", "reads it"),
+         ("prefix", "wm", None), ("prefix", "w20", None),
+         ("w1", "check", None), ("w2", "check", None), ("wm", "check", None), ("w20", "check", None),
+         ("check", "review", "merged")]
+draw_flow(nodes, edges, "ch03_flow", "Every rule gets a worker of its own, and all of them read one cached contract",
+          "the playbook fixes the split in code; the first worker writes the contract to the prompt cache and the "
+          "others read it from there; every quote is checked against the text before the answers are merged",
+          size=(13.95, 6.0), box=(2.1, 0.74))
+
+%% md
+## The sample: CUAD
+
+CUAD (Hendrycks and others, 2021, CC BY 4.0) holds 510 commercial contracts in which legal experts from The Atticus
+Project marked the passages a reviewer needs to see, over 13,000 marks in 41 categories. Thirty-one categories are
+yes-or-no questions, such as whether the contract has a non-compete, and each comes with CUAD's own definition. Our
+playbook is those definitions, so the gold answer for every rule is the lawyers' yes or no, never ours. We read every
+contract's length and answers once, keep the 130 contracts of 60,000 to 200,000 characters, and draw 25 with seed 0.
+A rule joins the playbook when at least 3 drawn contracts have its clause and 3 do not. Twenty-five categories
+qualify, and the 20 most balanced are kept (decision D17).
+
+%% code
+# ---- the 25 contracts and the 20-rule playbook ----
+from agents30.agents import a03_playbook as ch3
+
+data3 = ch3.build_data()
+contracts3, playbook3 = data3["contracts"], data3["playbook"]
+sel3 = fetch.load_json(ch3.CHAPTER, "selection.json")
+files3 = fetch.manifest(ch3.CHAPTER)["files"]
+lengths3 = [len(c["text"]) for c in contracts3]
+print(f"  CUAD contracts read: {sel3['contracts_total']}; of 60,000 to 200,000 characters: {sel3['contracts_in_band']}; "
+      f"drawn with seed 0: {len(contracts3)}")
+print(f"  drawn contracts: {min(lengths3):,} to {max(lengths3):,} characters; saved with their marked clauses in "
+      f"{files3['contracts.json']['bytes']:,} bytes ({files3['contracts.json']['license']})")
+print(f"  yes/no categories that qualify: {len(sel3['eligible'])}; kept as the playbook: {len(playbook3)}\n")
+for p in playbook3:
+    print(f"  rule {p['rule']:>2}  {p['category']:<36} clause in {p['yes_in_sample']:>2} of 25 contracts")
+print(f"\n  rule 1 as a worker reads it: {ch3.rule_text(playbook3[0])}")
+
+%% md
+The 25 contracts take 3.0 MB with their marked clauses, and they are the only text the chapter reads. Every rule has
+its clause in 4 to 19 of them, so each rule is tested on both kinds of contract. A rule is one sentence of CUAD's
+definition, such as rule 1, which asks about any restriction on competing with a counterparty.
+
+## The free check: is the problem in this sample?
+
+The design target is a one-pass miss that grows with the contract's length and with how deep the clause sits. Before
+any paid call, two things must hold. Every rule needs contracts on both sides, and the lawyers' marked clauses must
+reach deep into the text, well past the opening pages where any reader meets them first.
+
+%% code @source agents30.agents.a03_playbook:span_position,free_check
+# ---- the free check on the 25 contracts ----
+from agents30.agents.a03_playbook import MIN_EACH_WAY
+
+check3 = free_check(contracts3, playbook3)
+fewest = min(min(v["yes"], v["no"]) for v in check3["per_rule"].values())
+print(f"  every rule has at least {MIN_EACH_WAY} contracts either way: {check3['every_rule_both_ways']} "
+      f"(the scarcest side holds {fewest})")
+print(f"  marked clauses on gold answers: {check3['marked_clauses']}; found in the text: {check3['located']}; "
+      f"starting in the second half: {check3['in_second_half']}")
+print(f"  where they start, by tenth of the contract: {check3['deciles']}")
+
+%% md
+Both hold. All 561 marked clauses on gold answers are found in their contracts, 248 of them start in the second half,
+and every tenth of the text holds at least 21. CUAD stores a clause marked in pieces as one string joined by an
+"<omitted>" marker, so the search looks for its first piece. The first version of this check searched for the whole
+string and placed only 546 of them (decision D19).
+
+## The naive way: one pass
+
+The naive design sends the contract and the whole playbook together, and the model answers every rule in a single
+reply. Both designs read the same answer guide: quote the shortest passage that shows the clause, copied exactly, and
+answer no with an empty quote when the contract has no such clause. Thinking is off and effort is medium in both, so
+the two designs differ only in how the work is split.
+
+%% code @source agents30.agents.a03_playbook:ANSWER_GUIDE,ONE_PASS,ONE_SCHEMA,rule_text,_params,one_pass
+# ---- the one pass on the first drawn contract ----
+from agents30.clients import ClaudeClient
+
+client3 = ClaudeClient(ch3.CHAPTER)
+first3 = contracts3[0]
+np3 = one_pass(client3, first3, playbook3, "main")
+u3 = np3["usage"][0]
+print(f"  contract {first3['idx']} ({len(first3['text']):,} characters): {sum(a['answered'] for a in np3['answers'].values())} "
+      f"of 20 rules answered in one reply, {sum(a['present'] for a in np3['answers'].values())} clauses reported")
+print(f"  prompt {u3['input_tokens']:,} tokens, reply {u3['output_tokens']:,} tokens, cost when made ${np3['cost']:.4f}")
+excl3 = np3["answers"]["Exclusivity"]
+print(f"  Exclusivity: present {excl3['present']}, quote: {excl3['quote']!r}")
+
+%% md
+One reply carries all 20 answers, each with its quote, for less than half a cent. The prompt is 39,528 tokens, well
+under the 100,000-token line above which Haiku 5.5's price rises fivefold. On this contract the one pass found no
+exclusivity clause, and the lawyers marked none.
+
+## The workers
+
+The workers split the same job by rule. The contract goes in the system prompt after the worker's instructions and is
+marked for the cache, so every worker on a contract sends the same prefix and only the rule that follows it changes.
+A cache entry can only be read once it exists, so the first worker runs alone and the other nineteen start when it has
+finished, eight at a time.
+
+%% code @source agents30.agents.a03_playbook:WORKER,WORKER_SCHEMA,worker,fan_out
+# ---- the 20 workers on the same contract ----
+fo3 = fan_out(client3, first3, playbook3, "main")
+for p, u in list(zip(playbook3, fo3["usage"]))[:4]:
+    print(f"  rule {p['rule']:>2} {p['category']:<34} cache write {u.get('cache_creation_input_tokens', 0):>6,}   "
+          f"cache read {u.get('cache_read_input_tokens', 0):>6,}   new input {u['input_tokens']:>3}")
+print("  ...")
+print(f"  20 workers: cost when made ${fo3['cost']:.4f}, against ${np3['cost']:.4f} for the one pass")
+
+%% md
+The first worker wrote the 38,170 tokens of instructions and contract to the cache, and the next nineteen read them,
+so each paid the full input price only for the 59 to 133 tokens of its own rule. Even so, twenty readers of one
+contract cost about three times one reader.
+
+## Checking the quotes
+
+A quote is only useful if a reviewer can find it, so code checks every quote that comes with a yes. The check folds
+whitespace and curly quotes, then looks for the quote word for word. For scoring, a quote counts as on the lawyers'
+clause when it shares at least 40 characters in a row with a passage CUAD marked for that rule.
+
+%% code @source agents30.agents.a03_playbook:fold,verify_quotes,overlaps,score_contract
+# ---- both designs' answers on the first contract, checked ----
+for name, got in (("one pass", verify_quotes(first3, np3["answers"])), ("workers", verify_quotes(first3, fo3["answers"]))):
+    s = score_contract(first3, got)
+    print(f"  {name:<9} yes answers {sum(a['present'] for a in got.values()):>2}   quotes found in the contract "
+          f"{sum(a['verified'] for a in got.values()):>2}   right decisions {sum(x['present'] == x['gold'] for x in s.values())} "
+          f"of 20")
+
+%% md
+On this contract the two designs make the same number of right decisions, and every quote of both is in the text.
+
+## The run
+
+Both designs ran on all 25 contracts, one contract at a time. Every answer was paid for once and is read back from the
+cache here. A replay takes no time, so the times below come from the saved results of the runs, which timed each
+design when its calls were made (the first three contracts were timed in the pilot).
+
+%% code
+# ---- both designs on the 25 contracts ----
+rows3 = [ch3.run_contract(client3, c, playbook3, "main") for c in contracts3]
+saved3 = {}
+for name in ("ch03.json", "ch03_pilot.json"):   # the pilot's rows come second, so its timings win for its contracts
+    for r in json.loads((ROOT / "runs" / "results" / name).read_text(encoding="utf-8"))["rows"]:
+        saved3[r["idx"]] = r
+def f1_cell(s):
+    return f"{s['f1']:.2f} ({s['fn']} missed, {s['fp']} extra)"
+
+
+print(f"  {'contract':>8} {'characters':>11} {'tokens':>7}   {'one pass F1':<26}{'workers F1':<26}{'seconds':<14}cost")
+for x in rows3:
+    sn, sa = ch3.score([x])["naive"], ch3.score([x])["agent"]
+    t = saved3[x["idx"]]
+    secs = f"{t['naive']['seconds']:.1f} / {t['agent']['seconds']:.1f}"
+    print(f"  {x['idx']:>8} {x['chars']:>11,} {x['naive']['usage'][0]['input_tokens']:>7,}   {f1_cell(sn):<26}"
+          f"{f1_cell(sa):<26}{secs:<14}${x['naive']['cost'] + x['agent']['cost']:.4f}")
+
+%% md
+Per contract, the two designs land close together, and neither wins on the long contracts. Contract 339 is hard for
+both: of its four marked clauses, the one pass found one and the workers none. The prompts run from 23,507 to 65,986
+tokens, so every request stayed under the price step.
+
+## What changed
+
+%% code
+# ---- 500 decisions per design, against the lawyers' answers ----
+from agents30.evals import mcnemar_exact, rate_line
+
+sc3 = ch3.score(rows3)
+n3, w3 = sc3["naive"], sc3["agent"]
+print(rate_line("one pass: marked clauses found", n3["tp"], n3["tp"] + n3["fn"], width=42))
+print(rate_line("workers: marked clauses found", w3["tp"], w3["tp"] + w3["fn"], width=42))
+print(rate_line("one pass: yes answers the lawyers share", n3["tp"], n3["present_answers"], width=42))
+print(rate_line("workers: yes answers the lawyers share", w3["tp"], w3["present_answers"], width=42))
+print(f"  F1: one pass {n3['f1']}, workers {w3['f1']}")
+pairs3 = [(x["naive"]["rules"][k], x["agent"]["rules"][k]) for x in rows3 for k in x["naive"]["rules"]]
+only_w = sum(b["present"] == b["gold"] and a["present"] != a["gold"] for a, b in pairs3)
+only_n = sum(a["present"] == a["gold"] and b["present"] != b["gold"] for a, b in pairs3)
+both_x = sum(a["present"] and b["present"] and not a["gold"] for a, b in pairs3)
+both_m = sum(not a["present"] and not b["present"] and a["gold"] for a, b in pairs3)
+print(f"\n  of the {len(pairs3)} decisions: right only for the workers {only_w}, right only for the one pass {only_n}, "
+      f"exact McNemar p = {mcnemar_exact(only_w, only_n):.3f}")
+print(f"  wrong for both: {both_x} clauses the lawyers did not mark, reported by both; {both_m} marked clauses both missed")
+cu3 = ch3.cache_use(rows3)
+print(f"\n  calls: one pass {n3['calls']}, workers {w3['calls']}; worker calls that wrote the cache {cu3['wrote']}, "
+      f"that read it {cu3['read']} ({cu3['tokens_read']:,} tokens read)")
+print(f"  cost when made: one pass ${n3['cost']:.4f}, workers ${w3['cost']:.4f} ({w3['cost'] / n3['cost']:.1f} times); "
+      f"the workers without the cache: ${cu3['cost_without_cache']:.4f}")
+med = lambda arm: statistics.median(saved3[c["idx"]][arm]["seconds"] for c in contracts3)
+print(f"  median seconds per contract: one pass {med('naive'):.1f}, workers {med('agent'):.1f}")
+
+%% md
+On the decisions themselves, the designs tie. The workers got 32 decisions right that the one pass got wrong, and the
+one pass got 32 right that the workers got wrong, so the swap cancels out. The one pass found 85% of the marked
+clauses and the workers 82%, and in both designs about 71% of the yes answers match a clause the lawyers marked. Most
+errors are shared: 51 times both designs reported a clause the lawyers had not marked, and 23 times both missed one
+they had. The cache did its job, since 475 of the 500 worker calls read the contract from it and it cut the workers'
+bill about sixfold. Still, the workers cost 2.8 times the one pass, and running eight at a time they were not faster
+either.
+
+%% code
+# ---- the plan's chart: the gap by contract length, and by how deep the clause sits ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.0))
+ax = axes[0]
+xs3 = [x["chars"] / 1000 for x in rows3]
+ax.scatter(xs3, [ch3.score([x])["naive"]["f1"] for x in rows3], color=C2, s=26, label="one pass", zorder=3)
+ax.scatter(xs3, [ch3.score([x])["agent"]["f1"] for x in rows3], color=C1, s=26, marker="D", label="workers", zorder=3)
+ax.set_xlabel("contract length (thousand characters)")
+ax.set_ylabel("F1 on the contract's 20 decisions")
+ax.set_ylim(-0.05, 1.05)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=8)
+ax.set_title("each contract", loc="left", fontsize=9, color=INK2)
+ax = axes[1]
+quarters3 = [[0, 0, 0] for _ in range(4)]
+for x in rows3:
+    c = next(c for c in contracts3 if c["idx"] == x["idx"])
+    for k in x["naive"]["rules"]:
+        pos = ch3.first_clause(c, k) if c["gold"][k] else None
+        if pos is not None:
+            q = quarters3[min(3, int(pos * 4))]
+            q[0] += 1
+            q[1] += x["naive"]["rules"][k]["present"]
+            q[2] += x["agent"]["rules"][k]["present"]
+labels3 = ["first quarter", "second", "third", "last quarter"]
+for i, (n, a, b) in enumerate(quarters3):
+    ax.bar(i - 0.19, a / n, 0.36, color=C2, label="one pass" if i == 0 else None)
+    ax.bar(i + 0.19, b / n, 0.36, color=C1, label="workers" if i == 0 else None)
+    ax.text(i, 1.02, f"{n} clauses", ha="center", fontsize=8, color=INK2)
+ax.set_xticks(range(4), labels3)
+ax.set_ylim(0, 1.12)
+ax.set_ylabel("share of marked clauses found")
+ax.set_xlabel("where the first marked clause starts in its contract")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=8)
+ax.set_title("by depth", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch03_results", "One pass found the deep clauses as often as twenty workers did",
+       "25 CUAD contracts of 61,000 to 190,000 characters, 20 rules each; Claude Haiku 5.5 in both designs; left, F1 "
+       "per contract against its length; right, the share of marked clauses found by how deep the first one starts")
+print("  found by quarter (clauses, one pass, workers):", quarters3)
+
+%% md
+Neither picture shows the failure sectioning exists to fix. The one pass does no worse on the longest contracts, and it
+finds clauses in the last quarter of a contract as often as in the first. At 23,500 to 66,000 tokens of contract and
+20 short rules, one reading of the contract was enough. The errors did move between rules, though, and the next chart
+shows where.
+
+%% code
+# ---- misses and extras rule by rule ----
+rules3 = [p["category"] for p in playbook3]
+count3 = lambda arm, kind: [sum((x[arm]["rules"][k]["present"] and not x[arm]["rules"][k]["gold"]) if kind == "extra"
+                                else (not x[arm]["rules"][k]["present"] and x[arm]["rules"][k]["gold"]) for x in rows3)
+                            for k in rules3]
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 6.2), sharey=True)
+y3 = range(len(rules3))
+for ax, kind, label in ((axes[0], "miss", "marked clauses missed"), (axes[1], "extra", "clauses reported, not marked")):
+    ax.barh([i - 0.2 for i in y3], count3("naive", kind), 0.38, color=C2, label="one pass")
+    ax.barh([i + 0.2 for i in y3], count3("agent", kind), 0.38, color=C1, label="workers")
+    ax.set_xlabel("contracts")
+    ax.set_title(label, loc="left", fontsize=9, color=INK2)
+axes[0].set_yticks(list(y3), rules3, fontsize=8)
+axes[0].invert_yaxis()
+axes[1].legend(loc="lower right", frameon=False, fontsize=8)
+finish(fig, "ch03_rules", "The workers missed more minimum commitments and flagged fewer changes of control",
+       "the same 500 decisions split by rule; each pair of bars counts errors against the lawyers' answers in 25 "
+       "contracts")
+for k, a, b, c_, d_ in zip(rules3, count3("naive", "miss"), count3("agent", "miss"), count3("naive", "extra"),
+                           count3("agent", "extra")):
+    if abs(a - b) >= 2 or abs(c_ - d_) >= 3:
+        print(f"  {k:<32} missed {a:>2} / {b:<2}  extra {c_:>2} / {d_:<2}  (one pass / workers)")
+
+%% md
+Seven rules carry most of the swap. On minimum commitments the workers missed 10 of 18 against the one pass's 6, and on
+insurance 5 of 18 against 1. In the other direction, the one pass reported a change-of-control clause in 14 contracts
+the lawyers had not marked for it, against 6 for the workers, and a liquidated-damages clause in 6, against 1.
+Terminations for convenience went the workers' way by 2, while non-transferable licenses cost them 5 more unmarked
+reports. A worker that reads one rule alone does not read it more carefully across the board, only differently: here
+it was stricter on some rules and looser on others. One rule defeats both designs alike. Both reported
+post-termination services in every contract or nearly every one, while the lawyers marked them in 12 of the 25, so on
+that rule the wording decides the result whichever way the work is split.
+
+## The quotes
+
+The design target included quotes that are not in the contract. Here is how many of each design's quotes the check
+found word for word, and what the others look like.
+
+%% code @source agents30.agents.a03_playbook:answers,first_clause,quote_coverage
+# ---- every quote of both designs, checked against its contract ----
+got3 = {c["idx"]: answers(client3, c, playbook3, "main") for c in contracts3}
+by_idx3 = {c["idx"]: c for c in contracts3}
+for name, arm in (("one pass", "naive"), ("workers", "agent")):
+    yes = [(by_idx3[i], k, g[arm][k]) for i, g in got3.items() for k in rules3 if g[arm][k]["present"]]
+    off = [(c, k, a) for c, k, a in yes if not a["verified"]]
+    cov = [quote_coverage(c, a["quote"]) for c, k, a in off]
+    on_gold = sum(x["quote_matches_gold"] for r in rows3 for x in r[arm]["rules"].values())
+    right = sum(x["present"] and x["gold"] for r in rows3 for x in r[arm]["rules"].values())
+    print(f"  {name:<9} quotes {len(yes)}, found word for word {len(yes) - len(off)}; of the other {len(off)}, the "
+          f"longest exact run holds 80% or more of the quote in {sum(v >= 0.8 for v in cov)}, less than half in "
+          f"{sum(v < 0.5 for v in cov)}")
+    print(f"  {'':<9} right yes answers {right}, of which the quote is on a clause the lawyers marked: {on_gold}")
+c51 = by_idx3[51]
+q51 = got3[51]["naive"]["Competitive Restriction Exception"]["quote"]
+text51 = fold(c51["text"])
+cut = next(n for n in range(len(fold(q51)), 0, -1) if fold(q51)[:n] in text51)
+at = text51.find(fold(q51)[:cut]) + cut
+print(f"\n  contract 51, one pass, Competitive Restriction Exception: the quote leaves the text after {cut} of "
+      f"{len(fold(q51))} characters")
+print(f"    the quote goes on:    {fold(q51)[cut:cut + 40]!r}")
+print(f"    the contract goes on: {text51[at:at + 70]!r}")
+
+%% md
+Most quotes are exact, 94% of the one pass's and 91% of the workers'. Of the rest, 10 of the one pass's 15 and 12 of
+the workers' 23 keep 80% or more of their text in one exact run, and only one quote keeps less than half. Reading them, the usual cause is a clause joined across
+a page break with the page footer dropped from the middle, or two passages joined into one quote. Others change the
+first word, adding or dropping a capital letter, or putting the party's name where the contract says "it". Contract 51
+shows the first kind: the clause runs on after the footer of page 18, and the
+model quoted it as one passage. A reviewer who searches for that quote will not find it, so a production checker
+should match quotes with some slack and send the few far-off ones to a person. In both designs, about 80% of the
+right yes answers quote the very clause the lawyers marked, and the rest quote some other passage.
+
+## One clause, end to end
+
+%% code @source agents30.agents.a03_playbook:caught_only_by
+# ---- plan rule 8: the first clause the one pass missed and a worker found, on the lawyers' clause ----
+wins3 = caught_only_by(contracts3, playbook3, got3, "agent")
+losses3 = caught_only_by(contracts3, playbook3, got3, "naive")
+print(f"  marked clauses found by the workers alone, quote checked and on the lawyers' clause: {len(wins3)}; "
+      f"by the one pass alone: {len(losses3)}\n")
+for side, (i, k) in (("workers", wins3[0]), ("one pass", losses3[0])):
+    c, p = by_idx3[i], next(p for p in playbook3 if p["category"] == k)
+    g = got3[i]
+    print(f"  contract {i} ({len(c['text']):,} characters), rule {p['rule']}, {k}: found only by the {side}")
+    print(f"    the rule: {' '.join(p['description'].split())}")
+    print(f"    the lawyers' clause starts {first_clause(c, k):.0%} of the way in: {c['spans'][k][0][:150]!r}")
+    for name, arm in (("one pass", "naive"), ("worker", "agent")):
+        a = g[arm][k]
+        print(f"    {name:<8} {'yes' if a['present'] else 'no ':<4} quote in the contract: {a['verified']!s:<5} "
+              f"{a['quote'][:110]!r}")
+    if side == "workers":
+        u = next(r for r in rows3 if r["idx"] == i)["agent"]["usage"][p["rule"] - 1]
+        print(f"    the worker's call read {u.get('cache_read_input_tokens', 0):,} tokens of contract from the cache")
+    print()
+
+%% md
+Under plan rule 8, the exhibit is contract 240 and its termination for convenience. Near the middle of this
+120,000-character outsourcing agreement between Nexstar and WYZZ, two clauses let either side end it on six months'
+notice. The one pass answered no. Reading the same contract from the cache with only this rule in mind, the worker for
+that rule quoted Nexstar's clause word for word, which is sectioning working as designed. The second case shows the
+same thing in reverse. On contract 36, the worker for audit rights answered no, while the one pass quoted the
+clause that keeps the records open for the owner's inspection. Counted strictly, with a checked quote on the lawyers'
+own clause, the workers found 2 clauses the one pass missed, and the one pass found 12 the workers missed. The workers
+earn back their even score elsewhere, by reporting fewer clauses the lawyers had not marked.
+
+## When to use it, and when not
+
+On 25 contracts and 20 yes-or-no rules, sectioning bought nothing: the same F1, mostly the same errors, and about three
+times the cost. The failure it exists for did not appear at this size. One call kept 20 short rules in mind over
+contracts of up to 66,000 tokens, and it found deep clauses as often as early ones. Harvey's numbers do not contradict
+this. Its workers are agents that classify the risk, cite the text and draft redlines for their rule, and a lead agent
+settles the conflicts between them. Its own comparison rates a single agent's quality as excellent and its latency as
+unacceptable, so splitting the work is also how the review finishes in time.
+
+Split the playbook when each rule carries real work: long instructions or examples, a redline to draft, a tool to
+call, or an answer too long to share one reply with nineteen others. The split also pays when the rules number far
+more than twenty, or when you need to test and change one rule's prompt without touching the rest. A third case is a
+contract and playbook that together grow past the length at which one call still reads well. Whenever you split, put the document first and cache
+it, which here cut the workers' bill sixfold. For flags and short quotes over contracts of this size, one pass costs a
+third as much and is as accurate. Either way, check every quote against the text, because 6% to 9% of them did not
+match it exactly, and spend your effort on the rules' wording: the post-termination rule failed both designs the same
+way.
+
+**Recap.** On 25 CUAD contracts and a 20-rule playbook, twenty Claude Haiku 5.5 workers, one per rule, matched one pass
+over the whole playbook: F1 0.770 against 0.774, with 32 decisions won each way. They cost 2.8 times as much, even
+with the contract read from the cache by 475 of the 500 worker calls. The gap did not grow with length or depth, and
+the errors moved between rules instead of shrinking. Next, a judge panel that grades answers the way people do.

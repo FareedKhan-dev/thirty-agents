@@ -1,0 +1,28 @@
+{
+ "files": {
+  "contracts.json": {
+   "url": "https://huggingface.co/datasets/umarbutler/better-cuad",
+   "bytes": 2993668,
+   "sha256": "023ce643c48c448755405296dd6e6b72315fdc91452a59851804082b3489422b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T08:05:37+00:00",
+   "note": "25 contracts of 60,000 to 200,000 characters, seed 0"
+  },
+  "playbook.json": {
+   "url": "https://raw.githubusercontent.com/TheAtticusProject/cuad/main/category_descriptions.csv",
+   "bytes": 4690,
+   "sha256": "19daf3b30bce6623a1cadd45239d28848e45216769417ad3ed40d3f5dab4706f",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T08:05:37+00:00",
+   "note": "CUAD's own definitions of the chosen yes/no categories"
+  },
+  "selection.json": {
+   "url": "computed from the rows above",
+   "bytes": 1429,
+   "sha256": "df0de54363abcee7f452f649f93d67006b2c224c9ef6920ac9604a8430bef644",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T08:05:37+00:00",
+   "note": "how the playbook was chosen"
+  }
+ }
+}

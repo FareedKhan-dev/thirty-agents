@@ -1,0 +1,6 @@
+%% md
+# Part E. Agents in a conversation
+
+The three agents in this part work through a conversation with someone who wants something from them. One hands a
+customer between specialists as the request changes, one tutors a student who would rather be told the answer, and
+one negotiates with another company's agent. In each, the rules the agent must keep live in code around the model.

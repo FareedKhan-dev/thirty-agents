@@ -1,0 +1,827 @@
+{
+ "rows": [
+  {
+   "id": "test_014",
+   "gold_lines": 6,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00066
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.00066
+   }
+  },
+  {
+   "id": "test_020",
+   "gold_lines": 5,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0003088
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0003088
+   }
+  },
+  {
+   "id": "test_028",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0004025
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0004025
+   }
+  },
+  {
+   "id": "test_038",
+   "gold_lines": 9,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0007035
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0007035
+   }
+  },
+  {
+   "id": "test_070",
+   "gold_lines": 8,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0004526
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0004526
+   }
+  },
+  {
+   "id": "test_074",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.000633
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.000633
+   }
+  },
+  {
+   "id": "test_075",
+   "gold_lines": 6,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002335
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002335
+   }
+  },
+  {
+   "id": "test_085",
+   "gold_lines": 11,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0007201
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0007201
+   }
+  },
+  {
+   "id": "test_098",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0006252
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0006252
+   }
+  },
+  {
+   "id": "validation_011",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00031489999999999996
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.00031489999999999996
+   }
+  },
+  {
+   "id": "validation_021",
+   "gold_lines": 4,
+   "naive": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "discount"
+    ],
+    "gates_failed": [
+     "total"
+    ],
+    "calls": 1,
+    "cost": 0.0003193
+   },
+   "chain": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "discount"
+    ],
+    "status": "review",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 1",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 2",
+      "failed": [
+       "total"
+      ]
+     }
+    ],
+    "calls": 3,
+    "cost": 0.0010369
+   }
+  },
+  {
+   "id": "validation_025",
+   "gold_lines": 7,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0006935
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0006935
+   }
+  },
+  {
+   "id": "validation_034",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002257
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002257
+   }
+  },
+  {
+   "id": "validation_035",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0006475
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0006475
+   }
+  },
+  {
+   "id": "validation_041",
+   "gold_lines": 11,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00034
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.00034
+   }
+  },
+  {
+   "id": "validation_045",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00030030000000000004
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.00030030000000000004
+   }
+  },
+  {
+   "id": "validation_048",
+   "gold_lines": 3,
+   "naive": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "tax",
+     "service"
+    ],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002838
+   },
+   "chain": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "tax",
+     "service"
+    ],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002838
+   }
+  },
+  {
+   "id": "validation_057",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00029330000000000003
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.00029330000000000003
+   }
+  },
+  {
+   "id": "validation_059",
+   "gold_lines": 9,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0007035
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0007035
+   }
+  },
+  {
+   "id": "validation_062",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0003461
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0003461
+   }
+  },
+  {
+   "id": "validation_069",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002908
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002908
+   }
+  },
+  {
+   "id": "validation_070",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002873
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002873
+   }
+  },
+  {
+   "id": "validation_075",
+   "gold_lines": 5,
+   "naive": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "tax"
+    ],
+    "gates_failed": [
+     "total"
+    ],
+    "calls": 1,
+    "cost": 0.00030680000000000003
+   },
+   "chain": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "tax"
+    ],
+    "status": "review",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 1",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 2",
+      "failed": [
+       "total"
+      ]
+     }
+    ],
+    "calls": 3,
+    "cost": 0.0009968
+   }
+  },
+  {
+   "id": "validation_078",
+   "gold_lines": 4,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0002998
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0002998
+   }
+  },
+  {
+   "id": "validation_081",
+   "gold_lines": 5,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.0003228
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 1,
+    "cost": 0.0003228
+   }
+  }
+ ],
+ "score": {
+  "n": 25,
+  "naive": {
+   "right": 22,
+   "wrong_a_gate_would_catch": 2,
+   "wrong_that_pass_the_gates": 1,
+   "line_f1": 1.0,
+   "cost": 0.0107146,
+   "calls": 25
+  },
+  "chain": {
+   "right": 22,
+   "status": {
+    "passed": 23,
+    "fixed": 0,
+    "review": 2
+   },
+   "wrong_into_the_books": 1,
+   "right_sent_to_review": 0,
+   "wrong_sent_to_review": 2,
+   "line_f1": 1.0,
+   "cost": 0.0121222,
+   "calls": 29
+  }
+ },
+ "spent_usd": 0.0100471,
+ "wall_s": 19.1
+}

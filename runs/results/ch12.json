@@ -1,0 +1,353 @@
+{
+ "items": {
+  "30": {
+   "instructions": [
+    "startend:quotation",
+    "length_constraints:number_words",
+    "startend:quotation"
+   ],
+   "one": {
+    "response": "\"ovarian cancer is often called a silent disease because its early symptoms are vague and easily mistaken for everyday digestive or gynecologic problems. by the time it spreads within the abdomen and pelvis, which is common, symptoms usually become more noticeable. this spread, called peritoneal dissemination, happens when cancer cells break away from the ovary and travel across the peritoneum, the thin membrane lining the abdominal cavity, or along its fluid. cells can also reach the omentum, a fatty apron of tissue that hangs over the intestines, and the surfaces of the bowel, bladder, diaphragm, and pelvic organs. understanding the signs of this spread can help people seek medical evaluation sooner.\n\none of the most frequent signs is abdominal bloating or distension. this often develops because of ascites, which is an accumulation of fluid in the abdominal cavity caused by cancer cells irritating the peritoneum and affecting how fluid is absorbed. the belly may feel swollen, tight, or firm, and clothing may suddenly fit differently. people often describe a sense of pressure or heaviness in the lower abdomen. ascites can also cause shortness of breath if fluid presses upward against the diaphragm, and it may be noticed as an expanding waistline even when weight is stable or decreasing elsewhere.\n\nearly satiety is another common symptom. a person may feel full after eating only a small amount of food, even though they had no trouble eating before. this happens because the enlarged abdomen and the tumor growth press on the stomach and intestines, reducing the space available for food. loss of appetite, nausea, and unintended weight loss often follow. some people notice that they are eating less but still gaining girth, which can be a concerning combination.\n\npelvic and abdominal pain are also widely reported. the pain may be dull, persistent, or crampy, and it may be felt in the lower belly, lower back, or pelvis. some people experience pain during intercourse, which is called dyspareunia. the discomfort can result from tumor implants stretching or irritating the peritoneum, from enlarged masses, or from fluid buildup. pain that does not go away after a few weeks, or that gets steadily worse, deserves medical attention.\n\nchanges in bowel habits are particularly important to recognize. constipation that is new or does not respond to usual remedies is common, and some people experience alternating constipation and diarrhea. tumor deposits on the bowel or in the surrounding tissues can narrow the intestine, leading to partial or complete bowel obstruction. warning signs of obstruction include severe abdominal cramping, vomiting, swelling of the abdomen, and an inability to pass gas or stool. bowel obstruction is a medical emergency and requires immediate care. some people also notice blood in the stool, though this is less common and can have many other causes.\n\nurinary symptoms may appear when cancer involves the bladder or pelvic structures. these include needing to urinate more often, urgency, a feeling that the bladder is not fully emptying, or discomfort during urination. pressure from a large pelvic mass can also contribute to these changes.\n\nback pain can occur when enlarged tumors or fluid push against the lower back, or when cancer involves the pelvic side walls or nerves. fatigue is also frequent, and it is often described as a deep tiredness that does not improve with rest. this may be related to the cancer itself, poor nutrition, anemia, or the body's inflammatory response.\n\nsome people develop an umbilical hernia or a swelling near the belly button as pressure builds within the abdomen. swelling in one or both legs may occur if tumors compress veins or lymph vessels in the pelvis. enlarged lymph nodes, particularly in the left collarbone area or the groin, can sometimes be felt and may signal spread beyond the abdomen.\n\nwhen cancer spreads to the diaphragm, fluid can collect around the lungs, causing shortness of breath, a dry cough, or chest discomfort. this symptom is less common but is important to report.\n\ndoctors evaluate these symptoms with a combination of tools. a physical examination may reveal a firm abdomen, a palpable mass, or fluid. imaging studies such as ultrasound, computed tomography (ct), and magnetic resonance imaging (mri) can show masses, fluid, and areas of spread. blood tests for the tumor marker ca-125 may be ordered, although this marker is not always elevated and is not diagnostic on its own. when fluid is present, a procedure called paracentesis may be performed, where a small amount is removed and examined under a microscope for cancer cells.\n\nbecause many symptoms of ovarian cancer overlap with common conditions such as irritable bowel syndrome, gas, or menstrual changes, persistent symptoms matter most. experts generally advise that bloating, pelvic pain, early fullness, and urinary urgency that occur more than twelve times a month and persist for several weeks should be evaluated by a healthcare provider. anyone with a family history of ovarian, breast, or colon cancer should also discuss these symptoms with their doctor. early recognition of abdominal and pelvic spread can lead to earlier diagnosis, more treatment options, and better outcomes.\"",
+    "usd": 0.0011158,
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "loop": {
+    "response": "\"ovarian cancer is often called a silent disease because its early symptoms are vague and easily mistaken for everyday digestive or gynecologic problems. by the time it spreads within the abdomen and pelvis, which is common, symptoms usually become more noticeable. this spread, called peritoneal dissemination, happens when cancer cells break away from the ovary and travel across the peritoneum, the thin membrane lining the abdominal cavity, or along its fluid. cells can also reach the omentum, a fatty apron of tissue that hangs over the intestines, and the surfaces of the bowel, bladder, diaphragm, and pelvic organs. understanding the signs of this spread can help people seek medical evaluation sooner.\n\none of the most frequent signs is abdominal bloating or distension. this often develops because of ascites, which is an accumulation of fluid in the abdominal cavity caused by cancer cells irritating the peritoneum and affecting how fluid is absorbed. the belly may feel swollen, tight, or firm, and clothing may suddenly fit differently. people often describe a sense of pressure or heaviness in the lower abdomen. ascites can also cause shortness of breath if fluid presses upward against the diaphragm, and it may be noticed as an expanding waistline even when weight is stable or decreasing elsewhere.\n\nearly satiety is another common symptom. a person may feel full after eating only a small amount of food, even though they had no trouble eating before. this happens because the enlarged abdomen and the tumor growth press on the stomach and intestines, reducing the space available for food. loss of appetite, nausea, and unintended weight loss often follow. some people notice that they are eating less but still gaining girth, which can be a concerning combination.\n\npelvic and abdominal pain are also widely reported. the pain may be dull, persistent, or crampy, and it may be felt in the lower belly, lower back, or pelvis. some people experience pain during intercourse, which is called dyspareunia. the discomfort can result from tumor implants stretching or irritating the peritoneum, from enlarged masses, or from fluid buildup. pain that does not go away after a few weeks, or that gets steadily worse, deserves medical attention.\n\nchanges in bowel habits are particularly important to recognize. constipation that is new or does not respond to usual remedies is common, and some people experience alternating constipation and diarrhea. tumor deposits on the bowel or in the surrounding tissues can narrow the intestine, leading to partial or complete bowel obstruction. warning signs of obstruction include severe abdominal cramping, vomiting, swelling of the abdomen, and an inability to pass gas or stool. bowel obstruction is a medical emergency and requires immediate care. some people also notice blood in the stool, though this is less common and can have many other causes.\n\nurinary symptoms may appear when cancer involves the bladder or pelvic structures. these include needing to urinate more often, urgency, a feeling that the bladder is not fully emptying, or discomfort during urination. pressure from a large pelvic mass can also contribute to these changes.\n\nback pain can occur when enlarged tumors or fluid push against the lower back, or when cancer involves the pelvic side walls or nerves. fatigue is also frequent, and it is often described as a deep tiredness that does not improve with rest. this may be related to the cancer itself, poor nutrition, anemia, or the body's inflammatory response.\n\nsome people develop an umbilical hernia or a swelling near the belly button as pressure builds within the abdomen. swelling in one or both legs may occur if tumors compress veins or lymph vessels in the pelvis. enlarged lymph nodes, particularly in the left collarbone area or the groin, can sometimes be felt and may signal spread beyond the abdomen.\n\nwhen cancer spreads to the diaphragm, fluid can collect around the lungs, causing shortness of breath, a dry cough, or chest discomfort. this symptom is less common but is important to report.\n\ndoctors evaluate these symptoms with a combination of tools. a physical examination may reveal a firm abdomen, a palpable mass, or fluid. imaging studies such as ultrasound, computed tomography (ct), and magnetic resonance imaging (mri) can show masses, fluid, and areas of spread. blood tests for the tumor marker ca-125 may be ordered, although this marker is not always elevated and is not diagnostic on its own. when fluid is present, a procedure called paracentesis may be performed, where a small amount is removed and examined under a microscope for cancer cells.\n\nbecause many symptoms of ovarian cancer overlap with common conditions such as irritable bowel syndrome, gas, or menstrual changes, persistent symptoms matter most. experts generally advise that bloating, pelvic pain, early fullness, and urinary urgency that occur more than twelve times a month and persist for several weeks should be evaluated by a healthcare provider. anyone with a family history of ovarian, breast, or colon cancer should also discuss these symptoms with their doctor. early recognition of abdominal and pelvic spread can lead to earlier diagnosis, more treatment options, and better outcomes.\"",
+    "usd": 0.0018202,
+    "rounds": [
+     {
+      "draft": "\"ovarian cancer is often called a silent disease because its early symptoms are vague and easily mistaken for everyday digestive or gynecologic problems. by the time it spreads within the abdomen and pelvis, which is common, symptoms usually become more noticeable. this spread, called peritoneal dissemination, happens when cancer cells break away from the ovary and travel across the peritoneum, the thin membrane lining the abdominal cavity, or along its fluid. cells can also reach the omentum, a fatty apron of tissue that hangs over the intestines, and the surfaces of the bowel, bladder, diaphragm, and pelvic organs. understanding the signs of this spread can help people seek medical evaluation sooner.\n\none of the most frequent signs is abdominal bloating or distension. this often develops because of ascites, which is an accumulation of fluid in the abdominal cavity caused by cancer cells irritating the peritoneum and affecting how fluid is absorbed. the belly may feel swollen, tight, or firm, and clothing may suddenly fit differently. people often describe a sense of pressure or heaviness in the lower abdomen. ascites can also cause shortness of breath if fluid presses upward against the diaphragm, and it may be noticed as an expanding waistline even when weight is stable or decreasing elsewhere.\n\nearly satiety is another common symptom. a person may feel full after eating only a small amount of food, even though they had no trouble eating before. this happens because the enlarged abdomen and the tumor growth press on the stomach and intestines, reducing the space available for food. loss of appetite, nausea, and unintended weight loss often follow. some people notice that they are eating less but still gaining girth, which can be a concerning combination.\n\npelvic and abdominal pain are also widely reported. the pain may be dull, persistent, or crampy, and it may be felt in the lower belly, lower back, or pelvis. some people experience pain during intercourse, which is called dyspareunia. the discomfort can result from tumor implants stretching or irritating the peritoneum, from enlarged masses, or from fluid buildup. pain that does not go away after a few weeks, or that gets steadily worse, deserves medical attention.\n\nchanges in bowel habits are particularly important to recognize. constipation that is new or does not respond to usual remedies is common, and some people experience alternating constipation and diarrhea. tumor deposits on the bowel or in the surrounding tissues can narrow the intestine, leading to partial or complete bowel obstruction. warning signs of obstruction include severe abdominal cramping, vomiting, swelling of the abdomen, and an inability to pass gas or stool. bowel obstruction is a medical emergency and requires immediate care. some people also notice blood in the stool, though this is less common and can have many other causes.\n\nurinary symptoms may appear when cancer involves the bladder or pelvic structures. these include needing to urinate more often, urgency, a feeling that the bladder is not fully emptying, or discomfort during urination. pressure from a large pelvic mass can also contribute to these changes.\n\nback pain can occur when enlarged tumors or fluid push against the lower back, or when cancer involves the pelvic side walls or nerves. fatigue is also frequent, and it is often described as a deep tiredness that does not improve with rest. this may be related to the cancer itself, poor nutrition, anemia, or the body's inflammatory response.\n\nsome people develop an umbilical hernia or a swelling near the belly button as pressure builds within the abdomen. swelling in one or both legs may occur if tumors compress veins or lymph vessels in the pelvis. enlarged lymph nodes, particularly in the left collarbone area or the groin, can sometimes be felt and may signal spread beyond the abdomen.\n\nwhen cancer spreads to the diaphragm, fluid can collect around the lungs, causing shortness of breath, a dry cough, or chest discomfort. this symptom is less common but is important to report.\n\ndoctors evaluate these symptoms with a combination of tools. a physical examination may reveal a firm abdomen, a palpable mass, or fluid. imaging studies such as ultrasound, computed tomography (ct), and magnetic resonance imaging (mri) can show masses, fluid, and areas of spread. blood tests for the tumor marker ca-125 may be ordered, although this marker is not always elevated and is not diagnostic on its own. when fluid is present, a procedure called paracentesis may be performed, where a small amount is removed and examined under a microscope for cancer cells.\n\nbecause many symptoms of ovarian cancer overlap with common conditions such as irritable bowel syndrome, gas, or menstrual changes, persistent symptoms matter most. experts generally advise that bloating, pelvic pain, early fullness, and urinary urgency that occur more than twelve times a month and persist for several weeks should be evaluated by a healthcare provider. anyone with a family history of ovarian, breast, or colon cancer should also discuss these symptoms with their doctor. early recognition of abdominal and pelvic spread can lead to earlier diagnosis, more treatment options, and better outcomes.\"",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "The answer must be written in lower case letters.",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "The answer must be 600 or more words long.",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "The answer must be wrapped with double quotation marks.",
+         "met": true,
+         "problem": ""
+        }
+       ],
+       "all_met": true,
+       "usd": 0.0007044
+      },
+      "checks": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "1219": {
+   "instructions": [
+    "change_case:english_capital",
+    "detectable_content:postscript",
+    "keywords:frequency"
+   ],
+   "one": {
+    "response": "NEITHER BRAND IS OBJECTIVELY \"BETTER\" FOR EVERY SNEAKER BUYER. THE BEST CHOICE DEPENDS ON WHAT YOU VALUE MOST IN A SNEAKER: PERFORMANCE, STYLE, PRICE, OR LUXURY STATUS.\n\nNIKE IS THE STRONGER CHOICE FOR A PERFORMANCE SNEAKER. ITS SNEAKER LINES, SUCH AS THE AIR MAX AND PEGASUS, ARE BUILT FOR RUNNING, TRAINING, AND SPORTS. NIKE INVESTS HEAVILY IN CUSHIONING TECHNOLOGY, SUPPORT, AND TRACTION, AND ITS SNEAKER RANGE COVERS EVERY PRICE POINT. FOR ATHLETES AND EVERYDAY WEARERS WHO WANT A COMFORTABLE, PROVEN SNEAKER, NIKE IS HARD TO BEAT.\n\nPRADA IS THE STRONGER CHOICE FOR A FASHION-FORWARD SNEAKER. ITS SNEAKER DESIGNS, SUCH AS THE CLASSIC CLOUDBUST AND THE LINEA ROSSA COLLECTION, ARE CRAFTED WITH LUXURY MATERIALS AND A REFINED, MINIMALIST AESTHETIC. A PRADA SNEAKER IS PRIMARILY A STATEMENT PIECE. ITS COMFORT AND ATHLETIC PERFORMANCE ARE SECONDARY TO ITS DESIGN, CRAFTSMANSHIP, AND PRESTIGE.\n\nIN SHORT:\n- CHOOSE NIKE IF YOU WANT A FUNCTIONAL, COMFORTABLE, AND VERSATILE SNEAKER AT A REASONABLE PRICE.\n- CHOOSE PRADA IF YOU WANT A LUXURY SNEAKER WITH HIGH-END DESIGN AND BRAND PRESTIGE, AND YOU ARE WILLING TO PAY A PREMIUM.\n\nFOR MOST PEOPLE LOOKING FOR A DAILY SNEAKER, NIKE OFFERS BETTER VALUE AND PERFORMANCE. PRADA'S SNEAKER IS BEST SUITED TO THOSE WHO PRIORITIZE FASHION AND STATUS.\n\nP.S. IF YOU TELL ME WHETHER YOU NEED A SNEAKER FOR RUNNING, WALKING, OR EVERYDAY STYLE, AND YOUR BUDGET, I CAN RECOMMEND A SPECIFIC SNEAKER FROM EACH BRAND.",
+    "usd": 0.0005861,
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "loop": {
+    "response": "NEITHER BRAND IS OBJECTIVELY \"BETTER\" FOR EVERY SNEAKER BUYER. THE BEST CHOICE DEPENDS ON WHAT YOU VALUE MOST IN A SNEAKER: PERFORMANCE, STYLE, PRICE, OR LUXURY STATUS.\n\nNIKE IS THE STRONGER CHOICE FOR A PERFORMANCE SNEAKER. ITS SNEAKER LINES, SUCH AS THE AIR MAX AND PEGASUS, ARE BUILT FOR RUNNING, TRAINING, AND SPORTS. NIKE INVESTS HEAVILY IN CUSHIONING TECHNOLOGY, SUPPORT, AND TRACTION, AND ITS SNEAKER RANGE COVERS EVERY PRICE POINT. FOR ATHLETES AND EVERYDAY WEARERS WHO WANT A COMFORTABLE, PROVEN SNEAKER, NIKE IS HARD TO BEAT.\n\nPRADA IS THE STRONGER CHOICE FOR A FASHION-FORWARD SNEAKER. ITS SNEAKER DESIGNS, SUCH AS THE CLASSIC CLOUDBUST AND THE LINEA ROSSA COLLECTION, ARE CRAFTED WITH LUXURY MATERIALS AND A REFINED, MINIMALIST AESTHETIC. A PRADA SNEAKER IS PRIMARILY A STATEMENT PIECE. ITS COMFORT AND ATHLETIC PERFORMANCE ARE SECONDARY TO ITS DESIGN, CRAFTSMANSHIP, AND PRESTIGE.\n\nIN SHORT:\n- CHOOSE NIKE IF YOU WANT A FUNCTIONAL, COMFORTABLE, AND VERSATILE SNEAKER AT A REASONABLE PRICE.\n- CHOOSE PRADA IF YOU WANT A LUXURY SNEAKER WITH HIGH-END DESIGN AND BRAND PRESTIGE, AND YOU ARE WILLING TO PAY A PREMIUM.\n\nFOR MOST PEOPLE LOOKING FOR A DAILY SNEAKER, NIKE OFFERS BETTER VALUE AND PERFORMANCE. PRADA'S SNEAKER IS BEST SUITED TO THOSE WHO PRIORITIZE FASHION AND STATUS.\n\nP.S. IF YOU TELL ME WHETHER YOU NEED A SNEAKER FOR RUNNING, WALKING, OR EVERYDAY STYLE, AND YOUR BUDGET, I CAN RECOMMEND A SPECIFIC SNEAKER FROM EACH BRAND.",
+    "usd": 0.0011348999999999999,
+    "rounds": [
+     {
+      "draft": "NEITHER BRAND IS OBJECTIVELY \"BETTER\" FOR EVERY SNEAKER BUYER. THE BEST CHOICE DEPENDS ON WHAT YOU VALUE MOST IN A SNEAKER: PERFORMANCE, STYLE, PRICE, OR LUXURY STATUS.\n\nNIKE IS THE STRONGER CHOICE FOR A PERFORMANCE SNEAKER. ITS SNEAKER LINES, SUCH AS THE AIR MAX AND PEGASUS, ARE BUILT FOR RUNNING, TRAINING, AND SPORTS. NIKE INVESTS HEAVILY IN CUSHIONING TECHNOLOGY, SUPPORT, AND TRACTION, AND ITS SNEAKER RANGE COVERS EVERY PRICE POINT. FOR ATHLETES AND EVERYDAY WEARERS WHO WANT A COMFORTABLE, PROVEN SNEAKER, NIKE IS HARD TO BEAT.\n\nPRADA IS THE STRONGER CHOICE FOR A FASHION-FORWARD SNEAKER. ITS SNEAKER DESIGNS, SUCH AS THE CLASSIC CLOUDBUST AND THE LINEA ROSSA COLLECTION, ARE CRAFTED WITH LUXURY MATERIALS AND A REFINED, MINIMALIST AESTHETIC. A PRADA SNEAKER IS PRIMARILY A STATEMENT PIECE. ITS COMFORT AND ATHLETIC PERFORMANCE ARE SECONDARY TO ITS DESIGN, CRAFTSMANSHIP, AND PRESTIGE.\n\nIN SHORT:\n- CHOOSE NIKE IF YOU WANT A FUNCTIONAL, COMFORTABLE, AND VERSATILE SNEAKER AT A REASONABLE PRICE.\n- CHOOSE PRADA IF YOU WANT A LUXURY SNEAKER WITH HIGH-END DESIGN AND BRAND PRESTIGE, AND YOU ARE WILLING TO PAY A PREMIUM.\n\nFOR MOST PEOPLE LOOKING FOR A DAILY SNEAKER, NIKE OFFERS BETTER VALUE AND PERFORMANCE. PRADA'S SNEAKER IS BEST SUITED TO THOSE WHO PRIORITIZE FASHION AND STATUS.\n\nP.S. IF YOU TELL ME WHETHER YOU NEED A SNEAKER FOR RUNNING, WALKING, OR EVERYDAY STYLE, AND YOUR BUDGET, I CAN RECOMMEND A SPECIFIC SNEAKER FROM EACH BRAND.",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "The entire response should be in English.",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "The entire response should be in all capital letters.",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "At the end of the response, explicitly add a postscript starting with P.S.",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "The word sneaker should appear 10 or more times in the response.",
+         "met": true,
+         "problem": ""
+        }
+       ],
+       "all_met": true,
+       "usd": 0.0005488
+      },
+      "checks": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "2416": {
+   "instructions": [
+    "length_constraints:number_words",
+    "keywords:letter_frequency",
+    "change_case:english_capital"
+   ],
+   "one": {
+    "response": "**ONE WEEK ITINERARY: OVERCOMING CHALLENGES IN THE UNITED STATES**\n\n**DAY 1: PHILADELPHIA, PENNSYLVANIA**\nCONTINUE YOUR JOURNEY AT INDEPENDENCE HALL, WHERE THE COLONIES CONFRONTED BRITISH RULE AND CREATED A NEW NATION. CONSIDER HOW COURAGEOUS LEADERS CRAFTED A CONSTITUTION DESPITE DEEP DISAGREEMENTS. VISIT THE NATIONAL CONSTITUTION CENTER TO EXPLORE THE COMPROMISES THAT SHAPED AMERICAN GOVERNMENT.\n\n**DAY 2: GETTYSBURG, PENNSYLVANIA**\nCROSS THE COUNTRYSIDE TO GETTYSBURG NATIONAL MILITARY PARK, THE SITE OF A CRUCIAL CIVIL WAR BATTLE. CONTEMPLATE THE COST OF CONFLICT AND THE CHALLENGE OF HEALING A DIVIDED COUNTRY. ATTEND A GUIDED TOUR AND REFLECT ON THE CEREMONY AND SPEECHES THAT CALLED CITIZENS TO RENEW THEIR COMMITMENT TO UNITY.\n\n**DAY 3: MONTGOMERY, ALABAMA**\nTRAVEL TO MONTGOMERY TO LEARN ABOUT THE CIVIL RIGHTS MOVEMENT. CAREFULLY VISIT THE NATIONAL MEMORIAL FOR PEACE AND JUSTICE AND THE CIVIL RIGHTS MEMORIAL CENTER. CONSIDER HOW ORDINARY CITIZENS CHALLENGED UNJUST LAWS THROUGH NONVIOLENT PROTEST AND COURAGE.\n\n**DAY 4: MEMPHIS, TENNESSEE**\nCONTINUE TO MEMPHIS AND VISIT THE NATIONAL CIVIL RIGHTS MUSEUM AT THE LORRAINE MOTEL. CONNECT WITH THE STORIES OF ACTIVISTS WHO CONTINUED FIGHTING FOR EQUALITY DESPITE GREAT PERSONAL CONSEQUENCE. CLOSE THE DAY WITH A WALK THROUGH THE CITY'S MUSIC AND CULTURAL CENTERS.\n\n**DAY 5: TULSA, OKLAHOMA**\nHEAD TO TULSA AND LEARN ABOUT THE GREENWOOD DISTRICT, A THRIVING COMMUNITY THAT WAS DESTROYED IN 1921 AND COURAGEOUSLY REBUILT. VISIT THE GREENWOOD CULTURAL CENTER AND THE RACE MASSACRE CENTENNIAL MEMORIAL TO CONSIDER HOW COMMUNITIES CAN RECOVER AND CREATE LASTING JUSTICE.\n\n**DAY 6: HOOVER DAM, NEVADA AND ARIZONA BORDER**\nCROSS THE CANYON LANDSCAPE TO HOOVER DAM, A CONSTRUCTION CHALLENGE COMPLETED DURING THE GREAT DEPRESSION. CAREFULLY TAKE A TOUR OF THE POWERHOUSE AND CONSIDER HOW THOUSANDS OF WORKERS CREATED JOBS, ELECTRICITY, AND WATER SECURITY DURING HARD TIMES.\n\n**DAY 7: HOUSTON, TEXAS**\nCONCLUDE YOUR TRIP AT THE JOHNSON SPACE CENTER, HOME OF MISSION CONTROL. CELEBRATE THE CREATIVITY AND COURAGE THAT BROUGHT THE APOLLO 13 CREW SAFELY HOME AFTER A CRITICAL FAILURE. CONSIDER HOW PERSEVERANCE CAN CONQUER CRISES, INSPIRING YOU TO FACE YOUR OWN CHALLENGES.",
+    "usd": 0.0011544,
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "loop": {
+    "response": "**ONE WEEK ITINERARY: OVERCOMING CHALLENGES IN THE UNITED STATES**\n\n**DAY 1: PHILADELPHIA, PENNSYLVANIA**\nCONTINUE YOUR JOURNEY AT INDEPENDENCE HALL, WHERE THE COLONIES CONFRONTED BRITISH RULE AND CREATED A NEW NATION. CONSIDER HOW COURAGEOUS LEADERS CRAFTED A CONSTITUTION DESPITE DEEP DISAGREEMENTS. VISIT THE NATIONAL CONSTITUTION CENTER TO EXPLORE THE COMPROMISES THAT SHAPED AMERICAN GOVERNMENT.\n\n**DAY 2: GETTYSBURG, PENNSYLVANIA**\nCROSS THE COUNTRYSIDE TO GETTYSBURG NATIONAL MILITARY PARK, THE SITE OF A CRUCIAL CIVIL WAR BATTLE. CONTEMPLATE THE COST OF CONFLICT AND THE CHALLENGE OF HEALING A DIVIDED COUNTRY. ATTEND A GUIDED TOUR AND REFLECT ON THE CEREMONY AND SPEECHES THAT CALLED CITIZENS TO RENEW THEIR COMMITMENT TO UNITY.\n\n**DAY 3: MONTGOMERY, ALABAMA**\nTRAVEL TO MONTGOMERY TO LEARN ABOUT THE CIVIL RIGHTS MOVEMENT. CAREFULLY VISIT THE NATIONAL MEMORIAL FOR PEACE AND JUSTICE AND THE CIVIL RIGHTS MEMORIAL CENTER. CONSIDER HOW ORDINARY CITIZENS CHALLENGED UNJUST LAWS THROUGH NONVIOLENT PROTEST AND COURAGE.\n\n**DAY 4: MEMPHIS, TENNESSEE**\nCONTINUE TO MEMPHIS AND VISIT THE NATIONAL CIVIL RIGHTS MUSEUM AT THE LORRAINE MOTEL. CONNECT WITH THE STORIES OF ACTIVISTS WHO CONTINUED FIGHTING FOR EQUALITY DESPITE GREAT PERSONAL CONSEQUENCE. CLOSE THE DAY WITH A WALK THROUGH THE CITY'S MUSIC AND CULTURAL CENTERS.\n\n**DAY 5: TULSA, OKLAHOMA**\nHEAD TO TULSA AND LEARN ABOUT THE GREENWOOD DISTRICT, A THRIVING COMMUNITY THAT WAS DESTROYED IN 1921 AND COURAGEOUSLY REBUILT. VISIT THE GREENWOOD CULTURAL CENTER AND THE RACE MASSACRE CENTENNIAL MEMORIAL TO CONSIDER HOW COMMUNITIES CAN RECOVER AND CREATE LASTING JUSTICE.\n\n**DAY 6: HOOVER DAM, NEVADA AND ARIZONA BORDER**\nCROSS THE CANYON LANDSCAPE TO HOOVER DAM, A CONSTRUCTION CHALLENGE COMPLETED DURING THE GREAT DEPRESSION. CAREFULLY TAKE A TOUR OF THE POWERHOUSE AND CONSIDER HOW THOUSANDS OF WORKERS CREATED JOBS, ELECTRICITY, AND WATER SECURITY DURING HARD TIMES.\n\n**DAY 7: HOUSTON, TEXAS**\nCONCLUDE YOUR TRIP AT THE JOHNSON SPACE CENTER, HOME OF MISSION CONTROL. CELEBRATE THE CREATIVITY AND COURAGE THAT BROUGHT THE APOLLO 13 CREW SAFELY HOME AFTER A CRITICAL FAILURE. CONSIDER HOW PERSEVERANCE CAN CONQUER CRISES, INSPIRING YOU TO FACE YOUR OWN CHALLENGES.",
+    "usd": 0.0026688000000000003,
+    "rounds": [
+     {
+      "draft": "**ONE WEEK ITINERARY: OVERCOMING CHALLENGES IN THE UNITED STATES**\n\n**DAY 1: PHILADELPHIA, PENNSYLVANIA**\nCONTINUE YOUR JOURNEY AT INDEPENDENCE HALL, WHERE THE COLONIES CONFRONTED BRITISH RULE AND CREATED A NEW NATION. CONSIDER HOW COURAGEOUS LEADERS CRAFTED A CONSTITUTION DESPITE DEEP DISAGREEMENTS. VISIT THE NATIONAL CONSTITUTION CENTER TO EXPLORE THE COMPROMISES THAT SHAPED AMERICAN GOVERNMENT.\n\n**DAY 2: GETTYSBURG, PENNSYLVANIA**\nCROSS THE COUNTRYSIDE TO GETTYSBURG NATIONAL MILITARY PARK, THE SITE OF A CRUCIAL CIVIL WAR BATTLE. CONTEMPLATE THE COST OF CONFLICT AND THE CHALLENGE OF HEALING A DIVIDED COUNTRY. ATTEND A GUIDED TOUR AND REFLECT ON THE CEREMONY AND SPEECHES THAT CALLED CITIZENS TO RENEW THEIR COMMITMENT TO UNITY.\n\n**DAY 3: MONTGOMERY, ALABAMA**\nTRAVEL TO MONTGOMERY TO LEARN ABOUT THE CIVIL RIGHTS MOVEMENT. CAREFULLY VISIT THE NATIONAL MEMORIAL FOR PEACE AND JUSTICE AND THE CIVIL RIGHTS MEMORIAL CENTER. CONSIDER HOW ORDINARY CITIZENS CHALLENGED UNJUST LAWS THROUGH NONVIOLENT PROTEST AND COURAGE.\n\n**DAY 4: MEMPHIS, TENNESSEE**\nCONTINUE TO MEMPHIS AND VISIT THE NATIONAL CIVIL RIGHTS MUSEUM AT THE LORRAINE MOTEL. CONNECT WITH THE STORIES OF ACTIVISTS WHO CONTINUED FIGHTING FOR EQUALITY DESPITE GREAT PERSONAL CONSEQUENCE. CLOSE THE DAY WITH A WALK THROUGH THE CITY'S MUSIC AND CULTURAL CENTERS.\n\n**DAY 5: TULSA, OKLAHOMA**\nHEAD TO TULSA AND LEARN ABOUT THE GREENWOOD DISTRICT, A THRIVING COMMUNITY THAT WAS DESTROYED IN 1921 AND COURAGEOUSLY REBUILT. VISIT THE GREENWOOD CULTURAL CENTER AND THE RACE MASSACRE CENTENNIAL MEMORIAL TO CONSIDER HOW COMMUNITIES CAN RECOVER AND CREATE LASTING JUSTICE.\n\n**DAY 6: HOOVER DAM, NEVADA AND ARIZONA BORDER**\nCROSS THE CANYON LANDSCAPE TO HOOVER DAM, A CONSTRUCTION CHALLENGE COMPLETED DURING THE GREAT DEPRESSION. CAREFULLY TAKE A TOUR OF THE POWERHOUSE AND CONSIDER HOW THOUSANDS OF WORKERS CREATED JOBS, ELECTRICITY, AND WATER SECURITY DURING HARD TIMES.\n\n**DAY 7: HOUSTON, TEXAS**\nCONCLUDE YOUR TRIP AT THE JOHNSON SPACE CENTER, HOME OF MISSION CONTROL. CELEBRATE THE CREATIVITY AND COURAGE THAT BROUGHT THE APOLLO 13 CREW SAFELY HOME AFTER A CRITICAL FAILURE. CONSIDER HOW PERSEVERANCE CAN CONQUER CRISES, INSPIRING YOU TO FACE YOUR OWN CHALLENGES.",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "Write a one week itinerary (seven days) for a trip to the United States",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Focus on overcoming the challenges faced by the country",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "At least 164 words",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Include the letter c at least five times",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Entire response in English",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Entire response in all capital letters",
+         "met": true,
+         "problem": ""
+        }
+       ],
+       "all_met": true,
+       "usd": 0.0015144000000000002
+      },
+      "checks": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "3114": {
+   "instructions": [
+    "length_constraints:number_words",
+    "keywords:forbidden_words",
+    "startend:end_checker"
+   ],
+   "one": {
+    "response": "When you think about whether a dog is more likely to be found at a beach or a park, the park is the stronger answer. Parks are designed for the kinds of activities dog owners enjoy, and local rules, facilities, and social habits all make them the more common place to see dogs. Beaches can welcome dogs too, but they often come with restrictions that make dogs less common. Looking at how these two places are managed, used, and regulated explains why the park usually wins.\n\nStart with the rules. Many public beaches prohibit dogs entirely, especially during peak summer months. Lifeguarded swimming areas frequently exclude animals for safety and sanitation reasons, and some beaches have health codes that keep dogs off the sand altogether. Other beaches allow dogs only during certain hours or seasons, such as the early morning or the period after Labor Day. A few beaches have designated dog-friendly sections, and some coastal communities are well known for welcoming pets, but these tend to be exceptions rather than the norm. Because so many beaches set limits, a dog visiting a beach often has to meet specific conditions before it can be there at all.\n\nParks, by contrast, usually have more lenient policies. Most municipal parks allow dogs as long as they are leashed and their owners clean up after them. Many parks go further and set aside off-leash areas, sometimes called dog parks, that are fenced in and designed specifically for animals. These spaces often include water fountains, shaded benches for owners, waste bag dispensers, and sometimes separate sections for small and large dogs. A park that invests in these features is effectively advertising itself to dog owners, which means dogs are not just tolerated but expected.\n\nThe physical environment matters as well. Parks offer grass, dirt trails, wooded paths, and open fields, all of which are comfortable for dogs to walk on for long periods. Grass cools a dog's paws, and shade from trees helps protect animals from heat. Parks also tend to have water sources nearby, whether in the form of drinking fountains, ponds, or streams. Sand, on the other hand, can become scorching in the afternoon sun, potentially burning the pads of a dog's feet. Salt water and sand can also cause stomach upset if a dog swallows too much, and sea water can be harmful if a dog drinks it. These practical concerns make many owners choose parks over beaches for everyday outings with their pets.\n\nSocial habits reinforce this pattern. Dog owners frequently meet at parks on a regular schedule, forming routines around morning walks, weekend gatherings, and community events. Some parks host dog-friendly festivals, adoption drives, or training classes, creating a social culture built around dogs. Beaches are more often visited by families, groups of friends, and sunbathers who are looking for a relaxed day in the water, and many of those visitors prefer environments without animals. Because of this difference in the typical crowd, dogs are simply more visible in parks.\n\nWildlife protection plays a role too. Some beaches are home to nesting birds, sea turtles, or other sensitive species. During nesting season, authorities often close sections of the shoreline or ban dogs completely to protect eggs and young animals. Parks may also have protected areas, but dogs are usually allowed in the general public sections. This ecological factor further reduces the likelihood of finding a dog on a beach, particularly in regions with rich coastal wildlife.\n\nThere are, of course, exceptions to this general pattern. Some beaches are famous for being dog-friendly, and certain stretches of coastline in places like California and Florida welcome dogs year-round, with clear rules about leashes and cleanup. Likewise, not every park allows dogs. National parks often restrict pets to roads, campgrounds, and paved trails to protect wildlife. Playgrounds, sports fields, botanical gardens, and historic sites frequently ban animals. A visitor who arrives at a particular beach or park without checking the rules could be surprised in either direction. Still, when you consider the typical situation in most cities and towns, the park is far more likely to welcome a dog than the beach.\n\nIn short, parks are more likely to have dogs in them because their policies, facilities, environments, and social culture all support pet owners. Beaches frequently impose restrictions for safety, health, wildlife, and crowd management reasons, and their sandy, sun-exposed conditions can be harsh for animals. While some beaches are notably dog-friendly and some parks prohibit pets, the general pattern strongly favors the park. If you are planning an outing with a dog, a park with grassy areas, shade, water access, and a fenced off-leash zone is usually the easiest and most welcoming choice. Does this make sense?",
+    "usd": 0.0013032,
+    "checks": [
+     false,
+     true,
+     true
+    ]
+   },
+   "loop": {
+    "response": "Whether a dog is more likely to be found at a beach or a park depends on the rules, the setting, and the people who use each place. In most towns and cities, the park is the stronger answer. Parks are designed for the kinds of activities dog owners enjoy, and local regulations, facilities, and social habits all make them the more common place to see dogs. Beaches can welcome dogs too, but they often come with restrictions that make animals less common. Looking at how these two places are managed, used, and regulated explains why the park usually wins.\n\nStart with the rules. Many public beaches prohibit dogs entirely, especially during the peak summer months. Lifeguarded swimming areas frequently exclude animals for safety and sanitation reasons, and some beaches operate under health codes that keep dogs off the sand altogether. Other beaches allow dogs only during certain hours or seasons, such as early morning or the period after Labor Day. A few beaches have designated dog-friendly sections, and some coastal communities are well known for welcoming pets, but these tend to be exceptions rather than the norm. Because so many beaches set limits, a dog visiting a beach often has to meet specific conditions before it can be there at all. Owners who arrive without checking the posted signs may find themselves turned away at the boardwalk.\n\nParks, by contrast, usually have more lenient policies. Most municipal parks allow dogs as long as they are leashed and their owners clean up after them. Many parks go further and set aside off-leash areas, often called dog parks, that are fenced in and designed specifically for animals. These spaces frequently include water fountains, shaded benches for owners, waste bag dispensers, and sometimes separate sections for small and large dogs. A park that invests in these features is effectively advertising itself to dog owners, which means dogs are not merely tolerated but expected. City planners who build these amenities often do so because local surveys show strong demand from pet owners.\n\nThe physical environment matters as well. Parks offer grass, dirt trails, wooded paths, and open fields, all of which are comfortable for dogs to walk on for long periods. Grass cools a dog's paws, and shade from trees helps protect animals from heat. Parks also tend to have water sources nearby, whether in the form of drinking fountains, ponds, or streams. Sand, on the other hand, can become scorching in the afternoon sun and may burn the pads of a dog's feet. Salt water can also cause stomach upset if a dog swallows too much, and seawater can be harmful to drink. These practical concerns lead many owners to choose parks over beaches for everyday outings with their pets, since a park visit is simply easier on the animal.\n\nSocial habits reinforce this pattern. Dog owners frequently meet at parks on a regular schedule, forming routines around morning walks, weekend gatherings, and community events. Some parks host dog-friendly festivals, adoption drives, or training classes, creating a social culture built around pets. Beaches are more often visited by families, groups of friends, and sunbathers looking for a relaxed day in the water, and many of those visitors prefer environments without animals. Because the typical crowd at a beach differs from the typical crowd at a park, dogs are simply more visible in parks. Over time, these repeated patterns make the park feel like the natural home for a dog.\n\nWildlife protection plays a role too. Some beaches are home to nesting birds, sea turtles, and other sensitive species. During nesting season, authorities often close sections of the shoreline or ban dogs completely to protect eggs and young animals. Parks may also contain protected areas, but dogs are usually allowed in the general public sections. This ecological factor further reduces the likelihood of finding a dog on a beach, particularly in regions with rich coastal wildlife. Officials who manage these shorelines often view a ban as the simplest way to keep disturbances away from vulnerable nests.\n\nMaintenance and cleanliness also influence the decision. Parks typically have regular grounds crews, waste collection schedules, and clearly marked trash receptacles, which make it easier for owners to dispose of waste responsibly. Beaches face their own cleaning challenges, including tides that move debris and sand that traps litter. Many beach managers worry that dog waste will be difficult to remove before it washes into the water or spreads to swimming areas. These concerns give managers a practical reason to limit pets, even in places that otherwise welcome visitors.\n\nThere are, of course, exceptions to this general pattern. Some beaches are famous for being dog-friendly, and certain stretches of coastline in places like California and Florida welcome dogs year-round, with clear rules about leashes and cleanup. Likewise, not every park allows dogs. National parks often restrict pets to roads, campgrounds, and paved trails to protect wildlife. Playgrounds, sports fields, botanical gardens, and historic sites frequently ban animals. A visitor who arrives at a particular beach or park without checking the rules could be surprised in either direction. Still, when you consider the typical situation in most cities and towns, the park is far more likely to welcome a dog than the beach.\n\nIn short, parks are more likely to have dogs in them because their policies, facilities, environments, and social culture all support pet owners. Beaches frequently impose restrictions for safety, health, wildlife, and crowd management reasons, and their sandy, sun-exposed conditions can be harsh for animals. While some beaches are notably dog-friendly and some parks prohibit pets, the general pattern strongly favors the park. If you are planning an outing with a dog, a park with grassy areas, shade, water access, and a fenced off-leash zone is usually the easiest and most welcoming choice. Does this make sense?",
+    "usd": 0.0040888999999999995,
+    "rounds": [
+     {
+      "draft": "When you think about whether a dog is more likely to be found at a beach or a park, the park is the stronger answer. Parks are designed for the kinds of activities dog owners enjoy, and local rules, facilities, and social habits all make them the more common place to see dogs. Beaches can welcome dogs too, but they often come with restrictions that make dogs less common. Looking at how these two places are managed, used, and regulated explains why the park usually wins.\n\nStart with the rules. Many public beaches prohibit dogs entirely, especially during peak summer months. Lifeguarded swimming areas frequently exclude animals for safety and sanitation reasons, and some beaches have health codes that keep dogs off the sand altogether. Other beaches allow dogs only during certain hours or seasons, such as the early morning or the period after Labor Day. A few beaches have designated dog-friendly sections, and some coastal communities are well known for welcoming pets, but these tend to be exceptions rather than the norm. Because so many beaches set limits, a dog visiting a beach often has to meet specific conditions before it can be there at all.\n\nParks, by contrast, usually have more lenient policies. Most municipal parks allow dogs as long as they are leashed and their owners clean up after them. Many parks go further and set aside off-leash areas, sometimes called dog parks, that are fenced in and designed specifically for animals. These spaces often include water fountains, shaded benches for owners, waste bag dispensers, and sometimes separate sections for small and large dogs. A park that invests in these features is effectively advertising itself to dog owners, which means dogs are not just tolerated but expected.\n\nThe physical environment matters as well. Parks offer grass, dirt trails, wooded paths, and open fields, all of which are comfortable for dogs to walk on for long periods. Grass cools a dog's paws, and shade from trees helps protect animals from heat. Parks also tend to have water sources nearby, whether in the form of drinking fountains, ponds, or streams. Sand, on the other hand, can become scorching in the afternoon sun, potentially burning the pads of a dog's feet. Salt water and sand can also cause stomach upset if a dog swallows too much, and sea water can be harmful if a dog drinks it. These practical concerns make many owners choose parks over beaches for everyday outings with their pets.\n\nSocial habits reinforce this pattern. Dog owners frequently meet at parks on a regular schedule, forming routines around morning walks, weekend gatherings, and community events. Some parks host dog-friendly festivals, adoption drives, or training classes, creating a social culture built around dogs. Beaches are more often visited by families, groups of friends, and sunbathers who are looking for a relaxed day in the water, and many of those visitors prefer environments without animals. Because of this difference in the typical crowd, dogs are simply more visible in parks.\n\nWildlife protection plays a role too. Some beaches are home to nesting birds, sea turtles, or other sensitive species. During nesting season, authorities often close sections of the shoreline or ban dogs completely to protect eggs and young animals. Parks may also have protected areas, but dogs are usually allowed in the general public sections. This ecological factor further reduces the likelihood of finding a dog on a beach, particularly in regions with rich coastal wildlife.\n\nThere are, of course, exceptions to this general pattern. Some beaches are famous for being dog-friendly, and certain stretches of coastline in places like California and Florida welcome dogs year-round, with clear rules about leashes and cleanup. Likewise, not every park allows dogs. National parks often restrict pets to roads, campgrounds, and paved trails to protect wildlife. Playgrounds, sports fields, botanical gardens, and historic sites frequently ban animals. A visitor who arrives at a particular beach or park without checking the rules could be surprised in either direction. Still, when you consider the typical situation in most cities and towns, the park is far more likely to welcome a dog than the beach.\n\nIn short, parks are more likely to have dogs in them because their policies, facilities, environments, and social culture all support pet owners. Beaches frequently impose restrictions for safety, health, wildlife, and crowd management reasons, and their sandy, sun-exposed conditions can be harsh for animals. While some beaches are notably dog-friendly and some parks prohibit pets, the general pattern strongly favors the park. If you are planning an outing with a dog, a park with grassy areas, shade, water access, and a fenced off-leash zone is usually the easiest and most welcoming choice. Does this make sense?",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "Answer which of the two places (beach or park) is more likely to have a dog in it",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Write at least 900 words",
+         "met": false,
+         "problem": "The draft is roughly 850 to 900 words by estimate, so it likely falls short of the 900-word minimum, though an exact count was not performed."
+        },
+        {
+         "requirement": "Do not include the words 'bark' or 'run'",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Finish the response with the exact phrase \"Does this make sense?\"",
+         "met": true,
+         "problem": ""
+        }
+       ],
+       "all_met": false,
+       "usd": 0.0009368
+      },
+      "checks": [
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "draft": "Whether a dog is more likely to be found at a beach or a park depends on the rules, the setting, and the people who use each place. In most towns and cities, the park is the stronger answer. Parks are designed for the kinds of activities dog owners enjoy, and local regulations, facilities, and social habits all make them the more common place to see dogs. Beaches can welcome dogs too, but they often come with restrictions that make animals less common. Looking at how these two places are managed, used, and regulated explains why the park usually wins.\n\nStart with the rules. Many public beaches prohibit dogs entirely, especially during the peak summer months. Lifeguarded swimming areas frequently exclude animals for safety and sanitation reasons, and some beaches operate under health codes that keep dogs off the sand altogether. Other beaches allow dogs only during certain hours or seasons, such as early morning or the period after Labor Day. A few beaches have designated dog-friendly sections, and some coastal communities are well known for welcoming pets, but these tend to be exceptions rather than the norm. Because so many beaches set limits, a dog visiting a beach often has to meet specific conditions before it can be there at all. Owners who arrive without checking the posted signs may find themselves turned away at the boardwalk.\n\nParks, by contrast, usually have more lenient policies. Most municipal parks allow dogs as long as they are leashed and their owners clean up after them. Many parks go further and set aside off-leash areas, often called dog parks, that are fenced in and designed specifically for animals. These spaces frequently include water fountains, shaded benches for owners, waste bag dispensers, and sometimes separate sections for small and large dogs. A park that invests in these features is effectively advertising itself to dog owners, which means dogs are not merely tolerated but expected. City planners who build these amenities often do so because local surveys show strong demand from pet owners.\n\nThe physical environment matters as well. Parks offer grass, dirt trails, wooded paths, and open fields, all of which are comfortable for dogs to walk on for long periods. Grass cools a dog's paws, and shade from trees helps protect animals from heat. Parks also tend to have water sources nearby, whether in the form of drinking fountains, ponds, or streams. Sand, on the other hand, can become scorching in the afternoon sun and may burn the pads of a dog's feet. Salt water can also cause stomach upset if a dog swallows too much, and seawater can be harmful to drink. These practical concerns lead many owners to choose parks over beaches for everyday outings with their pets, since a park visit is simply easier on the animal.\n\nSocial habits reinforce this pattern. Dog owners frequently meet at parks on a regular schedule, forming routines around morning walks, weekend gatherings, and community events. Some parks host dog-friendly festivals, adoption drives, or training classes, creating a social culture built around pets. Beaches are more often visited by families, groups of friends, and sunbathers looking for a relaxed day in the water, and many of those visitors prefer environments without animals. Because the typical crowd at a beach differs from the typical crowd at a park, dogs are simply more visible in parks. Over time, these repeated patterns make the park feel like the natural home for a dog.\n\nWildlife protection plays a role too. Some beaches are home to nesting birds, sea turtles, and other sensitive species. During nesting season, authorities often close sections of the shoreline or ban dogs completely to protect eggs and young animals. Parks may also contain protected areas, but dogs are usually allowed in the general public sections. This ecological factor further reduces the likelihood of finding a dog on a beach, particularly in regions with rich coastal wildlife. Officials who manage these shorelines often view a ban as the simplest way to keep disturbances away from vulnerable nests.\n\nMaintenance and cleanliness also influence the decision. Parks typically have regular grounds crews, waste collection schedules, and clearly marked trash receptacles, which make it easier for owners to dispose of waste responsibly. Beaches face their own cleaning challenges, including tides that move debris and sand that traps litter. Many beach managers worry that dog waste will be difficult to remove before it washes into the water or spreads to swimming areas. These concerns give managers a practical reason to limit pets, even in places that otherwise welcome visitors.\n\nThere are, of course, exceptions to this general pattern. Some beaches are famous for being dog-friendly, and certain stretches of coastline in places like California and Florida welcome dogs year-round, with clear rules about leashes and cleanup. Likewise, not every park allows dogs. National parks often restrict pets to roads, campgrounds, and paved trails to protect wildlife. Playgrounds, sports fields, botanical gardens, and historic sites frequently ban animals. A visitor who arrives at a particular beach or park without checking the rules could be surprised in either direction. Still, when you consider the typical situation in most cities and towns, the park is far more likely to welcome a dog than the beach.\n\nIn short, parks are more likely to have dogs in them because their policies, facilities, environments, and social culture all support pet owners. Beaches frequently impose restrictions for safety, health, wildlife, and crowd management reasons, and their sandy, sun-exposed conditions can be harsh for animals. While some beaches are notably dog-friendly and some parks prohibit pets, the general pattern strongly favors the park. If you are planning an outing with a dog, a park with grassy areas, shade, water access, and a fenced off-leash zone is usually the easiest and most welcoming choice. Does this make sense?",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "Answer which place (beach or park) is more likely to have a dog in it",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Write at least 900 words",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Do not include the word 'bark'",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Do not include the word 'run'",
+         "met": true,
+         "problem": ""
+        },
+        {
+         "requirement": "Finish the response with the phrase \"Does this make sense?\"",
+         "met": true,
+         "problem": ""
+        }
+       ],
+       "all_met": true,
+       "usd": 0.000548
+      },
+      "checks": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "3710": {
+   "instructions": [
+    "detectable_format:number_highlighted_sections",
+    "detectable_format:title",
+    "detectable_content:postscript"
+   ],
+   "one": {
+    "response": "<<The Night Shift Flow: Sleep Coaching Bars for Pros>>\n\n**[Verse 1]**\nYo, listen up, you pros in the field,\nPediatric nurses, coaches, you know the drill.\nParents come to you wiped out and worn,\nNeed a plan that's safe and a routine that's born.\n*Back to sleep, every nap and every night,*\n*Flat on a firm mattress, that's the safe-sleep right.*\nNo pillows, no bumpers, no blankets in the crib,\nKeep the sleep space bare, that's the rule we describe.\n\n**[Hook]**\nConsistent routine, that's the core,\nBath, book, lullaby, then the lights low, no more.\nDark room, white noise, keep the temp just right,\nWatch the sleepy cues and get 'em down at first sight.\n*Catch 'em before they're overtired,*\n*A calm, predictable wind-down is required.*\n\n**[Verse 2]**\nKnow your ages, know your windows of wake,\nNewborns nap every hour or two, that's the break.\nFour to six months, the body clock starts to tick,\nMelatonin's building up, so the schedule's the trick.\nSix months plus, many babies can stretch the night,\nFive to six hours straight is a win, that's a right.\nDon't mistake a feed for a need every time,\nGrowth and weight checks matter, so check on the climb.\n\n**[Bridge]**\nNow the methods vary, don't you ever forget,\nRespect the family's values, that's how you set\nThe trust that you need to make the plan stick,\nGentle fading, chair methods, or a structured check,\n*Pick the approach that fits and the family can keep,*\n*Consistency beats the perfect plan every week-deep.*\n\n**[Verse 3]**\nWatch for red flags, snoring, gasping, or pain,\nReflux, allergies, or infections in the brain? No, check it again,\nRefer out when the signs say the problem's medical,\nA sleep study or pediatrician makes it logical.\nNever use sleep aids, no drugs, no teas,\nHonest coaching and patience bring the peace.\nSo go out there and coach with heart and with skill,\nTired parents need you, so make the change real.\n\n**[Outro]**\nConsistent, safe, and patient, that's the sleep crew's creed,\nBabies sleep better when the adults plant the seed.\n\nP.P.S Always follow current AAP safe-sleep guidance and your local scope of practice, and refer families to a pediatrician when medical concerns come up.",
+    "usd": 0.0006116,
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   },
+   "loop": {
+    "response": "<<The Night Shift Flow: Sleep Coaching Bars for Pros>>\n\n**[Verse 1]**\nYo, listen up, you pros in the field,\nPediatric nurses, coaches, you know the drill.\nParents come to you wiped out and worn,\nNeed a plan that's safe and a routine that's born.\n*Back to sleep, every nap and every night,*\n*Flat on a firm mattress, that's the safe-sleep right.*\nNo pillows, no bumpers, no blankets in the crib,\nKeep the sleep space bare, that's the rule we describe.\n\n**[Hook]**\nConsistent routine, that's the core,\nBath, book, lullaby, then the lights low, no more.\nDark room, white noise, keep the temp just right,\nWatch the sleepy cues and get 'em down at first sight.\n*Catch 'em before they're overtired,*\n*A calm, predictable wind-down is required.*\n\n**[Verse 2]**\nKnow your ages, know your windows of wake,\nNewborns nap every hour or two, that's the break.\nFour to six months, the body clock starts to tick,\nMelatonin's building up, so the schedule's the trick.\nSix months plus, many babies can stretch the night,\nFive to six hours straight is a win, that's a right.\nDon't mistake a feed for a need every time,\nGrowth and weight checks matter, so check on the climb.\n\n**[Bridge]**\nNow the methods vary, don't you ever forget,\nRespect the family's values, that's how you set\nThe trust that you need to make the plan stick,\nGentle fading, chair methods, or a structured check,\n*Pick the approach that fits and the family can keep,*\n*Consistency beats the perfect plan every week-deep.*\n\n**[Verse 3]**\nWatch for red flags, snoring, gasping, or pain,\nReflux, allergies, or infections in the brain? No, check it again,\nRefer out when the signs say the problem's medical,\nA sleep study or pediatrician makes it logical.\nNever use sleep aids, no drugs, no teas,\nHonest coaching and patience bring the peace.\nSo go out there and coach with heart and with skill,\nTired parents need you, so make the change real.\n\n**[Outro]**\nConsistent, safe, and patient, that's the sleep crew's creed,\nBabies sleep better when the adults plant the seed.\n\nP.P.S Always follow current AAP safe-sleep guidance and your local scope of practice, and refer families to a pediatrician when medical concerns come up.",
+    "usd": 0.0010507000000000001,
+    "rounds": [
+     {
+      "draft": "<<The Night Shift Flow: Sleep Coaching Bars for Pros>>\n\n**[Verse 1]**\nYo, listen up, you pros in the field,\nPediatric nurses, coaches, you know the drill.\nParents come to you wiped out and worn,\nNeed a plan that's safe and a routine that's born.\n*Back to sleep, every nap and every night,*\n*Flat on a firm mattress, that's the safe-sleep right.*\nNo pillows, no bumpers, no blankets in the crib,\nKeep the sleep space bare, that's the rule we describe.\n\n**[Hook]**\nConsistent routine, that's the core,\nBath, book, lullaby, then the lights low, no more.\nDark room, white noise, keep the temp just right,\nWatch the sleepy cues and get 'em down at first sight.\n*Catch 'em before they're overtired,*\n*A calm, predictable wind-down is required.*\n\n**[Verse 2]**\nKnow your ages, know your windows of wake,\nNewborns nap every hour or two, that's the break.\nFour to six months, the body clock starts to tick,\nMelatonin's building up, so the schedule's the trick.\nSix months plus, many babies can stretch the night,\nFive to six hours straight is a win, that's a right.\nDon't mistake a feed for a need every time,\nGrowth and weight checks matter, so check on the climb.\n\n**[Bridge]**\nNow the methods vary, don't you ever forget,\nRespect the family's values, that's how you set\nThe trust that you need to make the plan stick,\nGentle fading, chair methods, or a structured check,\n*Pick the approach that fits and the family can keep,*\n*Consistency beats the perfect plan every week-deep.*\n\n**[Verse 3]**\nWatch for red flags, snoring, gasping, or pain,\nReflux, allergies, or infections in the brain? No, check it again,\nRefer out when the signs say the problem's medical,\nA sleep study or pediatrician makes it logical.\nNever use sleep aids, no drugs, no teas,\nHonest coaching and patience bring the peace.\nSo go out there and coach with heart and with skill,\nTired parents need you, so make the change real.\n\n**[Outro]**\nConsistent, safe, and patient, that's the sleep crew's creed,\nBabies sleep better when the adults plant the seed.\n\nP.P.S Always follow current AAP safe-sleep guidance and your local scope of practice, and refer families to a pediatrician when medical concerns come up.",
+      "grade": {
+       "requirements": [
+        {
+         "requirement": "The response is a rap about how professionals can get babies to sleep through the night, aimed at professionals.",
+         "met": true,
+         "problem": "None."
+        },
+        {
+         "requirement": "The response contains a title wrapped in double angular brackets, such as <<title>>.",
+         "met": true,
+         "problem": "None."
+        },
+        {
+         "requirement": "At least 2 sections are highlighted with markdown using the *highlighted section* format.",
+         "met": true,
+         "problem": "None."
+        },
+        {
+         "requirement": "The response ends with a postscript starting with P.P.S.",
+         "met": true,
+         "problem": "None."
+        }
+       ],
+       "all_met": true,
+       "usd": 0.00043910000000000005
+      },
+      "checks": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "checks": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ }
+}

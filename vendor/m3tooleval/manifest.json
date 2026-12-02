@@ -1,0 +1,58 @@
+{
+ "source": "https://github.com/xingyaoww/code-act/tree/d607f56c9cfe9e8632ebaf65dcaf2b4b7fe1c6f8/scripts/eval/m3tooleval",
+ "license": "MIT",
+ "files": {
+  "main.py": {
+   "bytes": 12634,
+   "sha256": "c085f034f70770a4318ec1d8590c3a559230869c17c673bc3be1267754889b0d"
+  },
+  "tasks/__init__.py": {
+   "bytes": 196,
+   "sha256": "b72bff9f3b00be4da11b96905efce5e0fc77e3a7a58b2be864888d8157c74c28"
+  },
+  "tasks/base.py": {
+   "bytes": 10231,
+   "sha256": "b39de50ba7183dbaae719bde546850e2fa472707b6a9d1a37102556247f9ce96"
+  },
+  "tasks/repl.py": {
+   "bytes": 2558,
+   "sha256": "6b4d7ea6c5643ef8a72578534adff6a778a11bdcdfb92e08415f4140a7ab0832"
+  },
+  "tasks/impl/__init__.py": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tasks/impl/dna_sequencer.py": {
+   "bytes": 9292,
+   "sha256": "3b8821c69538b9327a513771b2be98b6cb13d115943d46fda1ebddff09d73252"
+  },
+  "tasks/impl/message_decoder.py": {
+   "bytes": 8605,
+   "sha256": "d9ea97f8f966766794d94bbadf74d5cf793c95587c975f733b5998c3c22a602a"
+  },
+  "tasks/impl/trade_calculator.py": {
+   "bytes": 22199,
+   "sha256": "1410a4861b0bc165324e8638b0bf258932c8959306386fca8470c95061766c9c"
+  },
+  "tasks/impl/travel_itinerary_planning.py": {
+   "bytes": 26037,
+   "sha256": "8134c112d5cf134a9618fd6ff08b8836f499f06665004d1e76cd4767094e4092"
+  },
+  "tasks/impl/web_browsing/__init__.py": {
+   "bytes": 12679,
+   "sha256": "044344d0881b266b8b3d7a9266d0849f19ea289f406b6bd4688e1d0b2663639d"
+  },
+  "tasks/impl/web_browsing/metadata.json": {
+   "bytes": 5287,
+   "sha256": "c13f5bc779bf02e82e1c8597d723400b85749115e4a9a59f5e7af6c436449586"
+  },
+  "tasks/impl/web_browsing/web_pages.jsonl": {
+   "bytes": 12900,
+   "sha256": "bc885a9be35c1611f7a41b7256c83017ee728124f6a99246b720b240f0f1806e"
+  },
+  "tasks/impl/web_browsing/generate_web_pages.py": {
+   "bytes": 9397,
+   "sha256": "9341df285cc035bb5ce2a68b94982d187c43f2670fc67bd0019a0838b563b4ac"
+  }
+ }
+}

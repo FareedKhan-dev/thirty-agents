@@ -1,0 +1,23 @@
+{
+ "environment:kev-watch": {
+  "id": "env_01LBGTczeaj3yi48U7s3N7Cy",
+  "spec": "542f91ab211f8e7f"
+ },
+ "memory_store:kev-watch-config": {
+  "id": "memstore_01HKs1wLqqwch1AqDEvWojfL"
+ },
+ "memory_store:kev-watch-smoke": {
+  "id": "memstore_01UK4XmbSCZEKMuVNgdUc1nH"
+ },
+ "agent:kev-watch": {
+  "id": "agent_01UmUAGdLuYFw8WxSSttr6sS",
+  "version": 1,
+  "spec": "e6c28daa8930a317"
+ },
+ "memory_store:kev-watch-backtest": {
+  "id": "memstore_01BJs76fzcYWfJUgdxGbHMrY"
+ },
+ "memory_store:kev-watch-live": {
+  "id": "memstore_01FyFRa4Q1C4ziGSCbZkGPMg"
+ }
+}

@@ -1,0 +1,531 @@
+[
+ {
+  "path": "test/test_app.py",
+  "status": "done",
+  "original": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 13713,
+   "output_tokens": 860,
+   "usd": 0.0018013,
+   "seconds": 4.89,
+   "tokens": 13713
+  }
+ },
+ {
+  "path": "test/test_auth.py",
+  "status": "done",
+  "original": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 15073,
+   "output_tokens": 2019,
+   "usd": 0.0025168,
+   "seconds": 9.13,
+   "tokens": 15073
+  }
+ },
+ {
+  "path": "test/test_config.py",
+  "status": "done",
+  "original": {
+   "collected": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 23149,
+   "output_tokens": 3454,
+   "usd": 0.0040419,
+   "seconds": 12.29,
+   "tokens": 23149
+  }
+ },
+ {
+  "path": "test/test_contextlocals.py",
+  "status": "done",
+  "original": {
+   "collected": 2,
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 15815,
+   "output_tokens": 1161,
+   "usd": 0.0021620000000000003,
+   "seconds": 6.92,
+   "tokens": 15815
+  }
+ },
+ {
+  "path": "test/test_environ.py",
+  "status": "done",
+  "original": {
+   "collected": 76,
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 5,
+   "input_tokens": 133391,
+   "output_tokens": 21786,
+   "usd": 0.0242321,
+   "seconds": 69.65,
+   "tokens": 133391
+  }
+ },
+ {
+  "path": "test/test_exc.py",
+  "status": "done",
+  "original": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 17893,
+   "output_tokens": 2574,
+   "usd": 0.0030763,
+   "seconds": 10.69,
+   "tokens": 17893
+  }
+ },
+ {
+  "path": "test/test_fileupload.py",
+  "status": "done",
+  "original": {
+   "collected": 9,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 19486,
+   "output_tokens": 2466,
+   "usd": 0.0031816,
+   "seconds": 11.43,
+   "tokens": 19486
+  }
+ },
+ {
+  "path": "test/test_formsdict.py",
+  "status": "done",
+  "original": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 17377,
+   "output_tokens": 1119,
+   "usd": 0.0022972,
+   "seconds": 5.47,
+   "tokens": 17377
+  }
+ },
+ {
+  "path": "test/test_html_helper.py",
+  "status": "done",
+  "original": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 10895,
+   "output_tokens": 572,
+   "usd": 0.0013755000000000002,
+   "seconds": 3.66,
+   "tokens": 10895
+  }
+ },
+ {
+  "path": "test/test_importhook.py",
+  "status": "done",
+  "original": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 18103,
+   "output_tokens": 1160,
+   "usd": 0.0023903,
+   "seconds": 6.05,
+   "tokens": 18103
+  }
+ },
+ {
+  "path": "test/test_jinja2.py",
+  "status": "done",
+  "original": {
+   "collected": 10,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 20490,
+   "output_tokens": 1845,
+   "usd": 0.0029715,
+   "seconds": 7.97,
+   "tokens": 20490
+  }
+ },
+ {
+  "path": "test/test_mako.py",
+  "status": "done",
+  "original": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 19815,
+   "output_tokens": 1645,
+   "usd": 0.0028040000000000005,
+   "seconds": 7.74,
+   "tokens": 19815
+  }
+ },
+ {
+  "path": "test/test_mdict.py",
+  "status": "done",
+  "original": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 19591,
+   "output_tokens": 1433,
+   "usd": 0.0026756,
+   "seconds": 6.11,
+   "tokens": 19591
+  }
+ },
+ {
+  "path": "test/test_mount.py",
+  "status": "done",
+  "original": {
+   "collected": 12,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 5,
+   "input_tokens": 59187,
+   "output_tokens": 9742,
+   "usd": 0.010789700000000001,
+   "seconds": 37.06,
+   "tokens": 59187
+  }
+ },
+ {
+  "path": "test/test_multipart.py",
+  "status": "failed",
+  "original": {
+   "collected": 23,
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [
+    "pytest collects 0 tests and the original 23",
+    "0 tests fail and 1 have errors",
+    "0 pass and 0 are skipped, against 23 and 0 in the original"
+   ],
+   "requests": 16,
+   "input_tokens": 1266923,
+   "output_tokens": 74197,
+   "usd": 0.5229128,
+   "seconds": 247.48,
+   "tokens": 1266923
+  }
+ },
+ {
+  "path": "test/test_oorouting.py",
+  "status": "done",
+  "original": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 12240,
+   "output_tokens": 1066,
+   "usd": 0.0017569999999999999,
+   "seconds": 5.83,
+   "tokens": 12240
+  }
+ },
+ {
+  "path": "test/test_outputfilter.py",
+  "status": "done",
+  "original": {
+   "collected": 24,
+   "passed": 24,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 30011,
+   "output_tokens": 8236,
+   "usd": 0.0071191,
+   "seconds": 30.07,
+   "tokens": 30011
+  }
+ },
+ {
+  "path": "test/test_plugins.py",
+  "status": "done",
+  "original": {
+   "collected": 20,
+   "passed": 20,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 31691,
+   "output_tokens": 8638,
+   "usd": 0.0074881,
+   "seconds": 31.1,
+   "tokens": 31691
+  }
+ },
+ {
+  "path": "test/test_resources.py",
+  "status": "done",
+  "original": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 20255,
+   "output_tokens": 1704,
+   "usd": 0.0028775000000000003,
+   "seconds": 7.1,
+   "tokens": 20255
+  }
+ },
+ {
+  "path": "test/test_route.py",
+  "status": "done",
+  "original": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 21710,
+   "output_tokens": 2258,
+   "usd": 0.0033,
+   "seconds": 8.98,
+   "tokens": 21710
+  }
+ },
+ {
+  "path": "test/test_router.py",
+  "status": "done",
+  "original": {
+   "collected": 34,
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 20955,
+   "output_tokens": 4406,
+   "usd": 0.0042985,
+   "seconds": 15.84,
+   "tokens": 20955
+  }
+ },
+ {
+  "path": "test/test_securecookies.py",
+  "status": "done",
+  "original": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 4,
+   "input_tokens": 23136,
+   "output_tokens": 3622,
+   "usd": 0.0041246,
+   "seconds": 17.64,
+   "tokens": 23136
+  }
+ },
+ {
+  "path": "test/test_sendfile.py",
+  "status": "done",
+  "original": {
+   "collected": 16,
+   "passed": 16,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 27416,
+   "output_tokens": 4643,
+   "usd": 0.0050631,
+   "seconds": 17.95,
+   "tokens": 27416
+  }
+ },
+ {
+  "path": "test/test_stpl.py",
+  "status": "done",
+  "original": {
+   "collected": 48,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 3,
+   "input_tokens": 30889,
+   "output_tokens": 9263,
+   "usd": 0.0077204000000000005,
+   "seconds": 33.06,
+   "tokens": 30889
+  }
+ },
+ {
+  "path": "test/test_wsgi.py",
+  "status": "done",
+  "original": {
+   "collected": 42,
+   "passed": 42,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "result": {
+   "rounds": 1,
+   "problems": [],
+   "requests": 4,
+   "input_tokens": 57424,
+   "output_tokens": 13007,
+   "usd": 0.0122459,
+   "seconds": 43.17,
+   "tokens": 57424
+  }
+ }
+]

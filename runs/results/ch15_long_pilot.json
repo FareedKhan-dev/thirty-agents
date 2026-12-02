@@ -1,0 +1,147 @@
+{
+ "texts": {
+  "test/test_app.py": "# -*- coding: utf-8 -*-\n\"\"\" Tests for the functionality of the application object.\n\n    TODO: Move other tests here.\n\"\"\"\n\nimport pytest\nfrom bottle import Bottle\n\n\ndef test_setattr():\n    \"\"\" Attributed can be assigned, but only once. \"\"\"\n    app = Bottle()\n    app.test = 5\n    assert 5 == app.test\n    with pytest.raises(AttributeError):\n        setattr(app, 'test', 6)\n    del app.test\n    app.test = 6\n    assert 6 == app.test\n",
+  "test/test_auth.py": "# -*- coding: utf-8 -*-\nimport wsgiref.util\nimport wsgiref.validate\n\nimport pytest\nimport bottle\n\n\n@pytest.fixture\ndef server():\n    \"\"\" Push a fresh Bottle app as default_app and provide a WSGI request helper. \"\"\"\n    app = bottle.app.push()\n    wsgiapp = wsgiref.validate.validator(app)\n\n    def urlopen(path, method='GET', env=None):\n        result = {'code': 0, 'status': 'error', 'header': {}, 'body': b''}\n\n        def start_response(status, header, exc_info=None):\n            result['code'] = int(status.split()[0])\n            result['status'] = status.split(None, 1)[-1]\n            for name, value in header:\n                name = name.title()\n                if name in result['header']:\n                    result['header'][name] += ', ' + value\n                else:\n                    result['header'][name] = value\n\n        env = env if env else {}\n        wsgiref.util.setup_testing_defaults(env)\n        env['REQUEST_METHOD'] = method.upper().strip()\n        env['PATH_INFO'] = path\n        env['QUERY_STRING'] = ''\n        response = wsgiapp(env, start_response)\n        for part in response:\n            result['body'] += part\n        if hasattr(response, 'close'):\n            response.close()\n            del response\n        return result\n\n    class Server(object):\n        def get(self, route='/', **kargs):\n            return urlopen(route, **kargs)\n\n        def assert_status(self, code, route='/', **kargs):\n            assert code == urlopen(route, **kargs)['code']\n\n        def assert_header(self, name, value, route='/', **kargs):\n            assert value == urlopen(route, **kargs)['header'].get(name)\n\n    yield Server()\n    bottle.app.pop()\n\n\ndef test_basic_auth_header(server):\n    @bottle.route('/')\n    @bottle.auth_basic(lambda x, y: False)\n    def test():\n        return {}\n    server.assert_status(401)\n    server.assert_header('Www-Authenticate', 'Basic realm=\"private\"')\n",
+  "test/test_config.py": "import gc\nimport tempfile\n\nimport pytest\nfrom bottle import ConfigDict\n\n\ndef test_isadict():\n    \"\"\" ConfigDict should behaves like a normal dict. \"\"\"\n    # It is a dict-subclass, so this kind of pointless, but it doen't hurt.\n    d, m = dict(), ConfigDict()\n    d['key'], m['key'] = 'value', 'value'\n    d['k2'], m['k2'] = 'v1', 'v1'\n    d['k2'], m['k2'] = 'v2', 'v2'\n    assert d.keys() == m.keys()\n    assert list(d.values()) == list(m.values())\n    assert d.get('key') == m.get('key')\n    assert d.get('cay') == m.get('cay')\n    assert list(iter(d)) == list(iter(m))\n    assert [k for k in d] == [k for k in m]\n    assert len(d) == len(m)\n    assert ('key' in d) == ('key' in m)\n    assert ('cay' in d) == ('cay' in m)\n    with pytest.raises(KeyError):\n        m['cay']\n    assert d.setdefault('key', \"Val2\") == m.setdefault('key', \"Val2\")\n    assert d.setdefault('key', \"Val3\") == m.setdefault('key', \"Val3\")\n    assert d.get('key') == m.get('key')\n    with pytest.raises(KeyError):\n        del m['No key']\n\n\ndef test_write():\n    c = ConfigDict()\n    c['key'] = 'value'\n    assert c['key'] == 'value'\n    assert 'key' in c\n    c['key'] = 'value2'\n    assert c['key'] == 'value2'\n\n\ndef test_update():\n    c = ConfigDict()\n    c['key'] = 'value'\n    c.update(key='value2', key2='value3')\n    assert c['key'] == 'value2'\n    assert c['key2'] == 'value3'\n\n\ndef test_string_save_keys():\n    c = ConfigDict()\n    with pytest.raises(TypeError):\n        c[5] = 'value'\n    with pytest.raises(TypeError):\n        c.load_dict({5: 'value'})\n\n\ndef test_namespaces():\n    c = ConfigDict()\n    c.update('a.b', key='value')\n    assert c['a.b.key'] == 'value'\n\n\ndef test_meta():\n    c = ConfigDict()\n    c.meta_set('bool', 'filter', bool)\n    c.meta_set('int', 'filter', int)\n    c['bool'] = 'I am so true!'\n    c['int'] = '6'\n    assert c['bool'] is True\n    assert c['int'] == 6\n    with pytest.raises(ValueError):\n        c.update(int='not an int')\n\n\ndef test_load_dict():\n    c = ConfigDict()\n    d = dict(a=dict(b=dict(foo=5, bar=6), baz=7))\n    c.load_dict(d)\n    assert c['a.b.foo'] == 5\n    assert c['a.b.bar'] == 6\n    assert c['a.baz'] == 7\n    # unicode keys (see issue #720)\n    try:\n        key = unichr(12354)\n    except NameError:\n        key = chr(12354)\n    c = ConfigDict()\n    c.load_dict({key: 'value'})\n    assert 'value' == c[key]\n    c = ConfigDict()\n    c.load_dict({key: {'subkey': 'value'}})\n    assert 'value' == c[key + '.subkey']\n\n\ndef test_load_module():\n    c = ConfigDict()\n    c.load_module('test.example_settings', True)\n    assert c['A.B.C'] == 3\n\n    c = ConfigDict()\n    c.load_module('test.example_settings', False)\n    assert c['A']['B']['C'] == 3\n\n\ndef test_overlay():\n    source = ConfigDict()\n    source['key'] = 'source'\n    intermediate = source._make_overlay()\n    overlay = intermediate._make_overlay()\n\n    # Overlay contains values from source\n    assert overlay['key'] == 'source'\n    assert overlay.get('key') == 'source'\n    assert 'key' in overlay\n\n    # Overlay is updated with source\n    source['key'] = 'source2'\n    assert source['key'] == 'source2'\n    assert overlay['key'] == 'source2'\n\n    # Overlay 'overlays' source (hence the name)\n    overlay['key'] = 'overlay'\n    assert source['key'] == 'source2'\n    assert intermediate['key'] == 'source2'\n    assert overlay['key'] == 'overlay'\n\n    # Deleting an overlayed key restores the value from source\n    del overlay['key']\n    assert source['key'] == 'source2'\n    assert overlay['key'] == 'source2'\n\n    # Deleting a virtual key is actually not possible.\n    with pytest.raises(KeyError):\n        del overlay['key']\n\n    # Deleting a key in the source also removes it from overlays.\n    del source['key']\n    assert 'key' not in overlay\n    assert 'key' not in intermediate\n    assert 'key' not in source\n\n    # New keys in source are copied to overlay\n    source['key2'] = 'source'\n    assert source['key2'] == 'source'\n    assert intermediate['key2'] == 'source'\n    assert overlay['key2'] == 'source'\n\n    # New keys in overlay do not change the source\n    overlay['key3'] = 'overlay'\n    assert overlay['key3'] == 'overlay'\n    assert 'key3' not in intermediate\n    assert 'key3' not in source\n\n    # Setting the same key in the source does not affect the overlay\n    # because it already has this key.\n    source['key3'] = 'source'\n    assert source['key3'] == 'source'\n    assert intermediate['key3'] == 'source'\n    assert overlay['key3'] == 'overlay'\n\n    # But as soon as the overlayed key is deleted, it gets the\n    # copy from the source\n    del overlay['key3']\n    assert source['key3'] == 'source'\n    assert overlay['key3'] == 'source'\n\n\ndef test_gc_overlays():\n    root = ConfigDict()\n    overlay = root._make_overlay()\n    del overlay\n    gc.collect()\n    root._make_overlay()  # This triggers the weakref-collect\n    assert len(root._overlays) == 1\n\n\n@pytest.fixture(scope='class')\ndef ini_config_file():\n    config_file = tempfile.NamedTemporaryFile(suffix='.example.ini', delete=True)\n    config_file.write(b'[DEFAULT]\\n'\n                      b'default: 45\\n'\n                      b'[bottle]\\n'\n                      b'port = 8080\\n'\n                      b'[ROOT]\\n'\n                      b'namespace.key = test\\n'\n                      b'[NameSpace.Section]\\n'\n                      b'sub.namespace.key = test2\\n'\n                      b'default = otherDefault\\n'\n                      b'[compression]\\n'\n                      b'status=single\\n')\n    config_file.flush()\n    yield config_file\n    config_file.close()\n\n\nclass TestINIConfigLoader:\n    def test_load_config(self, ini_config_file):\n        c = ConfigDict()\n        c.load_config(ini_config_file.name)\n        assert {\n            'compression.default': '45',\n            'compression.status': 'single',\n            'default': '45',\n            'namespace.key': 'test',\n            'namespace.section.default': 'otherDefault',\n            'namespace.section.sub.namespace.key': 'test2',\n            'port': '8080'} == c\n"
+ },
+ "finished": true,
+ "note": "Migrated test/test_app.py (1/1 pass), test/test_auth.py (1/1 pass), and test/test_config.py (11/11 pass) to plain pytest functions and classes with fixtures; no unittest imports or ServerTestBase remain and no other files were changed. test_auth.py cannot import ServerTestBase, so it inlines its own app push/pop fixture and status/header helpers; its helper includes an unused `get` method that can be dropped in a cleanup pass.",
+ "calls": [
+  {
+   "request": 1,
+   "name": "read_file",
+   "path": "test/test_app.py",
+   "result": "    1  # -*- coding: utf-8 -*-\n    2  \"\"\" Tests for the functionality of the application object.\n    3  \n    4      TODO: Move other tests here.\n    5  \"\"\" \n    6  \n    7  import unittest\n    8  from bottle import Bottle\n    9  \n   10  class TestApplicationObject(unittest.TestCase):\n   11      \n   1"
+  },
+  {
+   "request": 1,
+   "name": "read_file",
+   "path": "test/test_auth.py",
+   "result": "    1  # -*- coding: utf-8 -*-\n    2  import bottle\n    3  from .tools import ServerTestBase\n    4  \n    5  class TestBasicAuth(ServerTestBase):\n    6  \n    7      def test__header(self):\n    8          @bottle.route('/')\n    9          @bottle.auth_basic(lambda x, y: False)\n   10          def test("
+  },
+  {
+   "request": 1,
+   "name": "read_file",
+   "path": "test/test_config.py",
+   "result": "    1  import tempfile\n    2  import unittest\n    3  from bottle import ConfigDict\n    4  \n    5  \n    6  class TestConfDict(unittest.TestCase):\n    7      def test_isadict(self):\n    8          \"\"\" ConfigDict should behaves like a normal dict. \"\"\"\n    9          # It is a dict-subclass, so this kin"
+  },
+  {
+   "request": 2,
+   "name": "read_file",
+   "path": "test/tools.py",
+   "result": "    1  # -*- coding: utf-8 -*-\n    2  from __future__ import with_statement\n    3  import os\n    4  \n    5  import bottle\n    6  import sys\n    7  import unittest\n    8  import wsgiref\n    9  import wsgiref.util\n   10  import wsgiref.validate\n   11  import warnings\n   12  \n   13  import mimetypes\n  "
+  },
+  {
+   "request": 3,
+   "name": "write_file",
+   "path": "test/test_app.py",
+   "result": "saved test/test_app.py: 21 lines"
+  },
+  {
+   "request": 4,
+   "name": "run_tests",
+   "path": "test/test_app.py",
+   "result": "test/test_app.py: collected 1, passed 1, failed 0, skipped 0, errors 0"
+  },
+  {
+   "request": 5,
+   "name": "write_file",
+   "path": "test/test_auth.py",
+   "result": "saved test/test_auth.py: 62 lines"
+  },
+  {
+   "request": 6,
+   "name": "run_tests",
+   "path": "test/test_auth.py",
+   "result": "test/test_auth.py: collected 1, passed 1, failed 0, skipped 0, errors 0"
+  },
+  {
+   "request": 7,
+   "name": "write_file",
+   "path": "test/test_config.py",
+   "result": "saved test/test_config.py: 209 lines"
+  },
+  {
+   "request": 8,
+   "name": "run_tests",
+   "path": "test/test_config.py",
+   "result": "test/test_config.py: collected 11, passed 11, failed 0, skipped 0, errors 0"
+  },
+  {
+   "request": 9,
+   "name": "finish",
+   "path": null,
+   "result": "accepted"
+  }
+ ],
+ "per_request": [
+  {
+   "file": "test/test_config.py",
+   "tokens": 1261,
+   "usd": 0.00020960000000000003,
+   "compacted": false,
+   "seconds": 1.5791714999941178
+  },
+  {
+   "file": "test/test_config.py",
+   "tokens": 5275,
+   "usd": 0.000583,
+   "compacted": false,
+   "seconds": 1.0529741999926046
+  },
+  {
+   "file": "test/test_app.py",
+   "tokens": 8238,
+   "usd": 0.0013403000000000002,
+   "compacted": false,
+   "seconds": 4.582911200006492
+  },
+  {
+   "file": "test/test_app.py",
+   "tokens": 9291,
+   "usd": 0.0009561,
+   "compacted": false,
+   "seconds": 0.7387982999789529
+  },
+  {
+   "file": "test/test_auth.py",
+   "tokens": 9383,
+   "usd": 0.0014968000000000002,
+   "compacted": false,
+   "seconds": 4.716439599986188
+  },
+  {
+   "file": "test/test_auth.py",
+   "tokens": 10521,
+   "usd": 0.0011451000000000002,
+   "compacted": false,
+   "seconds": 1.4294357000035234
+  },
+  {
+   "file": "test/test_config.py",
+   "tokens": 10746,
+   "usd": 0.0025226000000000003,
+   "compacted": false,
+   "seconds": 9.50636990001658
+  },
+  {
+   "file": "test/test_config.py",
+   "tokens": 13662,
+   "usd": 0.0013932,
+   "compacted": false,
+   "seconds": 0.9827928000013344
+  },
+  {
+   "file": "test/test_config.py",
+   "tokens": 13754,
+   "usd": 0.0015409,
+   "compacted": false,
+   "seconds": 2.0322800999856554
+  }
+ ],
+ "requests": 9,
+ "input_tokens": 82131,
+ "output_tokens": 5949,
+ "usd": 0.0111876,
+ "seconds": 26.62
+}

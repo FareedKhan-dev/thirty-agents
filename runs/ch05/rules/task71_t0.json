@@ -1,0 +1,1012 @@
+{
+ "task": "71",
+ "arm": "rules",
+ "trial": 0,
+ "needs_write": true,
+ "reward": 0.0,
+ "db_match": false,
+ "termination": "user_stop",
+ "turns": 16,
+ "writes": [
+  {
+   "tool": "modify_pending_order_items",
+   "args": {
+    "order_id": "#W5270061",
+    "item_ids": [
+     "2492465580"
+    ],
+    "new_item_ids": [
+     "5917587651"
+    ],
+    "payment_method_id": "paypal_7729105"
+   },
+   "ok": true
+  }
+ ],
+ "audit": [
+  {
+   "tool": "find_user_id_by_name_zip",
+   "args": {
+    "first_name": "Ivan",
+    "last_name": "Khan",
+    "zip": "28243"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_user_details",
+   "args": {
+    "user_id": "ivan_khan_7475"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W5270061"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W7032009"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W1519594"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_order_details",
+   "args": {
+    "order_id": "#W5782623"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_product_details",
+   "args": {
+    "product_id": "6817146515"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "get_product_details",
+   "args": {
+    "product_id": "2524789262"
+   },
+   "allowed": true,
+   "reason": ""
+  },
+  {
+   "tool": "modify_pending_order_items",
+   "args": {
+    "order_id": "#W5270061",
+    "item_ids": [
+     "2492465580"
+    ],
+    "new_item_ids": [
+     "5917587651"
+    ],
+    "payment_method_id": "paypal_7729105"
+   },
+   "allowed": false,
+   "reason": "PENDING CONFIRMATION, NOT EXECUTED. Read this exact change to the customer and ask for an explicit yes: modify_pending_order_items(item_ids=[\"2492465580\"], new_item_ids=[\"5917587651\"], order_id=\"#W5270061\", payment_method_id=\"paypal_7729105\"). Then call the same tool again with exactly these arguments.",
+   "yes": true,
+   "yes_word": true,
+   "heard": false,
+   "customer": "Before I confirm, I've changed my mind about the payment method. I'd like to pay with PayPal instead of the gift card. Could you update the backpack change to use PayPal for the $10.84 difference?\n\nOnce that's set, yes, I confirm the backpack change. And please go ahead with the address change to Charlotte as well."
+  },
+  {
+   "tool": "modify_pending_order_items",
+   "args": {
+    "order_id": "#W5270061",
+    "item_ids": [
+     "2492465580"
+    ],
+    "new_item_ids": [
+     "5917587651"
+    ],
+    "payment_method_id": "paypal_7729105"
+   },
+   "allowed": true,
+   "reason": "",
+   "yes": true,
+   "yes_word": true,
+   "heard": true,
+   "customer": "Yes, I confirm the backpack change exactly as you've summarized it: navy small nylon to grey medium polyester with laptop compartment, with the $10.84 difference charged to PayPal (paypal_7729105).\n\nI'll confirm the address change to Charlotte when you ask for it."
+  },
+  {
+   "tool": "modify_pending_order_address",
+   "args": {
+    "order_id": "#W5270061",
+    "address1": "159 Hickory Lane",
+    "address2": "Suite 995",
+    "city": "Charlotte",
+    "state": "NC",
+    "country": "USA",
+    "zip": "28243"
+   },
+   "allowed": false,
+   "reason": "NOT EXECUTED: order #W5270061 is 'pending (item modified)', and modify_pending_order_address needs a 'pending' order.",
+   "yes": true,
+   "yes_word": true,
+   "heard": true,
+   "customer": "Yes, I confirm the address change for order #W5270061 to 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA. Thank you for your help, I appreciate it!"
+  },
+  {
+   "tool": "transfer_to_human_agents",
+   "args": {
+    "summary": "Customer Ivan Khan (user ID ivan_khan_7475, zip 28243) wants the shipping address of order #W5270061 changed from 584 Sunset Drive, Suite 270, Washington, DC 20353 to 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA. Earlier in this conversation, the backpack item was changed (navy small nylon to grey medium polyester with laptop compartment, $10.84 difference paid via PayPal paypal_7729105). The order is now 'pending (item modified)', so the address change could not be processed by the agent tools, which require 'pending' status. Customer needs help updating the address."
+   },
+   "allowed": true,
+   "reason": ""
+  }
+ ],
+ "cost": 0.0229066,
+ "simulation": {
+  "language_context": null,
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "rules-71-0",
+  "complication": null,
+  "task_id": "71",
+  "timestamp": "2026-11-30T11:58:58.555820",
+  "start_time": "2026-11-30T11:58:54.790831",
+  "end_time": "2026-11-30T11:58:58.555820",
+  "duration": 3.754827499971725,
+  "termination_reason": "user_stop",
+  "agent_cost": 0.017288500000000002,
+  "user_cost": 0.0026027999999999997,
+  "agent_usage": null,
+  "reward_info": null,
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi! How can I help you today?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 0,
+    "timestamp": "2026-11-30T11:58:54.890628",
+    "cost": 0.0,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Hi there! My name is Ivan Khan. I placed an order recently and I made a mistake with the shipping address. It was sent to my son's place in Washington DC, but he's coming back home, so I need to change it to my own address in Charlotte. Could you help me with that?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 1,
+    "timestamp": "2026-11-30T11:58:55.123533",
+    "cost": 0.0001354,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "I'd be happy to help you update the shipping address, Ivan. First, I need to verify your identity. Could you please provide your email address, or your first name, last name, and zip code?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 2,
+    "timestamp": "2026-11-30T11:58:55.133725",
+    "cost": 0.0003825,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Sure, Ivan Khan, and my zip code is 28243. I'm afraid I don't remember the email address I used for the account, though. Will my name and zip code be enough?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 3,
+    "timestamp": "2026-11-30T11:58:55.133725",
+    "cost": 0.00013510000000000003,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_015mNscNEoPMFuYrp4DBHhFF",
+      "name": "find_user_id_by_name_zip",
+      "arguments": {
+       "first_name": "Ivan",
+       "last_name": "Khan",
+       "zip": "28243"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 4,
+    "timestamp": "2026-11-30T11:58:55.149619",
+    "cost": 0.0004292,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_015mNscNEoPMFuYrp4DBHhFF",
+    "role": "tool",
+    "content": "ivan_khan_7475",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 5,
+    "timestamp": "2026-11-30T11:58:55.149619"
+   },
+   {
+    "role": "assistant",
+    "content": "Thank you, Ivan. I've verified your account. Could you please provide the order ID for the order with the incorrect shipping address? Also, please confirm the new shipping address you'd like used (street address, apartment/unit if any, city, state, zip code, and country).",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 6,
+    "timestamp": "2026-11-30T11:58:55.154306",
+    "cost": 0.0007385,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "I don't have the order ID handy, unfortunately. Could you look it up using my name and zip code? As for the new address, I'd like it sent to my default address on file, the one in Charlotte. I'd rather not type out the full street details here if you can already find it in my profile.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 7,
+    "timestamp": "2026-11-30T11:58:55.305821",
+    "cost": 0.00016360000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01U8QQRRwADk7DnaLukDCYgJ",
+      "name": "get_user_details",
+      "arguments": {
+       "user_id": "ivan_khan_7475"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 8,
+    "timestamp": "2026-11-30T11:58:55.482194",
+    "cost": 0.0007428000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01U8QQRRwADk7DnaLukDCYgJ",
+    "role": "tool",
+    "content": "{\"user_id\": \"ivan_khan_7475\", \"name\": {\"first_name\": \"Ivan\", \"last_name\": \"Khan\"}, \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"email\": \"ivan.khan6479@example.com\", \"payment_methods\": {\"gift_card_1711656\": {\"source\": \"gift_card\", \"id\": \"gift_card_1711656\", \"balance\": 62.0}, \"paypal_7729105\": {\"source\": \"paypal\", \"id\": \"paypal_7729105\"}}, \"orders\": [\"#W5270061\", \"#W7032009\", \"#W1519594\", \"#W5782623\"]}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 9,
+    "timestamp": "2026-11-30T11:58:55.482194"
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01A4QwEvwAL4FN36GfzLAcLD",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W5270061"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_015fuxX6Qsqno4EnmqLoTeJJ",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W7032009"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_018NpK6QFCqQ4WSERUtZAEHs",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W1519594"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_01MskRZHSd5ZhVoMT6sm7dEt",
+      "name": "get_order_details",
+      "arguments": {
+       "order_id": "#W5782623"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 10,
+    "timestamp": "2026-11-30T11:58:55.589092",
+    "cost": 0.0009026,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01A4QwEvwAL4FN36GfzLAcLD",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W5270061\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"584 Sunset Drive\", \"address2\": \"Suite 270\", \"city\": \"Washington\", \"country\": \"USA\", \"state\": \"DC\", \"zip\": \"20353\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"2492465580\", \"price\": 201.95, \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Indoor Security Camera\", \"product_id\": \"2985987096\", \"item_id\": \"5810561222\", \"price\": 274.98, \"options\": {\"resolution\": \"4K\", \"field of view\": \"130 degrees\", \"connectivity\": \"Wi-Fi\"}}, {\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"item_id\": \"7453605304\", \"price\": 150.01, \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 626.94, \"payment_method_id\": \"gift_card_1711656\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 11,
+    "timestamp": "2026-11-30T11:58:55.589092"
+   },
+   {
+    "id": "toolu_015fuxX6Qsqno4EnmqLoTeJJ",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W7032009\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"items\": [{\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"7166996157\", \"price\": 518.31, \"options\": {\"room size\": \"small\", \"filter type\": \"HEPA\", \"features\": \"night mode\"}}, {\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"8054888773\", \"price\": 206.03, \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 724.34, \"payment_method_id\": \"paypal_7729105\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 12,
+    "timestamp": "2026-11-30T11:58:55.589092"
+   },
+   {
+    "id": "toolu_018NpK6QFCqQ4WSERUtZAEHs",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W1519594\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"items\": [{\"name\": \"Electric Kettle\", \"product_id\": \"1075968781\", \"item_id\": \"9472539378\", \"price\": 143.72, \"options\": {\"capacity\": \"1.5L\", \"material\": \"glass\", \"color\": \"white\"}}, {\"name\": \"Wireless Earbuds\", \"product_id\": \"9924732112\", \"item_id\": \"1646531091\", \"price\": 232.49, \"options\": {\"color\": \"blue\", \"battery life\": \"6 hours\", \"water resistance\": \"IPX4\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"772875761698\"], \"item_ids\": [\"9472539378\", \"1646531091\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 376.21, \"payment_method_id\": \"gift_card_1711656\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 13,
+    "timestamp": "2026-11-30T11:58:55.589092"
+   },
+   {
+    "id": "toolu_01MskRZHSd5ZhVoMT6sm7dEt",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W5782623\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"159 Hickory Lane\", \"address2\": \"Suite 995\", \"city\": \"Charlotte\", \"country\": \"USA\", \"state\": \"NC\", \"zip\": \"28243\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"2492465580\", \"price\": 201.95, \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Perfume\", \"product_id\": \"6858788497\", \"item_id\": \"1002370030\", \"price\": 290.25, \"options\": {\"scent family\": \"woody\", \"size\": \"50ml\", \"gender\": \"women\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 492.2, \"payment_method_id\": \"gift_card_1711656\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 14,
+    "timestamp": "2026-11-30T11:58:55.589092"
+   },
+   {
+    "role": "assistant",
+    "content": "I found the order. Order **#W5270061** is pending and currently shipping to Washington, DC. It's the only order going to that address.\n\nHere's the change I'd make:\n\n**Order:** #W5270061\n**Current address:** 584 Sunset Drive, Suite 270, Washington, DC 20353, USA\n**New address:** 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA\n\nWould you like me to proceed with this address change? (yes/no)",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 15,
+    "timestamp": "2026-11-30T11:58:55.603466",
+    "cost": 0.0010343000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Yes, that's the right order, and Charlotte is the address I want. Before you go ahead with the address change, I also need to adjust the items on this order. Can we do that in the same step?\n\nI'd like the desk lamp changed to black. For the backpack, I'd like the medium size with polyester material instead. If it comes in more than one color, I'd prefer grey.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 16,
+    "timestamp": "2026-11-30T11:58:55.603466",
+    "cost": 0.0002033,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01RXnCeC93XVN9hEDxWyF216",
+      "name": "get_product_details",
+      "arguments": {
+       "product_id": "6817146515"
+      },
+      "requestor": "assistant"
+     },
+     {
+      "id": "toolu_01MSmibYzCxvV6X1UaZm9joh",
+      "name": "get_product_details",
+      "arguments": {
+       "product_id": "2524789262"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 17,
+    "timestamp": "2026-11-30T11:58:55.619447",
+    "cost": 0.001088,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01RXnCeC93XVN9hEDxWyF216",
+    "role": "tool",
+    "content": "{\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"variants\": {\"9083642334\": {\"item_id\": \"9083642334\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"USB\"}, \"available\": true, \"price\": 164.28}, \"4385534692\": {\"item_id\": \"4385534692\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"AC adapter\"}, \"available\": false, \"price\": 138.07}, \"7624783998\": {\"item_id\": \"7624783998\", \"options\": {\"color\": \"black\", \"brightness\": \"high\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 154.17}, \"1270145486\": {\"item_id\": \"1270145486\", \"options\": {\"color\": \"white\", \"brightness\": \"high\", \"power source\": \"battery\"}, \"available\": false, \"price\": 144.07}, \"5320792178\": {\"item_id\": \"5320792178\", \"options\": {\"color\": \"black\", \"brightness\": \"medium\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 135.24}, \"5370728469\": {\"item_id\": \"5370728469\", \"options\": {\"color\": \"silver\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": true, \"price\": 164.97}, \"6805564527\": {\"item_id\": \"6805564527\", \"options\": {\"color\": \"black\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": true, \"price\": 158.41}, \"1569765161\": {\"item_id\": \"1569765161\", \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"AC adapter\"}, \"available\": true, \"price\": 143.02}, \"7453605304\": {\"item_id\": \"7453605304\", \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}, \"available\": true, \"price\": 150.01}, \"9190635437\": {\"item_id\": \"9190635437\", \"options\": {\"color\": \"black\", \"brightness\": \"low\", \"power source\": \"USB\"}, \"available\": true, \"price\": 153.23}, \"4447749792\": {\"item_id\": \"4447749792\", \"options\": {\"color\": \"white\", \"brightness\": \"medium\", \"power source\": \"AC adapter\"}, \"available\": false, \"price\": 139.8}, \"8384507844\": {\"item_id\": \"8384507844\", \"options\": {\"color\": \"white\", \"brightness\": \"medium\", \"power source\": \"USB\"}, \"available\": false, \"price\": 137.94}}}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 18,
+    "timestamp": "2026-11-30T11:58:55.619447"
+   },
+   {
+    "id": "toolu_01MSmibYzCxvV6X1UaZm9joh",
+    "role": "tool",
+    "content": "{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"variants\": {\"3928046918\": {\"item_id\": \"3928046918\", \"options\": {\"color\": \"black\", \"size\": \"large\", \"material\": \"nylon\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 198.0}, \"7251508981\": {\"item_id\": \"7251508981\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"leather\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 212.04}, \"5726859009\": {\"item_id\": \"5726859009\", \"options\": {\"color\": \"grey\", \"size\": \"large\", \"material\": \"nylon\", \"compartment\": \"hydration\"}, \"available\": true, \"price\": 200.48}, \"3557711149\": {\"item_id\": \"3557711149\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 205.35}, \"6309044598\": {\"item_id\": \"6309044598\", \"options\": {\"color\": \"grey\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"hydration\"}, \"available\": true, \"price\": 218.59}, \"8030558068\": {\"item_id\": \"8030558068\", \"options\": {\"color\": \"black\", \"size\": \"medium\", \"material\": \"nylon\", \"compartment\": \"hydration\"}, \"available\": false, \"price\": 186.78}, \"8054888773\": {\"item_id\": \"8054888773\", \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 206.03}, \"7824298782\": {\"item_id\": \"7824298782\", \"options\": {\"color\": \"black\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": false, \"price\": 200.38}, \"2492465580\": {\"item_id\": \"2492465580\", \"options\": {\"color\": \"navy\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}, \"available\": false, \"price\": 201.95}, \"9851293632\": {\"item_id\": \"9851293632\", \"options\": {\"color\": \"green\", \"size\": \"small\", \"material\": \"polyester\", \"compartment\": \"camera\"}, \"available\": true, \"price\": 193.38}, \"4947717507\": {\"item_id\": \"4947717507\", \"options\": {\"color\": \"green\", \"size\": \"medium\", \"material\": \"leather\", \"compartment\": \"camera\"}, \"available\": false, \"price\": 218.04}, \"6906307980\": {\"item_id\": \"6906307980\", \"options\": {\"color\": \"black\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 202.39}, \"5917587651\": {\"item_id\": \"5917587651\", \"options\": {\"color\": \"grey\", \"size\": \"medium\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 212.79}, \"8084436579\": {\"item_id\": \"8084436579\", \"options\": {\"color\": \"navy\", \"size\": \"large\", \"material\": \"polyester\", \"compartment\": \"laptop\"}, \"available\": true, \"price\": 219.43}}}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 19,
+    "timestamp": "2026-11-30T11:58:55.619447"
+   },
+   {
+    "role": "assistant",
+    "content": "Here's what's available for your requests:\n\n**Desk Lamp** (current: silver, low brightness, battery, $150.01)\n- Black options that are available:\n  - Black, high brightness, AC adapter: $154.17\n  - Black, medium brightness, AC adapter: $135.24\n  - Black, medium brightness, USB: $158.41\n  - Black, low brightness, USB: $153.23\n- No black battery-powered lamp is available. Please tell me which of these you'd like, or whether you want to keep the current brightness and power source. Note that black with low brightness and battery isn't in stock.\n\n**Backpack** (current: navy, small, nylon, laptop compartment, $201.95)\n- Medium size with polyester is not available in any color. The only medium backpack in stock is black nylon with a hydration compartment, which is out of stock.\n- Since you prefer grey, I can't offer a medium polyester grey backpack either. The closest grey polyester options available are:\n  - Grey, large, polyester, hydration compartment: $218.59\n  - Grey, medium, polyester, laptop compartment: $212.79 (medium size, grey, polyester, matching your request in size and material, but with a laptop compartment)\n\nPlease let me know which desk lamp and backpack options you'd like. Once you choose, I'll summarize the full change, including the price difference and which payment method to use, and then ask for your confirmation. After that, I'll also confirm the address change to Charlotte.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 20,
+    "timestamp": "2026-11-30T11:58:55.635292",
+    "cost": 0.0014241000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "For the desk lamp, I'd like the black, medium brightness, AC adapter option at $135.24. That keeps things simple and matches the power setup closest to what I had.\n\nFor the backpack, the grey, medium, polyester with laptop compartment option sounds good. Since I'm only changing the backpack in the end, I'll hold off on the lamp change if that's possible. Let me know the total difference for the backpack alone.\n\nFor payment, I'll use my gift card for now.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 21,
+    "timestamp": "2026-11-30T11:58:55.639145",
+    "cost": 0.0002809,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "Backpack-only change. Here's the price difference:\n\n- **Current backpack** (navy, small, nylon, laptop): $201.95\n- **New backpack** (grey, medium, polyester, laptop): $212.79\n- **Difference to pay: $10.84**, charged to your gift card (gift_card_1711656), which has enough balance.\n\n**Items summary for order #W5270061:**\n- Backpack: navy small nylon → grey medium polyester (laptop compartment), item 5917587651\n- Desk Lamp: no change (silver, low brightness, battery)\n\n**Please note:** Item modifications can only be made once per order. After this change, the order will be marked \"pending (items modified)\" and I won't be able to make further item changes. Your address change would still be possible, since it's a separate action.\n\nDo you confirm this backpack change? (yes/no)",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 22,
+    "timestamp": "2026-11-30T11:58:55.754624",
+    "cost": 0.0013858000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Before I confirm, I've changed my mind about the payment method. I'd like to pay with PayPal instead of the gift card. Could you update the backpack change to use PayPal for the $10.84 difference?\n\nOnce that's set, yes, I confirm the backpack change. And please go ahead with the address change to Charlotte as well.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 23,
+    "timestamp": "2026-11-30T11:58:55.921970",
+    "cost": 0.0003008,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "The system requires an explicit confirmation of this exact change before it can run. To be clear, here is what I'm about to do:\n\n- **Order:** #W5270061\n- **Change:** Backpack navy small nylon (item 2492465580) → grey medium polyester laptop (item 5917587651)\n- **Payment:** $10.84 charged to PayPal (paypal_7729105)\n\nPlease reply **yes** to confirm this backpack change. Once you do, I'll process it and then move on to the address change, which I'll also ask you to confirm.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 24,
+    "timestamp": "2026-11-30T11:58:56.494748",
+    "cost": 0.0014214000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Yes, I confirm the backpack change exactly as you've summarized it: navy small nylon to grey medium polyester with laptop compartment, with the $10.84 difference charged to PayPal (paypal_7729105).\n\nI'll confirm the address change to Charlotte when you ask for it.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 25,
+    "timestamp": "2026-11-30T11:58:56.596616",
+    "cost": 0.0003241,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_01BGdqj8hg51Ff2VHkEPBMYS",
+      "name": "modify_pending_order_items",
+      "arguments": {
+       "order_id": "#W5270061",
+       "item_ids": [
+        "2492465580"
+       ],
+       "new_item_ids": [
+        "5917587651"
+       ],
+       "payment_method_id": "paypal_7729105"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 26,
+    "timestamp": "2026-11-30T11:58:56.727090",
+    "cost": 0.0014377,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_01BGdqj8hg51Ff2VHkEPBMYS",
+    "role": "tool",
+    "content": "{\"order_id\": \"#W5270061\", \"user_id\": \"ivan_khan_7475\", \"address\": {\"address1\": \"584 Sunset Drive\", \"address2\": \"Suite 270\", \"city\": \"Washington\", \"country\": \"USA\", \"state\": \"DC\", \"zip\": \"20353\"}, \"items\": [{\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"5917587651\", \"price\": 212.79, \"options\": {\"color\": \"grey\", \"size\": \"medium\", \"material\": \"polyester\", \"compartment\": \"laptop\"}}, {\"name\": \"Indoor Security Camera\", \"product_id\": \"2985987096\", \"item_id\": \"5810561222\", \"price\": 274.98, \"options\": {\"resolution\": \"4K\", \"field of view\": \"130 degrees\", \"connectivity\": \"Wi-Fi\"}}, {\"name\": \"Desk Lamp\", \"product_id\": \"6817146515\", \"item_id\": \"7453605304\", \"price\": 150.01, \"options\": {\"color\": \"silver\", \"brightness\": \"low\", \"power source\": \"battery\"}}], \"status\": \"pending (item modified)\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 626.94, \"payment_method_id\": \"gift_card_1711656\"}, {\"transaction_type\": \"payment\", \"amount\": 10.840000000000003, \"payment_method_id\": \"paypal_7729105\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 27,
+    "timestamp": "2026-11-30T11:58:56.727090"
+   },
+   {
+    "role": "assistant",
+    "content": "The backpack change is complete. Order #W5270061 now has the grey medium polyester backpack with a laptop compartment, and the $10.84 difference was charged to your PayPal account. The order status is now \"pending (item modified).\"\n\nNow for the address change. Here are the details:\n\n- **Order:** #W5270061\n- **Current address:** 584 Sunset Drive, Suite 270, Washington, DC 20353, USA\n- **New address:** 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA\n\nDo you confirm this address change? (yes/no)",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 28,
+    "timestamp": "2026-11-30T11:58:56.907558",
+    "cost": 0.0015258000000000001,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Yes, I confirm the address change for order #W5270061 to 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA. Thank you for your help, I appreciate it!",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 29,
+    "timestamp": "2026-11-30T11:58:57.018946",
+    "cost": 0.00033969999999999996,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "I'm sorry, Ivan, but I can't change the address on order #W5270061 now. Because the backpack change put the order into \"pending (item modified)\" status, the system only allows address changes on orders with a plain \"pending\" status, and I can't change that status back.\n\nYour order will still ship to the Washington, DC address (584 Sunset Drive, Suite 270, Washington, DC 20353) unless this is resolved. Since I can't fix this with the tools I have, I can transfer you to a human agent who may be able to help with the address. Would you like me to do that?",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 30,
+    "timestamp": "2026-11-30T11:58:57.143900",
+    "cost": 0.0015723000000000002,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Oh, that's disappointing. I didn't realize the backpack change would block the address update. I'd really like the order to go to Charlotte since my son is coming home, so yes, please transfer me to someone who can help with the address.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 31,
+    "timestamp": "2026-11-30T11:58:57.159822",
+    "cost": 0.0003663,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "toolu_019eBHwd5EiCuaNJkWCRvooi",
+      "name": "transfer_to_human_agents",
+      "arguments": {
+       "summary": "Customer Ivan Khan (user ID ivan_khan_7475, zip 28243) wants the shipping address of order #W5270061 changed from 584 Sunset Drive, Suite 270, Washington, DC 20353 to 159 Hickory Lane, Suite 995, Charlotte, NC 28243, USA. Earlier in this conversation, the backpack item was changed (navy small nylon to grey medium polyester with laptop compartment, $10.84 difference paid via PayPal paypal_7729105). The order is now 'pending (item modified)', so the address change could not be processed by the agent tools, which require 'pending' status. Customer needs help updating the address."
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 32,
+    "timestamp": "2026-11-30T11:58:57.358750",
+    "cost": 0.0016452,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "id": "toolu_019eBHwd5EiCuaNJkWCRvooi",
+    "role": "tool",
+    "content": "Transfer successful",
+    "requestor": "assistant",
+    "error": false,
+    "execution_status": "executed",
+    "turn_idx": 33,
+    "timestamp": "2026-11-30T11:58:57.358750"
+   },
+   {
+    "role": "assistant",
+    "content": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 34,
+    "timestamp": "2026-11-30T11:58:58.254998",
+    "cost": 0.0015583,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Thank you, I'll hold on.\n\n###TRANSFER###",
+    "tool_calls": null,
+    "is_audio": false,
+    "turn_idx": 35,
+    "timestamp": "2026-11-30T11:58:58.554494",
+    "cost": 0.00035360000000000003,
+    "usage": null,
+    "raw_data": null,
+    "generation_time_seconds": null,
+    "audio_format": null,
+    "audio_path": null,
+    "audio_script_gold": null,
+    "speech_effects": null,
+    "source_effects": null,
+    "channel_effects": null,
+    "turn_taking_action": null,
+    "utterance_ids": null,
+    "chunk_id": null,
+    "is_final_chunk": true,
+    "source": null,
+    "contains_speech": true
+   }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 300,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": null,
+  "effect_timeline": null
+ }
+}

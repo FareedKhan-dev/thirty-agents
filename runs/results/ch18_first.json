@@ -1,0 +1,64 @@
+{
+ "items": {
+  "79675c6e0bd911eba7f7acde48001122": {
+   "single": {
+    "answer": "Germany",
+    "read": [
+     "Ulzhan",
+     "Dana Blankstein",
+     "Kumari Mon",
+     "Ian Barry (director)",
+     "Peter Levin"
+    ],
+    "requests": 1,
+    "usd": 6.52e-05,
+    "seconds": 2.391676799976267,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0
+   },
+   "walk": {
+    "answer": "Germany",
+    "read": [],
+    "requests": 4,
+    "usd": 0.000328515,
+    "seconds": 9.724791299959179,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Ulzhan"
+      },
+      "result": "Ulzhan"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Ulzhan"
+      },
+      "result": "Ulzhan | director | Volker Schl\u00f6ndorff   [paragraph: Ulzhan]\nUlzhan | publication date | 2007   [paragraph: Ulzhan]\nUlzhan | cast member | Philippe Torreton   [paragraph: Ulzhan]\nUlzhan | cast member | Ayanat Xenbay   [paragraph: Ulzhan]\nUlzhan | cast member | David Bennent   [paragraph: Ulzhan]"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Volker Schl\u00f6ndorff"
+      },
+      "result": "Volker Schl\u00f6ndorff | date of birth | 31 March 1939   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | country | Germany   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | occupation | filmmaker   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | award received | Oscar   [paragraph: Volker"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Germany"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.0
+   }
+  }
+ },
+ "paragraphs": 407,
+ "triples": 1392,
+ "entities": 1496
+}

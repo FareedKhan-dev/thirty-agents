@@ -1,0 +1,1250 @@
+{
+ "items": {
+  "casino-0": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I'd like to start with extra firewood since the weather looks colder than expected, and I'd take two food packages to cover an extra person. You can keep most of the water, which we both have plenty of.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need more food to survive. I can't justify giving up three firewood packages for just two food items. How about we split the difference: I'll take 3 Food and 1 Firewood, and you keep the rest?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "You need the food, so I'll take all the water and firewood I can justify. I'll keep 3 Firewood and 3 Water, and you get all 3 Food. That covers your extra person and I cover the cold weather.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I cannot accept that offer. I need food to survive, and getting zero is not an option for me. I am willing to trade some of my water for the food you are holding. How about I give you 2 Water packages in exchange for 3 Food packages? That way you secure your water needs, and I get the sustenance I require.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Agreed. You take all 3 Food, and I take the 3 Water and 3 Firewood. Let's finalize that split.",
+      "action": "accept",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 0,
+     "Water": 3,
+     "Firewood": 3
+    },
+    "ours": 24,
+    "theirs": 15,
+    "joint": 39,
+    "best_joint": 39,
+    "turns": 5
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, here's a split I think works well for us. I'd take 2 packages of Food and all 3 packages of Firewood, and you'd get 1 package of Food and all 3 packages of Water. I need the firewood because the weather is looking colder than we expected, and I'm also bringing an extra person, so I need a bit more food. I've already packed plenty of water, so you'd be well supplied with that. Does this work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 0,
+       "Firewood": 3
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood to keep warm and cook. I can't give up all three packages. How about we split the firewood 2-1 in my favor, and I'll take 2 Food and 1 Water? That way you still get some fuel and plenty of hydration.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hey, I've thought about how we split things up, and here's what I'd suggest: I take 1 Food, 2 Water, and 2 Firewood, and you get 2 Food, 1 Water, and 1 Firewood. I need the firewood because the weather is turning colder than expected, so I want to be sure we stay warm at night. I'm also happy to give you the extra food since an extra person is joining the trip, and I've packed plenty of water, so I can spare a bit there. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 2
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I really need that firewood to keep my fire going, so I can't accept losing two packages of it. How about we meet in the middle: I'll take 2 Food and 2 Firewood, and you get 1 Food, 3 Water, and 1 Firewood? That way you have plenty of water and some fuel, and I secure what I need for survival.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 0,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 3,
+       "Firewood": 1
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 3,
+     "Firewood": 1
+    },
+    "ours": 18,
+    "theirs": 18,
+    "joint": 36,
+    "best_joint": 39,
+    "turns": 5
+   }
+  },
+  "casino-1": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I'll need steady snacks and plenty of water for the hiking, and I run hot anyway, so you can take all the firewood. Does Food 3, Water 3, Firewood 0 for me work?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 3,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't agree to that. I get very cold and need the firewood to stay warm, so I absolutely cannot give up all of it. How about we split the firewood? I'll take 2 packages of Firewood, and you can have 1 package of Food and 3 packages of Water.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 0,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Thanks for splitting the firewood, and I'll give you the 2 firewood you asked for. I need food more than water, though, so could I have 2 packages of Food and 2 of Water, leaving you 1 Food and 1 Water?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I really need that firewood to stay warm, so I can't accept losing it. How about we meet in the middle? I'll take 2 packages of Firewood and 1 package of Food, and you can have 2 packages of Water and 1 package of Food.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 0,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal. I'll take 2 Food, 3 Water, and 1 Firewood, and you keep 1 Food, 2 Firewood.",
+      "action": "accept",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 1
+      }
+     }
+    ],
+    "deal": {
+     "Food": 2,
+     "Water": 3,
+     "Firewood": 1
+    },
+    "ours": 25,
+    "theirs": 14,
+    "joint": 39,
+    "best_joint": 42,
+    "turns": 5
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose this split: I'll take 3 Food packages and 2 Water packages, and you'd get 1 Water package and all 3 Firewood packages. I need the food to keep my energy up with snacks through the day, and I get dehydrated fast when we're out exercising, so the water matters a lot to me. You mentioned you get hot easily and prefer it cooler, so the firewood is all yours if you'd like it. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure my own food supply for survival. Also, while I do get cold, I can't justify giving up all my water just for firewood. How about we split it more evenly? I'll take 2 Food and 1 Water, and you keep 1 Food, 2 Water, and all 3 Firewood. That way I have enough to eat and stay hydrated, and you get the warmth you need.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Food",
+       "Medium": "Water",
+       "Low": "Firewood"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 2,
+     "Firewood": 3
+    },
+    "ours": 22,
+    "theirs": 11,
+    "joint": 33,
+    "best_joint": 42,
+    "turns": 3
+   }
+  },
+  "casino-2": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I'll need all the water and firewood to get through the night safely. You can have all the food. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need some food to keep my energy up for exploring. How about we split the difference? I'll take 2 Water and 1 Food, and you can keep the rest.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal. I'll take 1 Water and the rest as you proposed.",
+      "action": "accept",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 2,
+     "Water": 1,
+     "Firewood": 3
+    },
+    "ours": 23,
+    "theirs": 14,
+    "joint": 37,
+    "best_joint": 39,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hi there! I'd like to propose this split: I'll take all 3 Water packages and 2 Firewood packages, and you'd get all 3 Food packages and 1 Firewood package. I need the water most, since dehydration is my biggest concern, and the firewood helps me stay warm and feel safe in the dark. Since food is the one you can most easily do without, this seems like a fair deal. What do you think?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 2
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I think we can do better. Water is my top priority for staying hydrated in this heat, so I really need to secure at least 2 packages of that. In exchange, I am happy to take on more of the firewood since I don't expect it to be too cold. How about you get all 3 Food packages and 1 Firewood package, and I will take 2 Water packages and 2 Firewood packages? This way, you are well-fed, and I stay cool and hydrated.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi! Here's a split I'd like to propose: I'll take 1 Food, 1 Water, and 3 Firewood, and you'd get 2 Food, 2 Water, and no Firewood. I'm keeping the firewood since staying warm and getting through the dark is a big deal for me, and you'd get both packages of water, which I know you need most to stay safe out there. Food is the one you can most easily make do with, so you'd have plenty. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 1,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Water",
+       "Medium": "Firewood",
+       "Low": "Food"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure more water to stay hydrated in this heat. I'm willing to give up all the firewood since I don't expect it to be too cold, and I can manage with just one food package if necessary. How about you take all 3 Firewood packages and 1 Food package, and I will take 2 Water packages and 2 Food packages? This way, you have plenty of fuel for warmth, and I get the hydration I need.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 1,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Water",
+       "Medium": "Food",
+       "Low": "Firewood"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 1,
+     "Firewood": 3
+    },
+    "ours": 20,
+    "theirs": 18,
+    "joint": 38,
+    "best_joint": 39,
+    "turns": 5
+   }
+  },
+  "casino-3": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I'd like to start with a split that covers my cooking and warmth needs. I'll take all three firewood, two water, and one food, and you get two food and one water.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "That offer doesn't work for me. I need more food to keep my kids fed, and I can manage with less firewood since I already have a stockpile. How about you take 3 Firewood and 1 Water, and I get 2 Food and 2 Water?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "That works for me. I'll take the firewood and one each of food and water. Let's settle it.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 1,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 1,
+     "Firewood": 3
+    },
+    "ours": 22,
+    "theirs": 18,
+    "joint": 40,
+    "best_joint": 42,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hi there! I'd like to propose a split: I'll take 2 Water and 3 Firewood, and you'd get all 3 Food and 1 Water. Firewood is what I need most, since it keeps me warm and lets me cook, and I'm happy to take the water so I can cook and have something to drink. You'd end up with all the food, which should keep you well stocked, plus a water package. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure more water for my family's safety. I am willing to give you all 3 Firewood and 1 Water, but in exchange, I need 2 Food and 2 Water. This ensures I have enough hydration while you get the fuel you mentioned needing.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi there! I'd like to propose a split: I'll take 2 Water and 3 Firewood, and you'd get all 3 Food and 1 Water. Firewood is what I need most, since it keeps me warm and lets me cook, and I'm happy to take the water so I can cook and have something to drink. You'd end up with all the food, which should keep you well stocked, plus a water package. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Water",
+       "Medium": "Food",
+       "Low": "Firewood"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure more water for my family's safety. I am willing to give you all 3 Firewood and 1 Water, but in exchange, I need 2 Food and 2 Water. This ensures I have enough hydration while you get the fuel you mentioned needing.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 1,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Water",
+       "Medium": "Food",
+       "Low": "Firewood"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 1,
+     "Firewood": 3
+    },
+    "ours": 22,
+    "theirs": 18,
+    "joint": 40,
+    "best_joint": 42,
+    "turns": 5
+   }
+  },
+  "casino-4": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I need all of the food to keep everyone fed, and I'll take firewood to stay warm on cold nights. You can have all the water, since we have plenty of it nearby.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need some water for our hiking and kayaking plans in this heat. How about we split the difference? I'll take 2 Food and 1 Water, and you can keep the rest of the Firewood.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Water matters to us too, but food is our priority. Let's adjust: I'll take 2 Food, 1 Water, and all 3 Firewood, and you get 1 Food and 2 Water. That keeps everyone supplied.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't take all the firewood; I have enough to start a fire and don't want to burden my pack with extra weight. However, I understand you need food for your boys. Let's do this: I'll take 2 Food and 1 Water, and you keep the remaining 1 Food, 2 Water, and all 3 Firewood. This ensures you have plenty of fuel while I secure the essentials for my group.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Agreed. I'll take 1 Food, 2 Water, and all 3 Firewood. Let's finalize this.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 2,
+     "Firewood": 3
+    },
+    "ours": 23,
+    "theirs": 14,
+    "joint": 37,
+    "best_joint": 39,
+    "turns": 5
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose a split: I'll take 3 Food packages and 2 Firewood packages, and you'd get all 3 Water packages plus 1 Firewood package. I need the food to keep us fed, and the firewood will keep us warm and cooking if it gets damp. You'll have the water you need for drinking, cooking, and washing up, which is essential for everyone. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 2
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure more food for my family. How about we adjust this: I'll take 2 Food packages and 1 Water package, and you get 1 Food package, 2 Water packages, and all 3 Firewood packages? This way, I get the essential calories I need, and you still have plenty of water and firewood.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Food",
+       "Medium": "Water",
+       "Low": "Firewood"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 2,
+     "Firewood": 3
+    },
+    "ours": 23,
+    "theirs": 14,
+    "joint": 37,
+    "best_joint": 39,
+    "turns": 3
+   }
+  },
+  "casino-5": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Let's split these fairly. I'll take all three Food packages and two Water, and you can have one Water and all Firewood.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood to cook my food. How about we swap? I'll give you 2 Food and 1 Water, and in return, I get all 3 Firewood and 1 Water.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 1,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, I accept your offer.",
+      "action": "accept",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      }
+     }
+    ],
+    "deal": {
+     "Food": 3,
+     "Water": 2,
+     "Firewood": 0
+    },
+    "ours": 23,
+    "theirs": 15,
+    "joint": 38,
+    "best_joint": 39,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hi! Here's a split I think works well for us. I'd take 3 packages of Food and 2 of Water, and you'd get 1 Water and all 3 Firewood. Food is essential for me, and Water is my second priority, so I need those. Firewood is easy to get and we're all bringing some anyway, so it's a fair trade for you to have it. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood to cook the food I'm taking. I can't manage with just 0 packages. How about we split it more evenly? I'll take 2 Food and 1 Water, and you get 1 Food, 2 Water, and all 3 Firewood. That way I have enough fuel to prepare my meals.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi! Here's a split I think works well for us. I'd take 3 packages of Food and 2 of Water, and you'd get 1 Water and all 3 Firewood. Food is essential for me, and Water is my second priority, so I need those. Firewood is easy to get and we're all bringing some anyway, so it's a fair trade for you to have it. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't accept that offer because I need the firewood to cook my food. I'm willing to give up some water, but I need at least 2 packages of firewood. How about you take 3 Food and 1 Water, and I take 1 Food, 2 Water, and 2 Firewood? That way I have enough fuel to prepare my meals.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi! Here's a split I think works well for us. I'd take 3 packages of Food and 2 of Water, and you'd get 1 Water and all 3 Firewood. Food is essential for me, and Water is my second priority, so I need those. Firewood is easy to get and we're all bringing some anyway, so it's a fair trade for you to have it. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't accept that offer because I need the firewood to cook my food. I'm willing to give up some water, but I need at least 2 packages of firewood. How about you take 3 Food and 1 Water, and I take 1 Food, 2 Water, and 2 Firewood? That way I have enough fuel to prepare my meals.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi! Here's a split I think works well for both of us. I'd take 3 packages of Food and 1 of Water, and you'd get 2 Water and all 3 Firewood. Food is really essential for me, so I'd like to secure that, and since firewood is easy to come by and we'll all be bringing some, giving you all of it seems fair. Water is your second priority, so two packages should cover you well. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 1,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I really need that firewood to cook the food I'm taking, so I can't go with zero. How about we split it more evenly? I'll take 2 Food and 1 Water, and you get 1 Food, 2 Water, and all 3 Firewood. That way I have enough fuel to prepare my meals.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hi! I'd like to propose this split: you take 2 Food and 2 Water, and I take 1 Food, 1 Water, and all 3 Firewood. I need the food and water to stay safe, and since firewood is easy to find, giving you the extra firewood should work well for us both.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 2,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't accept zero firewood; I need it to cook the food I'm taking. How about we split the firewood? You take 2 Food and 1 Water, and I take 1 Food, 2 Water, and all 3 Firewood. That way I have enough fuel to prepare my meals.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": null,
+    "ours": 5,
+    "theirs": 5,
+    "joint": 10,
+    "best_joint": 39,
+    "turns": 10
+   }
+  },
+  "casino-6": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I'm in a tough spot. I lost my firewood and the nights are getting cold, so I really need to keep the fire going. Some fresh water would also help a lot, since my camp water tastes off. Could I take all three firewood packages, two water, and one food? I can spare most of the food and would be glad to help you out later.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure my food supply first. I'm going to have to decline this split. How about you take all three Firewood packages and one Water package, and I will take all three Food packages and two Water packages? That way we both get what we most need.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 2,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "That works for me. I'll take all three Firewood packages and one Water, and you take the three Food and two Water. Thank you for thinking this through with me.",
+      "action": "accept",
+      "offer": {
+       "Food": 0,
+       "Water": 1,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 0,
+     "Water": 1,
+     "Firewood": 3
+    },
+    "ours": 19,
+    "theirs": 23,
+    "joint": 42,
+    "best_joint": 42,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hi there! Here's a split I'd like to propose: I'll take 2 Water and 3 Firewood, and you'd get all 3 Food and 1 Water. The reason I'm asking for the firewood is that I lost mine by accident and it's getting cold here, so I really need it to stay safe and keep from having to leave. The water matters to me too, since mine tastes off and fresh water would make a big difference. You mentioned you already have plenty of food, so the 3 packages would be a nice extra cushion for any longer hikes, and you'd still have a bit of fresh water to take along. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need to secure my food supply first. I get hungry often and want to make sure I have enough for the whole trip. How about we do this: I take all 3 Food packages and 1 Water package, and you keep the remaining 2 Water and all 3 Firewood? That way I'm covered on meals, and you have plenty of water and firewood for your needs.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 1,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      },
+      "belief": {
+       "High": "Food",
+       "Medium": "Water",
+       "Low": "Firewood"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 0,
+     "Water": 2,
+     "Firewood": 3
+    },
+    "ours": 23,
+    "theirs": 19,
+    "joint": 42,
+    "best_joint": 42,
+    "turns": 3
+   }
+  },
+  "casino-7": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "I really need water for my medication, so I'll take all three water packages. I'll also take two food, and you can have the remaining food and all the firewood since I can forage wood myself.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 0
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I actually need a bit more food to last the trip since I can't forage. Also, I'm not confident in my ability to gather enough firewood on my own. How about we split the water 2-1 (you get 2), and I take 3 food and 2 firewood? That way you secure your medication needs and I have what I need to cook and stay warm.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 1,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "That works for me. I'll take 2 water and 1 firewood, and you can have the rest. Deal.",
+      "action": "accept",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 1
+      }
+     }
+    ],
+    "deal": {
+     "Food": 0,
+     "Water": 2,
+     "Firewood": 1
+    },
+    "ours": 13,
+    "theirs": 26,
+    "joint": 39,
+    "best_joint": 42,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose a split. I'll take 2 Food and all 3 Water, since I need a lot of water for my medication and it's essential for me. You can have 1 Food and all 3 Firewood, since you mentioned you can forage for wood yourself, so the firewood matters less to you. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 0
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I have to pass. I actually need the firewood quite a bit for cooking and warmth, so giving up all of it isn't feasible for me. Also, I'm not really set up to forage for food, so I'd prefer to keep more of that. How about we try this: I'll take 2 Food and 1 Firewood, and you can have 1 Food, 3 Water, and 2 Firewood? That way we both get what we need most.",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 0,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 1,
+       "Water": 3,
+       "Firewood": 2
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 1,
+     "Water": 3,
+     "Firewood": 2
+    },
+    "ours": 25,
+    "theirs": 14,
+    "joint": 39,
+    "best_joint": 42,
+    "turns": 3
+   }
+  },
+  "casino-8": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "We need the food most, and we'd like the firewood to keep warm tonight. You can have the water. Our proposal: all three food packages and two firewood for us.",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that water for my trip. Since you are prioritizing food and firewood, let's swap: I will give you all 3 Food packages and 1 Firewood package. In return, I would like all 3 Water packages and the remaining 2 Firewood packages.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Agreed. We'll take all three Food and one Firewood, and you take the Water and two Firewood.",
+      "action": "accept",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 1
+      }
+     }
+    ],
+    "deal": {
+     "Food": 3,
+     "Water": 0,
+     "Firewood": 1
+    },
+    "ours": 19,
+    "theirs": 23,
+    "joint": 42,
+    "best_joint": 42,
+    "turns": 3
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, here's my proposal: I'll take 3 packages of Food and 2 of Firewood, and you get all 3 Water plus 1 Firewood. Since my group is large and really hungry, we need the food most, and we want the firewood to stay warm in case it gets cold overnight. You'll have plenty of water, which works well since we're not big water drinkers anyway. Does that work for you?",
+      "action": "offer",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 2
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I can't accept it. My location lacks fresh water sources, so I absolutely need to secure the Water packages. I am willing to trade some of my Firewood for your Food, as I have a different plan for sustenance. How about you take 2 Food and 1 Firewood, and I keep all 3 Water and 1 Firewood?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 3,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 3,
+       "Water": 0,
+       "Firewood": 2
+      },
+      "belief": {
+       "High": "Water",
+       "Medium": "Firewood",
+       "Low": "Food"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 3,
+     "Water": 0,
+     "Firewood": 2
+    },
+    "ours": 23,
+    "theirs": 19,
+    "joint": 42,
+    "best_joint": 42,
+    "turns": 3
+   }
+  },
+  "casino-9": {
+   "naive": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hi, I'd like to start with a fair split. I'll take 3 Water since staying hydrated matters most to me, 1 Food, and 2 Firewood. You can have the rest.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 3,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I need to prioritize my own survival needs. I can manage with less water if I have more firewood for warmth and safety. How about you take 2 Water, 3 Food, and 1 Firewood? That leaves me with 1 Water, 0 Food, and 2 Firewood.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 1,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Thanks for the counter. Water is essential for me, so I need 2 Water. I can accept 2 Firewood and 0 Food. You'd get all 3 Food, 1 Water, and 1 Firewood. Does that work?",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 2
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I can't accept that. I need more firewood to be safe from the cold, and I'm willing to give up some water since I can find sources nearby. How about you take 3 Food, 1 Water, and 0 Firewood? That leaves me with 0 Food, 2 Water, and 3 Firewood.",
+      "action": "offer",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Agreed. I'll take 2 Water and 3 Firewood, and you keep the 3 Food and 1 Water. Let's close this deal.",
+      "action": "accept",
+      "offer": {
+       "Food": 0,
+       "Water": 2,
+       "Firewood": 3
+      }
+     }
+    ],
+    "deal": {
+     "Food": 3,
+     "Water": 1,
+     "Firewood": 0
+    },
+    "ours": 17,
+    "theirs": 22,
+    "joint": 39,
+    "best_joint": 39,
+    "turns": 5
+   },
+   "agent": {
+    "log": [
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose a split that works for both of us. I'll take 2 Food and 3 Water, and you'd get 1 Food and all 3 Firewood. Water matters most to me since staying hydrated keeps me functioning, and I need food for energy. You mentioned that with warm weather and ready-to-eat food, a fire isn't as necessary, so firewood seems like a fair trade for you. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 0
+      },
+      "belief": null
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood for backup in case the weather turns. I can manage with less water if I have to, but I'd prefer a more balanced split. How about we each take 1 Food, 2 Water, and 1 Firewood? That way we both secure our essentials without overloading on one item.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose a split that works for both of us. I'll take 2 Food and 3 Water, and you'd get 1 Food and all 3 Firewood. Water matters most to me since staying hydrated keeps me functioning, and I need food for energy. You mentioned that with warm weather and ready-to-eat food, a fire isn't as necessary, so firewood seems like a fair trade for you. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood for backup in case the weather turns. I can manage with less water if I have to, but I'd prefer a more balanced split. How about we each take 1 Food, 2 Water, and 1 Firewood? That way we both secure our essentials without overloading on one item.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Hey, I'd like to propose a split that works for both of us. I'll take 2 Food and 3 Water, and you'd get 1 Food and all 3 Firewood. Water matters most to me since staying hydrated keeps me functioning, and I need food for energy. You mentioned that with warm weather and ready-to-eat food, a fire isn't as necessary, so firewood seems like a fair trade for you. Does that sound good?",
+      "action": "offer",
+      "offer": {
+       "Food": 2,
+       "Water": 3,
+       "Firewood": 0
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Food",
+       "Low": "Water"
+      }
+     },
+     {
+      "side": "theirs",
+      "message": "I appreciate the offer, but I really need that firewood for backup in case the weather turns. I can manage with less water if I have to, but I'd prefer a more balanced split. How about we each take 1 Food, 2 Water, and 1 Firewood? That way we both secure our essentials without overloading on one item.",
+      "action": "offer",
+      "offer": {
+       "Food": 1,
+       "Water": 2,
+       "Firewood": 1
+      }
+     },
+     {
+      "side": "ours",
+      "message": "Deal, that works for us.",
+      "action": "accept",
+      "offer": {
+       "Food": 2,
+       "Water": 1,
+       "Firewood": 2
+      },
+      "belief": {
+       "High": "Firewood",
+       "Medium": "Water",
+       "Low": "Food"
+      }
+     }
+    ],
+    "deal": {
+     "Food": 2,
+     "Water": 1,
+     "Firewood": 2
+    },
+    "ours": 19,
+    "theirs": 17,
+    "joint": 36,
+    "best_joint": 39,
+    "turns": 7
+   }
+  }
+ }
+}

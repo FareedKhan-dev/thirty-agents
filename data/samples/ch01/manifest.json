@@ -1,0 +1,28 @@
+{
+ "files": {
+  "train.csv": {
+   "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv",
+   "bytes": 839073,
+   "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+   "license": "CC BY 4.0 (PolyAI-LDN/task-specific-datasets LICENSE)",
+   "fetched_utc": "2026-11-30T06:04:06+00:00",
+   "note": "BANKING77, Casanueva et al. 2020"
+  },
+  "test.csv": {
+   "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv",
+   "bytes": 239961,
+   "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+   "license": "CC BY 4.0 (PolyAI-LDN/task-specific-datasets LICENSE)",
+   "fetched_utc": "2026-11-30T06:04:06+00:00",
+   "note": "BANKING77, Casanueva et al. 2020"
+  },
+  "categories.json": {
+   "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/categories.json",
+   "bytes": 2036,
+   "sha256": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63",
+   "license": "CC BY 4.0 (PolyAI-LDN/task-specific-datasets LICENSE)",
+   "fetched_utc": "2026-11-30T06:04:07+00:00",
+   "note": "BANKING77, Casanueva et al. 2020"
+  }
+ }
+}

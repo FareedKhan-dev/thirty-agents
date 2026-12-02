@@ -1,0 +1,328 @@
+%% md
+## 2 · Prompt chain with gates: receipts whose totals must add up
+
+**Theory.** A receipt becomes a record in the books: its lines, subtotal, tax, service charge, discount and total. An
+extraction that misreads one amount or misfiles one line still looks like a good record, and nobody notices until the
+books do not balance. Uber built an invoice pipeline on a large language model and reports that it "reduced the average
+handling time of invoice processing by 70%", with "an impressive overall accuracy rate of 90%". It keeps people in the
+loop too: the system "validates the information, enriches the extracted data, and makes it ready for human review"
+([Uber, April 2025](https://www.uber.com/blog/advancing-invoice-document-processing-using-genai/)). Uber Freight adds a
+check against data it already trusts: "Compare the extracted data against the guaranteed shipment data in our system",
+and reports a "50% reduction in disputes" because errors are caught "before the invoice is generated"
+([Uber Freight, March 2026](https://www.uberfreight.com/en-US/blog/from-paper-to-payment-how-ai-is-automating-uber-freights-core-payment)).
+A prompt chain puts that check between fixed steps that the developer writes. You need it when a document's numbers
+must agree with each other, and a record that does not add up costs more than sending it to a person.
+
+%% md
+## The architecture
+
+The chain's steps are fixed in code. The model reads the receipt image into a record, with every amount copied exactly
+as printed, and code parses the amounts. Two gates check the arithmetic: the lines must add up to the subtotal, and the
+subtotal plus tax and service, minus any discount, must equal the total. A record that passes goes into the books. When
+one fails, it goes back to the model with the image and the failed sum written out, at most twice. If it still fails,
+it goes to a person instead of the books.
+
+%% code
+# ---- the chain as a diagram ----
+import base64
+import json
+import random
+import re
+import statistics
+
+from agents30.figures import draw_flow
+
+nodes = {
+    "img": (1.2, 2.6, "receipt image", "data"),
+    "read": (3.8, 2.6, "model reads it\ninto a record", "llm"),
+    "gate": (6.5, 2.6, "gates: lines = subtotal,\nsubtotal + tax + service\n- discount = total", "guard"),
+    "books": (9.4, 3.9, "record goes into\nthe books", "output"),
+    "reread": (6.5, 0.95, "model re-reads the image,\nthe failed sum named", "llm"),
+    "person": (9.4, 1.3, "a person checks it", "human"),
+}
+edges = [("img", "read", None), ("read", "gate", None), ("gate", "books", "passes"),
+         ("gate", "reread", "fails", "curved"), ("reread", "gate", "at most twice", "curved"),
+         ("gate", "person", "still fails")]
+draw_flow(nodes, edges, "ch02_flow", "A record reaches the books only after its own numbers add up",
+          "the model reads the receipt; code checks the arithmetic between the steps; a failed check sends the image "
+          "back with the sum named, and a record that still fails goes to a person", size=(10.9, 4.8), box=(2.2, 0.8))
+
+%% md
+## The sample: CORD
+
+CORD (Park and others, 2019, CC BY 4.0) holds photographed receipts from Indonesian shops and restaurants, each with a
+hand-made parse of its lines and totals. Amounts are printed in local styles: "45,500" and "45.500" are the same amount,
+and "P.Rest 10%" is a restaurant tax. We read the ground truth of the 200 validation and test receipts and keep only
+the receipts whose arithmetic the gates can check: at least 3 priced lines, a tax or service line, and a parse that
+passes both gates. The plan asked for at least 5 lines and a discount or multi-quantity line, but only 8 of the 200
+receipts had all of that, so the rule was changed once, before any paid call, and the reason was logged (decision D14).
+
+%% code
+# ---- CORD's ground truth, the receipts that qualify, and the 25 drawn ----
+from agents30 import fetch
+from agents30.agents import a02_chain as ch2
+
+receipts2 = ch2.build_data()["receipts"]
+sample2 = ch2.draw_sample(receipts2)
+files2 = fetch.manifest(ch2.CHAPTER)["files"]
+images2 = ch2.fetch_images(sample2)
+print(f"  ground truth: {len(receipts2)} receipts ({files2['cord_gt.json']['bytes']:,} bytes, {files2['cord_gt.json']['license']})")
+print(f"  images saved: {len(images2)}, {sum(f['bytes'] for n, f in files2.items() if n.startswith('img/')):,} bytes")
+print(f"  qualifying receipts: {sum(ch2.qualifies(ch2.record_of(r['gt_parse'])) for r in receipts2)}; drawn with seed 0: "
+      f"{len(sample2)}")
+print(f"  priced lines per drawn receipt: from {min(len(ch2.record_of(r['gt_parse'])['lines']) for r in sample2)} to "
+      f"{max(len(ch2.record_of(r['gt_parse'])['lines']) for r in sample2)}")
+
+%% md
+The ground truth of all 200 receipts takes 1.5 MB, and the 25 drawn images 6.0 MB. They are the only files the chapter
+reads. The drawn receipts run from 3 to 11 priced lines.
+
+## Amounts, records and gates
+
+The model copies each amount as printed, and code turns it into a number. A separator followed by exactly two final digits marks
+decimals, and every other separator groups thousands. All amounts are kept as whole hundredths, so the gates compare
+integers and never meet a rounding error.
+
+%% code @source agents30.agents.a02_chain:money,count,record_of,gates,qualifies
+# ---- one receipt's record, and what the gates say about it and about two damaged copies ----
+from agents30 import config
+from agents30.agents.a02_chain import MIN_LINES, image_block, key
+
+first2 = sample2[0]
+rec2 = record_of(first2["gt_parse"])
+print(f"  {ch2.key(first2)}:")
+for line in rec2["lines"]:
+    print(f"    {line['count']} x {line['name']:<28} {line['price'] / 100:>12,.2f}")
+for k in ("subtotal", "tax", "service", "discount", "total"):
+    v = rec2[k]
+    print(f"    {k:<32} {'-' if v is None else f'{v / 100:,.2f}':>12}")
+print(f"  gates on the ground truth: {gates(rec2) or 'both pass'}")
+rng2 = random.Random(0)
+for kind in ("digit", "drop"):
+    bad = ch2.perturb(rec2, kind, rng2)
+    print(f"  one {'digit changed in a line price' if kind == 'digit' else 'line dropped'}: the gates report {gates(bad)}")
+
+%% md
+The gates pass the dataset's own parse of the first receipt, and both kinds of damage break the sum of the lines, so the
+lines gate reports them.
+
+## The free check: is the problem in this sample?
+
+Before any paid call, three things must hold. The gates must pass every record in the sample as the dataset parsed it,
+and fail records damaged the way an extraction goes wrong: one digit changed in a line price, or one line dropped. And
+the printed text must stay readable once the model's image limit has shrunk a large photo, which we measure for free
+with the token counter: an image costs about its width times its height divided by 750 tokens after resizing.
+
+%% code @source agents30.agents.a02_chain:perturb,text_height,resize_scale,free_check
+# ---- the free check on the 25 drawn receipts ----
+from agents30.clients import ClaudeClient
+
+client2 = ClaudeClient(ch2.CHAPTER)
+scale2 = resize_scale(client2, sample2)
+check2 = free_check(receipts2, sample2, scale2)
+print(f"  ground truth that passes both gates: {check2['gold_pass']} of {check2['sample']}")
+print(f"  damaged copies the gates catch: one digit changed {check2['perturbed_caught']['digit']} of 25, "
+      f"one line dropped {check2['perturbed_caught']['drop']} of 25")
+small = sorted(round(v, 3) for v in scale2.values())
+print(f"  the model's resize: {sum(v < 0.99 for v in scale2.values())} of 25 images shrink, to as little as {small[0]} "
+      f"of their size")
+h2 = check2["text_height_after_resize_px"]
+print(f"  word height after resizing: {min(h2.values())} to {max(h2.values())} px, median "
+      f"{statistics.median(h2.values()):.1f} px")
+
+%% md
+All 25 parses pass both gates, and every changed digit breaks a sum. A dropped line broke one in 24 of 25 receipts: the
+exception was a line printed at zero, whose loss leaves every sum unchanged. Arithmetic gates cannot see that kind of
+loss. The model's image limit shrinks 20 of the 25 photos, the largest to 62% of their size, and the printed words still
+stand 19 to 54 pixels tall, so every receipt stays readable.
+
+## The naive way: one call
+
+The simple design sends the image with a field guide and a schema, and the record goes straight into the books. The
+guide tells the model which amount goes in which field, to copy every amount exactly as printed and to compute nothing,
+and that payment lines such as cash, card, coupon and change are not part of the record. Both designs read the same
+guide.
+
+%% code @source agents30.agents.a02_chain:FIELDS_GUIDE,ONE_CALL,_params,parsed,one_call
+# ---- the one call on the first drawn receipt ----
+SCHEMA = ch2.SCHEMA   # every field a string copied as printed (shown in the package)
+r2 = one_call(client2, key(first2), run="main")
+print(f"  {key(first2)}: {len(r2['record']['lines'])} lines read; the record "
+      f"{'matches the ground truth' if ch2.compare(r2['record'], rec2)['right'] else 'differs from the ground truth'}; "
+      f"cost when made ${r2['cost']:.5f}")
+print("  what the model wrote for the summary amounts, before code parsed them:")
+print("   ", {k: r2["raw"][k] for k in ("subtotal", "tax", "service", "discount", "total")})
+
+%% md
+The model copies the amounts exactly as printed, such as "238,000", and code turns them into numbers. On this receipt
+the one call's record matches the dataset's parse in every field.
+
+## The chain
+
+The chain's first step is the one call itself: the same request, answered once and read from the cache, so both designs
+start from the same record. What the chain adds is everything after it. The failed sum is written out in words with the
+numbers, so the re-read knows where to look.
+
+%% code @source agents30.agents.a02_chain:REREAD,describe,chain
+# ---- the message a failed check sends back, on a damaged copy of the first receipt ----
+bad2 = ch2.perturb(rec2, "digit", random.Random(1))
+print(f"  gates: {gates(bad2)}")
+print(f"  the re-read is told: {describe(bad2, gates(bad2))}")
+
+%% md
+The message names the gate and the numbers on both sides of it, here a sum that is 2.00 more than the printed subtotal.
+
+## A first design, and why it changed
+
+At first the chain began with a transcription step: the model wrote out every printed line, and a second call built
+the record from that text. A pilot ran it on the first three receipts, and the cell below reads that pilot's saved
+result.
+
+%% code
+# ---- the pilot of the first design: transcribe, then extract from the text ----
+pilot2 = json.loads((ROOT / "runs" / "results" / "ch02_pilot_transcribe_first.json").read_text(encoding="utf-8"))
+for row in pilot2["rows"]:
+    print(f"  {row['id']:<10} one call {'right' if row['naive']['right'] else 'wrong':<6} transcribe-first chain "
+          f"{'right' if row['chain']['right'] else 'wrong':<6} {row['chain']['status']:<7} wrong fields: "
+          f"{', '.join(row['chain']['wrong_fields']) or '-'}")
+gt20 = next(r for r in receipts2 if ch2.key(r) == "test_020")["gt_parse"]
+print(f"\n  test_020 as printed: service {gt20['sub_total']['service_price']}, total {gt20['total']['total_price']}")
+
+%% md
+On test_020 the transcription misread two amounts, writing "17,900" for the service charge "17,908" and "377,851" for
+the total "377,859". Both misreads are off by the same 8, so the record still adds up and the gates passed a wrong
+record that the one call had read correctly. A step in a chain can add errors of its own, and the gates catch only the
+ones that break a sum. On test_014 both designs read a coupon payment as a discount. The first field guide did not
+mention payment lines, and with one sentence about them the one call reads this receipt correctly. We changed two things before the main run (decision D16). The chain's first step is now the
+one call itself, so both designs start from the same record and the comparison shows only what the checks add. And the
+field guide both designs read now says that payment lines are not part of the record.
+
+## The run
+
+Both designs ran on all 25 receipts. Every answer was paid for once and is read back from the cache here, so the costs
+are the costs when each call was made.
+
+%% code
+# ---- both designs on the 25 receipts ----
+rows2 = [ch2.run_item(client2, r, "main") for r in sample2]
+print(f"  {'receipt':<16}{'lines':>5}  {'one call':<9}{'gates':<9}{'chain':<8}{'chain status':<13}wrong fields")
+for x in rows2:
+    n, c = x["naive"], x["chain"]
+    print(f"  {x['id']:<16}{x['gold_lines']:>5}  {'right' if n['right'] else 'WRONG':<9}"
+          f"{','.join(n['gates_failed']) or 'pass':<9}{'right' if c['right'] else 'WRONG':<8}{c['status']:<13}"
+          f"{','.join(c['wrong_fields']) or '-'}")
+
+%% md
+## What changed
+
+%% code
+# ---- where the 25 records went ----
+from agents30.evals import rate_line
+
+sc2 = ch2.score(rows2)
+nv2, cv2 = sc2["naive"], sc2["chain"]
+print(rate_line("one call: right records", nv2["right"], 25, width=40))
+print(rate_line("chain: right records", cv2["right"], 25, width=40))
+print(f"\n  wrong records that reach the books: one call {25 - nv2['right']}, chain {cv2['wrong_into_the_books']}")
+print(f"  wrong records sent to a person by the chain: {cv2['wrong_sent_to_review']}; right records sent there: "
+      f"{cv2['right_sent_to_review']}")
+print(f"  of the one call's {25 - nv2['right']} wrong records, {nv2['wrong_a_gate_would_catch']} fail a gate and "
+      f"{nv2['wrong_that_pass_the_gates']} pass both")
+print(f"  chain status: {cv2['status']}; line prices right in every record: one call F1 {nv2['line_f1']}, "
+      f"chain {cv2['line_f1']}")
+print(f"  calls: one call {nv2['calls']}, chain {cv2['calls']}; cost when made: one call ${nv2['cost']:.4f}, "
+      f"chain ${cv2['cost']:.4f}")
+
+%% code
+# ---- the same result as one picture ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C3, C8, INK2, MUTED, finish
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.6), gridspec_kw={"width_ratios": [1.8, 1]})
+ax = axes[0]
+bars2 = [("one call", [nv2["right"], 25 - nv2["right"], 0]),
+         ("chain", [cv2["right"] - cv2["right_sent_to_review"], cv2["wrong_into_the_books"], cv2["wrong_sent_to_review"]])]
+labels2 = ("right, into the books", "wrong, into the books", "wrong, sent to a person")
+for i, (name, parts) in enumerate(bars2):
+    left = 0
+    for n, color in zip(parts, (C3, C8, MUTED)):
+        ax.barh(i, n, left=left, color=color)
+        if n:
+            ax.text(left + n / 2, i, str(n), ha="center", va="center", color="white", fontsize=9, weight="bold")
+        left += n
+ax.set_yticks([0, 1], [b[0] for b in bars2])
+ax.invert_yaxis()
+ax.set_xlim(0, 25)
+ax.set_xlabel("receipts")
+for lab, color in zip(labels2, (C3, C8, MUTED)):
+    ax.barh([0], [0], color=color, label=lab)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=3, frameon=False, fontsize=8)
+ax.set_title("where each record went", loc="left", fontsize=9, color=INK2)
+axes[1].bar(["one call", "chain"], [nv2["calls"], cv2["calls"]], color=[C2, C1])
+for i, v in enumerate([nv2["calls"], cv2["calls"]]):
+    axes[1].text(i, v + 0.4, str(v), ha="center", color=INK2, fontsize=9)
+axes[1].set_ylabel("model calls for 25 receipts")
+axes[1].set_title("calls", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch02_results",
+       f"The gates kept {cv2['wrong_sent_to_review']} of the {25 - nv2['right']} wrong records out of the books, "
+       f"for {cv2['calls'] - nv2['calls']} extra calls",
+       "25 CORD receipts; Claude Haiku 5.5 reads every receipt the same way in both designs; the chain adds two "
+       "arithmetic gates, up to two re-reads and a person")
+
+%% md
+The one call got 22 of the 25 records fully right, and it read every line price correctly in all 25. All three wrong
+records come from what a summary line means, and none from a misread digit:
+- **validation_021:** the printed net total already had a 15% discount taken off, and the model applied the discount a
+  second time.
+- **validation_075:** the model left out a restaurant tax printed as "P.Rest 10%".
+- **validation_048:** the model filed the same kind of tax as a service charge.
+
+The gates caught the first two, because their numbers no longer add up, and the chain sent both to a person instead of
+the books. Neither re-read fixed anything, because the model read the same lines the same way. The third record passes
+both gates, since tax and service are added the same way, and it went into the books in both designs. The checks cost 4
+extra calls, about 13% more for the 25 receipts.
+
+## One receipt, end to end
+
+%% code
+# ---- plan rule 8: the first receipt the one call got wrong where the chain kept the error out of the books ----
+from IPython.display import Image, display
+
+ex2 = next(x for x in rows2 if not x["naive"]["right"] and x["chain"]["status"] == "review")
+print(f"  {ex2['id']}: the first drawn receipt where the one call's wrong record would reach the books and the "
+      f"chain's gates stopped it")
+display(Image(filename=str(fetch.chapter_dir(ch2.CHAPTER) / images2[ex2["id"]]), width=330))
+gold_ex = ch2.record_of(next(r for r in sample2 if ch2.key(r) == ex2["id"])["gt_parse"])
+first_ex = one_call(client2, ex2["id"], "main")
+done_ex = chain(client2, ex2["id"], "main", first=first_ex)
+print("  as printed, the summary amounts the model wrote:", {k: first_ex["raw"][k] for k in ("subtotal", "tax", "service", "discount", "total")})
+print(f"  the gates: {gates(first_ex['record'])}; the re-read was told: {describe(first_ex['record'], gates(first_ex['record']))}")
+for s in done_ex["steps"]:
+    print(f"    {s['step']:<9} failed gates: {s['failed'] or 'none'}")
+print(f"  the dataset's parse: discount {gold_ex['discount']}, subtotal {gold_ex['subtotal'] / 100:,.2f}, "
+      f"total {gold_ex['total'] / 100:,.2f}")
+
+%% md
+Under plan rule 8, validation_021 is the exhibit: the first receipt, in sample order, where the one call's wrong record
+would reach the books and the chain's gates stopped it. The receipt prints "Discount BCA 15%" above "Net Total", so the
+printed subtotal already has the discount taken off. The model put the discount in its own field, and the total gate
+found that subtotal plus tax and service, minus the discount, falls short of the total by exactly the discount. Both
+re-reads returned the same record. A person sees at a glance that the net total already includes the discount, and the
+gate's job is to make sure someone looks.
+
+## When to use it, and when not
+
+Use gates when a document carries its own arithmetic, as receipts, invoices and statements do, and a wrong record costs
+more than a minute of someone's time. They catch every error that breaks a sum: a misread digit, a dropped line, a
+discount counted twice. They cannot catch an error that keeps the sums intact, such as a tax filed as a service charge
+or a free line left out. For those, the record has to be compared with data you already trust, as Uber Freight does
+with its shipment records. A re-read helps only when the model misread the pixels. When it misunderstands
+what a line means, it reads the line the same way again, and here two re-reads fixed nothing, so one re-read before
+review would have cost less. Skip the chain when a single call is already right on nearly everything and nothing
+downstream reconciles the numbers, because then the gates have little to catch. Every step you add can add errors of
+its own, as the first design showed, so a step earns its place only when something checks its output.
+
+**Recap.** On 25 CORD receipts, Claude Haiku 5.5 read every line price correctly in one call and got 22 records fully
+right. Two arithmetic gates kept 2 of the 3 wrong records out of the books for 4 extra calls. Re-reading fixed none of
+them, and the third error kept its sums and passed. Next, a long contract checked against a playbook, one rule at a time.

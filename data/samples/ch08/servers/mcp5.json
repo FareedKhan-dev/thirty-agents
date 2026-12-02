@@ -1,0 +1,1609 @@
+[
+ {
+  "name": "AmazonGameStore.recommend",
+  "description": "Generate game recommendation from Amazon Game Store based on number of players and category.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "numOfPlayers": {
+     "description": "The number of players who will play the game.",
+     "type": "integer"
+    },
+    "category": {
+     "description": "The preferred category of board game. E.g. strategy, family, party etc.",
+     "type": "string"
+    },
+    "priceRange": {
+     "description": "The price range you are willing to pay for the board game. E.g. $10-$20, $20-$30 etc. This is an optional parameter. Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "numOfPlayers",
+    "category"
+   ]
+  }
+ },
+ {
+  "name": "ChaFod",
+  "description": "Changes the selection of food based on the customer's request, ensuring the food name provided is in uppercase as per the requirement.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "TheFod": {
+     "description": "The name of the food to be changed, provided in uppercase letters only (e.g., 'PIZZA', 'BURGER').",
+     "enum": [
+      "PIZZA",
+      "BURGER",
+      "SALAD",
+      "SOUP",
+      "STEAK"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "TheFod"
+   ]
+  }
+ },
+ {
+  "name": "air_quality_forecast",
+  "description": "Retrieve an air quality forecast for a specific location and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the air quality forecast for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of days for the forecast.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "askForSSID",
+  "description": "Prompt the user to enter the SSID when it is not known or provided.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "prompt_message": {
+     "description": "The message displayed to the user when asking for the SSID.",
+     "type": "string"
+    },
+    "default_ssid": {
+     "description": "The default SSID to be used if the user does not enter one.",
+     "default": "default_network",
+     "type": "string"
+    },
+    "retry_attempts": {
+     "description": "The number of attempts a user has to enter the SSID before the function fails.",
+     "default": 3,
+     "type": "integer"
+    },
+    "hide_input": {
+     "description": "Whether the SSID input should be hidden for privacy. Set to true to hide the input.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "prompt_message"
+   ]
+  }
+ },
+ {
+  "name": "basketball.game_stats.get",
+  "description": "Get the detailed statistical data from a specific basketball game",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team1": {
+     "description": "One of the competing teams in the game.",
+     "type": "string"
+    },
+    "team2": {
+     "description": "One of the competing teams in the game.",
+     "type": "string"
+    },
+    "date": {
+     "description": "The date when the game occurred.",
+     "type": "string"
+    },
+    "stats_fields": {
+     "description": "List of statistical categories to be fetched, including total points, total assists, total rebounds, turnovers. Default to empty list",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "team1",
+    "team2",
+    "date"
+   ]
+  }
+ },
+ {
+  "name": "biology.get_cell_info",
+  "description": "Retrieve information about the structure and functioning of a specified type of cell",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "cell_type": {
+     "description": "Type of cell you want information about",
+     "type": "string"
+    },
+    "detailed": {
+     "description": "Indicate if you want a detailed description of the cell",
+     "default": "false",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "cell_type"
+   ]
+  }
+ },
+ {
+  "name": "building.get_dimensions",
+  "description": "Retrieve the dimensions of a specific building based on its name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "building_name": {
+     "description": "The name of the building.",
+     "type": "string"
+    },
+    "unit": {
+     "description": "The unit in which you want the dimensions. Default is meter.",
+     "enum": [
+      "meter",
+      "feet"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "building_name",
+    "unit"
+   ]
+  }
+ },
+ {
+  "name": "calculate_daily_water_intake",
+  "description": "Calculate the recommended daily water intake for a person based on their weight.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "weight": {
+     "description": "The weight of the person in kilograms.",
+     "type": "integer"
+    },
+    "activity_level": {
+     "description": "The level of physical activity of the person. Default is 'moderate'.",
+     "type": "string"
+    },
+    "climate": {
+     "description": "The climate of the area where the person lives. Default is 'temperate'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "weight"
+   ]
+  }
+ },
+ {
+  "name": "calculate_dynamic_pricing",
+  "description": "Calculates the price for a service based on the geolocation of the customer, ensuring a minimum price threshold is met.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "geolocation": {
+     "description": "The geolocation of the customer in the format of 'Latitude, Longitude', such as '36.2522, -105.3437'.",
+     "type": "string"
+    },
+    "base_price": {
+     "description": "The base price for the service before location-based adjustments.",
+     "type": "number"
+    },
+    "minimum_price": {
+     "description": "The minimum price to charge regardless of the customer's location.",
+     "type": "number"
+    },
+    "location_multiplier": {
+     "description": "Multiplier applied to the base price based on customer's geolocation. A higher multiplier indicates a more expensive area.",
+     "default": 1.0,
+     "type": "number"
+    }
+   },
+   "required": [
+    "geolocation",
+    "base_price",
+    "minimum_price"
+   ]
+  }
+ },
+ {
+  "name": "calculate_paint_needed",
+  "description": "Calculate the amount of paint needed to cover a surface area based on the coverage rate of a specific paint brand.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coverage_rate": {
+     "description": "The area in square feet that one gallon of paint can cover.",
+     "type": "integer"
+    },
+    "length": {
+     "description": "Length of the wall to be painted in feet.",
+     "type": "integer"
+    },
+    "height": {
+     "description": "Height of the wall to be painted in feet.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "coverage_rate",
+    "length",
+    "height"
+   ]
+  }
+ },
+ {
+  "name": "calculate_roi",
+  "description": "Calculate the return on investment for a given deposit amount, annual interest rate, and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "deposit": {
+     "description": "The initial deposit amount.",
+     "type": "integer"
+    },
+    "annual_interest_rate": {
+     "description": "The annual interest rate provided by the bank.",
+     "type": "number"
+    },
+    "years": {
+     "description": "The period for which the money is invested.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "deposit",
+    "annual_interest_rate",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "card_game_probability.calculate",
+  "description": "Calculate the probability of drawing a certain card or suit from a deck of cards.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "total_cards": {
+     "description": "Total number of cards in the deck.",
+     "type": "integer"
+    },
+    "desired_cards": {
+     "description": "Number of cards in the deck that satisfy the conditions.",
+     "type": "integer"
+    },
+    "cards_drawn": {
+     "description": "Number of cards drawn from the deck.",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "total_cards",
+    "desired_cards"
+   ]
+  }
+ },
+ {
+  "name": "chess.rating",
+  "description": "Fetches the current chess rating of a given player",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The full name of the chess player.",
+     "type": "string"
+    },
+    "variant": {
+     "description": "The variant of chess for which rating is requested (e.g., 'classical', 'blitz', 'bullet'). Default is 'classical'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "player_name"
+   ]
+  }
+ },
+ {
+  "name": "compose_melody",
+  "description": "Compose a melody using the specified chord progression for a certain number of measures on specified instrument.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "progression": {
+     "description": "The progression of chords.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "measures": {
+     "description": "The number of measures of the melody.",
+     "type": "integer"
+    },
+    "instrument": {
+     "description": "The instrument for the composition. Default is 'Piano'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "progression",
+    "measures"
+   ]
+  }
+ },
+ {
+  "name": "country_info.capital",
+  "description": "Fetch the capital city of a specified country.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "Name of the country.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "currency_conversion.get_latest_rate",
+  "description": "Get the latest currency conversion rate from one currency to another.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "from_currency": {
+     "description": "The currency that you want to convert from.",
+     "type": "string"
+    },
+    "to_currency": {
+     "description": "The currency that you want to convert to.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from_currency",
+    "to_currency"
+   ]
+  }
+ },
+ {
+  "name": "ecology.calculate_carrying_capacity",
+  "description": "Calculate the maximum population size of the species that the environment can sustain indefinitely.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "habitat_area": {
+     "description": "The area of the habitat in square kilometers.",
+     "type": "number"
+    },
+    "species": {
+     "description": "The species of animal.",
+     "type": "string"
+    },
+    "productivity": {
+     "description": "The biological productivity of the habitat in animals per square kilometer per year.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "habitat_area",
+    "species",
+    "productivity"
+   ]
+  }
+ },
+ {
+  "name": "environmental_data.air_quality_index",
+  "description": "Retrieves Air Quality Index (AQI) for specified location over a number of days.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "Name of the city or town to retrieve air quality index for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of days for which to retrieve data. If not provided, default to today.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "european_history.leader_info",
+  "description": "Get information about a specific historical leader in European history.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "leader": {
+     "description": "Name of the leader",
+     "type": "string"
+    }
+   },
+   "required": [
+    "leader"
+   ]
+  }
+ },
+ {
+  "name": "european_history.war_details",
+  "description": "Get details of a specific historical European war.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "war": {
+     "description": "Name of the war",
+     "type": "string"
+    }
+   },
+   "required": [
+    "war"
+   ]
+  }
+ },
+ {
+  "name": "finance_calculator.npv",
+  "description": "Calculate the Net Present Value (NPV) for a series of cash flows discounted at a certain interest rate.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "cash_flows": {
+     "description": "A list of cash flows.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "discount_rate": {
+     "description": "The annual interest rate used to discount the cash flows.",
+     "type": "number"
+    },
+    "years": {
+     "description": "A list of years when the cash flow occurs. Default is empty array.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "cash_flows",
+    "discount_rate"
+   ]
+  }
+ },
+ {
+  "name": "flight_ticket_pricing.get",
+  "description": "Get pricing for a specific type of flight ticket for specified number of passengers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "airline": {
+     "description": "The name of the airline.",
+     "type": "string"
+    },
+    "flightClass": {
+     "description": "Class of the flight.",
+     "type": "string"
+    },
+    "passengers": {
+     "description": "Number of passengers.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "airline",
+    "flightClass",
+    "passengers"
+   ]
+  }
+ },
+ {
+  "name": "forest_growth_forecast",
+  "description": "Predicts the forest growth over the next N years based on current trends.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location where you want to predict forest growth.",
+     "type": "string"
+    },
+    "years": {
+     "description": "The number of years for the forecast.",
+     "type": "integer"
+    },
+    "include_human_impact": {
+     "description": "Whether or not to include the impact of human activities in the forecast. If not provided, defaults to false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "location",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "games.update.find",
+  "description": "Find the latest updates or patches for a specific game on a specified gaming platform.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The gaming platform, e.g. Xbox, Playstation, PC.",
+     "type": "string"
+    },
+    "region": {
+     "description": "The region of the update (optional, default is 'global')",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "platform"
+   ]
+  }
+ },
+ {
+  "name": "generate_DNA_sequence",
+  "description": "Generate a random DNA sequence with a specific length and nucleotide preference.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "length": {
+     "description": "The length of the DNA sequence to be generated.",
+     "type": "integer"
+    },
+    "preferences": {
+     "description": "Preferred nucleotides to include more frequently in the DNA sequence.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "A",
+       "T",
+       "C",
+       "G"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "length",
+    "preferences"
+   ]
+  }
+ },
+ {
+  "name": "geology.get_era",
+  "description": "Get the estimated date of a geological era.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "era_name": {
+     "description": "The name of the geological era. e.g Ice age",
+     "type": "string"
+    },
+    "calculate_years_ago": {
+     "description": "True if years ago is to be calculated. False by default",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "era_name"
+   ]
+  }
+ },
+ {
+  "name": "get_career_stats",
+  "description": "Retrieve the career statistics of a basketball player based on the player's name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The name of the basketball player.",
+     "type": "string"
+    },
+    "team": {
+     "description": "The team that the player currently plays for or has played for (Optional). Default to use all teams if not specified.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "player_name"
+   ]
+  }
+ },
+ {
+  "name": "get_song_lyrics",
+  "description": "Retrieve the lyrics of a song based on the artist's name and song title.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "song_title": {
+     "description": "The title of the song.",
+     "type": "string"
+    },
+    "artist_name": {
+     "description": "The name of the artist who performed the song.",
+     "type": "string"
+    },
+    "lang": {
+     "description": "The language of the lyrics. Default is English.",
+     "enum": [
+      "English",
+      "French",
+      "Spanish",
+      "German",
+      "Italian"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "song_title",
+    "artist_name"
+   ]
+  }
+ },
+ {
+  "name": "grocery_store.find_best",
+  "description": "Find the closest high-rated grocery stores based on certain product availability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "my_location": {
+     "description": "The current location of the user.",
+     "type": "string"
+    },
+    "rating": {
+     "description": "The minimum required store rating. Default is 0.0.",
+     "type": "number"
+    },
+    "products": {
+     "description": "Required products in a list.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "my_location",
+    "products"
+   ]
+  }
+ },
+ {
+  "name": "group_dynamics.pattern",
+  "description": "Examine the social dynamics and interactions within a group based on the personality traits and group size.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "description": "The total group size.",
+     "type": "integer"
+    },
+    "extroverts": {
+     "description": "The number of extroverted members in the group.",
+     "type": "integer"
+    },
+    "introverts": {
+     "description": "The number of introverted members in the group.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "total",
+    "extroverts",
+    "introverts"
+   ]
+  }
+ },
+ {
+  "name": "hotel_bookings.book_room",
+  "description": "Book a hotel room based on specific criteria like location, room type, and check-in and check-out dates.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state where you want to book the hotel, e.g. Los Angeles, CA",
+     "type": "string"
+    },
+    "room_type": {
+     "description": "Preferred type of room in the hotel, e.g. king size, queen size, deluxe, suite etc.",
+     "type": "string"
+    },
+    "check_in_date": {
+     "description": "Check-in date for the hotel. Format - DD-MM-YYYY.",
+     "type": "string"
+    },
+    "no_of_nights": {
+     "description": "Number of nights for the stay.",
+     "type": "integer"
+    },
+    "no_of_rooms": {
+     "description": "Number of rooms to book. Default is 1.",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "room_type",
+    "check_in_date",
+    "no_of_nights"
+   ]
+  }
+ },
+ {
+  "name": "humidity_temperature_forecast",
+  "description": "Retrieve forecast of humidity and temperature for a specific location and for a future date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the humidity and temperature forecast for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of future days for which to retrieve the forecast.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "hypothesis_testing.two_sample_t_test",
+  "description": "Perform a two-sample t-test to determine if there is a significant difference between the means of two independent samples.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "group1": {
+     "description": "Sample observations from group 1.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "group2": {
+     "description": "Sample observations from group 2.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "alpha": {
+     "description": "Significance level for the t-test. Default is 0.05.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "group1",
+    "group2"
+   ]
+  }
+ },
+ {
+  "name": "ingredient_replace",
+  "description": "Replaces an ingredient in a recipe with a substitute, keeping the calories below a certain number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "original_ingredient": {
+     "description": "The ingredient in the recipe to replace.",
+     "type": "string"
+    },
+    "replacement_ingredient": {
+     "description": "The substitute ingredient to replace the original one.",
+     "type": "string"
+    },
+    "calories": {
+     "description": "The maximum number of calories for the recipe after replacement.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "original_ingredient",
+    "replacement_ingredient",
+    "calories"
+   ]
+  }
+ },
+ {
+  "name": "interior_design_analysis.generate_report",
+  "description": "Generates a comprehensive report based on user's interior design preferences and requirements, utilizing historical data and trends to provide style recommendations, material optimization, space utilization analysis, environmental impact assessment, and visual outputs.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "user_preferences": {
+     "description": "Serialized JSON string detailing user's design preferences and requirements, including aesthetic and functional needs. Format should follow the structure: '{\"style\": \"modern\", \"color_scheme\": \"warm\", \"budget\": \"mid-range\"}'.",
+     "type": "string"
+    },
+    "data_source": {
+     "description": "A string specifying the source of historical design data and user surveys, such as 'internal_database' or 'survey_api'.",
+     "type": "string"
+    },
+    "output_format": {
+     "description": "Desired format for the output report. Options include 'PDF', 'HTML', 'DOCX'.",
+     "enum": [
+      "PDF",
+      "HTML",
+      "DOCX"
+     ],
+     "default": "PDF",
+     "type": "string"
+    },
+    "include_visuals": {
+     "description": "A boolean flag to indicate whether to include visual outputs like mood boards, diagrams, floorplans, and 3D models in the report.",
+     "default": true,
+     "type": "boolean"
+    },
+    "environmental_impact_focus": {
+     "description": "A boolean flag to indicate whether the report should prioritize environmental impact assessments.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "user_preferences",
+    "data_source"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.calculate_displacement",
+  "description": "Calculate displacement based on initial speed, acceleration, and time interval for a motion along a straight line.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_speed": {
+     "description": "The initial speed of the moving object in m/s.",
+     "type": "integer"
+    },
+    "acceleration": {
+     "description": "The rate of change of speed, m/s^2.",
+     "type": "integer"
+    },
+    "time": {
+     "description": "The time interval during which the acceleration is applied, in seconds.",
+     "type": "integer"
+    },
+    "rounding": {
+     "description": "The number of decimals to round off the result (optional).",
+     "default": 2,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "initial_speed",
+    "acceleration",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "lawyer.get_experience",
+  "description": "Retrieve months of experience of a Lawyer on handling certain type of law cases.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The full name of the Lawyer.",
+     "type": "string"
+    },
+    "law_type": {
+     "description": "The type of law case. eg. Bankruptcy",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "law_type"
+   ]
+  }
+ },
+ {
+  "name": "math.hypot",
+  "description": "Calculate the Euclidean norm, sqrt(sum(squares)), the length of the vector from the origin to point (x, y) which is the hypotenuse of the right triangle.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "The x-coordinate value.",
+     "type": "integer"
+    },
+    "y": {
+     "description": "The y-coordinate value.",
+     "type": "integer"
+    },
+    "z": {
+     "description": "Optional. The z-coordinate value. Default is 0.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "monopoly_odds_calculator",
+  "description": "Calculates the probability of rolling a certain sum with two dice, commonly used in board game like Monopoly.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number": {
+     "description": "The number for which the odds are calculated.",
+     "type": "integer"
+    },
+    "dice_number": {
+     "description": "The number of dice involved in the roll.",
+     "type": "integer"
+    },
+    "dice_faces": {
+     "description": "The number of faces on a single die. Default is 6 for standard six-faced die.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "number",
+    "dice_number"
+   ]
+  }
+ },
+ {
+  "name": "movie_details.brief",
+  "description": "This function retrieves a brief about a specified movie.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "description": "Title of the movie",
+     "type": "string"
+    },
+    "extra_info": {
+     "description": "Option to get additional information like Director, Cast, Awards etc.",
+     "default": "false",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "title"
+   ]
+  }
+ },
+ {
+  "name": "music_generator.generate_melody",
+  "description": "Generate a melody based on certain musical parameters.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "The key of the melody. E.g., 'C' for C major.",
+     "type": "string"
+    },
+    "start_note": {
+     "description": "The first note of the melody, specified in scientific pitch notation. E.g., 'C4'.",
+     "type": "string"
+    },
+    "length": {
+     "description": "The number of measures in the melody.",
+     "type": "integer"
+    },
+    "tempo": {
+     "description": "The tempo of the melody, in beats per minute. Optional parameter. If not specified, defaults to 120.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "key",
+    "start_note",
+    "length"
+   ]
+  }
+ },
+ {
+  "name": "mutation_type.find",
+  "description": "Finds the type of a genetic mutation based on its SNP (Single Nucleotide Polymorphism) ID.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "snp_id": {
+     "description": "The ID of the Single Nucleotide Polymorphism (SNP) mutation.",
+     "type": "string"
+    },
+    "species": {
+     "description": "Species in which the SNP occurs, default is 'Homo sapiens' (Humans).",
+     "type": "string"
+    }
+   },
+   "required": [
+    "snp_id"
+   ]
+  }
+ },
+ {
+  "name": "number_analysis.prime_factors",
+  "description": "Compute the prime factors of a number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number": {
+     "description": "The number to be factored.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "number"
+   ]
+  }
+ },
+ {
+  "name": "open_meteo_api.fetch_weather_data",
+  "description": "Fetches the current temperature from the Open-Meteo API for a specified location using latitude and longitude coordinates.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinates": {
+     "description": "An array containing the latitude and longitude of the location for which the weather data is requested. Latitude and longitude should be in decimal degrees.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "units": {
+     "description": "The unit system in which the temperature will be returned.",
+     "enum": [
+      "Celsius",
+      "Fahrenheit",
+      "Kelvin"
+     ],
+     "default": "Celsius",
+     "type": "string"
+    }
+   },
+   "required": [
+    "coordinates"
+   ]
+  }
+ },
+ {
+  "name": "openlibrary.books_search",
+  "description": "Search for a book in the Open Library with optional parameters",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "genre": {
+     "description": "Genre of the book",
+     "type": "string"
+    },
+    "title": {
+     "description": "Title of the book. Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "genre"
+   ]
+  }
+ },
+ {
+  "name": "paint_color.trends",
+  "description": "Find the most popular paint color for a specific area in the home.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "room": {
+     "description": "Type of the room e.g. Living room, Bathroom etc.",
+     "type": "string"
+    },
+    "period": {
+     "description": "The period over which to check the paint color trend. Default 'Daily'",
+     "enum": [
+      "Daily",
+      "Weekly",
+      "Monthly",
+      "Yearly"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "room"
+   ]
+  }
+ },
+ {
+  "name": "painting.create_custom",
+  "description": "Order a custom painting with your preferred color.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "subject": {
+     "description": "The subject of the painting, e.g. horse",
+     "type": "string"
+    },
+    "color": {
+     "description": "Preferred main color for the painting.",
+     "enum": [
+      "Red",
+      "Blue",
+      "Green",
+      "Yellow",
+      "Black"
+     ],
+     "type": "string"
+    },
+    "size": {
+     "description": "The desired size for the painting in inches. This parameter is optional. Default 12",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "subject",
+    "color"
+   ]
+  }
+ },
+ {
+  "name": "population_genetics.calculate_ne",
+  "description": "Calculate the effective population size necessary to maintain genetic diversity in a wild animal population for a specified number of generations with a given probability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "description": "The species of wild animal.",
+     "type": "string"
+    },
+    "generations": {
+     "description": "The number of generations for which to maintain the genetic diversity.",
+     "type": "integer"
+    },
+    "probability": {
+     "description": "The probability of maintaining genetic diversity.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "species",
+    "generations",
+    "probability"
+   ]
+  }
+ },
+ {
+  "name": "population_projections",
+  "description": "Calculates the projected population growth based on the current growth rate.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "The country for which to calculate the population projection.",
+     "type": "string"
+    },
+    "years": {
+     "description": "Number of years for the projection.",
+     "type": "integer"
+    },
+    "growth_rate": {
+     "description": "Optional parameter to specify the growth rate, in percentage. Default is 1.2.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "country",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "prediction.evolution",
+  "description": "Predict the evolutionary rate for a specific species for a given timeframe.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "description": "The species that the evolution rate will be predicted for.",
+     "type": "string"
+    },
+    "years": {
+     "description": "Number of years for the prediction.",
+     "type": "integer"
+    },
+    "model": {
+     "description": "The model used to make the prediction, options: 'Darwin', 'Lamarck', default is 'Darwin'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "species",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "realestate.find_properties",
+  "description": "Find properties based on location, budget, and specifications",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the property is located, e.g. San Diego, CA.",
+     "type": "string"
+    },
+    "propertyType": {
+     "description": "Type of property such as villa, condo, apartment, etc.",
+     "type": "string"
+    },
+    "bedrooms": {
+     "description": "Number of bedrooms required in the property.",
+     "type": "integer"
+    },
+    "budget": {
+     "description": "Budget range for the property.",
+     "type": "object",
+     "properties": {
+      "min": {
+       "description": "Minimum budget limit.",
+       "type": "number"
+      },
+      "max": {
+       "description": "Maximum budget limit.",
+       "type": "number"
+      }
+     }
+    }
+   },
+   "required": [
+    "location",
+    "propertyType",
+    "bedrooms",
+    "budget"
+   ]
+  }
+ },
+ {
+  "name": "reschedule_event",
+  "description": "Reschedule an event to a new date or time, specified in ISO-8601 format.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "event_identifier": {
+     "description": "The unique identifier of the event to be rescheduled.",
+     "type": "string"
+    },
+    "new_datetime": {
+     "description": "The new date and time for the event in ISO-8601 format, such as '2023-04-15T13:45:00Z'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "event_identifier",
+    "new_datetime"
+   ]
+  }
+ },
+ {
+  "name": "snowfall_prediction",
+  "description": "Retrieve snowfall data for a specified location and date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location to retrieve the snowfall prediction for.",
+     "type": "string"
+    },
+    "date": {
+     "description": "The date for the snowfall prediction, in the format mm-dd-yyyy.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "date"
+   ]
+  }
+ },
+ {
+  "name": "solarFarm.potential",
+  "description": "Estimate the energy output of a solar farm given its location and panel area for a particular month.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinates": {
+     "description": "The geographic coordinates of the location of the solar farm.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "panelArea": {
+     "description": "The total solar panel area in square feet at the location.",
+     "type": "integer"
+    },
+    "month": {
+     "description": "The month for which to calculate the potential energy output. Default to January",
+     "type": "string"
+    }
+   },
+   "required": [
+    "coordinates",
+    "panelArea"
+   ]
+  }
+ },
+ {
+  "name": "sort_list",
+  "description": "Sort the elements of a list in ascending or descending order",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "elements": {
+     "description": "The list of elements to sort.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "order": {
+     "description": "The order in which to sort the elements. This can be 'asc' for ascending order, or 'desc' for descending order.",
+     "default": "asc",
+     "type": "string"
+    }
+   },
+   "required": [
+    "elements"
+   ]
+  }
+ },
+ {
+  "name": "sports_ranking.get_team_position",
+  "description": "Retrieve a team's position and stats in the basketball league for a given season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "description": "The name of the team.",
+     "type": "string"
+    },
+    "season": {
+     "description": "The season for which data should be fetched.",
+     "type": "string"
+    },
+    "detailed": {
+     "description": "Flag to retrieve detailed stats or just the position.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "team",
+    "season"
+   ]
+  }
+ },
+ {
+  "name": "sports_ranking.get_top_player",
+  "description": "Get the top player in a specific sport.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sport": {
+     "description": "The type of sport.",
+     "type": "string"
+    },
+    "gender": {
+     "description": "The gender of the sport category. Optional.",
+     "default": "men",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sport"
+   ]
+  }
+ },
+ {
+  "name": "stock_forecast",
+  "description": "Predict the future stock price for a specific company and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company that you want to get the stock price prediction for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of future days for which to predict the stock price.",
+     "type": "integer"
+    },
+    "model": {
+     "description": "The model to use for prediction. Default 'regression'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "company",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "stock_market_forecast",
+  "description": "Predict the stock prices for a specific company and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company that you want to get the stock price prediction for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of future days for the prediction.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "company",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "stock_price",
+  "description": "Get stock price data for a given company over a specified number of days.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company name.",
+     "type": "string"
+    },
+    "days": {
+     "description": "The number of previous days to retrieve data for.",
+     "type": "integer"
+    },
+    "data_type": {
+     "description": "The type of price data to retrieve (e.g., 'Open', 'Close', 'High', 'Low'). Default is 'Close'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "company",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "team_stats.get_top_scorer",
+  "description": "Fetch the top scorer of a specified football team.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the football team.",
+     "type": "string"
+    },
+    "competition": {
+     "description": "Competition for which to fetch stats (optional). Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "team_name"
+   ]
+  }
+ },
+ {
+  "name": "weather.get_by_city_date",
+  "description": "Retrieves the historical weather data based on city and date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The city for which to retrieve the weather.",
+     "type": "string"
+    },
+    "date": {
+     "description": "The date for which to retrieve the historical weather data in the format YYYY-MM-DD.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city",
+    "date"
+   ]
+  }
+ },
+ {
+  "name": "weather.get_by_coordinates_date",
+  "description": "Retrieves the historical weather data based on coordinates and date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinates": {
+     "description": "The geographical coordinates for which to retrieve the weather. The first element of the tuple is the latitude and the second is the longitude.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "date": {
+     "description": "The date for which to retrieve the historical weather data in the format YYYY-MM-DD.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "coordinates",
+    "date"
+   ]
+  }
+ },
+ {
+  "name": "whole_foods.check_price",
+  "description": "Check the price of items at a specific Whole Foods location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "Location of the Whole Foods store.",
+     "type": "string"
+    },
+    "items": {
+     "description": "List of items for which the price needs to be checked.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location",
+    "items"
+   ]
+  }
+ }
+]

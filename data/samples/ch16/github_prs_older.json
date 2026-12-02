@@ -1,0 +1,356 @@
+{
+ "pulls": {
+  "1294": {
+   "title": "Bound lookahead storage for zero-cache seekable iterators",
+   "body": "### Issue reference\nFixes #1293 (follow-up to #1268/#1269).\n\n### Changes\nReuse `peekable` for the zero-history source so repeated `peek()` and `bool()` calls keep a single lookahead instead of retaining a nested `chain` per call. `elements()` remains empty and normal bounded/unbounded seekable caches keep their existing path.\n\nA CPython allocation regression fails before the change. In the separate 10,000-peek reproducer, retained allocations fall from 2,427,672 bytes to 32 bytes on Python 3.12.13/macOS, with unchanged `[0, 1, 2]` output. The regression also covers interleaved truth checks; it is skipped outside CPython or when an allocation trace is already active.\n\n### Checks and tests\n`make all-checks` passes: 931 tests, 100% reported library coverage, Ruff format/lint, stubtest, strict Sphinx build, sdist/wheel build and Twine checks. `git diff --check` passes. These are local results; remote CI is reported separately.\n\nPrepared with AI assistance; the diff, lookahead/seek behavior and validation results were reviewed.\n",
+   "merged_at": "2026-09-25T16:30:08Z",
+   "head": "contribution/bounded-zero-cache-peek-20260922",
+   "merge_sha": "1dd480a08bc2a4c399c84bf21cb1558f8b5fc838",
+   "user": "rupayon123",
+   "issue": 1293
+  },
+  "1142": {
+   "title": "Version 11.0.1",
+   "body": "This PR has changes for 11.0.1. The `pairwise` function is restored and marked as deprecated. \r\n\r\nCloses https://github.com/more-itertools/more-itertools/issues/1141",
+   "merged_at": "2026-04-02T16:15:28Z",
+   "head": "version-11.0.1",
+   "merge_sha": "5ea81c48727f9906879e30b352772bc3869c4e88",
+   "user": "bbayles",
+   "issue": 1141
+  },
+  "1135": {
+   "title": "Issue #1134: Add running_statistics",
+   "body": "Still working on more tests and docs.",
+   "merged_at": "2026-03-31T20:04:38Z",
+   "head": "running_stats",
+   "merge_sha": "18c57c720fc5a7672439ea45a5393a8c1ff40d1e",
+   "user": "rhettinger",
+   "issue": 1134
+  },
+  "1127": {
+   "title": "Add running_mean recipe",
+   "body": "This PR adds the `running_mean` recipe from https://github.com/python/cpython/pull/144483 .\r\n\r\nCloses #1041",
+   "merged_at": "2026-02-10T20:30:50Z",
+   "head": "running-mean-recipe",
+   "merge_sha": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+   "user": "bbayles",
+   "issue": 1041
+  },
+  "1124": {
+   "title": "Add sized_iterator class",
+   "body": "### Issue reference\r\n[more-itertools/more-itertools#1123](https://github.com/more-itertools/more-itertools/issues/1123)\r\n\r\n### Changes\r\nAdds a `sized_iterator` class that wraps around an _iterable_ and provides a `__len__` function for it.\r\n\r\nThis is useful when the length of an _iterable_ is known in advance but not supported by the iterable itself (e.g., a generator, a file, a database). This allows usage with tools that rely on ``len()``, such as progress bars.\r\n\r\n```\r\n>>> def my_generator(n):\r\n...     for i in range(n):\r\n...         yield f\"Item{i}\"\r\n>>> gen = my_generator(3)\r\n>>> sized_gen = sized_iterator(gen, 3)\r\n>>> len(sized_gen)\r\n3\r\n>>> list(sized_gen)\r\n['Item0', 'Item1', 'Item2']\r\n```\r\n\r\n### Checks and tests\r\n- [X] check\r\n- [X] coverage\r\n- [X] docs\r\n- [X] package",
+   "merged_at": "2026-01-28T22:36:57Z",
+   "head": "feature/sized_iterator",
+   "merge_sha": "6a6d1364d8dc6d2d3c727e4ccd36353b731ab105",
+   "user": "assaf127",
+   "issue": 1123
+  },
+  "1116": {
+   "title": "Issue 1113: Add random ordered combinatoric functions",
+   "body": "These functions fulfill a need for random ordered exploration in the search space for the combinatoric functions.",
+   "merged_at": "2026-09-06T21:23:12Z",
+   "head": "random_combinatorics",
+   "merge_sha": "141f38bcf6a027b36f9a59f66f704cdb930ace19",
+   "user": "rhettinger",
+   "issue": 1113
+  },
+  "1099": {
+   "title": "Issue 1098: Add synchronized decorator",
+   "body": "",
+   "merged_at": "2025-11-12T15:00:37Z",
+   "head": "synchronized",
+   "merge_sha": "68a4c96b547378831f4ddffc6a5d1675715422cd",
+   "user": "rhettinger",
+   "issue": 1098
+  },
+  "1097": {
+   "title": "Issue 1096: Concurrent tee",
+   "body": "",
+   "merged_at": "2025-11-07T21:32:31Z",
+   "head": "concurrent_tee",
+   "merge_sha": "04d266400d31920c65f26e9e57fa17bef9d45679",
+   "user": "rhettinger",
+   "issue": 1096
+  },
+  "1095": {
+   "title": "Issue 1093: Add serialize()",
+   "body": "",
+   "merged_at": "2025-11-06T15:58:53Z",
+   "head": "serialize",
+   "merge_sha": "4cbe6f9d1c78780d024fa626407015448d4fd049",
+   "user": "rhettinger",
+   "issue": 1093
+  },
+  "1080": {
+   "title": "Issue 1070: Add random derangements",
+   "body": "Note, the [previous PR](https://github.com/more-itertools/more-itertools/pull/1072) was closed accidentally but the discussions on it are still valid.\r\n\r\nQuestions from [Peiffap](https://github.com/Peiffap):\r\n\r\n1. Should we check for dups?   No, the combinatoric functions all follow the rule, \"Elements are treated as unique based on their position, not on their value.\"\r\n\r\n2. Is this the fastest way?  Possibly not, but with an average of 2.71828 iterations per call, it won't be off by much.  I prefer the simplicity and clarity of the straightforward approach.  Also the primary use case for `random_derangement`, the secret santa example, involves it being called exactly once.  There may be room for optimization but it likely isn't worth it.",
+   "merged_at": "2025-10-09T19:37:52Z",
+   "head": "random_derangement",
+   "merge_sha": "3331507287761a35d7aa8d583f76d022dd9da958",
+   "user": "rhettinger",
+   "issue": 1070
+  },
+  "1078": {
+   "title": "Issue 900: Replace iequals fillvalue logic with strict size test",
+   "body": "",
+   "merged_at": "2025-10-09T19:38:43Z",
+   "head": "iequals_fillvalue",
+   "merge_sha": "aa8c480086052d4c2a64490d3214e67b7c6e674b",
+   "user": "rhettinger",
+   "issue": 900
+  },
+  "1062": {
+   "title": "Issue 1003: Multidimensional reshape()",
+   "body": "The core use case is to transform one multidimensional array into another multidimensioal array of the same size but with a different shape.  The remaining design decisions pertain to handling size mismatches and non-uniform input:\r\n\r\n* The iterator stops when the requested shape has been built or the input has been exhausted, whichever comes first.\r\n* Accordingly, an empty input gives an empty output.\r\n* Like `collapse`, subarrays are not required to have equal sizes. This isn't typical but is easily supported.\r\n* Unlike `collapse`, each dimension is presumed to uniformly consist of all arrays or all scalars. \r\n  * If an initial scalar is followed by an iterable, that iterable is treated as a scalar. \r\n  * If an initial iterable is followed by a non-iterable, a TypeError is raised.\r\n\r\nThe lazily evaluated transformation stack is constructed by a while-loop and a `reduce` call. The only slow part is the value lookahead and the  `is_scalar` check which are done only once for each dimension in the input.\r\n\r\nOnce constructed, the transformation stack runs at C speed. It consists of nested calls to `islice`, `batched`, and `chain`. Here is the transformation stack for converting a 3-d structure to a 4-d structure:\r\n\r\n```python\r\n# Input shape: 2 x 3 x 2\r\nmatrix = (((0, 1), (2, 3), (4, 5)), ((6, 7), (8, 9), (10, 11)))\r\n\r\n# Transformation stack\r\niterator = iter(matrix)  \r\niterator = chain.from_iterable(chain((next(iterator),), iterator))\r\niterator = chain.from_iterable(chain((next(iterator),), iterator))\r\nscalar_stream = chain((next(iterator),), iterator)\r\nreshaped = islice(batched(batched(batched(scalar_stream, 2), 1), 1), 6)\r\n\r\n# Output shape: 6 x 1 x 1 x 2\r\nprint(list(reshaped))\r\n```",
+   "merged_at": "2025-08-21T18:55:20Z",
+   "head": "reshape",
+   "merge_sha": "21d3d88359437146a6d8882328df4bd73edd685c",
+   "user": "rhettinger",
+   "issue": 1003
+  },
+  "1056": {
+   "title": "Issue 1044: Add new tool: extract()",
+   "body": "",
+   "merged_at": "2025-08-15T12:44:07Z",
+   "head": "extract",
+   "merge_sha": "be5078036ce823c66cfc464d7f04beb705877caf",
+   "user": "rhettinger",
+   "issue": 1044
+  },
+  "1048": {
+   "title": "Add `interleave_randomly`",
+   "body": "### Issue reference\r\nCloses #1030.\r\n\r\n### Changes\r\nAdds the `interleaves_randomly` function mentioned in the aforementioned issue.\r\n\r\n### Checks and tests\r\n\ud83d\udc4d \r\n",
+   "merged_at": "2025-08-18T18:48:01Z",
+   "head": "interleave-randomly",
+   "merge_sha": "5e0a7f46d69156389511d61314e3d737ab2d6b82",
+   "user": "ktbarrett",
+   "issue": 1030
+  },
+  "985": {
+   "title": "Include `derangements` by itself",
+   "body": "This PR grabs the commits from #946 and then drops the functions other than `derangements`. I'm still where I was when I made [this comment](https://github.com/more-itertools/more-itertools/issues/937#issuecomment-2587478939), and I think that function would be a nice addition to the library.\r\n\r\n@debruijn, are you OK with this? The other function implementations are good, but I think this is the core.",
+   "merged_at": "2025-05-06T20:43:07Z",
+   "head": "derangements-alone",
+   "merge_sha": "e922b86d1629b38610e2db6748574be543c34115",
+   "user": "bbayles",
+   "issue": 937
+  },
+  "938": {
+   "title": "Add derangements",
+   "body": "### Issue reference\r\n#937 \r\n\r\n### Changes\r\nInclude `derangements`, `derangements_range` and `distinct_derangements` into `more_itertools` as presented in the linked issue.\r\n\r\nSome explanations:\r\n- I have tried to make this as similar to `distinct_permutations` as possible regarding usage and documentation. Because of this, I have put it close to that function in `more.py`.\r\n- For `derangements_range(n)` there is an implementation that makes use of knowing the input to avoid testing each element, and achieves a runtime of about 1/4th to 1/3rd of `derangements(range(n))`.\r\n  - This is done using a Dynamic Programming solution, that uses the output of `n-1` and `n-2`:\r\n  - `n-1` is extended with this new element by putting it on each position with the displaced element put at the back which is always possible\r\n  - The other solutions are all those in which the new element swaps out with a single element in the `n-1` case that violates the restriction. To construct these, use an adjusted `n-2` solution and extend it by swapping in the two missing elements.\r\n- For `derangements` and `distinct_derangements` the current implementation is simply filtering out non-deranged elements of `permutations` or `distinct_permutations`. In this case, the benefit for the user is in convenience and clarity. \r\n  - Further speed-up of these two might be possible as well. Initial exploration of this ended up with an algorithm that was about as fast as this filtering solution but way more convoluted, but I might give that another try at some point. (Unless someone else beat me to it)\r\n\r\n### Checks and tests\r\nDone, all pass.\r\n",
+   "merged_at": "2025-01-03T15:12:57Z",
+   "head": "add_derangements",
+   "merge_sha": "c83cff731a7078ffc910db38c39879c1e4a1362e",
+   "user": "debruijn",
+   "issue": 937
+  },
+  "932": {
+   "title": "Optimize factor recipe",
+   "body": "This PR closes #929. The `factor` function has been upgraded with @rhettinger's implementation of Pollard's rho algorithm. ",
+   "merged_at": "2024-12-22T12:43:53Z",
+   "head": "issue-930-rho",
+   "merge_sha": "40cee345b45557a5170bd922f39e0e20ea07a1ae",
+   "user": "bbayles",
+   "issue": 929
+  },
+  "926": {
+   "title": "Add loops recipe",
+   "body": "This PR closes #923. The `loops` function from the `itertools` docs is added - thanks @rhettinger for the contribution",
+   "merged_at": "2024-12-06T12:51:19Z",
+   "head": "issue-923-loop",
+   "merge_sha": "df2492eb4098aeb20ed793f9e733872230e2464d",
+   "user": "bbayles",
+   "issue": 923
+  },
+  "922": {
+   "title": "Issue 920: Add is_prime, nth_prime",
+   "body": "This PR adds the functions discussed in #920:\r\n* `is_prime`\r\n* `nth_prime`\r\n\r\nI'm putting these in `recipes.py` based on [this comment](https://github.com/more-itertools/more-itertools/issues/920#issuecomment-2512673450).\r\n\r\nCloses #920",
+   "merged_at": "2024-12-05T13:25:02Z",
+   "head": "issue-920-prime",
+   "merge_sha": "1b721ce2be1f3854f2db745636432179f39ffea4",
+   "user": "bbayles",
+   "issue": 920
+  },
+  "917": {
+   "title": "Issue 916: lt only for is_sorted",
+   "body": "This PR updates `is_sorted` to use only `lt` comparisons.\r\n\r\nCloses #916",
+   "merged_at": "2024-10-11T14:28:53Z",
+   "head": "916-sorted",
+   "merge_sha": "e733192454b73bbea8645e4dcbee95b13eba714c",
+   "user": "bbayles",
+   "issue": 916
+  },
+  "913": {
+   "title": "Make polynomial_from_roots() non-recursive",
+   "body": "### Issue reference\r\nmore-itertools/more-itertools#912\r\n\r\n### Changes\r\nAs discussed in issue #912:\r\n- Adds large test that makes the recursive implementation fail with \"RecursionError: maximum recursion depth exceeded\".\r\n- Replaces the implementation with a non-recursive one that passes the test.",
+   "merged_at": "2024-09-20T18:40:42Z",
+   "head": "patch-3",
+   "merge_sha": "4dc5e8bc6865b3c8890a0956d0aa4358ab2bc3f9",
+   "user": "pochmann3",
+   "issue": 912
+  },
+  "903": {
+   "title": "Reduce groupby.__next__ calls in all_equal",
+   "body": "This PR implements @rhettinger's suggestion in issue 902.\r\n\r\nCloses #902 ",
+   "merged_at": "2024-08-21T16:37:06Z",
+   "head": "issue-902",
+   "merge_sha": "35f8e41dc6cad3310d8fbe9a618c121a2b8d379c",
+   "user": "bbayles",
+   "issue": 902
+  },
+  "892": {
+   "title": "Add option `strict` to `sort_together`",
+   "body": "### Issue reference\r\n<!-- If you're adding a new feature, please make an issue first -->\r\n<!-- If you're fixing a trivial bug (e.g. a typo) you need not make an issue first -->\r\n<!-- If you're fixing a non-trivial bug, please go ahead and make an issue first -->\r\n<!-- Not all proposals for new functionality will be accepted, so please save yourself some work by checking first with an issue -->\r\nCloses #890 \r\n\r\n### Changes\r\n<!-- Describe what your PR adds, fixes, or changes here -->\r\nAdd option `strict` to detect the mismatch dimension of iterables.\r\n\r\n### Checks and tests\r\n<!-- Please run `make all-checks` to help make sure your branch meets the standards enforced by GitHub Actions. -->\r\nDone.",
+   "merged_at": "2024-08-05T02:48:35Z",
+   "head": "add-strict-to-sort-together",
+   "merge_sha": "2ff5c5a2df0ba40f4ec44cd91b9ffeef8ae67014",
+   "user": "Pandede",
+   "issue": 890
+  },
+  "877": {
+   "title": "Issue 876: is_sorted clarifications",
+   "body": "Re: [Issue 876](https://github.com/more-itertools/more-itertools/issues/876), this PR updates the `is_sorted` implementation to be easier to read (we hope), and to clarify that if you give it objects with contrived sorting dynamics that the results may not match what you imagine.",
+   "merged_at": "2024-07-10T13:28:41Z",
+   "head": "is-sorted-pdnt",
+   "merge_sha": "0a23a6f85fc2a30a5203a748e0c4ebb4cafa29fa",
+   "user": "bbayles",
+   "issue": 876
+  },
+  "875": {
+   "title": "Issue 870: counts parameter for sample",
+   "body": "This PR adds the `counts` parameter to `sample` as described in issue #870.",
+   "merged_at": "2024-07-11T15:05:53Z",
+   "head": "issue-870-sample",
+   "merge_sha": "226c2872edc5cd40f0abb3e3ae885f6613ea5f16",
+   "user": "bbayles",
+   "issue": 870
+  },
+  "874": {
+   "title": "Issue 869: Add a steps argument to circular_shifts",
+   "body": "Re: [this issue](https://github.com/more-itertools/more-itertools/issues/869), this PR:\r\n* Makes `circular_shifts` yield its items instead of returning a list\r\n* Adds the `steps` argument\r\n\r\n\r\nCloses issue #869",
+   "merged_at": "2024-07-12T13:33:05Z",
+   "head": "issue-869-circular-steps",
+   "merge_sha": "afd2e3b42c437049a286b2b915d9724253840507",
+   "user": "bbayles",
+   "issue": 869
+  },
+  "873": {
+   "title": "Issue 871: Add a fast path for sliding_window",
+   "body": "This PR adds the fast path described in issue #871 to `sliding_window`.\r\n\r\nCloses #871.",
+   "merged_at": "2024-07-15T01:21:10Z",
+   "head": "issue-871-sliding",
+   "merge_sha": "8927b5ccc52a16dfaca74af899acad43fd1679de",
+   "user": "bbayles",
+   "issue": 871
+  },
+  "866": {
+   "title": "Issue 862: change relative_seek() behaviour",
+   "body": "### Issue reference\r\nCloses 862\r\n\r\n### Changes\r\nChange relative_seek() behaviour to seek relative to current position (possibly within the cache), as opposed to, seeking to the cache head, which had been implemented previously.\r\n\r\n### Checks and tests\r\nPasses make all-checks\r\n",
+   "merged_at": "2024-07-08T15:07:33Z",
+   "head": "master",
+   "merge_sha": "9df92dae3887383f053cf548ca21a89850699c9a",
+   "user": "dkrikun",
+   "issue": 862
+  },
+  "855": {
+   "title": "Issue 854: sample improvements",
+   "body": "This PR makes some changes to sample:\r\n* `shuffle` is called before returning the output\r\n* A note about differences from `random.sample` is added to the docstring\r\n* `ValueError` is raised for negative `k` values\r\n\r\nCloses #854",
+   "merged_at": "2024-06-14T14:24:32Z",
+   "head": "sample-docs",
+   "merge_sha": "d06de200edbe3c9d5c9c2cfa96bbdec307349b00",
+   "user": "bbayles",
+   "issue": 854
+  },
+  "845": {
+   "title": "Add doublestarmap (closes #679)",
+   "body": "A continuation of work done by @Skeen in PR #680 on adding a doublestarmap function (see issue #679 for details). Hopefully this attempt will push it over the finish line. I fixed linting violations and improved the wording of the documentation.",
+   "merged_at": "2024-05-30T20:16:12Z",
+   "head": "doublestarmap",
+   "merge_sha": "2d3457cc6aae6e1f46f5709e6155b5fa25845ebf",
+   "user": "monk-time",
+   "issue": 679
+  },
+  "841": {
+   "title": "Add join_mappings",
+   "body": "Re: https://github.com/more-itertools/more-itertools/issues/839, this PR adds `join_mappings`.",
+   "merged_at": "2024-05-22T15:54:31Z",
+   "head": "join_map",
+   "merge_sha": "86c21de02d842d91089f3e080f3b9f0162b6a330",
+   "user": "bbayles",
+   "issue": 839
+  },
+  "834": {
+   "title": "Distinct permutations of incomparable items",
+   "body": "### Issue reference\r\n#832\r\n\r\n### Changes\r\nExtends distinct_permutations to support iterables whose items cannot form a partial ordering.\r\n\r\n### Checks and tests\r\n```\r\n\\.local\\pipx\\venvs\\tox\\Lib\\site-packages\\pyproject_api\\_backend.py True flit_core.buildapi\r\n  py38: SKIP (1.48 seconds)\r\n  py39: OK (53.61=setup[49.55]+cmd[4.06] seconds)\r\n  py310: SKIP (0.05 seconds)\r\n  py311: OK (17.26=setup[14.01]+cmd[3.25] seconds)\r\n  py312: OK (40.24=setup[36.33]+cmd[3.91] seconds)\r\n  congratulations :) (113.05 seconds)\r\n```\r\n\r\n```\r\n\\more-itertools>pyenv exec python -m unittest\r\n.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s................................................................................................................................................................................................................................s...................................................\r\n----------------------------------------------------------------------\r\nRan 780 tests in 3.137s\r\n\r\nOK (skipped=2)\r\n\r\n\\more-itertools>pyenv exec python --version\r\nPython 3.8.10\r\n\r\n\\more-itertools>pyenv local 3.10.11\r\n\r\n\\more-itertools>pyenv exec python -m unittest\r\n........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\\more-itertools\\more_itertools\\more.py:1708: DeprecationWarning: zip_equal will be removed in a future version of more-itertools. Use the builtin zip function with strict=True instead.\r\n  warnings.warn(\r\n...............................................................................................................................................................................................................................s.....................................................\r\n----------------------------------------------------------------------\r\nRan 781 tests in 2.802s\r\n\r\nOK (skipped=1)\r\n\r\n\\more-itertools>pyenv exec python --version\r\nPython 3.10.11\r\n```",
+   "merged_at": "2024-06-17T15:36:07Z",
+   "head": "distinct_permutations_of_incomparable_items",
+   "merge_sha": "92829c47cd5711fe0c2b97c15301dd4e02a0de07",
+   "user": "JamesParrott",
+   "issue": 832
+  },
+  "828": {
+   "title": "Issue 820: add powerset_of_sets",
+   "body": "This PR adds the implementation `powerset_of_sets` from [this comment](https://github.com/more-itertools/more-itertools/issues/820#issuecomment-1999924928).\r\n \r\nCloses #820",
+   "merged_at": "2024-03-21T15:10:09Z",
+   "head": "issue-820-powerset_of_sets",
+   "merge_sha": "53b2aee41fa508461f6153f2270c979c531f3d43",
+   "user": "bbayles",
+   "issue": 820
+  },
+  "825": {
+   "title": "Issue 821: key argument for all_equal",
+   "body": "Re: #821, this PR adds the `key` argument to `all_equal`.",
+   "merged_at": "2024-03-21T14:38:15Z",
+   "head": "issue-821-all_equal",
+   "merge_sha": "382751c46363a377273d961686568bb3de8be32f",
+   "user": "bbayles",
+   "issue": 821
+  },
+  "793": {
+   "title": "Speed up `ichunked`",
+   "body": "### Issue reference\r\n\r\nhttps://github.com/more-itertools/more-itertools/issues/797\r\n\r\n### Changes\r\nI was trying to create my own `ichunked` method and found this library and thought I might contribute. This new method implementation runs about 2x faster than the current implementation due to it not using any user created iterators (eg. classes with the `next()` method).\r\n\r\nThere should be no changes visible to the end user other than the speed difference unless the user is relying on the private class `_IChunk`.\r\n\r\nThis implementation uses a scoped variables within a wrapping method scope to modify the state of the generator on the fly.\r\n\r\nI have tested and timed this method extensively using both calls to `next()` and just looping. I have also tried modifying the state part way through iteration and I have not run across any issues.\r\n\r\nA simple timing test:\r\n\r\n- Before\r\n![image](https://github.com/more-itertools/more-itertools/assets/22060392/908730eb-ce57-4070-b0de-bb58bf7b6f29)\r\n- After\r\n![image](https://github.com/more-itertools/more-itertools/assets/22060392/848cac2a-699a-4858-98d7-631bf48b720a)",
+   "merged_at": "2024-02-15T17:59:53Z",
+   "head": "ichunked",
+   "merge_sha": "399df10fca8a82ea8e67ee2cc43b264a732e507a",
+   "user": "james-wasson",
+   "issue": 797
+  },
+  "777": {
+   "title": "Add classify_unique",
+   "body": "@bbayles As you suggested over in #776, here's an implementation of `classify_unique` that yields `(element, is_unique_justseen, is_unique_everseen)`. Feel free to close #776 in favor of this one.",
+   "merged_at": "2023-12-15T15:29:06Z",
+   "head": "classify_unique",
+   "merge_sha": "c38bdf331e7a8ed59d2172cd7447c95e3b87abc2",
+   "user": "haukex",
+   "issue": 776
+  },
+  "765": {
+   "title": "Filter_map  implementation",
+   "body": "### Issue reference\r\nmore-itertools/more-itertools#763\r\n\r\n### Changes\r\n\r\n- Implements `filter_map`, a combination of both filter and map operations.\r\n\r\n",
+   "merged_at": "2023-10-17T17:29:37Z",
+   "head": "filter-and-flat-map",
+   "merge_sha": "b9682ea9072adf50b0d9e0e4ff8e2acf5c10ca18",
+   "user": "struktured",
+   "issue": 763
+  },
+  "756": {
+   "title": "Issue 735: iter_suppress",
+   "body": "Re: https://github.com/more-itertools/more-itertools/issues/735, this PR adds `iter_suppress`.\r\n\r\nPer [the discussion](https://github.com/more-itertools/more-itertools/issues/735#issuecomment-1703986485), the new function converts a user-specified exception into something equivalent to `StopIteration`.",
+   "merged_at": "2023-09-06T13:49:31Z",
+   "head": "issue-735-iter_suppress",
+   "merge_sha": "468755cbb6e40cce1d015d57129ae6137ae1f19e",
+   "user": "bbayles",
+   "issue": 735
+  },
+  "755": {
+   "title": "Optimize/simplify `first`",
+   "body": "### Issue reference\r\n\r\nmore-itertools/more-itertools#754\r\n\r\n### Changes\r\n\r\nOptimize/simplify it, see the issue for benchmarks.",
+   "merged_at": "2023-09-05T16:11:07Z",
+   "head": "patch-5",
+   "merge_sha": "5d130e559cbaef45013e7176ade91eb5d9c4d823",
+   "user": "pochmann",
+   "issue": 754
+  }
+ },
+ "issues": {}
+}

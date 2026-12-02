@@ -1,0 +1,229 @@
+%% md
+## 16 · Coding agent: from an issue to a tested fix
+
+**Theory.** A bug report has to become a correct change in code the agent has never seen. GitHub's Copilot coding
+agent takes an assigned issue and opens a pull request, and in ten months in dotnet/runtime it opened 878 of them, 535
+merged: "The agent reads the issue, traces through the code, identifies where the logic diverges from expectations"
+([Microsoft .NET Blog](https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/)). The step we
+isolate is reproducing first: the agent must write a test that fails because of the issue before it may touch the
+code, and its fix is accepted only when that test passes and every test that passed before still passes. We compare
+it with one call that writes a patch from the whole source, and with the same agent without the reproduction step.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "issue": (1.6, 3.6, "the issue, as\nthe reporter wrote it", "data"),
+    "find": (4.9, 3.6, "search and read:\nlist, grep, read", "llm"),
+    "repro": (8.2, 4.9, "write a test that\nfails on the issue", "llm"),
+    "box": (11.0, 3.6, "Anthropic's code execution\ncontainer runs pytest", "hosted"),
+    "fix": (8.2, 2.3, "edit the package\n(locked until then)", "llm"),
+    "gate": (4.9, 1.0, "gate in code: fails before,\npasses after, nothing lost", "code"),
+    "pr": (1.6, 1.0, "accepted patch", "output"),
+}
+edges = [("issue", "find", None), ("find", "repro", None), ("repro", "box", "run_tests: it fails", "curved"),
+         ("box", "fix", None, "curved"), ("fix", "gate", "finish"),
+         ("gate", "fix", "problems back", "dashed curved"), ("gate", "pr", "pass")]
+draw_flow(nodes, edges, "ch16_flow", "Reproduce first: the package stays locked until a test fails on the issue",
+          "the agent searches and reads the repository, writes a failing test, then fixes the code; a gate in code "
+          "accepts the patch only when that test passes and no test that passed before fails",
+          size=(12.8, 5.6), box=(2.7, 0.85))
+
+%% md
+## The sample: ten fixed issues from more-itertools
+
+more-itertools is a library of iterator tools with no dependencies
+([more-itertools](https://github.com/more-itertools/more-itertools), MIT). Its history holds real bug reports and the
+fixes that closed them, each with tests the fix added. We take every change merged into master that touches the
+package and a test file, keep the bug fixes of 2026 that close an issue, and draw the 10 newest whose own tests fail
+before the fix and pass after it. Every design starts from the commit before the fix with the issue's text, and no
+design ever sees the fix's tests.
+
+%% code
+# ---- the sample, and the free check run in the container ----
+import ast
+import base64
+import collections
+import difflib
+import functools
+import gzip
+import hashlib
+import json
+import re
+from collections import Counter
+from textwrap import fill
+
+from agents30 import config
+from agents30.agents import a16_issue as ch16
+from agents30.agents.a16_issue import (CACHING, CHAPTER, CUT, DESIGNS, DOCTESTS, FAILED, GATE_ROUNDS, ISSUE_FILE,
+                                       MAX_REQUESTS, MAX_TOKENS, RUNNER16, _usage, baseline, diff_text, free_check,
+                                       git, issue_text, load_candidates, outcomes, patch_lines, prepare, run_command,
+                                       snapshot, source_files)
+from agents30.clients import ClaudeClient
+from agents30.tools import Toolset, tool
+
+client16 = ClaudeClient(ch16.CHAPTER)
+check16 = ch16.free_check(client16)
+rows16 = {r["key"]: r for r in ch16.load_candidates()}
+sample16 = [rows16[k] for k in check16["sample"]]
+print(f"  {len(ch16.merges())} merges since May 2025 change the package and a test file; {len(rows16)} are 2026 bug "
+      f"fixes that close an issue; the sample is the {len(sample16)} newest that pass the free check\n")
+print(f"  {'issue':>5} {'merged':<11} {'fix tests':>9} {'pass both':>9}  title")
+for item in sample16:
+    c = check16["checked"][item["key"]]
+    print(f"  {item['issue']['number']:>5} {item['merged']:<11} {len(c['f2p']):>9} {c['p2p_count']:>9}  "
+          f"{item['issue']['title'][:62]}")
+src16 = source_files(snapshot(sample16[0]["parent"]))
+print(f"\n  the package: {sum(t.count(chr(10)) for t in src16.values()):,} lines in {len(src16)} files")
+
+%% md
+The ten fixes were merged between September 4 and November 3 2026. Each added one to four tests that fail
+before it, and 903 to 931 other tests pass both before and after it: those are the tests a patch must not break.
+The package is 7,282 lines in three files, small enough for one call to read whole.
+
+## Where the tests run
+
+Nothing from more-itertools runs on this machine. Each check sends one compressed snapshot of the repository before the
+fix, plus the files the fix changed, to a fresh code execution container, lays out the package from one tree and the
+tests from another, puts any edited files on top, and runs pytest with the docstring examples.
+
+%% code @source agents30.agents.a16_issue:bundle_name,_bundle,bundle,container,full,lost
+# ---- a container job, and what counts as a test lost ----
+print(f"  bundle for issue {sample16[0]['issue']['number']}: {len(bundle(sample16[0])):,} bytes; "
+      f"runner {len(RUNNER16):,} characters")
+print(f"  lost: {lost(['tests/test_more.py::A::t', 'more_itertools/more.py::x'], {'tests/test_more.py::A::t': 'failed'})}")
+
+%% md
+## The three designs
+
+The first design is one call. It gets the issue and the whole package source and returns exact text replacements
+through a JSON schema. Nothing runs before its patch is scored.
+
+%% code @source agents30.agents.a16_issue:ONE_SHOT,one_shot_schema,apply_edits,one_shot
+# ---- design 1: one call writes the patch ----
+print(f"  one call reads {len(src16)} files, {sum(len(t) for t in src16.values()):,} characters of source")
+
+%% md
+The other two share one agent: five tools over a working copy, and a session loop. With a gate, the package stays
+locked until a test in tests/test_issue.py fails on the original code, and finish runs the gate.
+
+%% code @source agents30.agents.a16_issue:BASE,REPRO,changed,summary,agent_tools,make_gate,agent
+# ---- designs 2 and 3: the agent, and the agent that reproduces first ----
+print(f"  at most {MAX_REQUESTS} requests; at most {GATE_ROUNDS} gate checks; test file {ISSUE_FILE}")
+
+%% md
+## The run and the score
+
+The score shares nothing with the gate. It runs the fix's own test files, which no design saw, on each patched
+package in the container, as SWE-bench scores a patch: resolved when every test the fix made pass now passes and no
+test that passed before and after the fix fails.
+
+%% code @source agents30.agents.a16_issue:score,run_designs,spent
+# ---- the three designs on the ten issues, replayed from the cache ----
+res16 = run_designs(client16)
+items16 = [(it, res16["items"][it["key"]]) for it in sample16]
+print(f"  {'issue':>5} " + "".join(f"{d:>24}" for d in DESIGNS))
+for it, r in items16:
+    cells = []
+    for d in DESIGNS:
+        s = r[d]["score"]
+        mark = "resolved" if s["resolved"] else f"{s['f2p_passed']}/{s['f2p']} fix tests"
+        cells.append(f"{mark + (', lost ' + str(len(s['p2p_lost'])) if s['p2p_lost'] else ''):>17} "
+                     f"{r[d]['requests']:>2} req")
+    print(f"  {it['issue']['number']:>5} " + "".join(f"{c:>24}" for c in cells))
+spend16 = spent()
+for d in DESIGNS:
+    xs = [r[d] for _, r in items16]
+    print(f"\n  {d:<8} resolved {sum(x['score']['resolved'] for x in xs)} of {len(xs)}; requests "
+          f"{sum(x['requests'] for x in xs)}; input tokens {sum(x['input_tokens'] for x in xs):,}; patch lines "
+          f"{sum(x['score']['patch_lines'] for x in xs)}; spent "
+          f"${sum(spend16.get(d, {}).values()):.4f} ({', '.join(f'{k} ${v:.4f}' for k, v in sorted(spend16.get(d, {}).items()))})")
+wrote16 = sum(any(c["name"] == "edit_file" and str(c["args"].get("path", "")).startswith("tests/")
+                  for c in r["agent"]["calls"]) for _, r in items16)
+print(f"\n  the agent without the rule wrote a test file of its own in {wrote16} of 10")
+repro16 = [r["repro"] for _, r in items16]
+print(f"\n  reproduce first: reproduced {sum(x['reproduced'] for x in repro16)} of 10, accepted "
+      f"{sum(x['accepted'] for x in repro16)}, gate checks {sum(x['rounds'] for x in repro16)}, its test failed for "
+      f"another reason (still fails on the real fix) in "
+      f"{sum(x['score'].get('repro_passes_on_fix') is False for x in repro16)}")
+
+%% md
+Every design resolved all ten. The issues are real but small, and their reports are good: most name the
+function, several show the failing call, and some propose the fix. Claude Haiku 5.5 fixed each one from the issue
+and the whole source in one call, with nothing run. The agents read far less of the source (354,941 and 500,417
+input tokens against 874,464), and they paid instead for test runs in the container. Even without the rule, the
+agent wrote a test file of its own in all ten, so the rule changed nothing here. With it, the agent reproduced all
+ten, its gate accepted every patch at the first check, and every reproduction test also passes on the maintainers'
+fix, so each one failed for the issue's reason.
+
+%% code
+# ---- issue by issue: resolved or not, and what each design spent ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C3, C8, GRID, INK2, finish
+
+fig, ax = plt.subplots(figsize=(10, 3.6))
+for j, d in enumerate(DESIGNS):
+    for i, (it, r) in enumerate(items16):
+        ok = r[d]["score"]["resolved"]
+        ax.scatter(i, j, s=260, color=C3 if ok else C8, marker="o" if ok else "X", zorder=3)
+        ax.text(i, j - 0.32, f"{r[d]['requests']}", ha="center", va="top", fontsize=7.5, color=INK2)
+ax.set_yticks(range(len(DESIGNS)), ["one call", "agent", "reproduce first"])
+ax.set_xticks(range(len(items16)), [f"#{it['issue']['number']}" for it, _ in items16])
+ax.set_ylim(-0.8, len(DESIGNS) - 0.4)
+ax.invert_yaxis()
+ax.grid(False)
+for side in ("left", "bottom"):
+    ax.spines[side].set_color(GRID)
+ok16 = {d: sum(r[d]["score"]["resolved"] for _, r in items16) for d in DESIGNS}
+finish(fig, "ch16_results",
+       f"Resolved: one call {ok16['one_shot']} of 10, the agent {ok16['agent']}, the agent that reproduces first "
+       f"{ok16['repro']}",
+       "ten more-itertools issues fixed in 2026, scored on the fix's own tests in Anthropic's code execution "
+       "container; green circle resolved, red cross not, the number under each mark is model requests")
+
+%% md
+Every mark is green. The numbers under them show what each agent spent to get there: five to eleven requests
+against one.
+
+## The exhibit
+
+No issue separates the designs on the score, so the exhibit is the first issue where all three patches
+differ: a seekable iterator with no cache that kept nesting iterators on every peek.
+
+%% code
+# ---- the first issue where the designs differ: the issue, each patch, and the gate's checks ----
+it16, r16 = next((it, r) for it, r in items16 if len({r[d]["diff"] for d in DESIGNS}) == len(DESIGNS))
+print(fill(issue_text(it16), 110)[:700] + " ...")
+print("\n  the reproduction test the gated agent wrote, as it ran:")
+for line in r16["repro"]["test"].split("\n")[:16]:
+    print("    " + line)
+print(f"\n  gate checks: {r16['repro']['rounds']}; accepted {r16['repro']['accepted']}; the test passes on the "
+      f"maintainers' fix: {r16['repro']['score']['repro_passes_on_fix']}")
+for d in DESIGNS:
+    body = [ln for ln in r16[d]["diff"].split("\n") if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
+    print(f"\n  {d}: {r16[d]['score']['patch_lines']} lines changed, resolved {r16[d]['score']['resolved']}")
+    for ln in body[:10]:
+        print("    " + ln[:104])
+
+%% md
+The gated agent's test measures memory with tracemalloc over 10,000 peeks, as the report did, and the gate
+ran it on the original code and on the patch before accepting. All three patches make the same move: a one-slot
+lookahead in place of a new chain on every peek. The single call's patch is right too, but nothing ran it before
+our scorer did. That is the practical difference here. The agents' patches arrive with a failing test turned
+green, and the single call's patch arrives as a claim.
+
+## When to use it, and when not
+
+Use the reproduce-first agent when reports are vague, when the code is too large for one call to read, or when
+a wrong patch costs a reviewer real time. Then the failing test is the specification, and the gate is the evidence
+the reviewer needs. On a small library with clear reports, one call with the whole source resolved every issue,
+and it is the simplest to run, but its cost grows with the source it reads and it runs nothing. The agents read
+only what they open, and their container test runs add time and cost. The rule itself pays when an agent would
+otherwise skip testing. Here Haiku 5.5 tested without being told.
+
+**Recap.** On ten real more-itertools bug reports from 2026, one call with the whole source, a coding agent, and the
+same agent made to reproduce first each resolved all ten, scored on the fixes' own tests. The difference was
+evidence: the agents ran tests, and every reproduction test failed for the issue's reason. Next, Part D opens with
+an agent that plans its own searches over a body of regulations.

@@ -1,0 +1,20 @@
+{
+ "files": {
+  "ObliQA_test.json": {
+   "url": "https://raw.githubusercontent.com/RegNLP/ObliQADataset/main/ObliQA_test.json",
+   "bytes": 3592296,
+   "sha256": "cdca623b02f248ca736c2c2d98e9b6bebe4a82708f7984ef8f80f9fcd797e1b1",
+   "license": "Apache-2.0 (dataset card on Hugging Face, RegNLP/ObliQA)",
+   "fetched_utc": "2026-11-30T17:32:49+00:00",
+   "note": "ObliQA (Gokhan and others, 2024): ADGM regulatory questions and the 40 documents they cite; read Nov 30 2026"
+  },
+  "StructuredRegulatoryDocuments.zip": {
+   "url": "https://raw.githubusercontent.com/RegNLP/ObliQADataset/main/StructuredRegulatoryDocuments.zip",
+   "bytes": 1842849,
+   "sha256": "7f31af52e9bfacabfbe1f73c5bbd860afd93dd2aab72f05cb0608dd39ea1205d",
+   "license": "Apache-2.0 (dataset card on Hugging Face, RegNLP/ObliQA)",
+   "fetched_utc": "2026-11-30T17:32:49+00:00",
+   "note": "ObliQA (Gokhan and others, 2024): ADGM regulatory questions and the 40 documents they cite; read Nov 30 2026"
+  }
+ }
+}

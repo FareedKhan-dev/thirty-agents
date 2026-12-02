@@ -1,0 +1,187 @@
+%% md
+## 18 · Knowledge-graph RAG: questions whose middle entity is never named
+
+**Theory.** "Where was the director of film X born?" names the film and not the director, and the paragraph that
+answers it is about the director. A search with the question's words finds the film's page and stops there. Graph RAG
+builds a graph at index time, entities and the relations between them, each edge linked to the paragraph it came
+from, and at question time an agent finds the named entity and walks one relation at a time. LinkedIn built its
+customer-service answers this way over a graph of past tickets: "Our method constructs a KG from historical issues for
+use in retrieval", and in about six months of use it "reduced the median per-issue resolution time by 28.6%"
+([Xu and others](https://arxiv.org/abs/2404.17723)).
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "paras": (1.7, 4.4, "407 paragraphs", "data"),
+    "extract": (5.0, 4.4, "extract triples,\nten paragraphs a request", "llm"),
+    "graph": (8.4, 4.4, "graph: entities, relations,\neach edge with its paragraph", "code"),
+    "q": (1.7, 1.6, "question", "data"),
+    "walk": (5.0, 1.6, "agent: find the entity,\nfollow relations, read", "llm"),
+    "answer": (8.4, 1.6, "short answer", "output"),
+}
+edges = [("paras", "extract", None), ("extract", "graph", "triples"), ("q", "walk", None),
+         ("walk", "graph", "find_entity, relations", "dashed curved"), ("walk", "answer", None)]
+draw_flow(nodes, edges, "ch18_flow", "The graph is built once; each question walks it one relation at a time",
+          "at index time a model turns paragraphs into linked triples; at question time an agent follows the "
+          "relations from the entity the question names to the one it asks about", size=(10.6, 5.0), box=(2.7, 0.85))
+
+%% md
+## The sample: ten 2WikiMultiHopQA questions and a pool of 407 paragraphs
+
+2WikiMultiHopQA builds each question so that answering it takes two Wikipedia paragraphs
+([2WikiMultiHopQA](https://github.com/Alab-NII/2wikimultihop), Apache-2.0). We draw 50 compositional and inference
+questions from the first 200 of its validation split. Ten are scored, and the paragraphs of all 50 form one
+collection, so every question's two paragraphs sit among hundreds of others.
+
+%% code
+# ---- the sample, and the free check: the middle entity is never named, and one search misses the second hop ----
+import json
+import random
+import re
+import string
+from collections import Counter
+
+from agents30 import config
+from agents30.agents import a18_graph as ch18
+from agents30.agents.a18_graph import (BATCH, EFFORT, EXTRACT, EXTRACT_SCHEMA, MAX_REQUESTS, collection, extract,
+                                       norm, sample)
+from agents30.bm25 import BM25
+from agents30.clients import ClaudeClient
+from agents30.tools import Toolset, tool
+
+scored18, pool18 = sample()
+paras18 = collection(scored18 + pool18)
+index18 = BM25([p["text"] for p in paras18])
+print(f"  {len(scored18)} scored questions, {len(pool18)} more in the pool, {len(paras18)} paragraphs\n")
+print(f"  {'question':<64} {'middle named':>12} {'both in top 5':>13}")
+for r in scored18:
+    top = {paras18[i]["id"] for i in index18.top(r["question"], 5)}
+    gold = set(r["supporting_facts"]["title"])
+    print(f"  {r['question'][:64]:<64} {str(r['evidences'][0][2].lower() in r['question'].lower()):>12} "
+          f"{str(gold <= top):>13}")
+
+%% md
+The middle entity of the gold chain appears in none of the ten questions, and one search's top five holds both
+supporting paragraphs for one of them. The problem the graph exists for is in the sample.
+
+## The graph, built once at index time
+
+%% code @source agents30.agents.a18_graph:Graph
+# ---- triples from the collection, ten paragraphs a request, replayed from the cache ----
+client18 = ClaudeClient(ch18.CHAPTER)
+triples18 = extract(client18, paras18)
+graph18 = Graph(triples18)
+print(f"  {len(triples18):,} triples, {len(graph18.names):,} entities, from {len(paras18)} paragraphs in "
+      f"{-(-len(paras18) // BATCH)} requests")
+for s, rel, o, p in graph18.around("Ulzhan")[:4]:
+    print(f"  {s} | {rel} | {o}   [{p}]")
+
+%% md
+Every edge keeps the title of the paragraph it came from, so the agent can always go back and read the source of a
+relation it is about to trust.
+
+## The two designs
+
+%% code @source agents30.agents.a18_graph:ANSWER,ANSWER_SCHEMA,WALK,single,walk
+# ---- one search of the same size, and the agent that walks the graph ----
+print(f"  walk: find_entity, relations, read_paragraph, answer; at most {MAX_REQUESTS} requests")
+print("  single: one BM25 search with the question's words, as many paragraphs as the agent read (at least 5)")
+
+%% md
+## The run and the score
+
+The score is exact match and word F1 against the gold answer, and a lenient match that accepts an answer containing
+the gold one ("Germany" for "German"), all fixed before the run. Reading the answers showed that containment also
+counts a hedge that only mentions the gold, so a judged match was added after the run: Claude Sonnet 5.5 decides
+whether the two answers are the same.
+
+%% code @source agents30.agents.a18_graph:normalize,em_f1,cover,SAME,SAME_SCHEMA,judged,run_designs
+# ---- both designs on the ten questions, replayed from the cache ----
+res18 = run_designs(client18)
+print(f"  {'question':<52} {'gold':<16} {'one search':<26} {'walk':<26}")
+for r in scored18:
+    x = res18["items"][r["id"]]
+    cell = lambda d: f"{x[d]['answer'][:20]!r} {'yes' if x[d]['judged'] else 'no'}"  # noqa: E731
+    print(f"  {r['question'][:52]:<52} {r['answer'][:16]:<16} {cell('single'):<26} {cell('walk'):<26}")
+for d in ("single", "walk"):
+    xs = [res18["items"][r["id"]][d] for r in scored18]
+    print(f"\n  {d:<6} judged {sum(x['judged'] for x in xs)} of 10; contains the gold {sum(x['cover'] for x in xs)}; "
+          f"exact {sum(x['em'] for x in xs)}; mean F1 {sum(x['f1'] for x in xs) / 10:.3f}; requests "
+          f"{sum(x['requests'] for x in xs)}; ${sum(x['usd'] for x in xs):.4f}")
+
+%% md
+Judged by Sonnet, the graph walk was right on 7 of the 10 questions and one search on 6, a tie on ten
+questions, with only two misses in common. One search said three times that its paragraphs did not
+answer: it had the first hop and not the second. The walk reached the right entity every time. Twice it read the
+right paragraph and reported, accurately, that the paragraph does not state the fact, which the gold takes from
+the dataset's evidence triples. On its third miss, Alex Joffé's own paragraph says he was born in Alexandria,
+Egypt, while the gold says Paris, and one search answered Paris without his paragraph among its five. Exact
+match gives both designs 3, because gold answers such as "German" and "Tisch" are shorter than a natural
+answer. The walk took 46 requests against 10.
+
+%% code
+# ---- where each design failed ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C3, C8, GRID, INK2, finish
+
+fig, ax = plt.subplots(figsize=(10, 2.6))
+for j, d in enumerate(("single", "walk")):
+    for i, r in enumerate(scored18):
+        ok = res18["items"][r["id"]][d]["judged"]
+        ax.scatter(i, j, s=240, color=C3 if ok else C8, marker="o" if ok else "X", zorder=3)
+ax.set_yticks([0, 1], ["one search", "graph walk"])
+ax.set_xticks(range(len(scored18)), [f"Q{i + 1}" for i in range(len(scored18))])
+ax.set_ylim(-0.6, 1.6)
+ax.invert_yaxis()
+ax.grid(False)
+for side in ("left", "bottom"):
+    ax.spines[side].set_color(GRID)
+ok18 = {d: sum(res18["items"][r["id"]][d]["judged"] for r in scored18) for d in ("single", "walk")}
+both18 = sum(not res18["items"][r["id"]]["single"]["judged"] and not res18["items"][r["id"]]["walk"]["judged"]
+             for r in scored18)
+finish(fig, "ch18_results", f"Judged right: one search {ok18['single']} of 10, the graph walk {ok18['walk']}; "
+                            f"they share only {both18} misses",
+       "ten 2WikiMultiHopQA compositional and inference questions over 407 pooled paragraphs; Claude Haiku 5.5 "
+       "answers, Claude Sonnet 5.5 judges; green circle right, red cross wrong")
+
+%% md
+The two rows miss mostly different questions. The walk reached every second hop. Its misses came where the paragraph
+and the dataset's gold disagree or the paragraph leaves the fact out, and one search's misses came where the second
+paragraph was not among its five.
+
+## The exhibit
+
+%% code
+# ---- the first question where one search failed and the walk was right ----
+ex18 = next(r for r in scored18 if not res18["items"][r["id"]]["single"]["judged"]
+            and res18["items"][r["id"]]["walk"]["judged"])
+x18 = res18["items"][ex18["id"]]
+print(f"  {ex18['question']}   gold: {ex18['answer']}\n")
+print(f"  one search read: {x18['single']['read']}")
+print(f"  one search answered: {x18['single']['answer']}\n")
+for c in x18["walk"]["calls"]:
+    print(f"  walk {c['name']}({', '.join(f'{k}={v!r}' for k, v in c['args'].items())})")
+    print("    " + c["result"].replace("\n", "\n    ")[:420])
+
+%% md
+One search found Gigi Causey's paragraph and learned that her husband is Andrew Bowler, but his paragraph was
+not among its five, so it said the paragraphs do not answer. The walk went from Causey to her spouse, found no
+edge about his studies, and read the paragraph behind the spouse edge, where the answer was. Linking every edge
+to its paragraph is what let the walk recover from a fact the graph had not extracted.
+
+## When to use it, and when not
+
+Use a graph when questions chain through entities that the question does not name: people and their
+relatives, products and their parts, tickets and the issues they share. Build it once, keep each edge linked to
+its source, and let the agent read the source when an edge is missing. The graph costs an indexing pass (41
+requests here for 407 paragraphs) and several requests per question, and its reach depends on the extraction,
+since a fact that never became an edge stays hidden unless the agent reads the paragraph behind a nearby edge. For questions that one paragraph
+answers, one search is cheaper and just as good.
+
+**Recap.** On ten 2WikiMultiHopQA questions whose middle entity is never named, an agent walking a graph built from
+407 paragraphs was judged right 7 times, and one search with the same number of paragraphs 6 times, with the
+failures on different questions. The walk reached second hops that one search never found, and it lost where an
+edge was wrong or missing. Next, a team of workers researching a list of entities in parallel.

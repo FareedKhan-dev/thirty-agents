@@ -1,0 +1,16 @@
+{
+ "paused_utc": "2026-12-01T05:49:13+00:00",
+ "why": "his Dec 1 word to drop the Dec 15 step; the chapter uses the recorded backtest",
+ "deployments": {
+  "daily": {
+   "id": "depl_01KpdQtfKURsq5CB749eB47Z",
+   "runs_before_pause": 0,
+   "status_after": "paused"
+  },
+  "retry": {
+   "id": "depl_01B1cGoXvcm13JPZKme4EGzx",
+   "runs_before_pause": 0,
+   "status_after": "paused"
+  }
+ }
+}

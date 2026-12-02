@@ -1,0 +1,288 @@
+{
+ "items": {
+  "S0004-06142007000500017-1": {
+   "gold": [
+    "n40.0",
+    "r97.20",
+    "n41.9",
+    "d29.1"
+   ],
+   "alone": {
+    "codes": [
+     "N40.1",
+     "N41.4",
+     "R97.20",
+     "N42.89"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 4,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate hyperplasia lower urinary tract symptoms"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated prostate specific antigen"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcification"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcified"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body reaction"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "N41.4",
+        "R97.20",
+        "N42.89"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.001136555,
+    "seconds": 8.149260199978016,
+    "input_tokens": 6488,
+    "output_tokens": 1448
+   },
+   "advisor": {
+    "codes": [
+     "N40.1",
+     "R97.20",
+     "N41.4",
+     "N42.0"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 4,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 1,
+    "advice": [
+     "Your four map cleanly: **N40.1** (prostatism = LUTS), **R97.20**, **N41.4** (granulomatous prostatitis covers the chronic inflammation + foreign-body reaction \u2014 don't add a separate soft-tissue granuloma code; those are wrong sites), and **N42.0** for the calcified lobe.\n\nTwo checks before you submit:\n- Verify N42.0 fits \u2014 text says \"calcified,\" which reads as calculus/calcification; it's the only prostate-specific match, so reasonable to include.\n- Don't code the M60 foreign-body granulomas \u2014 wrong anatomy; N41.4 already captures it.\n\nThis set (N40.1, R97.20, N41.4, N42.0) is complete and face-valid. Submit it \u2014 no blocking concern remains."
+    ],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia lower urinary tract"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated prostate specific antigen"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostate calcification"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "R97.20",
+        "N41.4",
+        "N42.0"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 3,
+    "usd": 0.037585575,
+    "seconds": 14.365523599961307,
+    "input_tokens": 12639,
+    "output_tokens": 1133
+   },
+   "opus": {
+    "codes": [
+     "N40.1",
+     "N41.1",
+     "N41.4",
+     "N42.0",
+     "R97.20"
+    ],
+    "score": {
+     "tp": 1,
+     "pred": 5,
+     "gold": 4,
+     "cat_tp": 3,
+     "cat_pred": 4,
+     "cat_gold": 4
+    },
+    "consults": 0,
+    "advice": [],
+    "calls": [
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "benign prostatic hyperplasia"
+      },
+      "result": "2 codes match; the first 2:\nN40.0  Benign prostatic hyperplasia without lower urinary tract symptoms\nN40.1  Benign prostatic hyperplasia with lower urinary tract symptoms"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "elevated PSA"
+      },
+      "result": "1 codes match; the first 1:\nR97.20  Elevated prostate specific antigen [PSA]"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "chronic prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.1  Chronic prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "granulomatous prostatitis"
+      },
+      "result": "1 codes match; the first 1:\nN41.4  Granulomatous prostatitis"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "foreign body granuloma"
+      },
+      "result": "24 codes match; the first 12:\nL92.3  Foreign body granuloma of the skin and subcutaneous tissue\nM60.20  Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site\nM60.211  Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder\nM60.212  Foreign body gra"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "prostatic calculus"
+      },
+      "result": "no codes match"
+     },
+     {
+      "name": "search_codes",
+      "args": {
+       "terms": "calculus prostate"
+      },
+      "result": "1 codes match; the first 1:\nN42.0  Calculus of prostate"
+     },
+     {
+      "name": "list_codes",
+      "args": {
+       "prefix": "N42"
+      },
+      "result": "N42.0  Calculus of prostate\nN42.1  Congestion and hemorrhage of prostate\nN42.30  Unspecified dysplasia of prostate\nN42.31  Prostatic intraepithelial neoplasia\nN42.32  Atypical small acinar proliferation of prostate\nN42.39  Other dysplasia of prostate\nN42.81  Prostatodynia syndrome\nN42.82  Prostatosi"
+     },
+     {
+      "name": "submit",
+      "args": {
+       "codes": [
+        "N40.1",
+        "N41.1",
+        "N41.4",
+        "N42.0",
+        "R97.20"
+       ]
+      },
+      "result": "done"
+     }
+    ],
+    "requests": 4,
+    "usd": 0.039288000000000003,
+    "seconds": 12.278177000000142,
+    "input_tokens": 7530,
+    "output_tokens": 804
+   }
+  }
+ }
+}

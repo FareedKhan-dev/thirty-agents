@@ -1,0 +1,410 @@
+%% md
+## 10 · Formalize then solve: what-if questions whose answers need an optimizer
+
+**Theory.** Planners ask what-if questions of their supply chain every day: what if demand at a cafe grows by a
+fifth, what if a supplier can deliver only half, what if a route closes. The right answer is the cost of the new
+optimal plan, and finding an optimal plan is a search over every way the goods could flow, which a solver does exactly
+and a language model can only approximate. Microsoft's OptiGuide (Li and others, 2023) puts the two together: it
+"accepts as input queries in plain text", and it "does not forgo the state-of-the-art combinatorial optimization
+technology, but rather leverages it" "to quantitatively answer what-if scenarios". The authors demonstrate it "on a
+real server placement scenario within Microsoft's cloud supply chain"
+([arXiv 2307.03875](https://arxiv.org/abs/2307.03875)). Reach for this design when the answer is the output of an
+optimization, and the language model's job is to state the question precisely.
+
+%% md
+## The architecture
+
+The naive design describes the chain to the model, with today's optimal plan, and asks for the new cost directly.
+Formalize-then-solve splits the work: the model translates the question into a short list of edits to the model (scale
+a cafe's demand, halve a supplier's capacity, close a route), our code checks every name and number, a mixed-integer
+solver finds the new optimal plan, and a second call explains what changed using only the solver's numbers. The model
+never computes the answer.
+
+A third design isolates the typed edit list. It gives the model the optimization program itself, as OptiGuide does,
+and lets it write free Python at the program's two insertion points. The program then runs in our sandbox.
+
+%% code
+# ---- formalize then solve as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "q": (1.9, 5.3, "a what-if question", "data"),
+    "edit": (1.9, 3.4, "Haiku writes edits:\nscale, set, close", "llm"),
+    "check": (1.9, 1.5, "our code checks every\noperation, name and number", "code"),
+    "solve": (6.0, 1.5, "the solver re-solves\nthe whole model exactly", "code"),
+    "explain": (6.0, 3.4, "Haiku explains the change\nfrom the solver's numbers", "llm"),
+    "out": (6.0, 5.3, "the new optimal cost\nand what moved", "output"),
+}
+edges = [("q", "edit", None), ("edit", "check", None), ("check", "edit", "refused: repair once", "dashed curved"),
+         ("check", "solve", "edits pass"), ("solve", "explain", None), ("explain", "out", None)]
+draw_flow(nodes, edges, "ch10_flow", "Formalize then solve never asks the model for the number",
+          "the model states the question as a few typed edits; our code checks them, a mixed-integer solver finds the "
+          "new optimal plan, and the explanation uses only the solver's numbers",
+          size=(8.4, 6.2), box=(2.6, 0.85))
+
+%% md
+## The sample: OptiGuide's coffee what-if questions
+
+OptiGuide's what-if benchmark (MIT) asks questions about a small coffee supply chain the authors built: three
+suppliers, two roasteries, three cafes. Each question comes with its gold answer stored as Gurobi code that edits the
+model, and with the cost that code produced. Several questions are rewordings of one what-if. We read the code only as
+text, never run it, and draw one question per distinct edit (decision D27).
+
+%% code
+# ---- the benchmark, its gold edits and our sample ----
+import collections
+import json
+import math
+import statistics
+
+import numpy as np
+from scipy.optimize import Bounds, LinearConstraint, milp
+
+from agents30 import config, sandbox
+from agents30.agents import a10_solver as ch10
+from agents30.agents.a10_solver import (ANSWER, CAFES, CLOSED_NOTE, CODE_SCHEMA, DESIGNS, DRAW, EDIT_SCHEMA,
+                                        EXPLAIN_SCHEMA, EXTRA_NOTE, MAX_REPAIRS, MAX_TOKENS, OP_SCHEMA, OPS,
+                                        PROGRAM_HEAD, ROASTERIES, ROASTS, SUPPLIERS, _num, _usage, apply_ops,
+                                        build_data, edits, gold_status, load_benchmark, run_question, score,
+                                        states_cost)
+from agents30.clients import ClaudeClient
+
+bench10 = load_benchmark()
+print(f"  questions in the coffee benchmark: {len(bench10)}")
+print(f"  by type: {dict(collections.Counter(q['TYPE'] for q in bench10))}")
+ed10 = edits(bench10)
+print(f"  distinct gold edits: {len(ed10)}; paraphrases per edit: "
+      f"{dict(sorted(collections.Counter(len(e['questions']) for e in ed10).items()))}")
+qs10 = build_data()
+print(f"  our sample: {len(qs10)} questions, one per edit; {dict(collections.Counter(q['type'] for q in qs10))}")
+ex10 = next(q for q in qs10 if q["id"] == "demand-increase-2")
+raw10 = next(q for q in bench10 if q["QUESTION"] == ex10["question"])
+print(f"\n  {ex10['id']}: {ex10['question']}")
+print("  its gold, as OptiGuide stores it (Gurobi code, read as text):")
+for line in raw10["DATA CODE"].splitlines():
+    print(f"    {line}")
+print(f"  the recorded answer: {raw10['GT EXEC RESULT']}")
+
+%% md
+The 273 questions come down to 63 distinct edits of seven types, so 30 distinct edits cover about half of them. Our
+example asks what a 9% rise in demand at cafe2 does. Its gold multiplies both roasts' demand there by 1.09, and the
+recorded answer is 2514.
+
+%% md
+## The model, ported to an open solver
+
+OptiGuide's model is written for Gurobi, a commercial solver. We rewrote it for SciPy's `milp`, which calls the open
+HiGHS solver: 18 whole-number flows (beans from 3 suppliers to 2 roasteries, light and dark roast from 2 roasteries to
+3 cafes) and 11 constraints. `solve` takes the data, a set of variables held at zero and any extra constraints, and
+every design below ends in this one function.
+
+%% code @source agents30.agents.a10_solver:base_data,solve
+# ---- today's optimal plan ----
+base10 = solve(base_data())
+print(f"  today's optimal plan: {base10['status']}, cost {base10['cost']:g}")
+for k, v in base10["flows"].items():
+    print(f"    {k:<26} {v:>4}")
+
+%% md
+Today's plan costs 2470. All of supplier3's cheap beans go to roastery1, which serves cafe1 and cafe2 and part of
+cafe3's light roast, and roastery2 roasts all of cafe3's dark coffee and most of its light.
+
+%% code @source agents30.agents.a10_solver:gold_ops,free_check
+# ---- the free check: our solver on every gold edit, against the recorded answers ----
+fc10 = free_check(bench10)
+fr10 = fc10["rows"]
+print(f"  gold edits our solver answers as recorded: {sum(r['matches'] for r in fr10)} of {len(fr10)}")
+print(f"  edits that change the plan's cost or make it infeasible: {sum(r['changes'] for r in fr10)} of {len(fr10)}")
+print(f"  {'type':<28} {'edits':>6} {'change the plan':>16} {'drawn':>6}")
+for t, n in DRAW.items():
+    xs = [r for r in fr10 if r["type"] == t]
+    print(f"  {t:<28} {len(xs):>6} {sum(r['changes'] for r in xs):>16} {n:>6}")
+inf10 = next(r for r in fr10 if r["gold"][0] == "infeasible")
+print(f"\n  the one infeasible edit: {inf10['ops']}, asked {len(inf10['questions'])} ways")
+same10 = next(r for r in fr10 if not r["changes"] and r["type"] == "supplier-roastery-shipping")
+s10, r10 = same10["ops"][0]["supplier"], same10["ops"][0]["roastery"]
+print(f"  an edit that changes nothing: {same10['ops']}; that route costs "
+      f"{base_data()['shipping_cost_from_supplier_to_roastery'][(s10, r10)]} today and carries "
+      f"{base10['flows'].get(f'x[{s10},{r10}]', 0)} units")
+
+%% md
+Our solver gives the recorded answer for all 63 gold edits, including the one that makes the plan infeasible:
+halving supplier1's capacity. Ten edits leave the cost at 2470, eight of them shipping prices, so their questions could
+be answered by repeating today's cost. The free check failed for them, and the sample draws only from the 53 edits
+that change the plan.
+
+%% md
+## The edit language
+
+The agent writes its edits as typed operations. Each names one of nine operations (scale or set a demand, scale or
+set a capacity, set a shipping or roasting cost, close a route into or out of a roastery) and fills only the fields it
+needs, from fixed lists of names. Our code checks every one before anything is solved.
+
+%% code @source agents30.agents.a10_solver:apply_ops
+# ---- edits that pass, and edits that are refused ----
+data10, closed10, problems10 = apply_ops([{"op": "scale_demand", "cafe": "cafe2", "roast": "both", "factor": 1.09},
+                                          {"op": "close_delivery", "roastery": "roastery2", "cafe": "cafe1"},
+                                          {"op": "scale_capacity", "supplier": "supplier1", "factor": 0.5}])
+print(f"  problems: {problems10}")
+print(f"  cafe2's demand now: light {data10['light_coffee_needed_for_cafe']['cafe2']:.1f}, dark "
+      f"{data10['dark_coffee_needed_for_cafe']['cafe2']:.1f}; supplier1's capacity "
+      f"{data10['capacity_in_supplier']['supplier1']:g}")
+print(f"  closed: {sorted(closed10)}")
+refused10 = apply_ops([{"op": "scale_demand", "cafe": "cafe4", "roast": "both", "factor": 1.1},
+                       {"op": "set_capacity", "supplier": "supplier1", "value": -10},
+                       {"op": "delete_cafe", "cafe": "cafe1"}])[2]
+for p in refused10:
+    print(f"  refused: {p}")
+
+%% md
+A 9% rise at cafe2 becomes demands of 32.7 and 21.8, which the solver must meet with whole units. A cafe that does not
+exist, a negative capacity and an operation the language lacks are all refused with a reason, and the reason goes back
+to the model for one repair.
+
+%% md
+## The designs
+
+All three designs are Claude Haiku 5.5 at effort medium and share one task text. The direct design reads the chain in
+words and numbers, with today's plan, and answers through a JSON schema. For free code, the model reads the program
+and writes the two pieces OptiGuide inserts into it, and the program runs in our sandbox. Edits-then-solver writes
+typed edits, and after the solver answers, one more call at effort low with thinking off explains the change.
+
+%% code @source agents30.agents.a10_solver:model_text,TASK,_call,DIRECT,direct
+# ---- what every design is told, and the direct answer on the example ----
+client10 = ClaudeClient(ch10.CHAPTER)
+print(model_text())
+d10 = direct(client10, ex10, "main")
+print(f"\n  direct: {d10['status']} {d10['cost']}; output tokens {d10['output_tokens']:,}")
+print(f"  its reasoning: {d10['explanation']}")
+
+%% md
+On the example, the direct design reasoned that the 5 extra units would come from supplier1 into roastery1 at 5 a unit
+and priced each one at the margin: 59 more, 2529 in all. It used 2,626 output tokens to get there.
+
+%% code @source agents30.agents.a10_solver:program,CODE,run_program,free_code
+# ---- free code on the example ----
+for line in program("<data code>", "<constraint code>").splitlines()[-14:]:
+    print(f"  {line}")
+f10 = free_code(client10, ex10, "main")
+print(f"\n  the model's code: {f10['code']}")
+print(f"  the program printed: {f10['status']} {f10['cost']}; repairs {f10['repairs']}")
+
+%% md
+The free-code design multiplied both demands by 1.09, and the program printed 2514 on the first try.
+
+%% code @source agents30.agents.a10_solver:EDITS,EXPLAIN,to_ops,edit_and_solve
+# ---- edits, then the solver, on the example ----
+e10 = edit_and_solve(client10, ex10, "main")
+print(f"  the edits: {e10['ops']}")
+print(f"  the solver: {e10['status']} {e10['cost']:g}")
+moved10 = {k: (base10["flows"].get(k, 0), e10["flows"].get(k, 0))
+           for k in sorted(set(base10["flows"]) | set(e10["flows"]))
+           if base10["flows"].get(k, 0) != e10["flows"].get(k, 0)}
+print(f"  flows that moved (today, now): {moved10}")
+print(f"  the explanation: {e10['explanation']}")
+
+%% md
+The edit design wrote one operation, and the solver found 2514. The explanation names the flows that moved, and every
+number in it comes from the solver's answer.
+
+## The run
+
+Every design ran once on each question, paid for once and read back from the cache here.
+
+%% code
+# ---- every design on the 30 questions ----
+def cell10(x):
+    return ("ok " if x["right"] else "X  ") + (format(x["cost"], "g") if x["cost"] else str(x["status"]))
+
+
+rows10 = [{"q": q, **{d: run_question(client10, q, d, "main") for d in DESIGNS}} for q in qs10]
+print(f"  {'question':<30} {'gold':>10} " + " ".join(f"{d:>14}" for d in DESIGNS))
+for r in rows10:
+    g = format(r["q"]["gold_cost"], "g") if r["q"]["gold_cost"] else "infeasible"
+    print(f"  {r['q']['id']:<30} {g:>10} " + " ".join(f"{cell10(r[d]):>14}" for d in DESIGNS))
+
+%% md
+## What changed
+
+%% code
+# ---- right answers, paired tests, errors, cost and time ----
+from agents30.evals import mcnemar_exact, rate_line
+
+for d in DESIGNS:
+    print(rate_line(f"{d}: right", sum(r[d]["right"] for r in rows10), 30, width=24))
+for a, b in (("edit_solve", "direct"), ("free_code", "direct"), ("free_code", "edit_solve")):
+    wa = sum(r[a]["right"] and not r[b]["right"] for r in rows10)
+    wb = sum(r[b]["right"] and not r[a]["right"] for r in rows10)
+    print(f"  {a} against {b}: right for the first only {wa}, for the second only {wb}; "
+          f"exact McNemar p = {mcnemar_exact(wa, wb):.3g}")
+print("\n  right by type:")
+for t in DRAW:
+    rs = [r for r in rows10 if r["q"]["type"] == t]
+    print(f"  {t:<28} ({len(rs)}) " + ", ".join(f"{d} {sum(r[d]['right'] for r in rs)}" for d in DESIGNS))
+dw10 = [r for r in rows10 if not r["direct"]["right"]]
+errs10 = [r["direct"]["rel_error"] for r in dw10 if r["direct"]["rel_error"] is not None]
+print(f"\n  the direct answer's misses: {len(dw10)}; a wrong cost on {len(errs10)}, off by a median "
+      f"{statistics.median(errs10):.1%} (largest {max(errs10):.1%}); infeasible said of a feasible change "
+      f"{sum(r['direct']['status'] == 'infeasible' for r in dw10)}; a cost given for the impossible change "
+      f"{sum(r['direct']['number_for_impossible'] for r in rows10)}")
+print(f"\n  {'':<12} {'cost':>8} {'requests':>9} {'output tokens':>14} {'median s':>9} {'repairs':>8}")
+for d in DESIGNS:
+    xs = [r[d] for r in rows10]
+    print(f"  {d:<12} ${sum(x['usd'] for x in xs):>7.4f} {sum(x['requests'] for x in xs):>9} "
+          f"{sum(x['output_tokens'] for x in xs):>14,} {statistics.median(x['seconds'] for x in xs):>9.1f} "
+          f"{sum(x['repairs'] for x in xs):>8}")
+es10 = [r["edit_solve"] for r in rows10 if r["edit_solve"]["status"]]
+print(f"\n  explanations that state the solver's result: {sum(states_cost(x['explanation'], x['cost']) for x in es10)} "
+      f"of {len(es10)}")
+
+%% md
+With the solver behind them, the two formalizing designs got 27 and 28 of 30 right, against 21 for the direct answer.
+Edits-then-solver beat the direct answer on 6 questions and lost none (p = 0.031), and free code beat it on 7
+(p = 0.016). The two solver designs differ by one question. They were also cheaper and faster. The direct answer spent
+126,158 output tokens thinking through the optimization, a median 21.0 seconds a question and $0.066 for the 30, while
+edits-then-solver used 14,697 tokens, 4.1 seconds and $0.015, its explanations included.
+
+The direct answer missed in three ways. On three demand rises it priced the extra units at the margin and missed a
+cheaper re-routing, off by 0.2% to 1.1%. Three light-roast rises it called infeasible, taking "meet each cafe's
+demand" to mean exactly, so a demand of 49.6 units could never be met in whole units. And on the exclusivity
+questions it misread the question, as the solver designs did. Every explanation the edit design wrote stated the
+solver's result.
+
+%% code
+# ---- the run as one picture ----
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch, Rectangle
+
+from agents30.figures import C1, C2, C4, INK2, finish
+
+NAMES10 = {"direct": "direct answer", "free_code": "free code, then the solver", "edit_solve": "edits, then the solver"}
+SHORT10 = {"demand-increase": "demand up", "demand-increase-light": "light demand up",
+           "supplier-roastery-shipping": "shipping cost", "exclusive-roastery-cafe": "exclusive pair",
+           "incompatible-roastery-cafes": "roastery for\none cafe", "supply-roastery": "why this\nroute",
+           "supplier-capacity": "half\ncapacity"}
+fig, ax = plt.subplots(figsize=(11.5, 3.9))
+for y, d in enumerate(reversed(DESIGNS)):
+    for x, r in enumerate(rows10):
+        o = r[d]
+        color = C1 if o["right"] else (C4 if o["status"] == "infeasible" else C2)
+        ax.add_patch(Rectangle((x + 0.08, y + 0.12), 0.84, 0.76, color=color))
+    xs = [r[d] for r in rows10]
+    ax.text(30.5, y + 0.5, f"{sum(x['right'] for x in xs)} right, ${sum(x['usd'] for x in xs):.3f},\n"
+            f"{statistics.median(x['seconds'] for x in xs):.1f} s median", va="center", fontsize=8, color=INK2,
+            clip_on=False)
+left10 = 0
+for t in DRAW:
+    n = sum(q["type"] == t for q in qs10)
+    ax.text(left10 + n / 2, -0.15, SHORT10[t], ha="center", va="top", fontsize=7.5, color=INK2)
+    if left10:
+        ax.plot([left10, left10], [0, 3], color=INK2, lw=0.6, ls=":")
+    left10 += n
+ax.set_xlim(0, 30)
+ax.set_ylim(-0.95, 3.05)
+ax.set_yticks([0.5, 1.5, 2.5], [NAMES10[d] for d in reversed(DESIGNS)], fontsize=8.5)
+ax.set_xticks([])
+for side in ("top", "right", "bottom", "left"):
+    ax.spines[side].set_visible(False)
+ax.legend([Patch(color=c) for c in (C1, C2, C4)], ["right", "a wrong cost", "said infeasible"], loc="lower center",
+          bbox_to_anchor=(0.5, -0.32), ncol=3, frameon=False, fontsize=8)
+ax.set_title("each square is one question, in sample order and grouped by type", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch10_results",
+       "With a solver behind it, the model missed only exclusivity questions it wrote down wrongly",
+       "30 OptiGuide coffee what-if questions, Claude Haiku 5.5 at effort medium; right means the recorded optimal cost "
+       "within a relative 1e-6, or infeasible where no plan exists")
+
+%% md
+Each row is a design and each square a question. The solver designs' misses sit together in the exclusivity column,
+while the direct answer's also run through the demand questions.
+
+## One question, end to end
+
+Under plan rule 8, the exhibit is the first question, in sample order, where the direct answer was wrong and the edit
+design right. It is the example above, a 9% rise in demand at cafe2.
+
+%% code
+# ---- plan rule 8: the first question the direct answer missed and edits-then-solver got right ----
+x10 = next(r for r in rows10 if not r["direct"]["right"] and r["edit_solve"]["right"])
+print(f"  {x10['q']['id']}: {x10['q']['question']} (gold {x10['q']['gold_cost']:g})")
+print(f"  direct: {x10['direct']['cost']:g}; edits then the solver: {x10['edit_solve']['cost']:g}\n")
+d0 = base_data()
+unit10 = {f"x[{s},{r}]": c for (s, r), c in d0["shipping_cost_from_supplier_to_roastery"].items()}
+for (r, c), v in d0["shipping_cost_from_roastery_to_cafe"].items():
+    unit10[f"y_light[{r},{c}]"] = v + d0["roasting_cost_light"][r]
+    unit10[f"y_dark[{r},{c}]"] = v + d0["roasting_cost_dark"][r]
+was10, now10 = base10["flows"], x10["edit_solve"]["flows"]
+total10 = 0
+print(f"  {'what the solver changed':<26} {'today':>6} {'now':>5} {'units':>6} {'cost each':>10} {'cost':>6}")
+for k in sorted(set(was10) | set(now10)):
+    a, b = was10.get(k, 0), now10.get(k, 0)
+    if a != b:
+        total10 += (b - a) * unit10[k]
+        print(f"  {k:<26} {a:>6} {b:>5} {b - a:>+6} {unit10[k]:>10} {(b - a) * unit10[k]:>+6}")
+print(f"  {'':<26} {'':>6} {'':>5} {'':>6} {'total':>10} {total10:>+6}  ->  {base10['cost']:g} {total10:+g} = "
+      f"{base10['cost'] + total10:g}")
+
+%% md
+The direct answer sent the extra beans from supplier1 into roastery1, at 5 a unit, and added 59. Instead, the solver
+sent them into roastery2, at 4, and moved 5 units of cafe3's light roast from roastery1 to roastery2, whose roasting and shipping
+to cafe3 cost 7 a unit against 9, so roastery1's freed beans serve cafe2. Its plan adds 44, and no reasoning about the
+extra units alone finds it.
+
+%% md
+## Where each design missed
+
+%% code
+# ---- the misses, question by question ----
+def brief10(ops):
+    out = []
+    for o in ops:
+        if o["op"] == "close_delivery":
+            out.append(f"close {o['roastery']} to {o['cafe']}")
+        elif o["op"] == "close_supply":
+            out.append(f"close {o['supplier']} to {o['roastery']}")
+        else:
+            out.append(f"{o['op']} " + ", ".join(f"{k} {v}" for k, v in o.items() if k != "op"))
+    return "; ".join(out)
+
+
+for r in rows10:
+    q = r["q"]
+    if all(r[d]["right"] for d in DESIGNS):
+        continue
+    print(f"  {q['id']}: {q['question']}")
+    print(f"     gold {q['gold_cost']:g}: {brief10(q['ops'])}")
+    for d in DESIGNS:
+        o = r[d]
+        if o["right"]:
+            continue
+        what = (brief10(o["ops"]) if d == "edit_solve" else
+                " | ".join(v for v in o["code"].values() if v).replace("\n", " ") if d == "free_code" else
+                o["explanation"].split(". ")[0])
+        print(f"     {d}: {o['status']} {format(o['cost'], 'g') if o['cost'] else ''}; {what[:150]}")
+
+%% md
+The solver designs missed only exclusivity questions, and each of those misses was the question written down wrongly.
+For the gold, an exclusive pair means the roastery serves only that cafe and the cafe buys only from that roastery:
+three closed routes here. Asked about "the role" of the exclusivity between cafe2 and roastery1, all three designs
+closed the route between them instead, measuring the pair taken away. Twice the edit design closed one route where
+exclusivity takes three, and those questions came back at today's 2470. Free code got the third question right and
+closed one of the three routes on the fourth. The solver answered every one of these edits exactly. It cannot tell
+that an edit asks a different question. Our edit prompt asks for "the fewest operations that express it exactly",
+which may have pushed it toward a single closed route. We report the run as it ran and did not tune the prompt after
+seeing the answers.
+
+## When to use it, and when not
+
+Use formalize-then-solve when the answer is the output of an optimization. Here it was right on 27 of 30 against 21,
+at a quarter of the direct answer's cost and a fifth of its wait. What the model still has to get right is the reading
+of the question, which is where its misses came from, so show the edits beside the answer: a planner who reads
+"close roastery1 to cafe2" can see that it answers a different question. Typed edits and free code did equally well
+here. Free code can do anything Python allows and needs a sandbox to run, while typed edits need no sandbox and can
+say only what the edit language has words for, so extend the language when a what-if needs a change it lacks. The
+direct answer did well where one change has an obvious best response, all 16 shipping-price, single-cafe roastery,
+route and capacity questions, and failed where the best response re-routes the chain.
+
+**Recap.** On 30 of OptiGuide's coffee what-if questions, Claude Haiku 5.5 answering directly got 21 right, while
+writing each question as typed edits for a solver got 27 and free code for the same solver 28, at a quarter of the
+direct answer's cost. Every miss with a solver behind it was an exclusivity question written down wrongly, so the
+reading of the question is where this design still fails. Next, an agent that runs a recorded browser script and
+repairs it when the page changes.

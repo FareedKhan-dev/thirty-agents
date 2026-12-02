@@ -1,0 +1,351 @@
+%% md
+## 4 · Judge panel: grading model outputs the way people would
+
+**Theory.** Every change to a model system needs a grade, and people cannot read thousands of answers each time. So
+teams ask a model which of two answers is better. One judge asked once is cheap, but its verdict can depend on things
+that should not matter, such as which answer it reads first. Elsevier hit both sides of this. Comparing four models
+in early 2024 "required 45 subject matter experts working for four weeks", so it built a jury instead. "The jury
+system asks both models to rate responses on accuracy, relevance and other factors using a 1-5 scale." "When both
+models agree, they accept the rating." "When they disagree or face complex questions, a human steps in to make the
+final decision", and "there is also human spot-checking on the agreed cases". Elsevier reports that the jury "has
+reduced the workload of human subject matter experts by over 80% for search evaluations"
+([Elsevier, July 2025](https://www.elsevier.com/connect/llms-as-a-jury-bringing-quality-to-quantity-in-genai-aided-r-and-d)).
+A panel fits when you grade more outputs than people can read, and a wrong grade costs more than a few extra calls.
+
+%% md
+## The architecture
+
+Each judge sees the same conversation and its two responses twice, once in each order, and its vote counts only when
+it picks the same response both times. Three judges sit on the panel: Claude Haiku 5.5, Claude Sonnet 5.5 and
+Qwen3.8-27B, three models from two families. The panel records a verdict when at least two judges vote and every vote
+agrees. A judge that flips with the order, or a judge that disagrees with the others, sends the pair to a person. The
+naive design asks Claude Haiku 5.5 once, in one order, and records whatever it says.
+
+%% code
+# ---- the panel as a diagram ----
+import json
+import statistics
+
+from agents30 import fetch
+from agents30.figures import draw_flow
+
+nodes = {
+    "pair": (1.15, 3.0, "a conversation and\ntwo responses", "data"),
+    "orders": (3.5, 3.0, "both orders:\nA then B, B then A", "code"),
+    "haiku": (5.95, 4.4, "Claude Haiku 5.5\njudges twice", "llm"),
+    "sonnet": (5.95, 3.0, "Claude Sonnet 5.5\njudges twice", "llm"),
+    "qwen": (5.95, 1.6, "Qwen3.8-27B\njudges twice", "llm"),
+    "votes": (8.4, 3.0, "a vote counts only if\nboth orders agree", "code"),
+    "panel": (10.85, 3.0, "two or more votes,\nall the same?", "guard"),
+    "verdict": (13.3, 4.0, "verdict recorded", "output"),
+    "person": (13.3, 2.0, "a person decides", "human"),
+}
+edges = [("pair", "orders", None), ("orders", "haiku", None), ("orders", "sonnet", None), ("orders", "qwen", None),
+         ("haiku", "votes", None), ("sonnet", "votes", None), ("qwen", "votes", None), ("votes", "panel", None),
+         ("panel", "verdict", "yes"), ("panel", "person", "no")]
+draw_flow(nodes, edges, "ch04_flow", "A verdict is recorded only when the judges agree with each other and with themselves",
+          "each judge reads the pair in both orders and votes only when its pick survives the swap; the panel records "
+          "a verdict when at least two votes agree and none dissents, and sends every other pair to a person",
+          size=(14.5, 5.6), box=(2.05, 0.76))
+
+%% md
+## The sample: HelpSteer3
+
+HelpSteer3 (Wang and others, 2025, CC BY 4.0) holds pairs of responses to the same conversation, each pair rated by two
+or three people on a scale from -3 ("Response 1 is much better than Response 2") to 3, and each score comes with the
+person's written reason. A pair is eligible when every person preferred the same response, the conversation is in
+English (general or STEM) or about code, and the whole pair fits in 12,000 characters (decision D18). We draw 15 pairs
+with a clear preference (a score of 2 or more either way) and 15 with a moderate one (a score of 1), so the panel
+meets both easy and close calls.
+
+%% code @source agents30.agents.a04_jury:annotators_agree,eligible,strength,free_check
+# ---- the eligible pool, the 30 pairs drawn, and the free check ----
+from agents30.agents import a04_jury as ch4
+from agents30.agents.a04_jury import MAX_CHARS, chars, human_winner
+
+data4 = ch4.build_data()
+pairs4 = data4["pairs"]
+check4 = free_check(pairs4, data4["pool"])
+pool4 = check4["pool"]
+print(f"  validation rows read: {pool4['rows']:,}; eligible: {pool4['eligible']:,} ({pool4['clear']} clear, "
+      f"{pool4['moderate']} moderate); drawn with seed 0: {len(pairs4)}")
+for kind in ("clear", "moderate"):
+    k = check4[kind]
+    print(f"  {kind:<9} {k['pairs']} pairs, domains {k['domains']}, people preferred the shorter response in "
+          f"{k['shorter_preferred']}")
+print(f"  characters per pair: {min(chars(r) for r in pairs4):,} to {max(chars(r) for r in pairs4):,}")
+
+%% md
+Both strengths are in the sample, and in 13 of the 30 pairs the people preferred the shorter response, so a judge that
+simply likes longer answers would lose points here. That count is reported apart and was never used to pick pairs.
+
+## One judge
+
+All three judges read the same rubric: correctness first, then helpfulness, completeness and clarity, with a note
+that length is not a virtue and that the order of the responses means nothing. Each answers with one or two sentences
+of reasons and then a letter, as structured output for the two Claude models and as JSON text for Qwen3.8-27B. The
+order is the only thing that changes between the two readings, and the letter is mapped back to response 1 or 2.
+
+%% code @source agents30.agents.a04_jury:RUBRIC,VERDICT,conversation,prompt,claude_params,as_response,judge_haiku
+# ---- Claude Haiku 5.5 on the first pair, in both orders ----
+from agents30.clients import ClaudeClient, QwenClient
+
+claude4, qwen4 = ClaudeClient(ch4.CHAPTER), QwenClient(ch4.CHAPTER)
+first4 = pairs4[0]
+print(f"  pair {first4['idx']} ({first4['domain']}, {ch4.strength(first4)}): people prefer response {human_winner(first4)}")
+for o in (1, 2):
+    print(f"  order {o}: response {1 if o == 1 else 2} is shown as A; Haiku picks response "
+          f"{judge_haiku(claude4, first4, o, 'main')}")
+
+%% md
+On the first pair Claude Haiku 5.5 picks response 1 in both orders, the response the people preferred.
+
+## The panel
+
+Claude Sonnet 5.5 reads every pair through the Batch API, which answers within hours instead of seconds at half the
+price, and a grading job can wait. Qwen3.8-27B is the second family. A vote needs the same pick in both orders, and the
+panel needs two or more votes with no dissent.
+
+%% code @source agents30.agents.a04_jury:judge_sonnet_batch,judge_qwen,vote,panel
+# ---- the rule on four made-up cases ----
+for votes in ([1, 1, 1], [2, 2, None], [2, None, None], [1, 2, 1]):
+    print(f"  votes {str(votes):<16} panel: {panel(votes) or 'a person decides'}")
+
+%% md
+Two agreeing votes are enough, one vote alone is not, and any dissent goes to a person.
+
+## The run
+
+The three judges read all 30 pairs in both orders, 180 verdicts in all. Every answer was paid for once and is read
+back from the cache here.
+
+%% code
+# ---- 180 verdicts: three judges, 30 pairs, two orders ----
+verdicts4 = {}
+for r in pairs4:
+    for o in (1, 2):
+        verdicts4[(r["idx"], "haiku", o)] = judge_haiku(claude4, r, o, "main")
+        verdicts4[(r["idx"], "qwen", o)] = judge_qwen(qwen4, r, o, "main")
+for (idx, o), v in judge_sonnet_batch(claude4, pairs4, "main").items():
+    verdicts4[(idx, "sonnet", o)] = v
+names4 = ("haiku", "sonnet", "qwen")
+print(f"  {'pair':>5} {'kind':<9}{'domain':<8}{'people':>7}   {'haiku':<7}{'sonnet':<8}{'qwen':<7}{'panel':<16}one judge")
+for r in pairs4:
+    picks = "".join(f"{verdicts4[(r['idx'], j, 1)]}{verdicts4[(r['idx'], j, 2)]}".ljust(7 if j != "sonnet" else 8)
+                    for j in names4)
+    p = panel([vote(verdicts4[(r["idx"], j, 1)], verdicts4[(r["idx"], j, 2)]) for j in names4])
+    w = human_winner(r)
+    naive = verdicts4[(r["idx"], "haiku", 1)]
+    print(f"  {r['idx']:>5} {ch4.strength(r):<9}{r['domain']:<8}{w:>7}   {picks}"
+          f"{'a person' if p is None else (str(p) + (' right' if p == w else ' WRONG')):<16}"
+          f"{'right' if naive == w else 'WRONG'}")
+
+%% md
+Each judge column shows its pick in the first order and then in the second, so "12" is a judge that picked whichever
+response it read first. Most pairs read "11" or "22" for all three judges: the same pick in both orders, from every
+judge. Pairs 477 and 1462 stand out, since every judge on the panel flipped with the order.
+
+## What changed
+
+%% code
+# ---- the panel against one judge in one order ----
+from agents30.evals import rate_line
+from agents30.store import Ledger
+
+sc4 = ch4.score(pairs4, verdicts4)
+p4 = sc4["panel"]
+decided4 = p4["right"] + p4["wrong"]
+print(rate_line("one judge, one order: right", sc4["naive"]["right"], 30, width=40))
+print(rate_line("panel: right among the pairs it decided", p4["right"], decided4, width=40))
+print(f"  the panel decided {decided4} pairs and sent {p4['to_person']} to a person")
+print(f"  wrong verdicts recorded: one judge {30 - sc4['naive']['right']}, panel {p4['wrong']}")
+naive_right = {r["idx"] for r in pairs4 if verdicts4[(r["idx"], "haiku", 1)] == human_winner(r)}
+panel_of = {r["idx"]: panel([vote(verdicts4[(r["idx"], j, 1)], verdicts4[(r["idx"], j, 2)]) for j in names4]) for r in pairs4}
+print(f"  where one judge was right ({len(naive_right)}): the panel agreed on "
+      f"{sum(panel_of[i] is not None for i in naive_right)}, sent {sum(panel_of[i] is None for i in naive_right)} to a person, "
+      f"and was never wrong")
+wrong_naive = [r["idx"] for r in pairs4 if r["idx"] not in naive_right]
+print(f"  where one judge was wrong ({len(wrong_naive)}): the panel sent {sum(panel_of[i] is None for i in wrong_naive)} "
+      f"to a person and repeated the error on {sum(panel_of[i] is not None for i in wrong_naive)}")
+for kind in ("clear", "moderate"):
+    b = sc4["by_strength"][kind]
+    print(f"  {kind:<9} one judge right {b['naive_right']:>2} of 15; panel right {b['panel_right']:>2}, wrong "
+          f"{b['panel_wrong']}, to a person {b['to_person']}")
+
+# each judge alone, read in both orders: a vote is recorded, a flip goes to a person (the same 180 verdicts)
+alone4 = {}
+print("\n  judge     right in order 1   in order 2   flips   alone in both orders: right, wrong, to a person")
+for j in names4:
+    s = sc4["judges"][j]
+    votes = [vote(verdicts4[(r["idx"], j, 1)], verdicts4[(r["idx"], j, 2)]) for r in pairs4]
+    right = sum(v == human_winner(r) for r, v in zip(pairs4, votes))
+    alone4[j] = (right, 30 - right - s["flips"], s["flips"])
+    print(f"  {j:<9} {s['right_order1']:>10}       {s['right_order2']:>6}   {s['flips']:>5}   "
+          f"{alone4[j][0]:>21}, {alone4[j][1]:>5}, {alone4[j][2]:>11}")
+
+cost4 = {}
+for row in Ledger.at().rows(chapter=ch4.CHAPTER):
+    cost4[row["role"]] = cost4.get(row["role"], 0.0) + (row["cost"] or 0.0)
+one4 = sum(claude4.create(claude_params(config.HAIKU, r, 1), role="judge-haiku", run="main").list_cost for r in pairs4)
+print(f"\n  cost when made: one judge in one order ${one4:.4f}; Haiku in both orders ${cost4['judge-haiku']:.4f}, "
+      f"Sonnet in both orders ${cost4['judge-sonnet']:.4f} through the Batch API, Qwen3.8-27B "
+      f"{cost4['judge-qwen']:.1f} credits")
+print(f"  the panel's Claude bill is {(cost4['judge-haiku'] + cost4['judge-sonnet']) / one4:.0f} times one judge in one "
+      f"order, before the Qwen credits")
+
+%% md
+The panel kept 3 of the 8 wrong verdicts out of the record and sent them to a person, and it never got a pair wrong
+that the single judge got right. It also sent 2 right verdicts to a person, and its Claude bill alone was more than
+twenty times that of one judge in one order. On the pairs it decided, the panel agreed with the people 20 times in 25,
+against 22 in 30 for the single judge, and with 30 pairs those two rates are too close to call. The other 5 errors got
+through because all three judges made them together, in both orders. Moderate pairs are where the judges and the
+people part ways, and 4 of the 5 recorded errors are on them.
+
+The same 180 verdicts also answer what each part of the panel added. Claude Sonnet 5.5 alone, read in both orders,
+recorded 22 right and the same 5 wrong, and sent only 3 pairs to a person, a better record than the full panel. The
+second reading did the work: it caught 2 of Sonnet's 7 errors in the first order. The extra judges caught nothing
+Sonnet missed. Their flips and one dissent sent 2 pairs to a person that Sonnet had right. Claude Haiku 5.5 in both
+orders did worse than in one, since its 5 flips sent 4 right verdicts away for 1 error caught.
+
+%% code
+# ---- where the 30 pairs went, and how each judge did ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C3, C7, C8, INK2, MUTED, finish
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.9), gridspec_kw={"width_ratios": [1.45, 1]})
+
+
+def stack(ax, rows, total):
+    for i, (name, parts) in enumerate(rows):
+        left = 0
+        for n, color in zip(parts, (C3, C8, MUTED)):
+            ax.barh(i, n, left=left, color=color)
+            if n:
+                ax.text(left + n / 2, i, str(n), ha="center", va="center", color="white", fontsize=9, weight="bold")
+            left += n
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, total)
+    ax.set_xlabel("pairs")
+
+
+stack(axes[0], [("Haiku, one order (the naive way)", [sc4["naive"]["right"], 30 - sc4["naive"]["right"], 0]),
+                ("Haiku alone, both orders", list(alone4["haiku"])),
+                ("Qwen3.8-27B alone, both orders", list(alone4["qwen"])),
+                ("Sonnet alone, both orders", list(alone4["sonnet"])),
+                ("panel of three", [p4["right"], p4["wrong"], p4["to_person"]])], 30)
+for lab, color in zip(("agrees with the people", "disagrees", "sent to a person"), (C3, C8, MUTED)):
+    axes[0].barh([0], [0], color=color, label=lab)
+axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.26), ncol=3, frameon=False, fontsize=8)
+axes[0].set_title("where the 30 pairs went", loc="left", fontsize=9, color=INK2)
+by4 = sc4["by_strength"]
+stack(axes[1], [(f"one judge, {k}", [by4[k]["naive_right"], 15 - by4[k]["naive_right"], 0]) if i % 2 == 0 else
+                (f"panel, {k}", [by4[k]["panel_right"], by4[k]["panel_wrong"], by4[k]["to_person"]])
+                for k in ("clear", "moderate") for i in (0, 1)], 15)
+axes[1].set_title("by the people's strength of preference", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch04_results", "Sonnet alone, read in both orders, matched the panel's errors and sent fewer pairs away",
+       "30 HelpSteer3 pairs, 15 with a clear human preference and 15 with a moderate one; a judge alone records a vote "
+       "and sends a flip to a person; the panel needs two or more votes with no dissent; all bars use the same 180 "
+       "verdicts")
+
+%% md
+## Order and length
+
+The flips show that order can decide a verdict, so the next cell asks how often, and whether the judges lean toward
+the shorter or the longer response.
+
+%% code @source agents30.agents.a04_jury:shorter,leanings
+# ---- how often each judge picked the response it read first, and the shorter one ----
+from agents30.agents.a04_jury import JUDGES
+
+lean4 = leanings(pairs4, verdicts4)
+print(f"  the people preferred the shorter response in {lean4['people_shorter']} of {lean4['pairs']} pairs")
+for j in names4:
+    s = lean4[j]
+    print(f"  {j:<7} picked the response it read first in {s['picked_first_shown']} of {s['verdicts']} verdicts; "
+          f"of its {s['votes']} votes, {s['votes_for_shorter']} went to the shorter response")
+both4 = [r["idx"] for r in pairs4 if all(verdicts4[(r["idx"], j, 1)] != verdicts4[(r["idx"], j, 2)] for j in names4)]
+print(f"  pairs where all three judges flipped with the order: {both4}")
+
+%% md
+Over all 60 readings, no judge leans much toward the first or the second position: the Claude judges picked the
+response they read first in about half of them, and Qwen3.8-27B in 25. The order bias does not spread across the
+sample. It concentrates on a few close pairs, where all three judges flip together. Length does not sway them toward
+longer answers either. Each judge gave about half its votes to the shorter response, a little more often than the
+people did, so the rubric's line about length seems to hold.
+
+## One pair, end to end
+
+%% code @source agents30.agents.a04_jury:explain
+# ---- plan rule 8: the first pair one judge got wrong and the panel kept out of the record ----
+ex4 = next(r for r in pairs4 if r["idx"] not in naive_right and panel_of[r["idx"]] is None)
+print(f"  pair {ex4['idx']} ({ex4['domain']}, {ch4.strength(ex4)}): the user asks: "
+      f"{' '.join(ex4['context'][-1]['content'].split())[:92]!r} ...")
+print(f"  response 1 has {len(ex4['response1']):,} characters, response 2 has {len(ex4['response2']):,}; "
+      f"the people prefer response {human_winner(ex4)}")
+for p in ex4["individual_preference"]:
+    print(f"    a person, score {p['score']:+d}: {' '.join(p['reasoning'].split())[:96]}")
+why4 = explain(claude4, qwen4, ex4, "main")
+for o in (1, 2):
+    picks = ", ".join(f"{j} {why4[(j, o)].get('better')}" for j in names4)
+    print(f"  order {o}, response {1 if o == 1 else 2} shown as A: {picks}, so every judge picks response "
+          f"{as_response(ex4, o, 'A')}")
+    print(f"    Haiku's reason: {' '.join((why4[('haiku', o)].get('reason') or '').split())}")
+
+%% md
+Under plan rule 8, the exhibit is pair 477: the first pair, in sample order, where the single judge was wrong and the
+panel kept the error out of the record. The user asked for a concise summary of a passage of worldbuilding advice. All
+three people preferred response 2, the shorter one, and one of them wrote that response 1 "is not a concise summary".
+Every judge picked whichever response it read first, and each gave a confident reason for its pick both times. Claude
+Haiku 5.5 called response 1 the passage's main points in the first order, then called response 2 the concise summary
+in the second. A judge asked once would have recorded that first reading as the verdict. Asking twice exposed it, and
+the pair went to a person.
+
+## Where the panel agreed and was wrong
+
+%% code
+# ---- the five pairs the panel recorded against the people ----
+for r in pairs4:
+    if panel_of[r["idx"]] is not None and panel_of[r["idx"]] != human_winner(r):
+        w = human_winner(r)
+        print(f"  pair {r['idx']:>4} ({ch4.strength(r)}, {r['domain']}): the people prefer response {w} "
+              f"({len(r['response' + str(w)]):,} characters), every judge prefers response {panel_of[r['idx']]} "
+              f"({len(r['response' + str(panel_of[r['idx']])]):,})")
+r865 = next(r for r in pairs4 if r["idx"] == 865)
+print(f"\n  pair 865, the user's last turn: {r865['context'][-1]['content']!r}")
+print(f"    a person: {' '.join(r865['individual_preference'][1]['reasoning'].split())}")
+print(f"    Sonnet:   {' '.join(explain(claude4, qwen4, r865, 'main')[('sonnet', 1)]['reason'].split())}")
+
+%% md
+In all five, every judge made the same pick in both orders, so nothing in the panel could flag them. Four of the five
+are moderate pairs, close calls where the people themselves gave only a slight edge. Pair 865 shows how a shared
+reading goes wrong. Earlier in that conversation the assistant had listed questions about the Hitler Youth together
+with their answers, and then the user asked it to "come up with a question". The people preferred the response that
+asked a question and answered it, as the earlier turn had. Every judge preferred the bare question, and Claude Sonnet
+5.5 explained that the user asked only for a question. A literal reading of the request can steer every judge the same
+way, which is why Elsevier still has people spot-check the cases its jury agrees on.
+
+## When to use it, and when not
+
+Grade with more than one reading when a wrong grade is expensive and a person can take the close calls. Here the panel
+turned a single judge's 8 errors into 5 and never broke a verdict the single judge got right. But most of that came
+from two things that need no panel: a stronger judge, and the second reading in swapped order. Claude Sonnet 5.5 alone
+in both orders did as well as all three judges together, for nine tenths of their Claude bill and none of the Qwen
+credits. The second family added nothing on this sample. Its real use is the case this sample cannot test: grading
+outputs written by one of your judges' own model family, which a judge may favour.
+
+Read every verdict in both orders, and treat a flip as "a person decides": a flip is a close call where the order made
+the pick. Choose the judge by measuring it against people first. Here Claude Haiku 5.5 in both orders sent
+more right verdicts away than errors it caught. No panel catches an error every judge shares, as on pair 865, so keep
+people spot-checking a sample of the agreed verdicts. Skip all of this when grades only steer a loop, such as
+choosing among prompts, where a few errors wash out over many items. The later chapters score with this recipe:
+Claude Sonnet 5.5 through the Batch API, both orders where an order exists, and a few items of each spot-checked by
+this panel. Even that judge disagreed with the people on 5 of the 27 pairs it voted on, so treat its scores as an
+estimate with room for error.
+
+**Recap.** On 30 HelpSteer3 pairs, one Claude Haiku 5.5 judge in one order agreed with the people 22 times. A panel of
+three judges from two families, each reading both orders, recorded 20 right and 5 wrong and sent 5 pairs to a person,
+3 of them pairs the single judge got wrong. Claude Sonnet 5.5 alone in both orders recorded 22 right and the same 5
+wrong, and sent 3 to a person. Every judge followed the order on pairs 477 and 1462, and the 5 errors that got through
+were shared by all three judges. Next, a guardrail that reads its policy at run time.

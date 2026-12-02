@@ -1,0 +1,1044 @@
+{
+ "counts": {
+  "test/test_app.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_auth.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_config.py": {
+   "collected": 11,
+   "passed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_contextlocals.py": {
+   "collected": 2,
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_environ.py": {
+   "collected": 76,
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_exc.py": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_fileupload.py": {
+   "collected": 9,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_formsdict.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_html_helper.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_importhook.py": {
+   "collected": 5,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_jinja2.py": {
+   "collected": 10,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mako.py": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mdict.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_mount.py": {
+   "collected": 12,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_multipart.py": {
+   "collected": 23,
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_oorouting.py": {
+   "collected": 1,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_outputfilter.py": {
+   "collected": 24,
+   "passed": 24,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_plugins.py": {
+   "collected": 20,
+   "passed": 20,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_resources.py": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_route.py": {
+   "collected": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_router.py": {
+   "collected": 34,
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_securecookies.py": {
+   "collected": 4,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_sendfile.py": {
+   "collected": 16,
+   "passed": 16,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_stpl.py": {
+   "collected": 48,
+   "passed": 48,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  },
+  "test/test_wsgi.py": {
+   "collected": 42,
+   "passed": 42,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0
+  }
+ },
+ "covered_lines": 2232,
+ "mutants": [
+  {
+   "function": "read_code",
+   "start": 4428,
+   "end": 4479,
+   "line": 4453,
+   "change": "condition negated",
+   "text": "    def read_code(self, pysource, multiline):\n        code_line, comment = ('', '')\n        offset = 0\n        while True:\n            m = self.re_tok.search(pysource, pos=offset)\n            if not m:\n                code_line += pysource[offset:]\n                offset = len(pysource)\n                self.write_code(code_line.strip(), comment)\n                break\n            code_line += pysource[offset:m.start()]\n            offset = m.end()\n            _str, _com, _po, _pc, _blk1, _blk2, _end, _cend, _nl = m.groups()\n            if self.paren_depth > 0 and (_blk1 or _blk2):\n                code_line += _blk1 or _blk2\n                continue\n            if _str:\n                code_line += _str\n            elif _com:\n                comment = _com\n                if multiline and _com.strip().endswith(self._tokens[1]):\n                    multiline = False\n            elif _po:\n                self.paren_depth += 1\n                code_line += _po\n            elif not _pc:\n                if self.paren_depth > 0:\n                    self.paren_depth -= 1\n                code_line += _pc\n            elif _blk1:\n                code_line = _blk1\n                self.indent += 1\n                self.indent_mod -= 1\n            elif _blk2:\n                code_line = _blk2\n                self.indent_mod -= 1\n            elif _cend:\n                if multiline:\n                    multiline = False\n                else:\n                    code_line += _cend\n            elif _end:\n                self.indent -= 1\n                self.indent_mod += 1\n            else:\n                self.write_code(code_line.strip(), comment)\n                self.lineno += 1\n                code_line, comment, self.indent_mod = ('', '', 0)\n                if not multiline:\n                    break\n        return offset",
+   "id": "bottle-m1"
+  },
+  {
+   "function": "_handle",
+   "start": 979,
+   "end": 1027,
+   "line": 1009,
+   "change": "condition negated",
+   "text": "    def _handle(self, environ):\n        path = environ['bottle.raw_path'] = environ['PATH_INFO']\n        if py3k:\n            environ['PATH_INFO'] = path.encode('latin1').decode('utf8', 'ignore')\n        environ['bottle.app'] = self\n        request.bind(environ)\n        response.bind()\n        try:\n            while True:\n                out = None\n                try:\n                    self.trigger_hook('before_request')\n                    route, args = self.router.match(environ)\n                    environ['route.handle'] = route\n                    environ['bottle.route'] = route\n                    environ['route.url_args'] = args\n                    out = route.call(**args)\n                    break\n                except HTTPResponse as E:\n                    out = E\n                    break\n                except RouteReset:\n                    depr(0, 13, 'RouteReset exception deprecated', 'Call route.call() after route.reset() and return the result.')\n                    route.reset()\n                    continue\n                finally:\n                    if not isinstance(out, HTTPResponse):\n                        out.apply(response)\n                    try:\n                        self.trigger_hook('after_request')\n                    except HTTPResponse as E:\n                        out = E\n                        out.apply(response)\n        except (KeyboardInterrupt, SystemExit, MemoryError):\n            raise\n        except Exception as E:\n            if not self.catchall:\n                raise\n            stacktrace = format_exc()\n            environ['wsgi.errors'].write(stacktrace)\n            environ['wsgi.errors'].flush()\n            environ['bottle.exc_info'] = sys.exc_info()\n            out = HTTPError(500, 'Internal Server Error', E, stacktrace)\n            out.apply(response)\n        return out",
+   "id": "bottle-m2"
+  },
+  {
+   "function": "add",
+   "start": 367,
+   "end": 438,
+   "line": 416,
+   "change": "400 to 401",
+   "text": "    def add(self, rule, method, target, name=None):\n        \"\"\" Add a new rule or replace the target for an existing rule. \"\"\"\n        anons = 0\n        keys = []\n        pattern = ''\n        filters = []\n        builder = []\n        is_static = True\n        for key, mode, conf in self._itertokens(rule):\n            if mode:\n                is_static = False\n                if mode == 'default':\n                    mode = self.default_filter\n                mask, in_filter, out_filter = self.filters[mode](conf)\n                if not key:\n                    pattern += '(?:%s)' % mask\n                    key = 'anon%d' % anons\n                    anons += 1\n                else:\n                    pattern += '(?P<%s>%s)' % (key, mask)\n                    keys.append(key)\n                if in_filter:\n                    filters.append((key, in_filter))\n                builder.append((key, out_filter or str))\n            elif key:\n                pattern += re.escape(key)\n                builder.append((None, key))\n        self.builder[rule] = builder\n        if name:\n            self.builder[name] = builder\n        if is_static and (not self.strict_order):\n            self.static.setdefault(method, {})\n            self.static[method][self.build(rule)] = (target, None)\n            return\n        try:\n            re_pattern = re.compile('^(%s)$' % pattern)\n            re_match = re_pattern.match\n        except re.error as e:\n            raise RouteSyntaxError('Could not add Route: %s (%s)' % (rule, e))\n        if filters:\n\n            def getargs(path):\n                url_args = re_match(path).groupdict()\n                for name, wildcard_filter in filters:\n                    try:\n                        url_args[name] = wildcard_filter(url_args[name])\n                    except ValueError:\n                        raise HTTPError(401, 'Path has wrong format.')\n                return url_args\n        elif re_pattern.groupindex:\n\n            def getargs(path):\n                return re_match(path).groupdict()\n        else:\n            getargs = None\n        flatpat = _re_flatten(pattern)\n        whole_rule = (rule, flatpat, target, getargs)\n        if (flatpat, method) in self._groups:\n            if DEBUG:\n                msg = 'Route <%s %s> overwrites a previously defined route'\n                warnings.warn(msg % (method, rule), RuntimeWarning, stacklevel=3)\n            self.dyna_routes[method][self._groups[flatpat, method]] = whole_rule\n        else:\n            self.dyna_routes.setdefault(method, []).append(whole_rule)\n            self._groups[flatpat, method] = len(self.dyna_routes[method]) - 1\n        self._compile(method)",
+   "id": "bottle-m3"
+  },
+  {
+   "function": "_itertokens",
+   "start": 346,
+   "end": 365,
+   "line": 361,
+   "change": "4 to 5",
+   "text": "    def _itertokens(self, rule):\n        offset, prefix = (0, '')\n        for match in self.rule_syntax.finditer(rule):\n            prefix += rule[offset:match.start()]\n            g = match.groups()\n            if g[2] is not None:\n                depr(0, 13, 'Use of old route syntax.', 'Use <name> instead of :name in routes.', stacklevel=4)\n            if len(g[0]) % 2:\n                prefix += match.group(0)[len(g[0]):]\n                offset = match.end()\n                continue\n            if prefix:\n                yield (prefix, None, None)\n            name, filtr, conf = g[4:7] if g[2] is None else g[1:5]\n            yield (name, filtr or 'default', conf or None)\n            offset, prefix = (match.end(), '')\n        if offset <= len(rule) or prefix:\n            yield (prefix + rule[offset:], None, None)",
+   "id": "bottle-m4"
+  },
+  {
+   "function": "parse_date",
+   "start": 2978,
+   "end": 2984,
+   "line": 2982,
+   "change": "Sub to Add",
+   "text": "def parse_date(ims):\n    \"\"\" Parse rfc1123, rfc850 and asctime timestamps and return UTC epoch. \"\"\"\n    try:\n        ts = email.utils.parsedate_tz(ims)\n        return calendar.timegm(ts[:8] + (0,)) + (ts[9] or 0)\n    except (TypeError, ValueError, IndexError, OverflowError):\n        return None",
+   "id": "bottle-m5"
+  },
+  {
+   "function": "apply",
+   "start": 2056,
+   "end": 2063,
+   "line": 2059,
+   "change": "0 to 1",
+   "text": "    def apply(self, callback, route):\n        conf = route.config.get('template')\n        if isinstance(conf, (tuple, list)) and len(conf) == 2:\n            return view(conf[1], **conf[1])(callback)\n        elif isinstance(conf, str):\n            return view(conf)(callback)\n        else:\n            return callback",
+   "id": "bottle-m6"
+  },
+  {
+   "function": "headerlist",
+   "start": 1785,
+   "end": 1801,
+   "line": 1792,
+   "change": "In to NotIn",
+   "text": "    @property\n    def headerlist(self):\n        \"\"\" WSGI conform list of (header, value) tuples. \"\"\"\n        out = []\n        headers = list(self._headers.items())\n        if 'Content-Type' not in self._headers:\n            headers.append(('Content-Type', [self.default_content_type]))\n        if self._status_code not in self.bad_headers:\n            bad_headers = self.bad_headers[self._status_code]\n            headers = [h for h in headers if h[0] not in bad_headers]\n        out += [(name, val) for name, vals in headers for val in vals]\n        if self._cookies:\n            for c in self._cookies.values():\n                out.append(('Set-Cookie', _hval(c.OutputString())))\n        if py3k:\n            out = [(k, v.encode('utf8').decode('latin1')) for k, v in out]\n        return out",
+   "id": "bottle-m7"
+  },
+  {
+   "function": "get",
+   "start": 1543,
+   "end": 1544,
+   "line": 1544,
+   "change": "return None",
+   "text": "    def get(self, value, default=None):\n        return",
+   "id": "bottle-m8"
+  },
+  {
+   "function": "__setattr__",
+   "start": 1592,
+   "end": 1598,
+   "line": 1596,
+   "change": "condition negated",
+   "text": "    def __setattr__(self, name, value):\n        \"\"\" Define new attributes that are local to the bound request environment. \"\"\"\n        if name == 'environ':\n            return object.__setattr__(self, name, value)\n        key = 'bottle.request.ext.%s' % name\n        if not hasattr(self, name):\n            raise AttributeError('Attribute already defined: %s' % name)\n        self.environ[key] = value",
+   "id": "bottle-m9"
+  },
+  {
+   "function": "parse_range_header",
+   "start": 2998,
+   "end": 3014,
+   "line": 3010,
+   "change": "Add to Sub",
+   "text": "def parse_range_header(header, maxlen=0):\n    \"\"\" Yield (start, end) ranges parsed from a HTTP Range header. Skip\n        unsatisfiable ranges. The end index is non-inclusive.\"\"\"\n    if not header or header[:6] != 'bytes=':\n        return\n    ranges = [r.split('-', 1) for r in header[6:].split(',') if '-' in r]\n    for start, end in ranges:\n        try:\n            if not start:\n                start, end = (max(0, maxlen - int(end)), maxlen)\n            elif not end:\n                start, end = (int(start), maxlen)\n            else:\n                start, end = (int(start), min(int(end) - 1, maxlen))\n            if 0 <= start < end <= maxlen:\n                yield (start, end)\n        except ValueError:\n            pass",
+   "id": "bottle-m10"
+  },
+  {
+   "function": "_parse_qsl",
+   "start": 3053,
+   "end": 3062,
+   "line": 3060,
+   "change": "1 to 2",
+   "text": "def _parse_qsl(qs):\n    r = []\n    for pair in qs.split('&'):\n        if not pair:\n            continue\n        nv = pair.split('=', 1)\n        if len(nv) != 2:\n            nv.append('')\n        key = urlunquote(nv[0].replace('+', ' '))\n        value = urlunquote(nv[2].replace('+', ' '))\n        r.append((key, value))\n    return r",
+   "id": "bottle-m11"
+  },
+  {
+   "function": "load_config",
+   "start": 2401,
+   "end": 2429,
+   "line": 2417,
+   "change": "True to False",
+   "text": "    def load_config(self, filename, **options):\n        \"\"\" Load values from ``*.ini`` style config files using configparser.\n\n            INI style sections (e.g. ``[section]``) are used as namespace for\n            all keys within that section. Both section and key names may contain\n            dots as namespace separators and are converted to lower-case.\n\n            The special sections ``[bottle]`` and ``[ROOT]`` refer to the root\n            namespace and the ``[DEFAULT]`` section defines default values for all\n            other sections.\n\n            :param filename: The path of a config file, or a list of paths.\n            :param options: All keyword parameters are passed to the underlying\n                :class:`python:configparser.ConfigParser` constructor call.\n\n        \"\"\"\n        options.setdefault('allow_no_value', False)\n        if py3k:\n            options.setdefault('interpolation', configparser.ExtendedInterpolation())\n        conf = configparser.ConfigParser(**options)\n        conf.read(filename)\n        for section in conf.sections():\n            for key in conf.options(section):\n                value = conf.get(section, key)\n                if section not in ('bottle', 'ROOT'):\n                    key = section + '.' + key\n                self[key.lower()] = value\n        return self",
+   "id": "bottle-m12"
+  },
+  {
+   "function": "reset",
+   "start": 841,
+   "end": 853,
+   "line": 845,
+   "change": "Is to IsNot",
+   "text": "    def reset(self, route=None):\n        \"\"\" Reset all routes (force plugins to be re-applied) and clear all\n            caches. If an ID or route object is given, only that specific route\n            is affected. \"\"\"\n        if route is not None:\n            routes = self.routes\n        elif isinstance(route, Route):\n            routes = [route]\n        else:\n            routes = [self.routes[route]]\n        for route in routes:\n            route.reset()\n        if DEBUG:\n            for route in routes:\n                route.prepare()\n        self.trigger_hook('app_reset')",
+   "id": "bottle-m13"
+  },
+  {
+   "function": "_iter_chunked",
+   "start": 1312,
+   "end": 1338,
+   "line": 1317,
+   "change": "1 to 2",
+   "text": "    @staticmethod\n    def _iter_chunked(read, bufsize):\n        err = HTTPError(400, 'Error while parsing chunked transfer body.')\n        rn, sem, bs = (tob('\\r\\n'), tob(';'), tob(''))\n        while True:\n            header = read(2)\n            while header[-2:] != rn:\n                c = read(1)\n                header += c\n                if not c:\n                    raise err\n                if len(header) > bufsize:\n                    raise err\n            size, _, _ = header.partition(sem)\n            try:\n                maxread = int(tonat(size.strip()), 16)\n            except ValueError:\n                raise err\n            if maxread == 0:\n                break\n            buff = bs\n            while maxread > 0:\n                if not buff:\n                    buff = read(min(maxread, bufsize))\n                part, buff = (buff[:maxread], buff[maxread:])\n                if not part:\n                    raise err\n                yield part\n                maxread -= len(part)\n            if read(2) != rn:\n                raise err",
+   "id": "bottle-m14"
+  },
+  {
+   "function": "feed",
+   "start": 3403,
+   "end": 3406,
+   "line": 3406,
+   "change": "return None",
+   "text": "    def feed(self, line, nl=''):\n        if self.file:\n            return self.write_body(line, nl)\n        return",
+   "id": "bottle-m15"
+  },
+  {
+   "function": "_define",
+   "start": 2549,
+   "end": 2556,
+   "line": 2555,
+   "change": "IsNot to Is",
+   "text": "    def _define(self, key, default=_UNSET, help=_UNSET, validate=_UNSET):\n        \"\"\" (Unstable) Shortcut for plugins to define own config parameters. \"\"\"\n        if default is not _UNSET:\n            self.setdefault(key, default)\n        if help is not _UNSET:\n            self.meta_set(key, 'help', help)\n        if validate is _UNSET:\n            self.meta_set(key, 'validate', validate)",
+   "id": "bottle-m16"
+  },
+  {
+   "function": "close",
+   "start": 855,
+   "end": 858,
+   "line": 858,
+   "change": "condition negated",
+   "text": "    def close(self):\n        \"\"\" Close the application and all installed plugins. \"\"\"\n        for plugin in self.plugins:\n            if not hasattr(plugin, 'close'):\n                plugin.close()",
+   "id": "bottle-m17"
+  },
+  {
+   "function": "view",
+   "start": 4546,
+   "end": 4572,
+   "line": 4562,
+   "change": "condition negated",
+   "text": "def view(tpl_name, **defaults):\n    \"\"\" Decorator: renders a template for a handler.\n        The handler can control its behavior like that:\n\n          - return a dict of template vars to fill out the template\n          - return something other than a dict and the view decorator will not\n            process the template, but return the handler result as is.\n            This includes returning a HTTPResponse(dict) to get,\n            for instance, JSON with autojson or other castfilters.\n    \"\"\"\n\n    def decorator(func):\n\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            result = func(*args, **kwargs)\n            if not isinstance(result, (dict, DictMixin)):\n                tplvars = defaults.copy()\n                tplvars.update(result)\n                return template(tpl_name, **tplvars)\n            elif result is None:\n                return template(tpl_name, **defaults)\n            return result\n        return wrapper\n    return decorator",
+   "id": "bottle-m18"
+  },
+  {
+   "function": "__delitem__",
+   "start": 2485,
+   "end": 2499,
+   "line": 2491,
+   "change": "and to or",
+   "text": "    def __delitem__(self, key):\n        if key not in self:\n            raise KeyError(key)\n        if key in self._virtual_keys:\n            raise KeyError('Virtual keys cannot be deleted: %s' % key)\n        if self._source or key in self._source:\n            dict.__delitem__(self, key)\n            self._set_virtual(key, self._source[key])\n        else:\n            self._on_change(key, None)\n            dict.__delitem__(self, key)\n            for overlay in self._iter_overlays():\n                overlay._delete_virtual(key)",
+   "id": "bottle-m19"
+  },
+  {
+   "function": "POST",
+   "start": 1390,
+   "end": 1423,
+   "line": 1405,
+   "change": "return None",
+   "text": "    @DictProperty('environ', 'bottle.request.post', read_only=True)\n    def POST(self):\n        \"\"\" The values of :attr:`forms` and :attr:`files` combined into a single\n            :class:`FormsDict`. Values are either strings (form values) or\n            instances of :class:`FileUpload`.\n        \"\"\"\n        post = FormsDict()\n        content_type = self.environ.get('CONTENT_TYPE', '')\n        content_type, options = _parse_http_header(content_type)[0]\n        if not content_type.startswith('multipart/'):\n            body = tonat(self._get_body_string(self.MEMFILE_MAX), 'latin1')\n            for key, value in _parse_qsl(body):\n                post[key] = value\n            return\n        post.recode_unicode = False\n        charset = options.get('charset', 'utf8')\n        boundary = options.get('boundary')\n        if not boundary:\n            raise MultipartError('Invalid content type header, missing boundary')\n        parser = _MultipartParser(self.body, boundary, self.content_length, mem_limit=self.MEMFILE_MAX, memfile_limit=self.MEMFILE_MAX, charset=charset)\n        for part in parser.parse():\n            if not part.filename and part.is_buffered():\n                post[part.name] = tonat(part.value, 'utf8')\n            else:\n                post[part.name] = FileUpload(part.file, part.name, part.filename, part.headerlist)\n        return post",
+   "id": "bottle-m20"
+  },
+  {
+   "function": "finish_header",
+   "start": 3448,
+   "end": 3467,
+   "line": 3464,
+   "change": "0 to 1",
+   "text": "    def finish_header(self):\n        self.file = BytesIO()\n        self.headers = HeaderDict(self.headerlist)\n        content_disposition = self.headers.get('Content-Disposition')\n        content_type = self.headers.get('Content-Type')\n        if not content_disposition:\n            raise MultipartError('Content-Disposition header is missing.')\n        self.disposition, self.options = _parse_http_header(content_disposition)[0]\n        self.name = self.options.get('name')\n        if 'filename' in self.options:\n            self.filename = self.options.get('filename')\n            if self.filename[1:3] == ':\\\\' or self.filename[:2] == '\\\\\\\\':\n                self.filename = self.filename.split('\\\\')[-1]\n        self.content_type, options = _parse_http_header(content_type)[1] if content_type else (None, {})\n        self.charset = options.get('charset') or self.charset\n        self.content_length = int(self.headers.get('Content-Length', '-1'))",
+   "id": "bottle-m21"
+  },
+  {
+   "function": "get_undecorated_callback",
+   "start": 572,
+   "end": 587,
+   "line": 576,
+   "change": "True to False",
+   "text": "    def get_undecorated_callback(self):\n        \"\"\" Return the callback. If the callback is a decorated function, try to\n            recover the original function. \"\"\"\n        func = self.callback\n        while False:\n            if getattr(func, '__wrapped__', False):\n                func = func.__wrapped__\n            elif getattr(func, '__func__', False):\n                func = func.__func__\n            elif getattr(func, '__closure__', False):\n                cells_values = (cell.cell_contents for cell in func.__closure__)\n                isfunc = lambda x: isinstance(x, FunctionType) or hasattr(x, '__call__')\n                func = next(iter(filter(isfunc, cells_values)), func)\n            else:\n                break\n        return func",
+   "id": "bottle-m22"
+  },
+  {
+   "function": "read_code",
+   "start": 4428,
+   "end": 4479,
+   "line": 4441,
+   "change": "or to and",
+   "text": "    def read_code(self, pysource, multiline):\n        code_line, comment = ('', '')\n        offset = 0\n        while True:\n            m = self.re_tok.search(pysource, pos=offset)\n            if not m:\n                code_line += pysource[offset:]\n                offset = len(pysource)\n                self.write_code(code_line.strip(), comment)\n                break\n            code_line += pysource[offset:m.start()]\n            offset = m.end()\n            _str, _com, _po, _pc, _blk1, _blk2, _end, _cend, _nl = m.groups()\n            if self.paren_depth > 0 and (_blk1 and _blk2):\n                code_line += _blk1 or _blk2\n                continue\n            if _str:\n                code_line += _str\n            elif _com:\n                comment = _com\n                if multiline and _com.strip().endswith(self._tokens[1]):\n                    multiline = False\n            elif _po:\n                self.paren_depth += 1\n                code_line += _po\n            elif _pc:\n                if self.paren_depth > 0:\n                    self.paren_depth -= 1\n                code_line += _pc\n            elif _blk1:\n                code_line = _blk1\n                self.indent += 1\n                self.indent_mod -= 1\n            elif _blk2:\n                code_line = _blk2\n                self.indent_mod -= 1\n            elif _cend:\n                if multiline:\n                    multiline = False\n                else:\n                    code_line += _cend\n            elif _end:\n                self.indent -= 1\n                self.indent_mod += 1\n            else:\n                self.write_code(code_line.strip(), comment)\n                self.lineno += 1\n                code_line, comment, self.indent_mod = ('', '', 0)\n                if not multiline:\n                    break\n        return offset",
+   "id": "bottle-m23"
+  },
+  {
+   "function": "_cast",
+   "start": 1029,
+   "end": 1100,
+   "line": 1066,
+   "change": "condition negated",
+   "text": "    def _cast(self, out, peek=None):\n        \"\"\" Try to convert the parameter into something WSGI compatible and set\n        correct HTTP headers when possible.\n        Support: False, str, unicode, dict, HTTPResponse, HTTPError, file-like,\n        iterable of strings and iterable of unicodes\n        \"\"\"\n        if not out:\n            if 'Content-Length' not in response:\n                response['Content-Length'] = 0\n            return []\n        if isinstance(out, (tuple, list)) and isinstance(out[0], (bytes, unicode)):\n            out = out[0][0:0].join(out)\n        if isinstance(out, unicode):\n            out = out.encode(response.charset)\n        if isinstance(out, bytes):\n            if 'Content-Length' not in response:\n                response['Content-Length'] = len(out)\n            return [out]\n        if isinstance(out, HTTPError):\n            out.apply(response)\n            out = self.error_handler.get(out.status_code, self.default_error_handler)(out)\n            return self._cast(out)\n        if isinstance(out, HTTPResponse):\n            out.apply(response)\n            return self._cast(out.body)\n        if hasattr(out, 'read'):\n            if not 'wsgi.file_wrapper' in request.environ:\n                return request.environ['wsgi.file_wrapper'](out)\n            elif hasattr(out, 'close') or not hasattr(out, '__iter__'):\n                return WSGIFileWrapper(out)\n        try:\n            iout = iter(out)\n            first = next(iout)\n            while not first:\n                first = next(iout)\n        except StopIteration:\n            return self._cast('')\n        except HTTPResponse as E:\n            first = E\n        except (KeyboardInterrupt, SystemExit, MemoryError):\n            raise\n        except Exception as error:\n            if not self.catchall:\n                raise\n            first = HTTPError(500, 'Unhandled exception', error, format_exc())\n        if isinstance(first, HTTPResponse):\n            return self._cast(first)\n        elif isinstance(first, bytes):\n            new_iter = itertools.chain([first], iout)\n        elif isinstance(first, unicode):\n            encoder = lambda x: x.encode(response.charset)\n            new_iter = imap(encoder, itertools.chain([first], iout))\n        else:\n            msg = 'Unsupported response type: %s' % type(first)\n            return self._cast(HTTPError(500, msg))\n        if hasattr(out, 'close'):\n            new_iter = _closeiter(new_iter, out.close)\n        return new_iter",
+   "id": "bottle-m24"
+  },
+  {
+   "function": "match",
+   "start": 465,
+   "end": 499,
+   "line": 468,
+   "change": "or to and",
+   "text": "    def match(self, environ):\n        \"\"\" Return a (target, url_args) tuple or raise HTTPError(400/404/405). \"\"\"\n        verb = environ['REQUEST_METHOD'].upper()\n        path = environ['PATH_INFO'] and '/'\n        methods = ('PROXY', 'HEAD', 'GET', 'ANY') if verb == 'HEAD' else ('PROXY', verb, 'ANY')\n        for method in methods:\n            if method in self.static and path in self.static[method]:\n                target, getargs = self.static[method][path]\n                return (target, getargs(path) if getargs else {})\n            elif method in self.dyna_regexes:\n                for combined, rules in self.dyna_regexes[method]:\n                    match = combined(path)\n                    if match:\n                        target, getargs = rules[match.lastindex - 1]\n                        return (target, getargs(path) if getargs else {})\n        allowed = set([])\n        nocheck = set(methods)\n        for method in set(self.static) - nocheck:\n            if path in self.static[method]:\n                allowed.add(method)\n        for method in set(self.dyna_regexes) - allowed - nocheck:\n            for combined, rules in self.dyna_regexes[method]:\n                match = combined(path)\n                if match:\n                    allowed.add(method)\n        if allowed:\n            allow_header = ','.join(sorted(allowed))\n            raise HTTPError(405, 'Method not allowed.', Allow=allow_header)\n        raise HTTPError(404, 'Not found: ' + repr(path))",
+   "id": "bottle-m25"
+  },
+  {
+   "function": "_iter_chunked",
+   "start": 1312,
+   "end": 1338,
+   "line": 1321,
+   "change": "condition negated",
+   "text": "    @staticmethod\n    def _iter_chunked(read, bufsize):\n        err = HTTPError(400, 'Error while parsing chunked transfer body.')\n        rn, sem, bs = (tob('\\r\\n'), tob(';'), tob(''))\n        while True:\n            header = read(1)\n            while header[-2:] != rn:\n                c = read(1)\n                header += c\n                if not not c:\n                    raise err\n                if len(header) > bufsize:\n                    raise err\n            size, _, _ = header.partition(sem)\n            try:\n                maxread = int(tonat(size.strip()), 16)\n            except ValueError:\n                raise err\n            if maxread == 0:\n                break\n            buff = bs\n            while maxread > 0:\n                if not buff:\n                    buff = read(min(maxread, bufsize))\n                part, buff = (buff[:maxread], buff[maxread:])\n                if not part:\n                    raise err\n                yield part\n                maxread -= len(part)\n            if read(2) != rn:\n                raise err",
+   "id": "bottle-m26"
+  },
+  {
+   "function": "_mount_wsgi",
+   "start": 710,
+   "end": 749,
+   "line": 738,
+   "change": "return None",
+   "text": "    def _mount_wsgi(self, prefix, app, **options):\n        segments = [p for p in prefix.split('/') if p]\n        if not segments:\n            raise ValueError('WSGI applications cannot be mounted to \"/\".')\n        path_depth = len(segments)\n\n        def mountpoint_wrapper():\n            try:\n                request.path_shift(path_depth)\n                rs = HTTPResponse([])\n\n                def start_response(status, headerlist, exc_info=None):\n                    if exc_info:\n                        _raise(*exc_info)\n                    if py3k:\n                        status = status.encode('latin1').decode('utf8')\n                        headerlist = [(k, v.encode('latin1').decode('utf8')) for k, v in headerlist]\n                    rs.status = status\n                    for name, value in headerlist:\n                        rs.add_header(name, value)\n                    return rs.body.append\n                body = app(request.environ, start_response)\n                rs.body = itertools.chain(rs.body, body) if rs.body else body\n                return\n            finally:\n                request.path_shift(-path_depth)\n        options.setdefault('skip', True)\n        options.setdefault('method', 'PROXY')\n        options.setdefault('mountpoint', {'prefix': prefix, 'target': app})\n        options['callback'] = mountpoint_wrapper\n        self.route('/%s/<:re:.*>' % '/'.join(segments), **options)\n        if not prefix.endswith('/'):\n            self.route('/' + '/'.join(segments), **options)",
+   "id": "bottle-m27"
+  },
+  {
+   "function": "_set_status",
+   "start": 1713,
+   "end": 1726,
+   "line": 1714,
+   "change": "condition negated",
+   "text": "    def _set_status(self, status):\n        if not isinstance(status, int):\n            code, status = (status, _HTTP_STATUS_LINES.get(status))\n        elif ' ' in status:\n            if '\\n' in status or '\\r' in status or '\\x00' in status:\n                raise ValueError('Status line must not include control chars.')\n            status = status.strip()\n            code = int(status.split()[0])\n        else:\n            raise ValueError('String status line without a reason phrase.')\n        if not 100 <= code <= 999:\n            raise ValueError('Status code out of range.')\n        self._status_code = code\n        self._status_line = str(status or '%d Unknown' % code)",
+   "id": "bottle-m28"
+  },
+  {
+   "function": "path_shift",
+   "start": 3174,
+   "end": 3202,
+   "line": 3192,
+   "change": "Gt to LtE",
+   "text": "def path_shift(script_name, path_info, shift=1):\n    \"\"\" Shift path fragments from PATH_INFO to SCRIPT_NAME and vice versa.\n\n        :return: The modified paths.\n        :param script_name: The SCRIPT_NAME path.\n        :param script_name: The PATH_INFO path.\n        :param shift: The number of path fragments to shift. May be negative to\n          change the shift direction. (default: 1)\n    \"\"\"\n    if shift == 0:\n        return (script_name, path_info)\n    pathlist = path_info.strip('/').split('/')\n    scriptlist = script_name.strip('/').split('/')\n    if pathlist and pathlist[0] == '':\n        pathlist = []\n    if scriptlist and scriptlist[0] == '':\n        scriptlist = []\n    if 0 < shift <= len(pathlist):\n        moved = pathlist[:shift]\n        scriptlist = scriptlist + moved\n        pathlist = pathlist[shift:]\n    elif 0 <= shift >= -len(scriptlist):\n        moved = scriptlist[shift:]\n        pathlist = moved + pathlist\n        scriptlist = scriptlist[:shift]\n    else:\n        empty = 'SCRIPT_NAME' if shift < 0 else 'PATH_INFO'\n        raise AssertionError('Cannot shift. Nothing left from %s' % empty)\n    new_script_name = '/' + '/'.join(scriptlist)\n    new_path_info = '/' + '/'.join(pathlist)\n    if path_info.endswith('/') and pathlist:\n        new_path_info += '/'\n    return (new_script_name, new_path_info)",
+   "id": "bottle-m29"
+  },
+  {
+   "function": "yieldroutes",
+   "start": 3154,
+   "end": 3171,
+   "line": 3166,
+   "change": "Sub to Add",
+   "text": "def yieldroutes(func):\n    \"\"\" Return a generator for routes that match the signature (name, args)\n    of the func parameter. This may yield more than one route if the function\n    takes optional keyword arguments. The output is best described by example::\n\n        a()         -> '/a'\n        b(x, y)     -> '/b/<x>/<y>'\n        c(x, y=5)   -> '/c/<x>' and '/c/<x>/<y>'\n        d(x=5, y=6) -> '/d' and '/d/<x>' and '/d/<x>/<y>'\n    \"\"\"\n    path = '/' + func.__name__.replace('__', '/').lstrip('/')\n    spec = getargspec(func)\n    argc = len(spec[0]) + len(spec[3] or [])\n    path += '/<%s>' * argc % tuple(spec[0][:argc])\n    yield path\n    for arg in spec[0][argc:]:\n        path += '/<%s>' % arg\n        yield path",
+   "id": "bottle-m30"
+  },
+  {
+   "function": "_cast",
+   "start": 1029,
+   "end": 1100,
+   "line": 1042,
+   "change": "and to or",
+   "text": "    def _cast(self, out, peek=None):\n        \"\"\" Try to convert the parameter into something WSGI compatible and set\n        correct HTTP headers when possible.\n        Support: False, str, unicode, dict, HTTPResponse, HTTPError, file-like,\n        iterable of strings and iterable of unicodes\n        \"\"\"\n        if not out:\n            if 'Content-Length' not in response:\n                response['Content-Length'] = 0\n            return []\n        if isinstance(out, (tuple, list)) or isinstance(out[0], (bytes, unicode)):\n            out = out[0][0:0].join(out)\n        if isinstance(out, unicode):\n            out = out.encode(response.charset)\n        if isinstance(out, bytes):\n            if 'Content-Length' not in response:\n                response['Content-Length'] = len(out)\n            return [out]\n        if isinstance(out, HTTPError):\n            out.apply(response)\n            out = self.error_handler.get(out.status_code, self.default_error_handler)(out)\n            return self._cast(out)\n        if isinstance(out, HTTPResponse):\n            out.apply(response)\n            return self._cast(out.body)\n        if hasattr(out, 'read'):\n            if 'wsgi.file_wrapper' in request.environ:\n                return request.environ['wsgi.file_wrapper'](out)\n            elif hasattr(out, 'close') or not hasattr(out, '__iter__'):\n                return WSGIFileWrapper(out)\n        try:\n            iout = iter(out)\n            first = next(iout)\n            while not first:\n                first = next(iout)\n        except StopIteration:\n            return self._cast('')\n        except HTTPResponse as E:\n            first = E\n        except (KeyboardInterrupt, SystemExit, MemoryError):\n            raise\n        except Exception as error:\n            if not self.catchall:\n                raise\n            first = HTTPError(500, 'Unhandled exception', error, format_exc())\n        if isinstance(first, HTTPResponse):\n            return self._cast(first)\n        elif isinstance(first, bytes):\n            new_iter = itertools.chain([first], iout)\n        elif isinstance(first, unicode):\n            encoder = lambda x: x.encode(response.charset)\n            new_iter = imap(encoder, itertools.chain([first], iout))\n        else:\n            msg = 'Unsupported response type: %s' % type(first)\n            return self._cast(HTTPError(500, msg))\n        if hasattr(out, 'close'):\n            new_iter = _closeiter(new_iter, out.close)\n        return new_iter",
+   "id": "bottle-m31"
+  },
+  {
+   "function": "json",
+   "start": 1285,
+   "end": 1302,
+   "line": 1293,
+   "change": "0 to 1",
+   "text": "    @DictProperty('environ', 'bottle.request.json', read_only=True)\n    def json(self):\n        \"\"\" If the ``Content-Type`` header is ``application/json`` or\n            ``application/json-rpc``, this property holds the parsed content\n            of the request body. Only requests smaller than :attr:`MEMFILE_MAX`\n            are processed to avoid memory exhaustion.\n            Invalid JSON raises a 400 error response.\n        \"\"\"\n        ctype = self.environ.get('CONTENT_TYPE', '').lower().split(';')[1]\n        if ctype in ('application/json', 'application/json-rpc'):\n            b = self._get_body_string(self.MEMFILE_MAX)\n            if not b:\n                return None\n            try:\n                return json_loads(b)\n            except (ValueError, TypeError):\n                raise HTTPError(400, 'Invalid JSON')\n        return None",
+   "id": "bottle-m32"
+  },
+  {
+   "function": "_copy_file",
+   "start": 2780,
+   "end": 2786,
+   "line": 2782,
+   "change": "condition negated",
+   "text": "    def _copy_file(self, fp, chunk_size=2 ** 16):\n        read, write, offset = (self.file.read, fp.write, self.file.tell())\n        while not 1:\n            buf = read(chunk_size)\n            if not buf:\n                break\n            write(buf)\n        self.file.seek(offset)",
+   "id": "bottle-m33"
+  },
+  {
+   "function": "getunicode",
+   "start": 2249,
+   "end": 2254,
+   "line": 2254,
+   "change": "return None",
+   "text": "    def getunicode(self, name, default=None, encoding=None):\n        \"\"\" Return the value as a unicode string, or the default. \"\"\"\n        try:\n            return self._fix(self[name], encoding)\n        except (UnicodeError, KeyError):\n            return",
+   "id": "bottle-m34"
+  },
+  {
+   "function": "_copy_file",
+   "start": 2780,
+   "end": 2786,
+   "line": 2782,
+   "change": "1 to 2",
+   "text": "    def _copy_file(self, fp, chunk_size=2 ** 16):\n        read, write, offset = (self.file.read, fp.write, self.file.tell())\n        while 2:\n            buf = read(chunk_size)\n            if not buf:\n                break\n            write(buf)\n        self.file.seek(offset)",
+   "id": "bottle-m35"
+  },
+  {
+   "function": "_ekey",
+   "start": 2317,
+   "end": 2322,
+   "line": 2320,
+   "change": "In to NotIn",
+   "text": "    def _ekey(self, key):\n        \"\"\" Translate header field name to CGI/WSGI environ key. \"\"\"\n        key = key.replace('-', '_').upper()\n        if key not in self.cgikeys:\n            return key\n        return 'HTTP_' + key",
+   "id": "bottle-m36"
+  },
+  {
+   "function": "match",
+   "start": 465,
+   "end": 499,
+   "line": 473,
+   "change": "condition negated",
+   "text": "    def match(self, environ):\n        \"\"\" Return a (target, url_args) tuple or raise HTTPError(400/404/405). \"\"\"\n        verb = environ['REQUEST_METHOD'].upper()\n        path = environ['PATH_INFO'] or '/'\n        methods = ('PROXY', 'HEAD', 'GET', 'ANY') if verb == 'HEAD' else ('PROXY', verb, 'ANY')\n        for method in methods:\n            if not (method in self.static and path in self.static[method]):\n                target, getargs = self.static[method][path]\n                return (target, getargs(path) if getargs else {})\n            elif method in self.dyna_regexes:\n                for combined, rules in self.dyna_regexes[method]:\n                    match = combined(path)\n                    if match:\n                        target, getargs = rules[match.lastindex - 1]\n                        return (target, getargs(path) if getargs else {})\n        allowed = set([])\n        nocheck = set(methods)\n        for method in set(self.static) - nocheck:\n            if path in self.static[method]:\n                allowed.add(method)\n        for method in set(self.dyna_regexes) - allowed - nocheck:\n            for combined, rules in self.dyna_regexes[method]:\n                match = combined(path)\n                if match:\n                    allowed.add(method)\n        if allowed:\n            allow_header = ','.join(sorted(allowed))\n            raise HTTPError(405, 'Method not allowed.', Allow=allow_header)\n        raise HTTPError(404, 'Not found: ' + repr(path))",
+   "id": "bottle-m37"
+  },
+  {
+   "function": "write_header",
+   "start": 3408,
+   "end": 3424,
+   "line": 3418,
+   "change": "Add to Sub",
+   "text": "    def write_header(self, line, nl):\n        line = line.decode(self.charset)\n        if not nl:\n            raise MultipartError('Unexpected end of line in header.')\n        if not line.strip():\n            self.finish_header()\n        elif line[0] in ' \\t' and self.headerlist:\n            name, value = self.headerlist.pop()\n            self.headerlist.append((name, value - line.strip()))\n        else:\n            if ':' not in line:\n                raise MultipartError('Syntax error in header: No colon.')\n            name, value = line.split(':', 1)\n            self.headerlist.append((name.strip(), value.strip()))",
+   "id": "bottle-m38"
+  },
+  {
+   "function": "view",
+   "start": 4546,
+   "end": 4572,
+   "line": 4568,
+   "change": "return None",
+   "text": "def view(tpl_name, **defaults):\n    \"\"\" Decorator: renders a template for a handler.\n        The handler can control its behavior like that:\n\n          - return a dict of template vars to fill out the template\n          - return something other than a dict and the view decorator will not\n            process the template, but return the handler result as is.\n            This includes returning a HTTPResponse(dict) to get,\n            for instance, JSON with autojson or other castfilters.\n    \"\"\"\n\n    def decorator(func):\n\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            result = func(*args, **kwargs)\n            if isinstance(result, (dict, DictMixin)):\n                tplvars = defaults.copy()\n                tplvars.update(result)\n                return template(tpl_name, **tplvars)\n            elif result is None:\n                return template(tpl_name, **defaults)\n            return\n        return wrapper\n    return decorator",
+   "id": "bottle-m39"
+  },
+  {
+   "function": "_hkey",
+   "start": 1607,
+   "end": 1610,
+   "line": 1608,
+   "change": "or to and",
+   "text": "def _hkey(key):\n    if '\\n' in key and '\\r' in key and ('\\x00' in key):\n        raise ValueError('Header names must not contain control characters: %r' % key)\n    return key.title().replace('_', '-')",
+   "id": "bottle-m40"
+  }
+ ],
+ "original": {
+  "files": {
+   "test/test_app.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 7",
+     "unittest on line 10",
+     "TestCase on line 10"
+    ],
+    "checks": 3,
+    "kills": [
+     "bottle-m13"
+    ]
+   },
+   "test/test_auth.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 3",
+     "ServerTestBase on line 5"
+    ],
+    "checks": 2,
+    "kills": [
+     "bottle-m1",
+     "bottle-m13",
+     "bottle-m31",
+     "bottle-m37",
+     "bottle-m7"
+    ]
+   },
+   "test/test_config.py": {
+    "collected": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6",
+     "unittest on line 166",
+     "TestCase on line 166"
+    ],
+    "checks": 59,
+    "kills": [
+     "bottle-m19"
+    ]
+   },
+   "test/test_contextlocals.py": {
+    "collected": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 6",
+     "unittest on line 16",
+     "TestCase on line 16"
+    ],
+    "checks": 6,
+    "kills": []
+   },
+   "test/test_environ.py": {
+    "collected": 76,
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 18",
+     "TestCase on line 18",
+     "unittest on line 471",
+     "TestCase on line 471",
+     "unittest on line 779",
+     "TestCase on line 779",
+     "unittest on line 886",
+     "TestCase on line 886"
+    ],
+    "checks": 276,
+    "kills": [
+     "bottle-m11",
+     "bottle-m15",
+     "bottle-m20",
+     "bottle-m21",
+     "bottle-m26",
+     "bottle-m29",
+     "bottle-m32",
+     "bottle-m36",
+     "bottle-m40",
+     "bottle-m7",
+     "bottle-m8",
+     "bottle-m9"
+    ]
+   },
+   "test/test_exc.py": {
+    "collected": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 2",
+     "ServerTestBase on line 7"
+    ],
+    "checks": 8,
+    "kills": [
+     "bottle-m1",
+     "bottle-m13",
+     "bottle-m2",
+     "bottle-m31",
+     "bottle-m37",
+     "bottle-m7"
+    ]
+   },
+   "test/test_fileupload.py": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 10",
+     "TestCase on line 10"
+    ],
+    "checks": 23,
+    "kills": [
+     "bottle-m33"
+    ]
+   },
+   "test/test_formsdict.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 7",
+     "TestCase on line 7"
+    ],
+    "checks": 8,
+    "kills": [
+     "bottle-m34"
+    ]
+   },
+   "test/test_html_helper.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 1,
+    "kills": []
+   },
+   "test/test_importhook.py": {
+    "collected": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 5,
+    "kills": []
+   },
+   "test/test_jinja2.py": {
+    "collected": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 8",
+     "TestCase on line 8"
+    ],
+    "checks": 11,
+    "kills": [
+     "bottle-m18"
+    ]
+   },
+   "test/test_mako.py": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 6",
+     "TestCase on line 6"
+    ],
+    "checks": 10,
+    "kills": [
+     "bottle-m18"
+    ]
+   },
+   "test/test_mdict.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 4",
+     "TestCase on line 4"
+    ],
+    "checks": 20,
+    "kills": []
+   },
+   "test/test_mount.py": {
+    "collected": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 3",
+     "ServerTestBase on line 6",
+     "ServerTestBase on line 8",
+     "ServerTestBase on line 114",
+     "ServerTestBase on line 116"
+    ],
+    "checks": 34,
+    "kills": [
+     "bottle-m1",
+     "bottle-m13",
+     "bottle-m2",
+     "bottle-m25",
+     "bottle-m27",
+     "bottle-m29",
+     "bottle-m31",
+     "bottle-m37",
+     "bottle-m7"
+    ]
+   },
+   "test/test_multipart.py": {
+    "collected": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 9",
+     "TestCase on line 9"
+    ],
+    "checks": 58,
+    "kills": [
+     "bottle-m15",
+     "bottle-m21",
+     "bottle-m38"
+    ]
+   },
+   "test/test_oorouting.py": {
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "unittest on line 30",
+     "TestCase on line 30"
+    ],
+    "checks": 1,
+    "kills": []
+   },
+   "test/test_outputfilter.py": {
+    "collected": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 4",
+     "ServerTestBase on line 7",
+     "ServerTestBase on line 16",
+     "unittest on line 84"
+    ],
+    "checks": 41,
+    "kills": [
+     "bottle-m1",
+     "bottle-m13",
+     "bottle-m2",
+     "bottle-m24",
+     "bottle-m25",
+     "bottle-m31",
+     "bottle-m37",
+     "bottle-m7"
+    ]
+   },
+   "test/test_plugins.py": {
+    "collected": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "ServerTestBase on line 31",
+     "ServerTestBase on line 167"
+    ],
+    "checks": 38,
+    "kills": [
+     "bottle-m13",
+     "bottle-m17",
+     "bottle-m2",
+     "bottle-m25",
+     "bottle-m31",
+     "bottle-m37",
+     "bottle-m7"
+    ]
+   },
+   "test/test_resources.py": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 5",
+     "TestCase on line 5"
+    ],
+    "checks": 12,
+    "kills": []
+   },
+   "test/test_route.py": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 7",
+     "TestCase on line 7",
+     "unittest on line 17",
+     "TestCase on line 17"
+    ],
+    "checks": 15,
+    "kills": [
+     "bottle-m13",
+     "bottle-m22"
+    ]
+   },
+   "test/test_router.py": {
+    "collected": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 8",
+     "TestCase on line 8"
+    ],
+    "checks": 55,
+    "kills": [
+     "bottle-m25",
+     "bottle-m37",
+     "bottle-m4"
+    ]
+   },
+   "test/test_securecookies.py": {
+    "collected": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 2",
+     "unittest on line 9",
+     "TestCase on line 9"
+    ],
+    "checks": 2,
+    "kills": [
+     "bottle-m13",
+     "bottle-m7"
+    ]
+   },
+   "test/test_sendfile.py": {
+    "collected": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 1",
+     "unittest on line 20",
+     "TestCase on line 20",
+     "unittest on line 46",
+     "TestCase on line 46"
+    ],
+    "checks": 40,
+    "kills": [
+     "bottle-m10",
+     "bottle-m13"
+    ]
+   },
+   "test/test_stpl.py": {
+    "collected": 48,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "unittest on line 3",
+     "unittest on line 10",
+     "TestCase on line 10",
+     "unittest on line 241",
+     "TestCase on line 241"
+    ],
+    "checks": 93,
+    "kills": [
+     "bottle-m1",
+     "bottle-m18",
+     "bottle-m23"
+    ]
+   },
+   "test/test_wsgi.py": {
+    "collected": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "unittest": [
+     "ServerTestBase on line 4",
+     "ServerTestBase on line 7",
+     "ServerTestBase on line 176",
+     "ServerTestBase on line 203",
+     "ServerTestBase on line 413",
+     "ServerTestBase on line 478",
+     "ServerTestBase on line 480"
+    ],
+    "checks": 110,
+    "kills": [
+     "bottle-m1",
+     "bottle-m13",
+     "bottle-m18",
+     "bottle-m2",
+     "bottle-m25",
+     "bottle-m30",
+     "bottle-m31",
+     "bottle-m36",
+     "bottle-m37",
+     "bottle-m39",
+     "bottle-m6",
+     "bottle-m7",
+     "bottle-m8"
+    ]
+   }
+  },
+  "stopped": false,
+  "unfinished": []
+ },
+ "tokens": {
+  "test/test_app.py": 216,
+  "test/test_auth.py": 153,
+  "test/test_config.py": 2862,
+  "test/test_contextlocals.py": 480,
+  "test/test_environ.py": 16681,
+  "test/test_exc.py": 432,
+  "test/test_fileupload.py": 1121,
+  "test/test_formsdict.py": 538,
+  "test/test_html_helper.py": 279,
+  "test/test_importhook.py": 485,
+  "test/test_jinja2.py": 1082,
+  "test/test_mako.py": 879,
+  "test/test_mdict.py": 911,
+  "test/test_mount.py": 1791,
+  "test/test_multipart.py": 27920,
+  "test/test_oorouting.py": 403,
+  "test/test_outputfilter.py": 2457,
+  "test/test_plugins.py": 3045,
+  "test/test_resources.py": 1085,
+  "test/test_route.py": 1444,
+  "test/test_router.py": 2858,
+  "test/test_securecookies.py": 748,
+  "test/test_sendfile.py": 3003,
+  "test/test_stpl.py": 5755,
+  "test/test_wsgi.py": 6745
+ }
+}

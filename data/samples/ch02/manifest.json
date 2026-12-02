@@ -1,0 +1,212 @@
+{
+ "files": {
+  "cord_gt.json": {
+   "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+   "bytes": 1505095,
+   "sha256": "29a9fd2fa282ae50f244ce7283b46dc4f4867126fd90cd778b1349fa86b6d319",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:21+00:00",
+   "note": "ground truth of all 200 validation and test receipts; images fetched apart"
+  },
+  "img/test_014.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/14/image/image.jpg?Expires=1796028322&Signature=o~~dDBkgwkeq3VvPpaDe~bOG-laKy79qytv-qDDPYrS8ct36z4AQZ2vcr70~teL5SlISuP5rYxW-F6sDDJo~1U56h4beuA4yBo~JZF90knEmQijR1FfQHhd5yx-2bGTu3uzpohSTUP9oN3-uSPSl0Wqhd4wvarvP8z43ZSFzdFTDKimHRmRqLzm9uQjaLefdIdX5Y9vqrVzYXc-gu7aBoAhBA8jMxjGKMyD57fkBOc0Ed~POxzCDHCBQWGXDyH-A7psTAogUDMxKxX0PX59hfu60NzSd1-Fckm0ll~goLjVJ5Ew7EjEBWfRXEHnCoXztGOToQxmflwdFsZJvfcFOtQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 239196,
+   "sha256": "ea8f1c932350e1e2d5182a9dad4ed0fdadf2fe4d88703ee1d4ce20ecf9933067",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:23+00:00",
+   "note": "CORD v2 test receipt 14"
+  },
+  "img/test_020.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/20/image/image.jpg?Expires=1796028323&Signature=T9m0OQZ1jsimrmq~03o3arMdHkbIVPFvGmFXy257rZBOlRjvGJquJp0b1eJNHNo9gY4FbmrIXj2oB6K7~IJqw6bTgb~0GqIHMcwknpJHzISI1f00DAKxeez~iX6ftPdjU7JNxvDZJJvcqyCUgOyZCfYjG9t3FRQO~6Jf-WpOnqRU4WweQWEzyMbwIc7YfxP7vBwONFSbMk1uK0EI1YZ2lVBx~xUkpv635DUH~e6i7WLS9OHxzDC9TEb~cADH4I-d3xTxmc77S~R5SUSBN0BDeRGR99SE-P0m~RAvwUlAWsb3BQAiLoawqTEoCdYxy~2WqxIqaMASE-8lJj6r3cOo1w__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 90852,
+   "sha256": "c35dfc79a6ff233070e07661258375f86458708f22698d37edeab834e44e78e4",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:24+00:00",
+   "note": "CORD v2 test receipt 20"
+  },
+  "img/test_028.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/28/image/image.jpg?Expires=1796028325&Signature=jD397qMtmBv4S43Kn465y5vhEDZJYP9ThpeCnEkcwsmIYaXwLsyR0QAST8oP13jQ6rvjjgxnydDIPH2W1St-CVL-2lEENpQhWfm96quxBgVzMMKY9vOuqPA6KMjB353hg76X8ALEn1RpU8TmAwPgsGhF5u0mWLFFfyAqRoFuoOTOgppHYz8AYlwWaoY5TOhHxGQCHDbT03zfa3QiAtjdPPsR-Trvc9c-PLu~nlPcMiPdz4s2AaYv2C21RIZmitTaai9dhnNk24686ZbfLatHu5jUQqcjxADI9qwdhNd~RPWKf0Zn76h~kdTIvJ-qI4ufAGgn8xe4bnMBKBh66N-cQg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 132473,
+   "sha256": "8efb14c4db22648bc784a1ff0176524d58eba89051dfc0743a1a4f9e20222495",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:26+00:00",
+   "note": "CORD v2 test receipt 28"
+  },
+  "img/test_038.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/38/image/image.jpg?Expires=1796028326&Signature=JNZVBR2YUmN-L8Ry1HI2QZCKEEGCsVnkvXQmP9wKdZImwPWZcMEyXgBGTvwM18qwHTcL~kWtDDbdFo77YbObMvwWq~LiW4SDNwx5lF5dSarWeLRZ4su8~Ke9j8fLfLPFLXS8~EBKUSmSjo3nvmTitPuiyxqbgt4btooOG53Co4OABGN9tC55hFQRpWDErzopOBLX7DyxcbFv0O5T7l6IpK2tPL94UFUkx5GB3oftibPSPgjyXniixKZVAlDW6oDwC8Dwdy3tLXJRCF~APZwJmxTX5SmWPvZrC6PBsUEn80odZAdudE5Zy~iM34KTaJxJhLP1vR5Z7paVJl828ahe1g__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 841569,
+   "sha256": "f41b9c794ae42e5303e5c8c0aa9cba01b36d5acd4dc58799f256803399c45a66",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:28+00:00",
+   "note": "CORD v2 test receipt 38"
+  },
+  "img/test_070.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/70/image/image.jpg?Expires=1796028328&Signature=o~Ij1YaOgxExCaoJ~dAILfzCaV~AdN06tgj-zP~GO0XPtwZr5CC1~ViovmzCBTR2TU7EZMRnllwYWvlsKoiSq7QFvB8KkX5WhKFJYnEhiLaZ6kEbhRufCHYHFht7VX2wvpI1uFM0lmU9-o311HJtyiqIjg8bOCSVW0scv8uYhdU6VF2dWWvoUQFSfukCMHK8VkllsQXfIerFHVAmQoflUtJJYMsA5o1YC2XrmXikXHor8RjF0FxwaoPwu9IjMhgIOzn9z7MHgdqSHgKvYErOlyN21WA-Gbf8RwMA5xxr5GMNcXqvI0jVO-UoJVYhYJEGf08MV7Lx3BIn26RfHdoSOA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 160293,
+   "sha256": "1de57c8f4995b822b9ba3ca091dbd16cc1a2496533160b4d6e2fb314d9c461bf",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:30+00:00",
+   "note": "CORD v2 test receipt 70"
+  },
+  "img/test_074.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/74/image/image.jpg?Expires=1796028330&Signature=p7yPSIymfIV1vsZk1Y~TAM0XTj3iMe5xgjj30rmM-4Wxjiba6tDWIkDWL5072SRBuBhOINSgUogisYpXTXkc~h4ALUD1n0ezdBdbMmfb2YfABPD6dwSxcuuptVaCLsmatNPBflBUonyfigRCbiyWpPfJ2es2BdGMRkMl1u4-rHBaf0ISGXc7kn-1gRO~QJDRShojyvt5SOVsdg2NnLHG7OT33v9CkNwq7HHu4IS6BLxBljouwMeAi6HpCTnBrGWreg5iW1g7MF3ULiI1PmzSu3-PmFlJ20yqB3nlCWRbsJbRJZy6O5vMhQ02Cg~cQFKZNS0QtQqHFXsrTNpq0XkD9Q__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 698012,
+   "sha256": "013f7147d812327a2968027c4547395ccd9fb2691887c317112bfaad63aab354",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:32+00:00",
+   "note": "CORD v2 test receipt 74"
+  },
+  "img/test_075.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/75/image/image.jpg?Expires=1796028331&Signature=khLa0Wu8Ltfi-PjmgmMQTt5eH4IL1qxahtBQRaRme8S9nhKVjQRb-pP~AuRZ8nLV5Yqfpqv61Um~aBx~iJDbH09gGH-JQ5aS251s9n4NjhOigGilK0WD83C2dquguCtjFUEdoeHwGAwUrcYp073zcYLXX2xvMJLbNq-CWr~PTYAk7QNsUMPQYGcI4jLVPeMXIj8vKPeKTTRKrXooSayMsb3IhLcWVO0DeJKCuE0qAe51190wyp8QSmRwuis6e5uAu16gKxZMWrPK8OI6B68kGHNsEUMaSvBo1~mgmgXuxNM2iGTTxY75gzH2qj-ATVFu~VJE8DvRjq5xkMmV1uAHcA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 22480,
+   "sha256": "b27e34bf363b3bfc499ba37bf62a19fd7e341a9e34b33784aa9fdd6550703cd5",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:33+00:00",
+   "note": "CORD v2 test receipt 75"
+  },
+  "img/test_085.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/85/image/image.jpg?Expires=1796028334&Signature=iiHiP76AJpRkfJvlXsiFIwoMJ0AW3AFgTPnyMI4jlj96mrNEkNyrn~DuTyrOXnZdShGFKjdVnktCK6KlLiwvf9xgCPdaNjWXByQ8acxeTZYbmytznYaqj-EZQOrz34vAJrnlcg~LhkK04t8rHdymxHYlyU2~CHBXAihXWHLKq-laqWsaXrdHerczwoeP96j7Ox5dvsCAWehDBLu2VVEIgu-UcI3d32dMrtQF0iL51nDubXFGb98AulW6m5zAxWw3VSJkpzLzkG0myzHbC6UBzhUWDntr1Umgnn-4FU0mGgzyYmYjKulgYgs4prwjc5hFUg4IxnT5MpU7hFw~zJIQnA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 291896,
+   "sha256": "a422531f48580de6b2ee90a72999cc9da665ae3efb471683c4067351f34500d5",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:36+00:00",
+   "note": "CORD v2 test receipt 85"
+  },
+  "img/test_098.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/test/98/image/image.jpg?Expires=1796028336&Signature=Ig3UHaDDFyD9Ibbx7JMxI-qngu-yRIMcpc9zsQKVNP1lHkF86R2JPW1bNAtTJJOsWsuSHa~ZOw9-KNSGbntqwN8cA2dEBcqs4mqc6hjIp57JEn3RBXQUE5J7hyMKeWWxbeh6W5A0I7FVFrc1-T28xne4X9j5iRhECbhXmgRxaIYqHq2eQtIrHhkSaRVoqIRLHISzDChKHd9EtG17bbD-t2SdLURUiI2FisS5K2oAj3q5C4ibyVN7mxIWKPCJD85plccLXaWD2keh-ZylSbjHnAWaWWAoRKlOMqBnOG7HTAIcGmeW0pfsQMoJwl4V2ce4R1ehbmZlfQI3dSjltCdQVw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 427603,
+   "sha256": "1eb00d07f5ebccc6ebe509fc7192401111af6de86c144ab3dfb631905b97847b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:38+00:00",
+   "note": "CORD v2 test receipt 98"
+  },
+  "img/validation_011.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/11/image/image.jpg?Expires=1796028338&Signature=e5Qq9Ear5y~oJUDUNTaD5KXBJdVDAmBorCT8lK8Fw9MfDkNTiYp2-toK9Z4qq9mOWoA4nEwuJ82eQLiBcbkKR2B6FQzMs-lOz47uF8w97S5Z7c90Hw93LN~GxHbYFvFg5gP2DPxQz-FY3WoC2wmAigjFypCZhNOrRb06FyjaHDQoFT9xrkAczMVzXTF0s6g7~G9GN1IpFnQmyAhShpxPFuxtFOgnuplJkN6J4o0uIn4VhyvjH-Tv1M~mBPEOFVJtF-4HtExhOnQfTKJHeyIgHVJtT~rG~j1Da6HgMQeTO2Ga08gXXBArA4Z-NbeRWGFpXDPkdQ6pgH8LeBxjVxNFXQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 74455,
+   "sha256": "62e68e214f0586ec76c4c94958303b15fbc0a9061549c953b3a7f3484dcf2e9b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:40+00:00",
+   "note": "CORD v2 validation receipt 11"
+  },
+  "img/validation_021.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/21/image/image.jpg?Expires=1796028340&Signature=V-qzV8xjH7TR-Qd5-iLie0c81bqJTL70RH56ZA-1MB7ze2TqMqEwXlyc8KGDvujFgAJ-0Rg5x0io7ydx8Ur2Y~VgXqNuLjvA-pQyyHO3P04rdOaM-4WAbypxK3WfBPaGkyxZ1q83mgSV1ab61KnnZKJH2E5iHjHXA-nZLturkHqguQthikmlBL9YdwUZAHHntGv9c~9xUkFKa-dik-OsuaaunPi4tpyAA7Ixg79PlV1E1MfnOBd3WBtkAI2lAiHf5kykDJCHaFgBhMjkMqj8p0O8jYZVG6mFhpGlKrg0FHgjYPJdT6kC6ol6~0vHVhWfQf79Nxwny9zFVKGm8~fpXQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 101827,
+   "sha256": "183591d0ed1490037087420a2d3a0a79fba56235010a6429f4eb7dd2daae781c",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:41+00:00",
+   "note": "CORD v2 validation receipt 21"
+  },
+  "img/validation_025.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/25/image/image.jpg?Expires=1796028342&Signature=DivNsFmBTZnkPevItd85cSIEGHNMccCxVKJNaJfocUfMFZVeqjc~idvcwwxIqrtfIEFCSEvpaVMmlVkVa7YOhsFxsUFJcDygwaadT5orrFFm7qcvS5RCh9BkRq0CHrEtGDv~E03fyWH3l~0yPKFqqRpj7t~AzpXDeELnI~Vo4S1kxRGVDakLK24oqaX5EUTwPr3C1p2Pnfpi3fFGof6O~vn-vhru~19F9MS~oVeliOX-0IStc2kN~z90U5-HANtpqW4Rr8HN-6ccrQgopeXPuSzGDsH58YT0KeOccfOZgIEeUIjanKsfUtV3JQOSfyUgp~JZubyWga91b4n-qiSRcQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 536400,
+   "sha256": "5873d51e76d65e9a06a7a63e4ced2c7b7545605922bf2fe956cb0f26e161ba1e",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:43+00:00",
+   "note": "CORD v2 validation receipt 25"
+  },
+  "img/validation_034.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/34/image/image.jpg?Expires=1796028344&Signature=X09YyfMuADO0uTVJCSiDKBA9sl5QS3BBLM-u74hIzRGte~-Q1aQ9U3P4uIiL9H3n608~W9wSHcdoVsw4ijpKAIy2ELeIm0EC8UBrIqySEg~TO7zu9u0bD87Cyj6o~JT1gWilr9WMDO~nEVVCHLIw8CSRdLEy9P9vzJwTPEqnhc2n-ODyhDb8H2s50T5cqpPCj6X2gL1g8BCPG8-Or3L3Dta6NDPkEeUUN34wt0Z1~YpvgCOWu~h3mDckDpWWWqGA2c1sMBx2il9~A6Te5L6yVo9avMU597~SlOnJjUR0JOQfxRG9zWXESpfakZDBcuUhcUQa6KmNQrlF~-IruqTZxw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 49332,
+   "sha256": "01c68d1da46e722468211f16501d0a23b247ec4c111357a28ced9ec545249097",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:45+00:00",
+   "note": "CORD v2 validation receipt 34"
+  },
+  "img/validation_035.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/35/image/image.jpg?Expires=1796028345&Signature=BuRb0Lm114ih5AI4JedwuBtozLdDuwWSoF0uEhEDoZa5KyisP1GqNj~iWzsRRAvO3-ADlHqzBpWHrJN-RnxmgQvSgiT1Gl3jdO-3QKIXOLw-rT4sFe4cVsnEsJdXgJC5IM2U794XAQLxWrOTElWwzAkkdWoZN0m~da3bhCwDrUAXPh3Xymo9He4FDTos-o8xf2TA~4pGNYHD6aJu66J0fQuL5S84sgriedHYWGCZhqKNJ3df2ZY3p65fs7o72KFfyMl-CFcnTEnxwSyK9HMqoqbDclep2SNufoeLbBtMViQoOVLDy5ch54aqEBniBvh4qPZqip41F6sboccguUCH5A__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 556689,
+   "sha256": "caded9d4e860d066aab58a442958f0b94d6d29db4076bb5f5e2629c8570c7015",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:45:47+00:00",
+   "note": "CORD v2 validation receipt 35"
+  },
+  "img/validation_041.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/41/image/image.jpg?Expires=1796028393&Signature=ZM38nT8K~IyWdOiiFncgFNRXd1AQL6QyOtjt0ovSVv2SjAv7z39l1sQ6GuwQa~dmJux7aDQfysAY99NCQ~B3t3mG2dUJutRwK9OIXRqT1T2JYpE2xO9QOcbRcPZFU03myXr4D2txfsTzhY20mvK1IEehQRReNP~zwv4Di0fQd-D~otDjIMDR5nlGGhpS6PDCc6P2yx-IIfLi-~8DVgsIFglvxiHEs4AluQHDyLxoFLiwL1kUEEpmJo~D7fvouNyqRdA7uW3O126MNI6q0mek5h2Q17XoWGgj1RrKush7T3~ILRAkd6QvmH9C7LnDWlJFCljAMblEBg2NnWm29-iGmw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 50971,
+   "sha256": "dd036f80221eea82ccf04fa847880cf9a25e2eea96aa18f488795a941b3a0958",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:34+00:00",
+   "note": "CORD v2 validation receipt 41"
+  },
+  "img/validation_045.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/45/image/image.jpg?Expires=1796028395&Signature=QO-loHI6DYP-RJoYewxqs38hyYqF7nRhX0MHpcJ9dhT5qiyLxr0SyhD4utcFfeM~9XCiJw8K9awENhk19fStevMHVO-JWUgrNDqWXyJ-H7n5T~HWQgeM0odUM9UhCHsBKjqfd8n-SIqGO1VWGl9WN~CC~kw33eSvGSjnwIhtW51VeoSfqCVogNtBUl9HK8DLDyyczpd3KemcZCTN3uyUbnIfxZdoMOQjfeIvxkGdY0suDjViWtUReotkwpkgECdV03IkTVaor4NmBQQtTo1FA8M3QfH4j2jbNXC2aXdCvjwjJen3kSOnACQaUrYqr~s6GmH0ZoOgyevPRHMt~AL8iQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 65983,
+   "sha256": "fd3d033701bb9557f8900cd07d384ad98984555eb4c9e58ffe25076aa1a23aa5",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:36+00:00",
+   "note": "CORD v2 validation receipt 45"
+  },
+  "img/validation_048.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/48/image/image.jpg?Expires=1796028396&Signature=XKti9jmfSP6bSi1rJ4s~DkXKCOR4LU6hrn4KB~zal~nLMfH~AiykWNDo22lEm2x66NAIBf0U-yBT8mGa9RVHbdurholvMjW5K4ubBmZ93DpawtBcAWnCzk~jccRNv8v0ljaG2-v9gAuZRoxwsI8kegjGEv4lp1Zl540g0maYWV4g-xovGJBr8D3HiCKv479ur24~2z~ExRWxpFiBAK5UM~91P9QyjkhHbx5A0M4H80su-EDL-~no76HRbsWJY41OT1vLHsYD2-HSKSbC8-~44X7nPGgpww0I~UXndX4GtqarajEvvWSw0m86J8A5AFCUPW-r1XMrWoTBIFGJAJNVNg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 115243,
+   "sha256": "0d6d479296eb90657f85ed5f80f42edec85f16f075da2c82f7c9a94a50da6569",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:38+00:00",
+   "note": "CORD v2 validation receipt 48"
+  },
+  "img/validation_057.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/57/image/image.jpg?Expires=1796028398&Signature=TwsDosz8QwuF60BogVDdid7hlGYl6Ap6UENxppCTomMvk42I~Lvy4Qd~I5HxyPht9JY9xJlBABvSJ05zcFx6GX3f54AfnmmiJem-Xo-edGeccqlyXbbji4kS-LhY4RceKWbpR3ZSwekaiIfjG9JTq6nen7T-IKs59tXm~MFqy3HgcW7moYGehgCpd19NCbZsfvLoXl7JFG3kulVWGzt3zAHfqX~IcqCBx3gSZc1T~LK2xbTsztx-noACSiwSjdN9OMBgSwakbrnyMDctyVOL~-0HC93tZ80q7i8rCOt8OMtsAglC2VgElcBcTZyouXSH5hgf7iDwR7U9WbeJlo9xyA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 98303,
+   "sha256": "e3ca18a4b367986758b968bee4c6f15bfec029adf89735bfed54791cd2aadb91",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:40+00:00",
+   "note": "CORD v2 validation receipt 57"
+  },
+  "img/validation_059.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/59/image/image.jpg?Expires=1796028401&Signature=uJtByBLBkQynJD7hbOI5Kgk4X0P-LgPSDM0MafTYHsOVRZKvFQ4AXJEQpD8GbPuQvUqRrJTuPMFgDyz0j5WN94zzv558xU-n1IoEo3LqJlMbK~WuIdArtnnYOPhv2RAIuqshTYJXmRZIQa5tqv7a5Pt5B4vK2~3B4t-WG2S~fHztzxb5ue1smkY8a2XSnXEqv-yfTy7h9C5ICgHankBC0kUjRS-TZl02BWRZ4vs-y3IC~u042SnYw-cmndLcHclW-4i4UK~Dykrl8gseIncWhImUzVBN8bWKw9G0cyeXCezmrvtiFL8ptEqDoYjJdHaXBjz4QmTP0H4xACHeVSHoyw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 841727,
+   "sha256": "50b5c789afe58ab00bdb411b013eb310d65e24b71a24daec51c7b89362090d81",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:43+00:00",
+   "note": "CORD v2 validation receipt 59"
+  },
+  "img/validation_062.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/62/image/image.jpg?Expires=1796028403&Signature=pvBU8uyvYbDz-8AXY9XYHABH~xlV3r9kSgRl1PPEvovT-WVqGvjWvdPJukOVL5SYkGLPePVJbp6Hffs1IY10XREZ0SjoXMsFz~zpI6yN2FGJLLmUDoanhI8jUYVjLnT9dVVVd3-SDoD7UBlKbonhqAR~sBtAwNyPW~DAqZJgUSWuxyT0j0mIPKZJYOi9NNWJOuw9RdKqF-ut7AtmV1dzjoj4Z-akKZpU~IFYHd6I78BWAs4G7o~ynhtOAaMuPKTlGD9CBocqwm1~FCgZsobA-q04ycCEz0zCG9Li0YeLgVFANFwUoklTgZE2gq6Ccmgx6pALug8B5WQvA~IfIo9UBg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 166094,
+   "sha256": "88d2396364adb91f8096e24fa01356a5bec5cad9a03ba307fd2c5924eed10466",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:44+00:00",
+   "note": "CORD v2 validation receipt 62"
+  },
+  "img/validation_069.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/69/image/image.jpg?Expires=1796028405&Signature=jBHDLloLFYemGaTyca54OhQ247fqsPsDeKixEk5UW~T59ufGTXo~w~ivxuQnxYViSlQz1FgdlvmwTr~2doOahvDbEKznYlMp7VsjqzvUV5VsCiFsHCNzpxCXJzBZZ1oOPHaVVrfp17DfNAj7EdbE1rmbAFUxwuPs0Qz2xjiY~ytTbKCjcaYUqZEjNQHGwknr67QwJYpCXEBRWzjU~YrY8X7AFe1s~nMWR1hi7YW4w2HKfXk9nlEBewiuXjgVpRX9-1WXASRsObmF7DNDnQ76CvLugE9CeqqK7PTd8Zj2Y3CTu9xe4QOFgV~Ckkiwud6ZRjWn9WHkzpoDVLllZr7yYA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 76996,
+   "sha256": "bffc96d775d72f07439cf952fb82495450a7235be1a58c75c8f4cce3c1757460",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:46+00:00",
+   "note": "CORD v2 validation receipt 69"
+  },
+  "img/validation_070.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/70/image/image.jpg?Expires=1796028408&Signature=ivb7dvBKXS3qjGYzeFLAS4ZQPdreJhnEDYSduFyEO7Z-qpW1H2k0jfNsMh9UVG8jEt6TwVuvbirCLuxWMtAOPJ8rdSEetqTCqKyxbRoj0Bk7yXn8~Ob6J77Wi4JZreHVmpbQSs8-irTpgqqk3Z12L3~od7LdcovbboxySR-pvDjstqNiRlrEfrBv3olfs2NJrY12nnzuci7ExNdQCLsrhlezfYCh-FoC3A6sEbNxX15ab4Am62QveC9X2lPTO1B2mBDDyMCLrRpru0~3v~jU466iGBViTjUnDiakKUfIH8oDwtrLzEmxZBcxaoRMKEiYDNC35HVl-Ix4bjAR0xo5-w__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 88863,
+   "sha256": "e62937c5ab8275fa368414cd71c2cc35f26f7bc7c7866c8b93be4aba7da856da",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:49+00:00",
+   "note": "CORD v2 validation receipt 70"
+  },
+  "img/validation_075.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/75/image/image.jpg?Expires=1796028409&Signature=ZdosxFBPYDXxJuFSHO5ocJgpXmIIQsXf4AEtuZhYVmJpYsG3TfHyx2CBMnyccHpQ33eAMbA1~uzCoyj8A69CkvNMLt830DFcuv5WM3fXLoUlGC3vJ68-eKJ27YBIPx-iIT-amdcsNVbhnY~0PmbXDITZ3hvYS2ahOBQc6dKepM-aKXcHl63D6rhnUaxotvkPmJwBG2bQR4OvckmLOLPZol~xhqG4PuozlVduxtevyYggoM232u5R~z6WnS5IyqDTTrXBzUE0Ut4xjd5q34eDpU0jZTsf4SIJDmtmT-uVP9eequJ7-mxBv0WM23PU51havvQgEgNN2D-jM0DaDKcBpg__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 72675,
+   "sha256": "8773e9b4343b6f3b2eba32766fa7752c967e4ba2e9bf56288350fc7d1196679f",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:51+00:00",
+   "note": "CORD v2 validation receipt 75"
+  },
+  "img/validation_078.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/78/image/image.jpg?Expires=1796028411&Signature=WI6vdPJZLSdSAdnB1jPD3z0-HI3PgDDUJGvwXFgL0NjKWPLSg6jCX61LRSKxR4tknpS6FN2LmlMTuYanZt5lahWI~QtKK-2gO4MFUnFqTLw4KLfKlXOCWhzFmPIoqFJNdugs3lMoLWDeJMas6bKUWluT4CPUFzFDWW6927laXaO5WWPnnhqAxcYImkpaSkVQ8IYnASMvi1mIOBDZrZ2L6t6Bf36vdm9X~P5G8a3ZA2RiboRHVzLK4G4V2cUkgzikWWyUXtE27W99HbzLz22HOZ1ZS8pimJpIpxH1ZvKeQGF2DtkeDqVGLgM5Lc9puMvA6uk4j86jNl874X6Ee6KLWQ__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 128246,
+   "sha256": "51832b46e5efd890d12706e439d82fd1c035888b6920ba111d2791f8f415cbb2",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:53+00:00",
+   "note": "CORD v2 validation receipt 78"
+  },
+  "img/validation_081.jpg": {
+   "url": "https://datasets-server.huggingface.co/cached-assets/naver-clova-ix/cord-v2/--/7f0115a4b758a71d6473b8d085751692da2fef98/--/default/validation/81/image/image.jpg?Expires=1796028413&Signature=e8kAB2b1Zrteo8upAQtKrHlJL4zogR6To10YNw6BugMnRZdOKqY~YSw5I58eupmb0PnTNIbcskYDL3X62X7DzDpRfhclG~-f68RDeWXJQvLch1k4jay7p9P3CJiNR8payOGgbffVGfdW97iMlWnD0v7Cchuab61OPdZ79UkXeuAJR6wvpyZ-G4gOTlo8eqs8KawWy7-AizC5HJ1hDzMrxryT4NrqL0bXqzIQYynCbdIJMieYZGkHPw1s9-x4arZbUVy6Jxd6oQj~m0NrxDUfbWPqNvfwbEGmaHC5GAHFLdPORgZYblrXw8mSgwiha1C-MsGO3QQBNk6qihrViBMs1g__&Key-Pair-Id=K3C0L9WB6U5DUC",
+   "bytes": 63026,
+   "sha256": "7d55728205d76aec02bc0a1fdffce1aed74cefe0db9eaf92671eeef6c68b3a51",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T07:46:54+00:00",
+   "note": "CORD v2 validation receipt 81"
+  }
+ }
+}

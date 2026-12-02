@@ -1,0 +1,501 @@
+{
+ "rows": [
+  {
+   "question_id": 297,
+   "db": "student_club",
+   "difficulty": "simple",
+   "naive": {
+    "sql": "SELECT notes\nFROM income\nWHERE date_received LIKE '2019-09-14%'\n  AND source LIKE '%fundrais%';",
+    "cost": 0.0007734,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6149,
+      "output_tokens": 317,
+      "output_tokens_details": {
+       "thinking_tokens": 260
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 1,
+    "tools": [],
+    "right": true,
+    "ran": true,
+    "rows": 1,
+    "gold_rows": 1
+   },
+   "agent": {
+    "sql": "SELECT notes FROM income WHERE source = 'Fundraising' AND date_received = '2019-09-14'",
+    "cost": 0.0013156,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1196,
+      "output_tokens": 127,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2851,
+      "output_tokens": 137,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3444,
+      "output_tokens": 86,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3560,
+      "output_tokens": 71,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 4,
+    "stop": "end_turn",
+    "tools": [
+     [
+      "search_tables",
+      {
+       "query": "fundraising income received date notes"
+      },
+      "student_club.income: columns income_id, date_received, amount, source, notes, link_to_member\nstudent_club.event: columns event_id, event_name, event_date, type, notes, location, status\nstudent_club.expense: columns expense_id, expense_description, expense_date, cost, approved, link_to_member, link_to_budget\nstudent_club.attendance: columns link_to_event, link_to_member\nstudent_club.budget: columns",
+      false
+     ],
+     [
+      "similar_questions",
+      {
+       "question": "What note was recorded for the fundraising proceeds received on September 14, 2019?"
+      },
+      "past question: I'm reconciling what we budgeted for September events against what we actually spent. Can you give me the total amount budgeted for the September 2019 events that served pizza? By September 2019 I mean events dated September 1 through September 30, 2019. An event counts as having served pizza if pizza was among the expenses booked to it. Please include every budget line for those ev",
+      false
+     ],
+     [
+      "describe_table",
+      {
+       "table": "income"
+      },
+      "student_club.income (36 rows)\n- income_id TEXT primary key: A unique identifier for each record of income; e.g. rec0s9ZrO15zhzUeE, rec7f5XMQZexgtQJo, rec8BUJa8GXUjiglg\n- date_received TEXT: the date that the fund received; e.g. 2019-10-17, 2019-09-04, 2019-10-08\n- amount INTEGER: amount of funds; the unit is dollar; e.g. 50, 200, 3000\n- source TEXT: A value indicating where the funds come from suc",
+      false
+     ],
+     [
+      "find_values",
+      {
+       "table": "income",
+       "column": "source",
+       "text": "fundraising"
+      },
+      "stored values containing 'fundraising': 'Fundraising'",
+      false
+     ],
+     [
+      "run_sql",
+      {
+       "sql": "SELECT notes FROM income WHERE source = 'Fundraising' AND date_received = '2019-09-14'"
+      },
+      "1 rows\nnotes\nSecured donations to help pay for speaker gifts.",
+      false
+     ]
+    ],
+    "right": true,
+    "ran": true,
+    "rows": 1,
+    "gold_rows": 1
+   },
+   "seconds": 13.7
+  },
+  {
+   "question_id": 307,
+   "db": "student_club",
+   "difficulty": "challenging",
+   "naive": {
+    "sql": "SELECT SUM(i.amount) AS total_dues\nFROM income i\nWHERE i.source = 'Dues'\n  AND i.link_to_member IN (\n      SELECT a.link_to_member\n      FROM attendance a\n      JOIN event e ON a.link_to_event = e.event_id\n      WHERE e.event_name = 'Football game'\n  );",
+    "cost": 0.0008709000000000001,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6189,
+      "output_tokens": 504,
+      "output_tokens_details": {
+       "thinking_tokens": 376
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 1,
+    "tools": [],
+    "right": true,
+    "ran": true,
+    "rows": 1,
+    "gold_rows": 1
+   },
+   "agent": {
+    "sql": "SELECT SUM(i.amount) AS total_dues\nFROM income i\nWHERE i.source = 'Dues'\n  AND i.link_to_member IN (\n    SELECT a.link_to_member\n    FROM attendance a\n    JOIN event e ON e.event_id = a.link_to_event\n    WHERE e.event_name = 'Football game'\n  );",
+    "cost": 0.0013408,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1236,
+      "output_tokens": 116,
+      "output_tokens_details": {
+       "thinking_tokens": 12
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1736,
+      "output_tokens": 239,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3010,
+      "output_tokens": 279,
+      "output_tokens_details": {
+       "thinking_tokens": 125
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3306,
+      "output_tokens": 190,
+      "output_tokens_details": {
+       "thinking_tokens": 48
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 4,
+    "stop": "end_turn",
+    "tools": [
+     [
+      "search_tables",
+      {
+       "query": "income dues attendance event member"
+      },
+      "student_club.attendance: columns link_to_event, link_to_member\nstudent_club.income: columns income_id, date_received, amount, source, notes, link_to_member\nstudent_club.expense: columns expense_id, expense_description, expense_date, cost, approved, link_to_member, link_to_budget\nstudent_club.event: columns event_id, event_name, event_date, type, notes, location, status\nstudent_club.member: columns",
+      false
+     ],
+     [
+      "search_tables",
+      {
+       "query": "Football game event"
+      },
+      "student_club.event: columns event_id, event_name, event_date, type, notes, location, status\nstudent_club.attendance: columns link_to_event, link_to_member\nstudent_club.budget: columns budget_id, category, spent, remaining, amount, event_status, link_to_event\nstudent_club.expense: columns expense_id, expense_description, expense_date, cost, approved, link_to_member, link_to_budget\nstudent_club.inco",
+      false
+     ],
+     [
+      "find_values",
+      {
+       "table": "event",
+       "column": "event_name",
+       "text": "Football"
+      },
+      "stored values containing 'Football': 'Football game'",
+      false
+     ],
+     [
+      "find_values",
+      {
+       "table": "income",
+       "column": "source",
+       "text": "Dues"
+      },
+      "stored values containing 'Dues': 'Dues'",
+      false
+     ],
+     [
+      "similar_questions",
+      {
+       "question": "total dues collected from members who attended the Football game"
+      },
+      "past question: I'm putting together a financial overview for the college that houses the Electrical and Computer Engineering Department. For each department of that college, can you tell me the total dues the club actually received from that department's enrolled members who took part in the club's events, in dollars? Please include every department of the college, showing zero if we received no s",
+      false
+     ],
+     [
+      "run_sql",
+      {
+       "sql": "SELECT SUM(i.amount) AS total_dues FROM income i WHERE i.source = 'Dues' AND i.link_to_member IN (SELECT a.link_to_member FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Football game')"
+      },
+      "1 rows\ntotal_dues\n1100",
+      false
+     ]
+    ],
+    "right": true,
+    "ran": true,
+    "rows": 1,
+    "gold_rows": 1
+   },
+   "seconds": 10.2
+  },
+  {
+   "question_id": 311,
+   "db": "student_club",
+   "difficulty": "challenging",
+   "naive": {
+    "sql": "WITH fb_attendees AS (\n    SELECT DISTINCT a.link_to_member\n    FROM attendance a\n    JOIN event e ON a.link_to_event = e.event_id\n    WHERE e.event_name LIKE '%football%'\n),\nmajor_counts AS (\n    SELECT m.major_name, COUNT(DISTINCT fb.link_to_member) AS attendee_count\n    FROM fb_attendees fb\n    JOIN member mem ON fb.link_to_member = mem.member_id\n    JOIN major m ON mem.link_to_major = m.major_id\n    GROUP BY m.major_name\n)\nSELECT major_name, attendee_count\nFROM major_counts\nWHERE attendee_count = (SELECT MAX(attendee_count) FROM major_counts)\nORDER BY major_name;",
+    "cost": 0.0010259000000000002,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6224,
+      "output_tokens": 807,
+      "output_tokens_details": {
+       "thinking_tokens": 522
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 1,
+    "tools": [],
+    "right": true,
+    "ran": true,
+    "rows": 3,
+    "gold_rows": 3
+   },
+   "agent": {
+    "sql": "SELECT mj.major_name, COUNT(DISTINCT m.member_id) AS attendees\nFROM attendance a\nJOIN event e ON e.event_id = a.link_to_event\nJOIN member m ON m.member_id = a.link_to_member\nJOIN major mj ON mj.major_id = m.link_to_major\nWHERE e.event_name = 'Football game'\nGROUP BY mj.major_name\nHAVING COUNT(DISTINCT m.member_id) = (\n    SELECT MAX(cnt) FROM (\n        SELECT COUNT(DISTINCT m2.member_id) AS cnt\n        FROM attendance a2\n        JOIN event e2 ON e2.event_id = a2.link_to_event\n        JOIN member m2 ON m2.member_id = a2.link_to_member\n        JOIN major mj2 ON mj2.major_id = m2.link_to_major\n        WHERE e2.event_name = 'Football game'\n        GROUP BY mj2.major_name\n    )\n)\nORDER BY mj.major_name;",
+    "cost": 0.0014599,
+    "usage": [
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1271,
+      "output_tokens": 126,
+      "output_tokens_details": {
+       "thinking_tokens": 12
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2364,
+      "output_tokens": 138,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2790,
+      "output_tokens": 200,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     },
+     {
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 0,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3214,
+      "output_tokens": 528,
+      "output_tokens_details": {
+       "thinking_tokens": 111
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+     }
+    ],
+    "turns": 4,
+    "stop": "end_turn",
+    "tools": [
+     [
+      "search_tables",
+      {
+       "query": "event attendance member major football game"
+      },
+      "student_club.attendance: columns link_to_event, link_to_member\nstudent_club.member: columns member_id, first_name, last_name, email, position, t_shirt_size, phone, zip, link_to_major\nstudent_club.event: columns event_id, event_name, event_date, type, notes, location, status\nstudent_club.major: columns major_id, major_name, department, college\nstudent_club.expense: columns expense_id, expense_descr",
+      false
+     ],
+     [
+      "similar_questions",
+      {
+       "question": "majors most represented among members who attended the football game"
+      },
+      "past question: For our year-end review, I want to know which event formats bring in the most people. Looking at our whole club year (every event from September 2019 through May 2020), which event type was attended by the most members, and how many members attended that type's events? If several event types tie for the most, list every one of them. Just give me the event type and the number of memb",
+      false
+     ],
+     [
+      "find_values",
+      {
+       "table": "event",
+       "column": "event_name",
+       "text": "football"
+      },
+      "stored values containing 'football': 'Football game'",
+      false
+     ],
+     [
+      "describe_table",
+      {
+       "table": "attendance"
+      },
+      "student_club.attendance (326 rows)\n- link_to_event TEXT primary key: The unique identifier of the event which was attended; References the Event table; e.g. rec2N69DMcrqN9PJC, rec5XDvJLyxDsGZWc, recEVTik3MlqbvLFi\n- link_to_member TEXT primary key: The unique identifier of the member who attended the event; References the Member table; e.g. recD078PnS3x2doBe, recP6DJPyi5donvXL, rec28ORZgcm1dtqBZ\nfo",
+      false
+     ],
+     [
+      "run_sql",
+      {
+       "sql": "SELECT mj.major_name, COUNT(DISTINCT m.member_id) AS attendees FROM attendance a JOIN event e ON e.event_id = a.link_to_event JOIN member m ON m.member_id = a.link_to_member JOIN major mj ON mj.major_id = m.link_to_major WHERE e.event_name = 'Football game' GROUP BY mj.major_name ORDER BY attendees DESC, mj.major_name"
+      },
+      "17 rows\nmajor_name | attendees\nElementary Education | 2\nEnvironmental Engineering | 2\nHuman Development and Family Studies | 2\nAgricultural Communication | 1\nCivil Engineering | 1\nCommunication Studies | 1\nConservation and Restoration Ecology | 1\nElectrical Engineering | 1\nFamily and Consumer Sciences Education | 1\nForest Ecology and Management | 1\nHuman Experience Design and Interaction | 1\nInter",
+      false
+     ]
+    ],
+    "right": true,
+    "ran": true,
+    "rows": 3,
+    "gold_rows": 3
+   },
+   "seconds": 10.0
+  }
+ ],
+ "score": {
+  "naive": {
+   "right": 3,
+   "ran": 3,
+   "n": 3,
+   "cost": 0.0026702,
+   "turns": 3
+  },
+  "agent": {
+   "right": 3,
+   "ran": 3,
+   "n": 3,
+   "cost": 0.0041163,
+   "turns": 12
+  },
+  "tool_calls": {
+   "describe_table": 2,
+   "find_values": 4,
+   "run_sql": 3,
+   "search_tables": 4,
+   "similar_questions": 3
+  }
+ },
+ "spent_usd": 0.006786500000000001,
+ "wall_s": 33.9
+}

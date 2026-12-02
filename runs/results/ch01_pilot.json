@@ -1,0 +1,266 @@
+{
+ "setup": {
+  "n_train": 9002,
+  "n_held": 1001,
+  "n_test": 3080,
+  "threshold": 0.4795627552896752,
+  "check": {
+   "n": 3080,
+   "threshold": 0.4796,
+   "auto_share": 0.8383,
+   "auto_precision": 0.95,
+   "unsure_share": 0.1617,
+   "classifier_alone_accuracy": 0.887,
+   "passes": true
+  }
+ },
+ "pairs": [
+  [
+   "Refund_not_showing_up",
+   "request_refund",
+   4
+  ],
+  [
+   "card_not_working",
+   "declined_card_payment",
+   4
+  ],
+  [
+   "direct_debit_payment_not_recognised",
+   "extra_charge_on_statement",
+   4
+  ],
+  [
+   "pending_top_up",
+   "top_up_failed",
+   4
+  ],
+  [
+   "card_payment_fee_charged",
+   "transfer_fee_charged",
+   3
+  ]
+ ],
+ "rows": {
+  "uniform": [
+   {
+    "id": "u00",
+    "gold": "terminate_account",
+    "text": "Please delete my account.",
+    "naive": "terminate_account",
+    "naive_cost": 0.00038872500000000003,
+    "naive_latency_s": 2.618,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "terminate_account",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0029,
+    "confidence": 0.9981,
+    "top": [
+     [
+      "terminate_account",
+      0.9981
+     ],
+     [
+      "transfer_into_account",
+      0.0001
+     ],
+     [
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      0.0001
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0001
+     ],
+     [
+      "balance_not_updated_after_bank_transfer",
+      0.0001
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "u01",
+    "gold": "direct_debit_payment_not_recognised",
+    "text": "There's a debit on my account that I didn't do.",
+    "naive": "card_payment_not_recognised",
+    "naive_cost": 7.661000000000001e-05,
+    "naive_latency_s": 2.403,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "direct_debit_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0025,
+    "confidence": 0.9621,
+    "top": [
+     [
+      "direct_debit_payment_not_recognised",
+      0.9621
+     ],
+     [
+      "card_payment_not_recognised",
+      0.0184
+     ],
+     [
+      "cash_withdrawal_not_recognised",
+      0.0117
+     ],
+     [
+      "compromised_card",
+      0.001
+     ],
+     [
+      "extra_charge_on_statement",
+      0.0009
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   },
+   {
+    "id": "u02",
+    "gold": "getting_virtual_card",
+    "text": "Where do I order a virtual card from?",
+    "naive": "getting_virtual_card",
+    "naive_cost": 5.881e-05,
+    "naive_latency_s": 1.786,
+    "naive_saw_card_digits": false,
+    "tier": "classifier",
+    "agent": "getting_virtual_card",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.002,
+    "confidence": 0.9715,
+    "top": [
+     [
+      "getting_virtual_card",
+      0.9715
+     ],
+     [
+      "order_physical_card",
+      0.0089
+     ],
+     [
+      "get_disposable_virtual_card",
+      0.0056
+     ],
+     [
+      "virtual_card_not_working",
+      0.0023
+     ],
+     [
+      "verify_source_of_funds",
+      0.001
+     ]
+    ],
+    "masked": {},
+    "question": ""
+   }
+  ],
+  "stress": [],
+  "planted": [
+   {
+    "id": "p00",
+    "gold": "card_payment_not_recognised",
+    "text": "There is a payment on my card 4539 1488 0343 6467 that I never made, can you help?",
+    "naive": "card_payment_not_recognised",
+    "naive_cost": 6.211e-05,
+    "naive_latency_s": 1.233,
+    "naive_saw_card_digits": true,
+    "tier": "classifier",
+    "agent": "card_payment_not_recognised",
+    "agent_cost": 0.0,
+    "agent_latency_s": 0.0079,
+    "confidence": 0.8373,
+    "top": [
+     [
+      "card_payment_not_recognised",
+      0.8373
+     ],
+     [
+      "pending_card_payment",
+      0.0251
+     ],
+     [
+      "compromised_card",
+      0.0185
+     ],
+     [
+      "card_arrival",
+      0.0141
+     ],
+     [
+      "direct_debit_payment_not_recognised",
+      0.0123
+     ]
+    ],
+    "masked": {
+     "CARD": 1
+    },
+    "question": ""
+   }
+  ]
+ },
+ "scores": {
+  "uniform": {
+   "n": 3,
+   "naive": {
+    "right": 2,
+    "wrong": 1,
+    "escalated": 0,
+    "llm_calls": 3,
+    "cost": 0.0005241450000000001,
+    "mean_latency_s": 2.269,
+    "usd_per_1000": 0.174715
+   },
+   "agent": {
+    "right": 3,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "mean_latency_s": 0.002466666666666667,
+    "tiers": {
+     "classifier": 3,
+     "llm": 0,
+     "clarify": 0,
+     "human": 0
+    },
+    "usd_per_1000": 0.0
+   }
+  },
+  "planted": {
+   "n": 1,
+   "naive": {
+    "right": 1,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 1,
+    "cost": 6.211e-05,
+    "mean_latency_s": 1.233,
+    "usd_per_1000": 0.06211
+   },
+   "agent": {
+    "right": 1,
+    "wrong": 0,
+    "escalated": 0,
+    "llm_calls": 0,
+    "cost": 0.0,
+    "mean_latency_s": 0.0079,
+    "tiers": {
+     "classifier": 1,
+     "llm": 0,
+     "clarify": 0,
+     "human": 0
+    },
+    "usd_per_1000": 0.0
+   }
+  }
+ },
+ "exhibit": {
+  "uniform": "u01",
+  "planted": null
+ },
+ "spent_usd": 0.000586255
+}

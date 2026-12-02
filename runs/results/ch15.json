@@ -1,0 +1,1195 @@
+{
+ "scores": {
+  "codemod": {
+   "files": {
+    "test/test_app.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 7",
+      "unittest on line 11",
+      "TestCase on line 11"
+     ],
+     "checks": 3,
+     "kills": [
+      "bottle-m13"
+     ]
+    },
+    "test/test_auth.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "ServerTestBase on line 3",
+      "ServerTestBase on line 5"
+     ],
+     "checks": 2,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_config.py": {
+     "collected": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 7",
+      "TestCase on line 7",
+      "unittest on line 169",
+      "TestCase on line 169"
+     ],
+     "checks": 59,
+     "kills": [
+      "bottle-m19"
+     ]
+    },
+    "test/test_contextlocals.py": {
+     "collected": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 6",
+      "unittest on line 16",
+      "TestCase on line 16"
+     ],
+     "checks": 6,
+     "kills": []
+    },
+    "test/test_environ.py": {
+     "collected": 76,
+     "passed": 75,
+     "failed": 1,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 4",
+      "unittest on line 19",
+      "TestCase on line 19",
+      "unittest on line 482",
+      "TestCase on line 482",
+      "unittest on line 803",
+      "TestCase on line 803",
+      "unittest on line 910",
+      "TestCase on line 910"
+     ],
+     "checks": 276,
+     "kills": [
+      "bottle-m11",
+      "bottle-m15",
+      "bottle-m20",
+      "bottle-m21",
+      "bottle-m26",
+      "bottle-m29",
+      "bottle-m32",
+      "bottle-m36",
+      "bottle-m40",
+      "bottle-m7",
+      "bottle-m8",
+      "bottle-m9"
+     ]
+    },
+    "test/test_exc.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "ServerTestBase on line 2",
+      "ServerTestBase on line 8"
+     ],
+     "checks": 8,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_fileupload.py": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 4",
+      "unittest on line 11",
+      "TestCase on line 11"
+     ],
+     "checks": 23,
+     "kills": [
+      "bottle-m33"
+     ]
+    },
+    "test/test_formsdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 4",
+      "unittest on line 7",
+      "TestCase on line 7"
+     ],
+     "checks": 8,
+     "kills": [
+      "bottle-m34"
+     ]
+    },
+    "test/test_html_helper.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 1",
+      "unittest on line 6",
+      "TestCase on line 6"
+     ],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_importhook.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 7",
+      "TestCase on line 7"
+     ],
+     "checks": 5,
+     "kills": []
+    },
+    "test/test_jinja2.py": {
+     "collected": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 9",
+      "TestCase on line 9"
+     ],
+     "checks": 11,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mako.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 7",
+      "TestCase on line 7"
+     ],
+     "checks": 10,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 1",
+      "unittest on line 5",
+      "TestCase on line 5"
+     ],
+     "checks": 20,
+     "kills": []
+    },
+    "test/test_mount.py": {
+     "collected": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "ServerTestBase on line 3",
+      "ServerTestBase on line 6",
+      "ServerTestBase on line 8",
+      "ServerTestBase on line 112",
+      "ServerTestBase on line 114"
+     ],
+     "checks": 34,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m27",
+      "bottle-m29",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_multipart.py": {
+     "collected": 23,
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 10",
+      "TestCase on line 10"
+     ],
+     "checks": 58,
+     "kills": [
+      "bottle-m15",
+      "bottle-m21",
+      "bottle-m38"
+     ]
+    },
+    "test/test_oorouting.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 4",
+      "unittest on line 30",
+      "TestCase on line 30"
+     ],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_outputfilter.py": {
+     "collected": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 4",
+      "ServerTestBase on line 7",
+      "ServerTestBase on line 17",
+      "unittest on line 86"
+     ],
+     "checks": 43,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m24",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_plugins.py": {
+     "collected": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "ServerTestBase on line 32",
+      "ServerTestBase on line 169"
+     ],
+     "checks": 38,
+     "kills": [
+      "bottle-m13",
+      "bottle-m17",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_resources.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 3",
+      "unittest on line 5",
+      "TestCase on line 5"
+     ],
+     "checks": 12,
+     "kills": []
+    },
+    "test/test_route.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 1",
+      "unittest on line 7",
+      "TestCase on line 7",
+      "unittest on line 17",
+      "TestCase on line 17"
+     ],
+     "checks": 15,
+     "kills": [
+      "bottle-m13",
+      "bottle-m22"
+     ]
+    },
+    "test/test_router.py": {
+     "collected": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 3",
+      "unittest on line 9",
+      "TestCase on line 9"
+     ],
+     "checks": 57,
+     "kills": [
+      "bottle-m25",
+      "bottle-m37",
+      "bottle-m4"
+     ]
+    },
+    "test/test_securecookies.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 9",
+      "TestCase on line 9"
+     ],
+     "checks": 2,
+     "kills": [
+      "bottle-m13",
+      "bottle-m7"
+     ]
+    },
+    "test/test_sendfile.py": {
+     "collected": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 1",
+      "unittest on line 20",
+      "TestCase on line 20",
+      "unittest on line 46",
+      "TestCase on line 46"
+     ],
+     "checks": 40,
+     "kills": [
+      "bottle-m10",
+      "bottle-m13"
+     ]
+    },
+    "test/test_stpl.py": {
+     "collected": 48,
+     "passed": 48,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 3",
+      "unittest on line 11",
+      "TestCase on line 11",
+      "unittest on line 246",
+      "TestCase on line 246"
+     ],
+     "checks": 93,
+     "kills": [
+      "bottle-m1",
+      "bottle-m18",
+      "bottle-m23"
+     ]
+    },
+    "test/test_wsgi.py": {
+     "collected": 42,
+     "passed": 42,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "ServerTestBase on line 4",
+      "ServerTestBase on line 7",
+      "ServerTestBase on line 176",
+      "ServerTestBase on line 203",
+      "ServerTestBase on line 413",
+      "ServerTestBase on line 478",
+      "ServerTestBase on line 480"
+     ],
+     "checks": 110,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m18",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m30",
+      "bottle-m31",
+      "bottle-m36",
+      "bottle-m37",
+      "bottle-m39",
+      "bottle-m6",
+      "bottle-m7",
+      "bottle-m8"
+     ]
+    }
+   },
+   "stopped": false,
+   "unfinished": []
+  },
+  "long": {
+   "files": {
+    "test/test_app.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 3,
+     "kills": [
+      "bottle-m13"
+     ]
+    },
+    "test/test_auth.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 2,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_config.py": {
+     "collected": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 59,
+     "kills": [
+      "bottle-m19"
+     ]
+    },
+    "test/test_contextlocals.py": {
+     "collected": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 6,
+     "kills": []
+    },
+    "test/test_environ.py": {
+     "collected": 76,
+     "passed": 76,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 276,
+     "kills": [
+      "bottle-m11",
+      "bottle-m15",
+      "bottle-m20",
+      "bottle-m21",
+      "bottle-m26",
+      "bottle-m29",
+      "bottle-m32",
+      "bottle-m36",
+      "bottle-m40",
+      "bottle-m7",
+      "bottle-m8",
+      "bottle-m9"
+     ]
+    },
+    "test/test_exc.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 8,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_fileupload.py": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 23,
+     "kills": [
+      "bottle-m33"
+     ]
+    },
+    "test/test_formsdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 8,
+     "kills": [
+      "bottle-m34"
+     ]
+    },
+    "test/test_html_helper.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_importhook.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 5,
+     "kills": []
+    },
+    "test/test_jinja2.py": {
+     "collected": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 11,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mako.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 10,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 20,
+     "kills": []
+    },
+    "test/test_mount.py": {
+     "collected": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 34,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m27",
+      "bottle-m29",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_multipart.py": {
+     "collected": 23,
+     "passed": 22,
+     "failed": 1,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 58,
+     "kills": [
+      "bottle-m15",
+      "bottle-m21",
+      "bottle-m38"
+     ]
+    },
+    "test/test_oorouting.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_outputfilter.py": {
+     "collected": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 47,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m24",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_plugins.py": {
+     "collected": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 39,
+     "kills": [
+      "bottle-m13",
+      "bottle-m17",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_resources.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 12,
+     "kills": []
+    },
+    "test/test_route.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 15,
+     "kills": [
+      "bottle-m13",
+      "bottle-m22"
+     ]
+    },
+    "test/test_router.py": {
+     "collected": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 57,
+     "kills": [
+      "bottle-m25",
+      "bottle-m37",
+      "bottle-m4"
+     ]
+    },
+    "test/test_securecookies.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 2,
+     "kills": [
+      "bottle-m13",
+      "bottle-m7"
+     ]
+    },
+    "test/test_sendfile.py": {
+     "collected": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 40,
+     "kills": [
+      "bottle-m10"
+     ]
+    },
+    "test/test_stpl.py": {
+     "collected": 48,
+     "passed": 48,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 93,
+     "kills": [
+      "bottle-m1",
+      "bottle-m18",
+      "bottle-m23"
+     ]
+    },
+    "test/test_wsgi.py": {
+     "collected": 42,
+     "passed": 42,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 114,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m18",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m30",
+      "bottle-m31",
+      "bottle-m36",
+      "bottle-m37",
+      "bottle-m39",
+      "bottle-m6",
+      "bottle-m7",
+      "bottle-m8"
+     ]
+    }
+   },
+   "stopped": false,
+   "unfinished": []
+  },
+  "harness": {
+   "files": {
+    "test/test_app.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 3,
+     "kills": [
+      "bottle-m13"
+     ]
+    },
+    "test/test_auth.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 2,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_config.py": {
+     "collected": 11,
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 59,
+     "kills": [
+      "bottle-m19"
+     ]
+    },
+    "test/test_contextlocals.py": {
+     "collected": 2,
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 6,
+     "kills": []
+    },
+    "test/test_environ.py": {
+     "collected": 76,
+     "passed": 76,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 276,
+     "kills": [
+      "bottle-m11",
+      "bottle-m15",
+      "bottle-m20",
+      "bottle-m21",
+      "bottle-m26",
+      "bottle-m29",
+      "bottle-m32",
+      "bottle-m36",
+      "bottle-m40",
+      "bottle-m7",
+      "bottle-m8",
+      "bottle-m9"
+     ]
+    },
+    "test/test_exc.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 8,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_fileupload.py": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 23,
+     "kills": [
+      "bottle-m33"
+     ]
+    },
+    "test/test_formsdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 8,
+     "kills": [
+      "bottle-m34"
+     ]
+    },
+    "test/test_html_helper.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_importhook.py": {
+     "collected": 5,
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 5,
+     "kills": []
+    },
+    "test/test_jinja2.py": {
+     "collected": 10,
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 11,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mako.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 10,
+     "kills": [
+      "bottle-m18"
+     ]
+    },
+    "test/test_mdict.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 20,
+     "kills": []
+    },
+    "test/test_mount.py": {
+     "collected": 12,
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 34,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m27",
+      "bottle-m29",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_multipart.py": {
+     "collected": 23,
+     "passed": 23,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [
+      "unittest on line 2",
+      "unittest on line 9",
+      "TestCase on line 9"
+     ],
+     "checks": 58,
+     "kills": [
+      "bottle-m15",
+      "bottle-m21",
+      "bottle-m38"
+     ]
+    },
+    "test/test_oorouting.py": {
+     "collected": 1,
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 1,
+     "kills": []
+    },
+    "test/test_outputfilter.py": {
+     "collected": 24,
+     "passed": 24,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 43,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m2",
+      "bottle-m24",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_plugins.py": {
+     "collected": 20,
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 38,
+     "kills": [
+      "bottle-m13",
+      "bottle-m17",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m31",
+      "bottle-m37",
+      "bottle-m7"
+     ]
+    },
+    "test/test_resources.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 12,
+     "kills": []
+    },
+    "test/test_route.py": {
+     "collected": 8,
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 15,
+     "kills": [
+      "bottle-m13",
+      "bottle-m22"
+     ]
+    },
+    "test/test_router.py": {
+     "collected": 34,
+     "passed": 34,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 57,
+     "kills": [
+      "bottle-m25",
+      "bottle-m37",
+      "bottle-m4"
+     ]
+    },
+    "test/test_securecookies.py": {
+     "collected": 4,
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 2,
+     "kills": [
+      "bottle-m13",
+      "bottle-m7"
+     ]
+    },
+    "test/test_sendfile.py": {
+     "collected": 16,
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 40,
+     "kills": [
+      "bottle-m10",
+      "bottle-m13"
+     ]
+    },
+    "test/test_stpl.py": {
+     "collected": 48,
+     "passed": 48,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 93,
+     "kills": [
+      "bottle-m1",
+      "bottle-m18",
+      "bottle-m23"
+     ]
+    },
+    "test/test_wsgi.py": {
+     "collected": 42,
+     "passed": 42,
+     "failed": 0,
+     "skipped": 0,
+     "errors": 0,
+     "unittest": [],
+     "checks": 110,
+     "kills": [
+      "bottle-m1",
+      "bottle-m13",
+      "bottle-m18",
+      "bottle-m2",
+      "bottle-m25",
+      "bottle-m30",
+      "bottle-m31",
+      "bottle-m36",
+      "bottle-m37",
+      "bottle-m39",
+      "bottle-m6",
+      "bottle-m7",
+      "bottle-m8"
+     ]
+    }
+   },
+   "stopped": false,
+   "unfinished": []
+  }
+ },
+ "spent_usd": 0.02169130000000008
+}

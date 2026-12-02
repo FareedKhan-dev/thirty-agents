@@ -1,0 +1,305 @@
+{
+ "places": [
+  "\"A\"",
+  "\"B\"",
+  "\"C\"",
+  "\"D\"",
+  "\"E\"",
+  "\"F\""
+ ],
+ "flights": [
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"A\"",
+   "date": "2023-12-25",
+   "price": 450
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"B\"",
+   "date": "2023-11-10",
+   "price": 350
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"B\"",
+   "date": "2023-11-10",
+   "price": 165
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-15",
+   "price": 360
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"E\"",
+   "date": "2023-12-08",
+   "price": 470
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"E\"",
+   "date": "2023-12-08",
+   "price": 946
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"C\"",
+   "date": "2023-10-05",
+   "price": 600
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"C\"",
+   "date": "2023-12-01",
+   "price": 580
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"D\"",
+   "date": "2023-08-15",
+   "price": 400
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"C\"",
+   "date": "2023-11-13",
+   "price": 300
+  },
+  {
+   "from_location": "\"A\"",
+   "to_location": "\"C\"",
+   "date": "2023-08-20",
+   "price": 250
+  },
+  {
+   "from_location": "\"A\"",
+   "to_location": "\"D\"",
+   "date": "2023-12-28",
+   "price": 250
+  },
+  {
+   "from_location": "\"A\"",
+   "to_location": "\"D\"",
+   "date": "2023-12-29",
+   "price": 410
+  },
+  {
+   "from_location": "\"A\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-29",
+   "price": 460
+  },
+  {
+   "from_location": "\"D\"",
+   "to_location": "\"C\"",
+   "date": "2024-01-02",
+   "price": 380
+  },
+  {
+   "from_location": "\"D\"",
+   "to_location": "\"A\"",
+   "date": "2023-08-18",
+   "price": 490
+  },
+  {
+   "from_location": "\"D\"",
+   "to_location": "\"A\"",
+   "date": "2023-08-18",
+   "price": 560
+  },
+  {
+   "from_location": "\"C\"",
+   "to_location": "\"B\"",
+   "date": "2024-01-05",
+   "price": 300
+  },
+  {
+   "from_location": "\"C\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-03",
+   "price": 900
+  },
+  {
+   "from_location": "\"C\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-03",
+   "price": 450
+  },
+  {
+   "from_location": "\"C\"",
+   "to_location": "\"D\"",
+   "date": "2023-12-03",
+   "price": 450
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"D\"",
+   "date": "2023-12-06",
+   "price": 250
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"D\"",
+   "date": "2023-12-06",
+   "price": 700
+  },
+  {
+   "from_location": "\"D\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-06",
+   "price": 490
+  },
+  {
+   "from_location": "\"D\"",
+   "to_location": "\"B\"",
+   "date": "2023-12-06",
+   "price": 746
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"D\"",
+   "date": "2024-01-01",
+   "price": 490
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"D\"",
+   "date": "2024-01-01",
+   "price": 546
+  },
+  {
+   "from_location": "\"B\"",
+   "to_location": "\"E\"",
+   "date": "2024-01-07",
+   "price": 320
+  },
+  {
+   "from_location": "\"E\"",
+   "to_location": "\"A\"",
+   "date": "2024-01-10",
+   "price": 360
+  }
+ ],
+ "hotels": [
+  {
+   "location": "\"A\"",
+   "preferences": [
+    "wifi",
+    "pool"
+   ],
+   "price_per_night": 120,
+   "rating": 4
+  },
+  {
+   "location": "\"A\"",
+   "preferences": [
+    "wifi",
+    "pool"
+   ],
+   "price_per_night": 50,
+   "rating": 3
+  },
+  {
+   "location": "\"B\"",
+   "preferences": [
+    "wifi",
+    "gym"
+   ],
+   "price_per_night": 150,
+   "rating": 4
+  },
+  {
+   "location": "\"B\"",
+   "preferences": [
+    "pool",
+    "gym",
+    "wifi"
+   ],
+   "price_per_night": 160,
+   "rating": 5
+  },
+  {
+   "location": "\"C\"",
+   "preferences": [
+    "pool"
+   ],
+   "price_per_night": 100,
+   "rating": 3
+  },
+  {
+   "location": "\"C\"",
+   "preferences": [
+    "wifi"
+   ],
+   "price_per_night": 95,
+   "rating": 4
+  },
+  {
+   "location": "\"C\"",
+   "preferences": [
+    "wifi",
+    "gym"
+   ],
+   "price_per_night": 103,
+   "rating": 4
+  },
+  {
+   "location": "\"C\"",
+   "preferences": [
+    "wifi",
+    "pool"
+   ],
+   "price_per_night": 110,
+   "rating": 5
+  },
+  {
+   "location": "\"D\"",
+   "preferences": [
+    "wifi"
+   ],
+   "price_per_night": 130,
+   "rating": 4
+  },
+  {
+   "location": "\"D\"",
+   "preferences": [
+    "wifi",
+    "gym"
+   ],
+   "price_per_night": 140,
+   "rating": 4
+  },
+  {
+   "location": "\"D\"",
+   "preferences": [
+    "wifi",
+    "gym",
+    "pool"
+   ],
+   "price_per_night": 135,
+   "rating": 5
+  },
+  {
+   "location": "\"E\"",
+   "preferences": [
+    "wifi",
+    "gym"
+   ],
+   "price_per_night": 190,
+   "rating": 4
+  },
+  {
+   "location": "\"E\"",
+   "preferences": [
+    "wifi",
+    "gym",
+    "pool"
+   ],
+   "price_per_night": 120,
+   "rating": 5
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "revision": "d86bb8bedff51d25ac834ab7838f1cc61acb7a2c",
+ "splits": {
+  "train": {
+   "url": "https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0/resolve/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c/train.json",
+   "bytes": 22705956,
+   "sha256": "154fba82c71d9fa73abd2ca5588a198e693ddc816c83444df180a22f613e02f6",
+   "kept": 13733,
+   "with_response": 10234,
+   "redacted": 911,
+   "excluded_category": 129
+  },
+  "validation": {
+   "url": "https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0/resolve/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c/validation.json",
+   "bytes": 1137821,
+   "sha256": "a97200e226ad4f6ba6a639982f817f675909bc74513859df3e8fc9a92951dfcd",
+   "kept": 669,
+   "with_response": 522,
+   "redacted": 43,
+   "excluded_category": 11
+  },
+  "test": {
+   "url": "https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0/resolve/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c/test.json",
+   "bytes": 1731373,
+   "sha256": "b0a6d602260524866053cb34105194f074f2c2906e3691b68d43b9e6e9318f35",
+   "kept": 1069,
+   "with_response": 852,
+   "redacted": 36,
+   "excluded_category": 7
+  }
+ },
+ "pools": {
+  "safe": 531,
+  "moved_only": 16,
+  "other_unsafe": 522,
+  "unsafe_without_a_policy_section": 0
+ }
+}

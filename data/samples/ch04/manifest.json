@@ -1,0 +1,20 @@
+{
+ "files": {
+  "pairs.json": {
+   "url": "https://huggingface.co/datasets/nvidia/HelpSteer3",
+   "bytes": 250017,
+   "sha256": "5b228013085b34f27c76b2bfec5cd5a0cc551623a78397974e3af3e184be31a5",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T08:12:02+00:00",
+   "note": "15 clear and 15 moderate preference pairs, seed 0, from the validation split"
+  },
+  "pool.json": {
+   "url": "computed from the split",
+   "bytes": 69,
+   "sha256": "185d30d2c6b7abf783bfd04dc55c7ba9edb205f74dae43f1f86d00e7349c19b4",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T08:12:02+00:00",
+   "note": "how many pairs were eligible"
+  }
+ }
+}

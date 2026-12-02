@@ -1,0 +1,11 @@
+  S0004-06142007000500017-1  alone: 1/4 right, 4 given, 0 consults, 3 req, $0.0011 | advisor: 1/4 right, 4 given, 1 consults, 3 req, $0.0376 | opus: 1/4 right, 5 given, 0 consults, 4 req, $0.0393
+  S0211-57352013000300012-1  alone: 8/12 right, 13 given, 0 consults, 7 req, $0.0030 | advisor: 6/12 right, 8 given, 1 consults, 4 req, $0.0677 | opus: 5/12 right, 7 given, 0 consults, 6 req, $0.0793
+  S0212-71992007000100007-1  alone: 8/15 right, 14 given, 0 consults, 6 req, $0.0026 | advisor: 5/15 right, 11 given, 1 consults, 8 req, $0.0766 | opus: 8/15 right, 14 given, 0 consults, 7 req, $0.0937
+  S0365-66912004000800009-1  alone: 1/12 right, 5 given, 0 consults, 4 req, $0.0015 | advisor: 2/12 right, 11 given, 1 consults, 6 req, $0.0661
+  S0365-66912009000100008-1  alone: 0/9 right, 8 given, 0 consults, 5 req, $0.0027 | advisor: 0/9 right, 8 given, 1 consults, 6 req, $0.0713
+  S0365-66912011001000003-2  alone: 0/2 right, 4 given, 0 consults, 4 req, $0.0016 | advisor: 0/2 right, 3 given, 1 consults, 4 req, $0.0442
+  S1130-14732005000500006-1  alone: 2/10 right, 5 given, 0 consults, 4 req, $0.0019 | advisor: 2/10 right, 7 given, 1 consults, 4 req, $0.0458
+  S1137-66272011000300023-1  alone: 4/23 right, 8 given, 0 consults, 5 req, $0.0022 | advisor: 1/23 right, 4 given, 1 consults, 3 req, $0.0507
+  S1139-76322009000700016-1  alone: 3/11 right, 3 given, 0 consults, 3 req, $0.0009 | advisor: 5/11 right, 5 given, 1 consults, 5 req, $0.0489
+  S1888-75462016000400180-1  alone: 2/14 right, 5 given, 0 consults, 4 req, $0.0023 | advisor: 2/14 right, 7 given, 1 consults, 6 req, $0.0796
+  spent $0.7426 in 193 s

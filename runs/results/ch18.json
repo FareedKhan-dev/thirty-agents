@@ -1,0 +1,689 @@
+{
+ "items": {
+  "79675c6e0bd911eba7f7acde48001122": {
+   "single": {
+    "answer": "Germany",
+    "read": [
+     "Ulzhan",
+     "Dana Blankstein",
+     "Kumari Mon",
+     "Ian Barry (director)",
+     "Peter Levin"
+    ],
+    "requests": 1,
+    "usd": 6.52e-05,
+    "seconds": 2.391676799976267,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "Germany",
+    "read": [],
+    "requests": 4,
+    "usd": 0.000328515,
+    "seconds": 9.724791299959179,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Ulzhan"
+      },
+      "result": "Ulzhan"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Ulzhan"
+      },
+      "result": "Ulzhan | director | Volker Schl\u00f6ndorff   [paragraph: Ulzhan]\nUlzhan | publication date | 2007   [paragraph: Ulzhan]\nUlzhan | cast member | Philippe Torreton   [paragraph: Ulzhan]\nUlzhan | cast member | Ayanat Xenbay   [paragraph: Ulzhan]\nUlzhan | cast member | David Bennent   [paragraph: Ulzhan]"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Volker Schl\u00f6ndorff"
+      },
+      "result": "Volker Schl\u00f6ndorff | date of birth | 31 March 1939   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | country | Germany   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | occupation | filmmaker   [paragraph: Volker Schl\u00f6ndorff]\nVolker Schl\u00f6ndorff | award received | Oscar   [paragraph: Volker"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Germany"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "00c75ffc0bde11eba7f7acde48001122": {
+   "single": {
+    "answer": "Paris",
+    "read": [
+     "Lettre ouverte",
+     "Ahmed Baba Misk\u00e9",
+     "Dana Blankstein",
+     "Jason Moore (director)",
+     "Kim Sung-su (director)"
+    ],
+    "requests": 1,
+    "usd": 0.00015910000000000002,
+    "seconds": 81.8633317000349,
+    "calls": [],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "Alexandria, Egypt",
+    "read": [],
+    "requests": 5,
+    "usd": 0.00037025000000000003,
+    "seconds": 311.08194940001704,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Lettre Ouverte"
+      },
+      "result": "Lettre ouverte"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Lettre ouverte"
+      },
+      "result": "Lettre ouverte | director | Alex Joff\u00e9   [paragraph: Lettre ouverte]\nLettre ouverte | publication year | 1953   [paragraph: Lettre ouverte]"
+     },
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Alex Joff\u00e9"
+      },
+      "result": "Alex Joff\u00e9"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Alex Joff\u00e9"
+      },
+      "result": "Alex Joff\u00e9 | date of birth | 18 November 1918   [paragraph: Alex Joff\u00e9]\nAlex Joff\u00e9 | date of death | 18 August 1995   [paragraph: Alex Joff\u00e9]\nAlex Joff\u00e9 | place of birth | Alexandria, Egypt   [paragraph: Alex Joff\u00e9]\nAlex Joff\u00e9 | place of death | Paris   [paragraph: Alex Joff\u00e9]\nAlex Joff\u00e9 | child | A"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Alexandria, Egypt"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 0
+   }
+  },
+  "3c68e44c0bdc11eba7f7acde48001122": {
+   "single": {
+    "answer": "Citerna",
+    "read": [
+     "Paolo II Vitelli",
+     "Angela de' Rossi",
+     "Taddea Malaspina",
+     "Alessandro Vitelli",
+     "Motherland (disambiguation)"
+    ],
+    "requests": 1,
+    "usd": 0.0001273,
+    "seconds": 1.1515100999968126,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 0
+   },
+   "walk": {
+    "answer": "The graph does not record a place of death for Alessandro Vitelli's father. His father is Paolo Vitelli (condottiero) (1461 \u2013 1 October 1499), who was executed by the Republic of Florence, but no place of death is given. (Alessandro's own place of death is Citerna, but that is not his father's.)",
+    "read": [
+     "Paolo Vitelli (condottiero)"
+    ],
+    "requests": 5,
+    "usd": 0.0007039300000000001,
+    "seconds": 6.947082500031684,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Alessandro Vitelli"
+      },
+      "result": "Alessandro Vitelli"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Alessandro Vitelli"
+      },
+      "result": "Paolo II Vitelli | father | Alessandro Vitelli   [paragraph: Paolo II Vitelli]\nAngela de' Rossi | spouse | Alessandro Vitelli   [paragraph: Angela de' Rossi]\nAlessandro Vitelli | date of birth | 1500   [paragraph: Alessandro Vitelli]\nAlessandro Vitelli | date of death | 1554   [paragraph: Alessandro"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Paolo Vitelli (condottiero)"
+      },
+      "result": "Paolo Vitelli (condottiero) | date of birth | 1461   [paragraph: Paolo Vitelli (condottiero)]\nPaolo Vitelli (condottiero) | date of death | 1 October 1499   [paragraph: Paolo Vitelli (condottiero)]\nPaolo Vitelli (condottiero) | place of birth | Citt\u00e0 di Castello   [paragraph: Paolo Vitelli (condotti"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Paolo II Vitelli"
+      },
+      "result": "Paolo II Vitelli | place of birth | Citt\u00e0 di Castello   [paragraph: Paolo II Vitelli]\nPaolo II Vitelli | place of death | Parma   [paragraph: Paolo II Vitelli]\nPaolo II Vitelli | mother | Angela de' Rossi   [paragraph: Paolo II Vitelli]\nPaolo II Vitelli | father | Alessandro Vitelli   [paragraph: Pa"
+     },
+     {
+      "name": "read_paragraph",
+      "args": {
+       "title": "Paolo Vitelli (condottiero)"
+      },
+      "result": "Paolo Vitelli (1461 \u2013 1 October 1499) was an Italian knight and condottiero as well as lord of Montone. He was born in Citt\u00e0 di Castello. He was the brother of Vitellozzo Vitelli, another condottiero. He worked as a mercenary for the republic of Florence, which he was suspected of treachery and exec"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "The graph does not record a place of death for Alessandro Vitelli's father. His father is Paolo Vitelli (condottiero) (1461 \u2013 1 October 1499), who was executed by the Republic of Florence, but no place of death is given. (Alessandro's own place of death is Citerna, but that is not his father's.)"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.04,
+    "cover": 1,
+    "judged": 0
+   }
+  },
+  "b5e9ef2c0bdd11eba7f7acde48001122": {
+   "single": {
+    "answer": "Homs, Syria (not stated in the paragraphs; from general knowledge)",
+    "read": [
+     "Juan Carlos Gumucio",
+     "Juan Carlos S\u00e1nchez Mart\u00ednez",
+     "Juan Carlos I of Spain",
+     "Juan Carlos Real",
+     "Juan Carlos P\u00e9rez Fr\u00edas"
+    ],
+    "requests": 1,
+    "usd": 0.0002834,
+    "seconds": 2.2602033999864943,
+    "calls": [],
+    "em": 0,
+    "f1": 0.2,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "Homs, Syria",
+    "read": [
+     "Juan Carlos Gumucio",
+     "Marie Colvin"
+    ],
+    "requests": 5,
+    "usd": 0.00056434,
+    "seconds": 5.394433400069829,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Juan Carlos Gumucio"
+      },
+      "result": "Juan Carlos Gumucio"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Juan Carlos Gumucio"
+      },
+      "result": "Juan Carlos Gumucio | full name | Juan Carlos Gumucio Quiroga   [paragraph: Juan Carlos Gumucio]\nJuan Carlos Gumucio | date of birth | November 7, 1949   [paragraph: Juan Carlos Gumucio]\nJuan Carlos Gumucio | date of death | February 25, 2002   [paragraph: Juan Carlos Gumucio]\nJuan Carlos Gumucio | "
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Marie Colvin"
+      },
+      "result": "Marie Colvin | full name | Marie Catherine Colvin   [paragraph: Marie Colvin]\nMarie Colvin | date of birth | January 12, 1956   [paragraph: Marie Colvin]\nMarie Colvin | date of death | February 22, 2012   [paragraph: Marie Colvin]\nMarie Colvin | country | United Kingdom   [paragraph: Marie Colvin]\nM"
+     },
+     {
+      "name": "read_paragraph",
+      "args": {
+       "title": "Juan Carlos Gumucio"
+      },
+      "result": "Juan Carlos Gumucio Quiroga (November 7, 1949 \u2013 February 25, 2002) was a Bolivian-born journalist and writer, and the second husband of Marie Colvin."
+     },
+     {
+      "name": "read_paragraph",
+      "args": {
+       "title": "Marie Colvin"
+      },
+      "result": "Marie Catherine Colvin (January 12, 1956 \u2013 February 22, 2012) was a British/American journalist who worked as a foreign affairs correspondent for the British newspaper \"The Sunday Times\" from 1985 until her death. She died while covering the siege of Homs in Syria. After her death, Stony Brook Unive"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Homs, Syria"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.667,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "019bed300bde11eba7f7acde48001122": {
+   "single": {
+    "answer": "Gala\u021bi",
+    "read": [
+     "\u0218tefan I. Neni\u021bescu",
+     "Ioan S. Neni\u021bescu",
+     "Cleomenes II",
+     "Charibert I",
+     "Kaya Alp"
+    ],
+    "requests": 1,
+    "usd": 0.0002185,
+    "seconds": 1.4031968000344932,
+    "calls": [],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "Gala\u021bi",
+    "read": [],
+    "requests": 4,
+    "usd": 0.00035934,
+    "seconds": 3.487948799971491,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "\u0218tefan I. Neni\u021bescu"
+      },
+      "result": "\u0218tefan I. Neni\u021bescu"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "\u0218tefan I. Neni\u021bescu"
+      },
+      "result": "Ioan S. Neni\u021bescu | child | \u0218tefan I. Neni\u021bescu   [paragraph: Ioan S. Neni\u021bescu]\n\u0218tefan I. Neni\u021bescu | father | Ioan S. Neni\u021bescu   [paragraph: \u0218tefan I. Neni\u021bescu]\n\u0218tefan I. Neni\u021bescu | mother | Elena \u0218tefan   [paragraph: \u0218tefan I. Neni\u021bescu]\n\u0218tefan I. Neni\u021bescu | date of birth | October 8, 1897   "
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Ioan S. Neni\u021bescu"
+      },
+      "result": "Ioan S. Neni\u021bescu | date of birth | April 11, 1854   [paragraph: Ioan S. Neni\u021bescu]\nIoan S. Neni\u021bescu | date of death | February 23, 1901   [paragraph: Ioan S. Neni\u021bescu]\nIoan S. Neni\u021bescu | place of birth | Gala\u021bi   [paragraph: Ioan S. Neni\u021bescu]\nIoan S. Neni\u021bescu | father | \u0218tefan Vasiliu   [parag"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Gala\u021bi"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "3972d2b60baf11ebab90acde48001122": {
+   "single": {
+    "answer": "Jeanne d'Albret, Queen of Navarre",
+    "read": [
+     "Gaston, Duke of Orl\u00e9ans",
+     "Philip, Duke of Orl\u00e9ans",
+     "Philip, Count of Vertus",
+     "Prince Henri of Orl\u00e9ans",
+     "Prince Jacques, Duke of Orl\u00e9ans"
+    ],
+    "requests": 1,
+    "usd": 0.0001698,
+    "seconds": 1.6381159000447951,
+    "calls": [],
+    "em": 0,
+    "f1": 0.571,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "Jeanne d'Albret",
+    "read": [],
+    "requests": 4,
+    "usd": 0.000373395,
+    "seconds": 4.147055600013118,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Gaston, Duke of Orl\u00e9ans"
+      },
+      "result": "Gaston, Duke of Orl\u00e9ans"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Gaston, Duke of Orl\u00e9ans"
+      },
+      "result": "Gaston, Duke of Orl\u00e9ans | date of birth | 24 April 1608   [paragraph: Gaston, Duke of Orl\u00e9ans]\nGaston, Duke of Orl\u00e9ans | date of death | 2 February 1660   [paragraph: Gaston, Duke of Orl\u00e9ans]\nGaston, Duke of Orl\u00e9ans | father | Henry IV of France   [paragraph: Gaston, Duke of Orl\u00e9ans]\nGaston, Duke of"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Henry IV of France"
+      },
+      "result": "Henry IV of France | date of birth | 13 December 1553   [paragraph: Henry IV of France]\nHenry IV of France | date of death | 14 May 1610   [paragraph: Henry IV of France]\nHenry IV of France | father | Antoine de Bourbon   [paragraph: Henry IV of France]\nHenry IV of France | mother | Jeanne d'Albret "
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Jeanne d'Albret"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "94dd39d80bdd11eba7f7acde48001122": {
+   "single": {
+    "answer": "Not stated in the paragraphs. Remigius's father was Charles Martel, but no birthplace is given for him.",
+    "read": [
+     "Place of birth",
+     "Motherland (disambiguation)",
+     "Remigius of Rouen",
+     "Place of origin",
+     "Flavius of Rouen"
+    ],
+    "requests": 1,
+    "usd": 0.0002635,
+    "seconds": 1.909142200020142,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 0
+   },
+   "walk": {
+    "answer": "The knowledge graph does not record a place of birth for Charles Martel, Remigius of Rouen's father. His paragraph gives only his dates (688 \u2013 22 October 741) and his parentage (son of Pepin of Herstal and Alpaida), with no birthplace.",
+    "read": [
+     "Charles Martel"
+    ],
+    "requests": 6,
+    "usd": 0.000560285,
+    "seconds": 9.569844900048338,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Remigius of Rouen"
+      },
+      "result": "Remigius of Rouen"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Remigius of Rouen"
+      },
+      "result": "Remigius of Rouen | father | Charles Martel   [paragraph: Remigius of Rouen]\nRemigius of Rouen | mother | Ruodhaid   [paragraph: Remigius of Rouen]\nRemigius of Rouen | date of death | 771   [paragraph: Remigius of Rouen]\nRemigius of Rouen | sibling | Pepin the Short   [paragraph: Remigius of Rouen]"
+     },
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Charles Martel"
+      },
+      "result": "Charles Martel"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Charles Martel"
+      },
+      "result": "Remigius of Rouen | father | Charles Martel   [paragraph: Remigius of Rouen]\nCharles Martel | date of birth | 688   [paragraph: Charles Martel]\nCharles Martel | date of death | 22 October 741   [paragraph: Charles Martel]\nCharles Martel | father | Pepin of Herstal   [paragraph: Charles Martel]\nCharl"
+     },
+     {
+      "name": "read_paragraph",
+      "args": {
+       "title": "Charles Martel"
+      },
+      "result": "Charles Martel (688 \u2013 22 October 741) was a Frankish statesman and military leader who, as Duke and Prince of the Franks and Mayor of the Palace, was the \"de facto\" ruler of Francia from 718 until his death. He was a son of the Frankish statesman Pepin of Herstal and Pepin's mistress, a noblewoman n"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "The knowledge graph does not record a place of birth for Charles Martel, Remigius of Rouen's father. His paragraph gives only his dates (688 \u2013 22 October 741) and his parentage (son of Pepin of Herstal and Alpaida), with no birthplace."
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.05,
+    "cover": 1,
+    "judged": 0
+   }
+  },
+  "b5b63b160bdb11eba7f7acde48001122": {
+   "single": {
+    "answer": "The paragraphs do not say where Andrew Bowler graduated from.",
+    "read": [
+     "Gigi Causey",
+     "Denise Boutte",
+     "Sigma Xi",
+     "Lamman Rucker",
+     "Liberty Ross"
+    ],
+    "requests": 1,
+    "usd": 0.00014910000000000002,
+    "seconds": 1.5537947000120766,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 0
+   },
+   "walk": {
+    "answer": "Tisch School of the Arts of New York University",
+    "read": [
+     "Andrew Bowler"
+    ],
+    "requests": 5,
+    "usd": 0.00036425,
+    "seconds": 4.266762799932621,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Gigi Causey"
+      },
+      "result": "Gigi Causey"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Gigi Causey"
+      },
+      "result": "Gigi Causey | country | United States   [paragraph: Gigi Causey]\nGigi Causey | spouse | Andrew Bowler   [paragraph: Gigi Causey]\nAndrew Bowler | spouse | Gigi Causey   [paragraph: Andrew Bowler]"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Andrew Bowler"
+      },
+      "result": "Gigi Causey | spouse | Andrew Bowler   [paragraph: Gigi Causey]\nAndrew Bowler | country | United States   [paragraph: Andrew Bowler]\nAndrew Bowler | spouse | Gigi Causey   [paragraph: Andrew Bowler]"
+     },
+     {
+      "name": "read_paragraph",
+      "args": {
+       "title": "Andrew Bowler"
+      },
+      "result": "Andrew Bowler is an American filmmaker. On January 24, 2012, he was nominated for an Academy Award for the short film \"Time Freak\". In 2018, he made it a feature-length film. Bowler graduated from the Tisch School of the Arts of New York University in 1996."
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "Tisch School of the Arts of New York University"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.222,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "71d8e20e0bdb11eba7f7acde48001122": {
+   "single": {
+    "answer": "The paragraphs do not state the place of birth of Vincent Novello, Clara Novello's father.",
+    "read": [
+     "Place of birth",
+     "Motherland (disambiguation)",
+     "Clara Novello Davies",
+     "Place of origin",
+     "Clara Novello"
+    ],
+    "requests": 1,
+    "usd": 0.0002544,
+    "seconds": 2.7255242000101134,
+    "calls": [],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 0
+   },
+   "walk": {
+    "answer": "London",
+    "read": [],
+    "requests": 4,
+    "usd": 0.000357095,
+    "seconds": 4.136438000074122,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Clara Novello"
+      },
+      "result": "Clara Novello"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Clara Novello"
+      },
+      "result": "Clara Novello | date of birth | 10 June 1818   [paragraph: Clara Novello]\nClara Novello | date of death | 12 March 1908   [paragraph: Clara Novello]\nClara Novello | father | Vincent Novello   [paragraph: Clara Novello]\nClara Novello | mother | Mary Sabilla Hehl   [paragraph: Clara Novello]\nClara Nov"
+     },
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Vincent Novello"
+      },
+      "result": "Vincent Novello"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Vincent Novello"
+      },
+      "result": "Vincent Novello | date of birth | 6 September 1781   [paragraph: Vincent Novello]\nVincent Novello | date of death | 9 August 1861   [paragraph: Vincent Novello]\nVincent Novello | place of birth | London   [paragraph: Vincent Novello]\nClara Novello | father | Vincent Novello   [paragraph: Clara Novel"
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "London"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   }
+  },
+  "ece1bdae0bdb11eba7f7acde48001122": {
+   "single": {
+    "answer": "British",
+    "read": [
+     "Madeleine (1950 film)",
+     "Dana Blankstein",
+     "Kumari Mon",
+     "Ian Barry (director)",
+     "Ah Nian"
+    ],
+    "requests": 1,
+    "usd": 8.6e-05,
+    "seconds": 1.706262500025332,
+    "calls": [],
+    "em": 1,
+    "f1": 1.0,
+    "cover": 1,
+    "judged": 1
+   },
+   "walk": {
+    "answer": "English (England)",
+    "read": [],
+    "requests": 4,
+    "usd": 0.00036343,
+    "seconds": 5.052230799978133,
+    "calls": [
+     {
+      "name": "find_entity",
+      "args": {
+       "name": "Madeleine (1950 Film)"
+      },
+      "result": "Madeleine (1950 film)"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "Madeleine (1950 film)"
+      },
+      "result": "Madeleine (1950 film) | director | David Lean   [paragraph: Madeleine (1950 film)]\nMadeleine (1950 film) | publication date | 1950   [paragraph: Madeleine (1950 film)]\nMadeleine (1950 film) | cast member | Ann Todd   [paragraph: Madeleine (1950 film)]\nMadeleine (1950 film) | cast member | Ivan Desny"
+     },
+     {
+      "name": "relations",
+      "args": {
+       "entity": "David Lean"
+      },
+      "result": "Madeleine (1950 film) | director | David Lean   [paragraph: Madeleine (1950 film)]\nDavid Lean | date of birth | 25 March 1908   [paragraph: David Lean]\nDavid Lean | date of death | 16 April 1991   [paragraph: David Lean]\nDavid Lean | country | England   [paragraph: David Lean]\nDavid Lean | spouse | "
+     },
+     {
+      "name": "answer",
+      "args": {
+       "text": "English (England)"
+      },
+      "result": "done"
+     }
+    ],
+    "em": 0,
+    "f1": 0.0,
+    "cover": 0,
+    "judged": 1
+   }
+  }
+ },
+ "paragraphs": 407,
+ "triples": 1392,
+ "entities": 1496
+}

@@ -1,0 +1,1644 @@
+[
+ {
+  "name": "analyze_structure",
+  "description": "Analyze a structure of a building based on its Id and floor numbers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "building_id": {
+     "description": "The unique identification number of the building.",
+     "type": "string"
+    },
+    "floors": {
+     "description": "Floor numbers to be analyzed.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "mode": {
+     "description": "Mode of analysis, e.g. 'static' or 'dynamic'. Default is 'static'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "building_id",
+    "floors"
+   ]
+  }
+ },
+ {
+  "name": "art_auction.fetch_artwork_price",
+  "description": "Fetch the price of a specific artwork on the auction platform.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "artwork_name": {
+     "description": "The name of the artwork to be searched.",
+     "type": "string"
+    },
+    "artist": {
+     "description": "The artist's name to ensure the precise artwork is fetched.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The platform where the artwork's price should be fetched from.",
+     "default": "all",
+     "type": "string"
+    }
+   },
+   "required": [
+    "artwork_name",
+    "artist"
+   ]
+  }
+ },
+ {
+  "name": "biological.calc_energy",
+  "description": "Calculate energy from amount of substance based on its molecular composition.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "mols": {
+     "description": "Amount of substance in moles.",
+     "type": "integer"
+    },
+    "substance": {
+     "description": "The chemical formula of the substance.",
+     "type": "string"
+    },
+    "joules_per_mol": {
+     "description": "The energy produced or required for the reaction, default value for glucose is 2800 kJ/mol",
+     "default": 2800,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "mols",
+    "substance"
+   ]
+  }
+ },
+ {
+  "name": "board_game.chess.get_top_players",
+  "description": "Find top chess players in a location based on rating.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city you want to find the players from.",
+     "type": "string"
+    },
+    "minimum_rating": {
+     "description": "Minimum rating to filter the players.",
+     "type": "integer"
+    },
+    "number_of_players": {
+     "description": "Number of players you want to retrieve, default value is 10",
+     "default": 10,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "minimum_rating"
+   ]
+  }
+ },
+ {
+  "name": "boardgame.get_info",
+  "description": "Retrieve detailed information of a board game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Name of the board game.",
+     "type": "string"
+    },
+    "parameters": {
+     "description": "Game characteristics interested.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "player count",
+       "playing time",
+       "age",
+       "mechanics",
+       "rating"
+      ],
+      "type": "string"
+     }
+    },
+    "language": {
+     "description": "The preferred language for the game information, default is English",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "parameters"
+   ]
+  }
+ },
+ {
+  "name": "calculate_BMI",
+  "description": "Calculate the Body Mass Index (BMI) given a person's weight and height.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "weight_kg": {
+     "description": "The weight of the person in kilograms.",
+     "type": "integer"
+    },
+    "height_m": {
+     "description": "The height of the person in meters.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "weight_kg",
+    "height_m"
+   ]
+  }
+ },
+ {
+  "name": "calculate_carbon_footprint",
+  "description": "Calculate the estimated carbon footprint of a lifestyle based on factors such as daily driving distance, weekly meat consumption, and yearly trash production.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "daily_miles": {
+     "description": "The daily driving distance in miles.",
+     "type": "integer"
+    },
+    "meat_meals_per_week": {
+     "description": "The number of meat-based meals consumed per week.",
+     "type": "integer"
+    },
+    "annual_trash_weight": {
+     "description": "The yearly weight of trash production in pounds.",
+     "type": "integer"
+    },
+    "flights_per_year": {
+     "description": "The number of flights taken per year. Default is 0.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "daily_miles",
+    "meat_meals_per_week",
+    "annual_trash_weight"
+   ]
+  }
+ },
+ {
+  "name": "calculate_cell_density",
+  "description": "Calculate the cell density of a biological sample based on its optical density and the experiment dilution.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "optical_density": {
+     "description": "The optical density of the sample, usually obtained from a spectrophotometer reading.",
+     "type": "number"
+    },
+    "dilution": {
+     "description": "The dilution factor applied during the experiment.",
+     "type": "integer"
+    },
+    "calibration_factor": {
+     "description": "The calibration factor to adjust the density, default value is 1e9 assuming cell density is in CFU/mL.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "optical_density",
+    "dilution"
+   ]
+  }
+ },
+ {
+  "name": "calculate_mutual_fund_balance",
+  "description": "Calculate the final balance of a mutual fund investment based on the total initial investment, annual yield rate and the time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "investment_amount": {
+     "description": "The initial total amount invested in the fund.",
+     "type": "integer"
+    },
+    "annual_yield": {
+     "description": "The annual yield rate of the fund.",
+     "type": "number"
+    },
+    "years": {
+     "description": "The period of time for the fund to mature.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "investment_amount",
+    "annual_yield",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "calculate_probability",
+  "description": "Calculate the probability of an event.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "total_outcomes": {
+     "description": "Total number of possible outcomes.",
+     "type": "integer"
+    },
+    "favorable_outcomes": {
+     "description": "Number of outcomes considered as 'successful'.",
+     "type": "integer"
+    },
+    "round_to": {
+     "description": "Number of decimal places to round the result to.",
+     "default": 2,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "total_outcomes",
+    "favorable_outcomes"
+   ]
+  }
+ },
+ {
+  "name": "calculate_shortest_distance",
+  "description": "Calculate the shortest driving distance between two locations.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_location": {
+     "description": "The starting location for the drive.",
+     "type": "string"
+    },
+    "end_location": {
+     "description": "The destination location for the drive.",
+     "type": "string"
+    },
+    "route_preference": {
+     "description": "The preferred type of route.",
+     "enum": [
+      "Shortest",
+      "Scenic"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "start_location",
+    "end_location",
+    "route_preference"
+   ]
+  }
+ },
+ {
+  "name": "chi_squared_test",
+  "description": "Performs a Chi-Squared test for independence on a 2x2 contingency table.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "table": {
+     "description": "A 2x2 contingency table presented in array form.",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     }
+    },
+    "alpha": {
+     "description": "Significance level for the Chi-Squared test. Default is 0.05.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "table"
+   ]
+  }
+ },
+ {
+  "name": "concert.get_details",
+  "description": "Fetch the details for a particular concert based on the artist and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "artist": {
+     "description": "Name of the artist/band who's performing.",
+     "type": "string"
+    },
+    "location": {
+     "description": "City where the concert is taking place.",
+     "type": "string"
+    },
+    "date": {
+     "description": "Date of the concert in 'mm-yyyy' format. Default is the current month if not specified.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "artist",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "convert.rgb_to_hex",
+  "description": "Converts RGB values to Hexadecimal color code.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "r": {
+     "description": "The Red component.",
+     "type": "integer"
+    },
+    "g": {
+     "description": "The Green component.",
+     "type": "integer"
+    },
+    "b": {
+     "description": "The Blue component.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "r",
+    "g",
+    "b"
+   ]
+  }
+ },
+ {
+  "name": "country_info.population",
+  "description": "Fetch the current population of a specified country.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "Name of the country.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "create_player_profile",
+  "description": "Create a new player profile with character name, class and starting level.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The desired name of the player.",
+     "type": "string"
+    },
+    "_class": {
+     "description": "The character class for the player",
+     "type": "string"
+    },
+    "starting_level": {
+     "description": "The starting level for the player",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "player_name",
+    "_class"
+   ]
+  }
+ },
+ {
+  "name": "crime_statute_lookup",
+  "description": "Look up the criminal statutes in a specific jurisdiction to find possible punishments for a specific crime.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "jurisdiction": {
+     "description": "The jurisdiction to search in, usually a state or country.",
+     "type": "string"
+    },
+    "crime": {
+     "description": "The crime to search for.",
+     "type": "string"
+    },
+    "detail_level": {
+     "description": "How detailed of a report to return. Optional, default is 'basic'.",
+     "enum": [
+      "basic",
+      "detailed"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "jurisdiction",
+    "crime"
+   ]
+  }
+ },
+ {
+  "name": "event_search",
+  "description": "Search for events happening in a specific location for a future date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the event information for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of future days for which to retrieve the event information.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "fetch_DNA_sequence",
+  "description": "Retrieve the sequence of a DNA molecule with the given id from a public database.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "DNA_id": {
+     "description": "Unique ID of the DNA molecule in the database.",
+     "type": "string"
+    },
+    "format": {
+     "description": "Optional parameter to get sequence in specific format (default to 'fasta').",
+     "type": "string"
+    },
+    "upstream": {
+     "description": "Optional parameter to include certain number of base pairs upstream the DNA sequence (default to 0).",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "DNA_id"
+   ]
+  }
+ },
+ {
+  "name": "functions.intersect",
+  "description": "Locate the intersection points of two functions.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "function1": {
+     "description": "First function given as a string with x as the variable, e.g. 3x+2",
+     "type": "string"
+    },
+    "function2": {
+     "description": "Second function given as a string with x as the variable, e.g. 2x+3",
+     "type": "string"
+    }
+   },
+   "required": [
+    "function1",
+    "function2"
+   ]
+  }
+ },
+ {
+  "name": "future_value",
+  "description": "Calculates the future value of an investment given an interest rate and time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_investment": {
+     "description": "The initial investment amount.",
+     "type": "number"
+    },
+    "interest_rate": {
+     "description": "The annual interest rate (as a decimal).",
+     "type": "number"
+    },
+    "time": {
+     "description": "The number of time periods the money is invested for.",
+     "type": "integer"
+    },
+    "num_compoundings": {
+     "description": "The number of times that interest is compounded per time period.",
+     "default": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "initial_investment",
+    "interest_rate",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "game_stats.fetch_player_statistics",
+  "description": "Fetch player statistics for a specific video game for a given user.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The name of the video game.",
+     "type": "string"
+    },
+    "username": {
+     "description": "The username of the player.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The platform user is playing on.",
+     "default": "PC",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "username"
+   ]
+  }
+ },
+ {
+  "name": "generate_law_contract",
+  "description": "Generates a customized law contract given involved parties, contract type and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "parties": {
+     "description": "Parties involved in the contract.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "contract_type": {
+     "description": "Type of the contract.",
+     "type": "string"
+    },
+    "location": {
+     "description": "Location where the contract will be in effect.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "parties",
+    "contract_type",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "getTopAssists",
+  "description": "Returns the top assist makers for a specific competition and team",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "competition": {
+     "description": "The name of the competition (for example, 'UEFA Champions League').",
+     "type": "string"
+    },
+    "team": {
+     "description": "The name of the team (for example, 'Barcelona').",
+     "type": "string"
+    },
+    "number": {
+     "description": "The number of top assist makers to retrieve.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "competition",
+    "team",
+    "number"
+   ]
+  }
+ },
+ {
+  "name": "getTopGoalScorers",
+  "description": "Returns the top goal scorers for a specific competition and team",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "competition": {
+     "description": "The name of the competition (for example, 'UEFA Champions League').",
+     "type": "string"
+    },
+    "team": {
+     "description": "The name of the team (for example, 'Barcelona').",
+     "type": "string"
+    },
+    "number": {
+     "description": "The number of top goal scorers to retrieve.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "competition",
+    "team",
+    "number"
+   ]
+  }
+ },
+ {
+  "name": "get_air_quality",
+  "description": "Retrieve real-time air quality and pollution data for a specific location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the air quality data for.",
+     "type": "string"
+    },
+    "detail": {
+     "description": "If true, additional data like PM2.5, PM10, ozone levels, and pollution sources will be retrieved. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "get_historical_GDP",
+  "description": "Retrieve historical GDP data for a specific country and time range.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "The country for which the historical GDP data is required.",
+     "type": "string"
+    },
+    "start_year": {
+     "description": "Starting year of the period for which GDP data is required.",
+     "type": "integer"
+    },
+    "end_year": {
+     "description": "Ending year of the period for which GDP data is required.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "country",
+    "start_year",
+    "end_year"
+   ]
+  }
+ },
+ {
+  "name": "get_museum_hours",
+  "description": "Retrieve opening hours of a specified museum for the specified day.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "museum_name": {
+     "description": "The name of the museum.",
+     "type": "string"
+    },
+    "day": {
+     "description": "Day of the week.",
+     "enum": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "museum_name",
+    "day"
+   ]
+  }
+ },
+ {
+  "name": "get_user_info",
+  "description": "Retrieve details for a specific user by their unique identifier.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "user_id": {
+     "description": "The unique identifier of the user. It is used to fetch the specific user details from the database.",
+     "type": "integer"
+    },
+    "special": {
+     "description": "Any special information or parameters that need to be considered while fetching user details.",
+     "default": "none",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_id"
+   ]
+  }
+ },
+ {
+  "name": "gym.find_nearby",
+  "description": "Locate nearby gyms based on specific criteria like types of fitness classes availability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Nashville, TN",
+     "type": "string"
+    },
+    "classes": {
+     "description": "Types of fitness classes offered in the gym. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Yoga",
+       "Spin",
+       "Zumba",
+       "CrossFit"
+      ],
+      "type": "string"
+     }
+    },
+    "equipment": {
+     "description": "Types of gym equipment available. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Treadmills",
+       "Ellipticals",
+       "Weight Machines",
+       "Free Weights"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "highest_grade",
+  "description": "This function finds the subject where the student got the highest score.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "gradeDict": {
+     "description": "A dictionary where keys represent subjects and values represent scores",
+     "type": "object"
+    }
+   },
+   "required": [
+    "gradeDict"
+   ]
+  }
+ },
+ {
+  "name": "inventory.restock_check",
+  "description": "Checks the inventory levels for specified items and determines if restocking is required based on minimum threshold levels.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "item_ids": {
+     "description": "A list of unique integer identifiers for items to check in the inventory.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "threshold": {
+     "description": "The minimum inventory level before restocking is triggered.",
+     "type": "integer"
+    },
+    "include_discontinued": {
+     "description": "Whether to include discontinued items in the restock check.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "item_ids",
+    "threshold"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.calculate_acceleration",
+  "description": "Calculates the acceleration of an object under given conditions.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_speed": {
+     "description": "The initial speed of the object.",
+     "type": "number"
+    },
+    "final_speed": {
+     "description": "The final speed of the object.",
+     "type": "number"
+    },
+    "time": {
+     "description": "The time in seconds it took the object to reach the final speed.",
+     "type": "number"
+    },
+    "distance": {
+     "description": "The distance in meters the object has traveled.",
+     "default": 0,
+     "type": "number"
+    }
+   },
+   "required": [
+    "initial_speed",
+    "final_speed",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.calculate_final_speed",
+  "description": "Calculate the final speed of an object that starts from an initial speed and then accelerates for a certain duration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_speed": {
+     "description": "The initial speed of the moving object in m/s.",
+     "type": "number"
+    },
+    "acceleration": {
+     "description": "The rate of change of speed, m/s^2.",
+     "type": "number"
+    },
+    "time": {
+     "description": "The time interval during which the acceleration is applied, in seconds.",
+     "type": "number"
+    },
+    "rounding": {
+     "description": "The number of decimals to round off the result (optional).",
+     "default": 2,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "initial_speed",
+    "acceleration",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.distance",
+  "description": "Find the distance traveled by an object moving under constant acceleration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_velocity": {
+     "description": "The initial velocity of the object in m/s.",
+     "type": "number"
+    },
+    "time": {
+     "description": "The time in seconds the object has been moving.",
+     "type": "integer"
+    },
+    "acceleration": {
+     "description": "The acceleration of the object in m/s^2. Default value is -9.81 (Earth's gravity)",
+     "type": "number"
+    }
+   },
+   "required": [
+    "initial_velocity",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.final_velocity_from_distance",
+  "description": "Calculate the final velocity of an object given the acceleration and distance travelled, assuming initial velocity is 0.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "acceleration": {
+     "description": "Acceleration of the object, m/s^2.",
+     "type": "integer"
+    },
+    "distance": {
+     "description": "Distance traveled by the object, m.",
+     "type": "integer"
+    },
+    "initial_velocity": {
+     "description": "Initial velocity of the object. Default is 0, m/s",
+     "type": "number"
+    }
+   },
+   "required": [
+    "acceleration",
+    "distance"
+   ]
+  }
+ },
+ {
+  "name": "law.civil.get_case_details",
+  "description": "Retrieve the details of a Supreme Court case given its title.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "case_title": {
+     "description": "Title of the Supreme Court case.",
+     "type": "string"
+    },
+    "include_dissent": {
+     "description": "If true, the output will include details of the dissenting opinion.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "case_title",
+    "include_dissent"
+   ]
+  }
+ },
+ {
+  "name": "law_case_search",
+  "description": "Search and retrieve law cases based on the topic, timeline, and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "description": "The subject matter of the case.",
+     "type": "string"
+    },
+    "year_range": {
+     "description": "The start and end year for searching cases.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "location": {
+     "description": "The location where the case is being heard.",
+     "type": "string"
+    },
+    "judicial_system": {
+     "description": "The specific judicial system in which to search (e.g. 'federal', 'state').",
+     "default": "all",
+     "type": "string"
+    }
+   },
+   "required": [
+    "topic",
+    "year_range",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "lawsuit_info",
+  "description": "Retrieves details of a lawsuit given a case number",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "case_number": {
+     "description": "The unique identifier of the lawsuit case",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year in which the lawsuit case was initiated. Default is 2023 if not specified.",
+     "default": 2023,
+     "type": "integer"
+    },
+    "location": {
+     "description": "The location or court jurisdiction where the case was filed. Default is 'all'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "case_number"
+   ]
+  }
+ },
+ {
+  "name": "library.reserve_book",
+  "description": "Reserves a book in the library if available.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "book_id": {
+     "description": "The id of the book to reserve.",
+     "type": "string"
+    },
+    "branch_id": {
+     "description": "The id of the library branch to reserve from.",
+     "type": "string"
+    },
+    "return_date": {
+     "description": "The date the book is to be returned (optional). Default is ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "book_id",
+    "branch_id"
+   ]
+  }
+ },
+ {
+  "name": "library.search_books",
+  "description": "Search for a book in a given library with optional parameters",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "Name or city of library",
+     "type": "string"
+    },
+    "genre": {
+     "description": "Genre of the book",
+     "type": "string"
+    },
+    "title": {
+     "description": "Title of the book. Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "genre"
+   ]
+  }
+ },
+ {
+  "name": "maps.get_distance_duration",
+  "description": "Retrieve the travel distance and estimated travel time from one location to another via car",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_location": {
+     "description": "Starting point of the journey",
+     "type": "string"
+    },
+    "end_location": {
+     "description": "Ending point of the journey",
+     "type": "string"
+    },
+    "traffic": {
+     "description": "If true, considers current traffic. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "start_location",
+    "end_location"
+   ]
+  }
+ },
+ {
+  "name": "music_composer.create_mix",
+  "description": "Create a mix of a song based on a particular music scale and duration",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "scale": {
+     "description": "The musical scale to be used. E.g: C Major, A Minor, etc.",
+     "type": "string"
+    },
+    "note_duration": {
+     "description": "Duration of each note. Options: 'whole', 'half', 'quarter', 'eighth', 'sixteenth'.",
+     "enum": [
+      "whole",
+      "half",
+      "quarter",
+      "eighth",
+      "sixteenth"
+     ],
+     "type": "string"
+    },
+    "track_length": {
+     "description": "Length of the mix track in seconds.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "scale",
+    "note_duration",
+    "track_length"
+   ]
+  }
+ },
+ {
+  "name": "physical.calc_work",
+  "description": "Calculate the work from energy.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "energy": {
+     "description": "The total energy produced.",
+     "type": "number"
+    },
+    "distance": {
+     "description": "The distance over which the work is done.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "energy",
+    "distance"
+   ]
+  }
+ },
+ {
+  "name": "prob_dist.binomial",
+  "description": "Compute the probability of having 'success' outcome from binomial distribution.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "trials": {
+     "description": "The number of independent experiments.",
+     "type": "integer"
+    },
+    "successes": {
+     "description": "The number of success events.",
+     "type": "integer"
+    },
+    "p": {
+     "description": "The probability of success on any given trial, defaults to 0.5",
+     "type": "number"
+    }
+   },
+   "required": [
+    "trials",
+    "successes"
+   ]
+  }
+ },
+ {
+  "name": "property_valuation.get",
+  "description": "Get estimated value of a property based on location, specifications and age",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the property is located, e.g. San Diego, CA.",
+     "type": "string"
+    },
+    "propertyType": {
+     "description": "Type of property such as villa, condo, apartment, etc.",
+     "type": "string"
+    },
+    "bedrooms": {
+     "description": "Number of bedrooms required in the property.",
+     "type": "integer"
+    },
+    "age": {
+     "description": "Age of the property in years.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "propertyType",
+    "bedrooms",
+    "age"
+   ]
+  }
+ },
+ {
+  "name": "recipe_finder.find",
+  "description": "Find a recipe based on dietary preferences, number of servings, and preparation time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "servings": {
+     "description": "The number of people that the recipe should serve.",
+     "type": "integer"
+    },
+    "diet": {
+     "description": "Any dietary restrictions like 'vegan', 'vegetarian', 'gluten-free' etc.",
+     "type": "string"
+    },
+    "prep_time": {
+     "description": "The maximum amount of time (in minutes) the preparation should take. Default is 60 minutes.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "servings",
+    "diet"
+   ]
+  }
+ },
+ {
+  "name": "religion.get_origin",
+  "description": "Retrieves the origin and founder information of a specified religion.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion": {
+     "description": "Name of the religion for which to retrieve the founder and origin.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "religion"
+   ]
+  }
+ },
+ {
+  "name": "religious_history.get_papal_biography",
+  "description": "Retrieve the biography and main religious and historical contributions of a Pope based on his papal name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "papal_name": {
+     "description": "The papal name of the Pope.",
+     "type": "string"
+    },
+    "include_contributions": {
+     "description": "Include main contributions of the Pope in the response if true.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "papal_name",
+    "include_contributions"
+   ]
+  }
+ },
+ {
+  "name": "retrieve_religion_info",
+  "description": "Retrieve the history and main beliefs of a religion.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion_name": {
+     "description": "The name of the religion.",
+     "type": "string"
+    },
+    "detail_level": {
+     "description": "Level of detail for the returned information, either 'summary' or 'full'.",
+     "default": "summary",
+     "type": "string"
+    }
+   },
+   "required": [
+    "religion_name",
+    "detail_level"
+   ]
+  }
+ },
+ {
+  "name": "reverse_input",
+  "description": "Reverses the given input, returning the opposite or inverted form. For strings, it returns the characters in reverse order. For booleans, it returns the negation. For numbers, it returns the negative value.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "input_value": {
+     "description": "The value to be reversed. Can be a string, boolean, or number (integer or float)."
+    }
+   },
+   "required": [
+    "input_value"
+   ]
+  }
+ },
+ {
+  "name": "safeway.order",
+  "description": "Order specified items from a Safeway location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location of the Safeway store, e.g. Palo Alto, CA.",
+     "type": "string"
+    },
+    "items": {
+     "description": "List of items to order.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "quantity": {
+     "description": "Quantity of each item in the order list.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "location",
+    "items",
+    "quantity"
+   ]
+  }
+ },
+ {
+  "name": "science_history.get_discovery_details",
+  "description": "Retrieve the details of a scientific discovery based on the discovery name.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "discovery": {
+     "description": "The name of the discovery, e.g. Gravity",
+     "type": "string"
+    },
+    "method_used": {
+     "description": "The method used for the discovery, default value is 'default' which gives the most accepted method.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "discovery"
+   ]
+  }
+ },
+ {
+  "name": "sculptor_info.get",
+  "description": "Get information about a specific sculptor.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the sculptor.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "name": "sculpture_price.calculate",
+  "description": "Calculate the estimated price to commission a sculpture based on the material and size.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "material": {
+     "description": "The material used for the sculpture.",
+     "type": "string"
+    },
+    "size": {
+     "description": "The size of the sculpture in feet.",
+     "type": "integer"
+    },
+    "complexity": {
+     "description": "The complexity level of the sculpture. Default is 'medium'.",
+     "enum": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "default": "medium",
+     "type": "string"
+    }
+   },
+   "required": [
+    "material",
+    "size"
+   ]
+  }
+ },
+ {
+  "name": "sports_data.basketball.most_points_single_season",
+  "description": "Returns the record for the most points scored by a single player in one season of NBA, including the player name, points scored, and season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "league": {
+     "description": "The specific basketball league for which to fetch the record. In this case, 'NBA'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "league"
+   ]
+  }
+ },
+ {
+  "name": "sports_stats.get_performance",
+  "description": "Compute the performance score of a soccer player given his game stats for a specific tournament in a season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "Name of the player.",
+     "type": "string"
+    },
+    "tournament": {
+     "description": "Name of the soccer tournament.",
+     "type": "string"
+    },
+    "season": {
+     "description": "Specific season in format 'YYYY-YYYY'.",
+     "type": "string"
+    },
+    "performance_indicator": {
+     "description": "Array of performance indicators. Use as much as possible. Default to use all if not specified.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Goals Scored",
+       "Assists Made",
+       "Saves Made",
+       "Cards Received"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "player_name",
+    "tournament",
+    "season"
+   ]
+  }
+ },
+ {
+  "name": "stats.t_test",
+  "description": "Perform a two-sample t-test for two given arrays.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "array_1": {
+     "description": "First array of data.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "array_2": {
+     "description": "Second array of data.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "alpha": {
+     "description": "Significance level for hypothesis testing.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "array_1",
+    "array_2",
+    "alpha"
+   ]
+  }
+ },
+ {
+  "name": "time_zone_converter",
+  "description": "Retrieve the current time of a specific city.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The city you want to know the current time for.",
+     "type": "string"
+    },
+    "country": {
+     "description": "The country where the city is located.",
+     "type": "string"
+    },
+    "display_format": {
+     "description": "The time display format: '12h' or '24h'. Default is '24h'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city",
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "triangle_properties.get",
+  "description": "Retrieve the dimensions, such as area and perimeter, of a triangle if lengths of three sides are given.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "side1": {
+     "description": "The length of first side of the triangle.",
+     "type": "integer"
+    },
+    "side2": {
+     "description": "The length of second side of the triangle.",
+     "type": "integer"
+    },
+    "side3": {
+     "description": "The length of third side of the triangle.",
+     "type": "integer"
+    },
+    "get_area": {
+     "description": "A flag to determine whether to calculate the area of triangle. Default is true.",
+     "default": true,
+     "type": "boolean"
+    },
+    "get_perimeter": {
+     "description": "A flag to determine whether to calculate the perimeter of triangle. Default is true.",
+     "default": true,
+     "type": "boolean"
+    },
+    "get_angles": {
+     "description": "A flag to determine whether to calculate the internal angles of triangle. Default is true.",
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "side1",
+    "side2",
+    "side3"
+   ]
+  }
+ },
+ {
+  "name": "uv_index.get_future",
+  "description": "Retrieve UV index data for a specified location and date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location to retrieve the UV index for.",
+     "type": "string"
+    },
+    "date": {
+     "description": "The date for the UV index, in the format mm-dd-yyyy.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "date"
+   ]
+  }
+ },
+ {
+  "name": "version_api.VersionApi.get_version",
+  "description": "Retrieves the current version information of the application, including its name and version number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "video_games.store_currency",
+  "description": "Fetches the currency used in a specific region in a gaming platform store.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "platform": {
+     "description": "The gaming platform e.g. PlayStation, Xbox, Nintendo Switch",
+     "type": "string"
+    },
+    "region": {
+     "description": "The region e.g. United States, United Kingdom, Japan",
+     "default": "True",
+     "type": "string"
+    }
+   },
+   "required": [
+    "platform"
+   ]
+  }
+ },
+ {
+  "name": "windFarm.potential",
+  "description": "Estimate the energy output of a wind farm given its location and turbine count for a particular month.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinates": {
+     "description": "The geographic coordinates of the location of the wind farm.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "turbineCount": {
+     "description": "The total number of wind turbines at the location.",
+     "type": "integer"
+    },
+    "month": {
+     "description": "The month for which to calculate the potential energy output. Default to January",
+     "type": "string"
+    }
+   },
+   "required": [
+    "coordinates",
+    "turbineCount"
+   ]
+  }
+ }
+]

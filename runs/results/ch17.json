@@ -1,0 +1,1000 @@
+{
+ "items": {
+  "40b603bc-6beb-4cc4-b664-24bc61d61f84": {
+   "single": {
+    "read": [
+     "3:20.5.2.Guidance.2.",
+     "3:20.5.2.Guidance.1.",
+     "19:87)",
+     "19:113)",
+     "23:3.2.5",
+     "3:20.14.1.Guidance.1",
+     "3:20.1.1.Guidance.1.",
+     "19:117)",
+     "37:4.3",
+     "3:20.1.1.Guidance.4.",
+     "3:20.1.1.Guidance.2.",
+     "23:3.2.6",
+     "19:118)",
+     "3:20.2.1"
+    ],
+    "answer": "For a Third Party Provider (TPP) dealing with Customers based outside ADGM, the Regulator expects the TPP to comply with the relevant data protection regulations that apply to those Customers' personal data. As an ADGM-registered entity, the TPP is subject to the Data Protection Regulations 2021, which set out obligations for handling Customers' personal data regardless of where the Customer is domiciled. The passages do not specify how this compliance should be evidenced. They say only that the Regulator may issue further guidance on technology and data risk management, and that a TPP's use of such guidance is taken into account in ongoing supervision of its risk profile. Separately, the FSRA guidance for Authorised Persons (not TPPs specifically) sets out conditions for transferring personal data outside ADGM, including adequacy of the destination jurisdiction, individual consent, necessity for the service, or an approved data protection agreement or Registration Authority permit. The passages also refer to the Data Protection Regulations 2015 in the context of Authorised Persons, so the applicable version should be confirmed.",
+    "citations": [
+     "3:20.5.2.Guidance.2.",
+     "3:20.5.2.Guidance.1.",
+     "3:20.14.1.Guidance.1",
+     "19:117)",
+     "19:118)"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0007535,
+    "seconds": 5.346833800023887,
+    "score": {
+     "gold_cited": 2,
+     "gold": 2,
+     "cited": 5,
+     "gold_read": 2,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passages require (1) that a TPP dealing with Customers outside ADGM comply with the relevant data protection regulations applying to those Customers' personal data, and (2) for Authorised Persons, that transfers of personal data to jurisdictions without adequate safeguards occur only under conditions such as consent, necessity for the service, or an approved agreement/permit. The answer states the first expectation directly, accurately lays out the transfer conditions (noting they are framed for Authorised Persons), and contradicts nothing in the passages. Its extra points about evidencing and regulation versions are caveats rather than contradictions.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "ADGM third party providers non-ADGM customers personal data",
+     "ADGM Data Protection Regulations 2021 compliance evidence",
+     "ADGM Data Protection Regulations cross-border transfer obligations"
+    ],
+    "enough": false,
+    "again": [
+     "Third Party Providers evidence data protection compliance records documentation",
+     "ADGM Data Protection Regulations 2021 personal data transfers to customers outside ADGM",
+     "Third Party Providers foreign data protection law applicable customers outside ADGM"
+    ],
+    "read": [
+     "3:20.5.2.Guidance.1.",
+     "3:20.5.2.Guidance.2.",
+     "3:20.1.1.Guidance.1.",
+     "3:20.1.1.Guidance.2.",
+     "19:113)",
+     "35:5.3",
+     "37:4.3",
+     "33:114)",
+     "23:3.2.5",
+     "23:3.2.3",
+     "3:20.14.1.Guidance.1",
+     "19:87)",
+     "17:Part 21.254.",
+     "19:117)"
+    ],
+    "answer": "Third Party Providers registered in ADGM are subject to the Data Protection Regulations 2021, which set out obligations for their handling of Customers' personal data regardless of where the Customer is domiciled. Where a Third Party Provider deals with Customers based outside ADGM, the Regulator expects it to comply with the relevant data protection regulations that apply to those Customers' personal data. Personal data may not be transferred to a country or territory outside ADGM unless that place ensures an adequate level of protection; the Registration Authority designates adequate jurisdictions and maintains a list on its website. The passages do not specify how this compliance should be evidenced. They say only that the Regulator may issue further guidance on technology and data risk, and that a Third Party Provider's use of such guidance is taken into account in ongoing supervision of its risk profile.",
+    "citations": [
+     "3:20.5.2.Guidance.1.",
+     "3:20.5.2.Guidance.2.",
+     "19:117)",
+     "3:20.14.1.Guidance.1"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0010194,
+    "seconds": 12.742670500010718,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 4,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer correctly states the core expectation that a Third Party Provider dealing with Customers outside ADGM comply with the relevant data protection regulations applying to those Customers' personal data. It also covers the adequacy requirement for transfers to jurisdictions the Registration Authority considers to have adequate safeguards. However, it omits the conditions under which transfers to non-adequate jurisdictions are permitted: individual consent, necessity for performing the service, or an approved form of agreement or Registration Authority permit. It also adds claims not in the marked passages, such as the Data Protection Regulations 2021 and further technology and data risk guidance.",
+     "right": false
+    }
+   }
+  },
+  "f5a1cfab-e64e-4abe-ac28-b52ad1af6fa0": {
+   "single": {
+    "read": [
+     "19:68)",
+     "19:67)",
+     "3:17.5",
+     "19:62)",
+     "21:52)",
+     "21:46)",
+     "19:60)",
+     "7:7.3.1",
+     "13:4.14.4",
+     "19:57)",
+     "19:71)",
+     "7:7.2.1",
+     "1:14.2.3",
+     "1:4.2.1.(3)"
+    ],
+    "answer": "Authorised Persons must have policies and procedures to ensure private keys are not compromised by malicious actors, whether keys are held on network-attached or offline devices. Keys and wallets require robust procedures for secure offline generation, storage, backup and destruction of public and private keys, for their own wallets and any wallet services offered to Clients. Procedures should cover private key generation, exchange, storage, backup, destruction, access management, and public key sharing and re-use, along with wallet setup, access privileges, user management, limits and audit. Private key encryption should use strong, widely accepted protocols, and critical cryptographic functions (encryption, decryption, key generation, digital signatures) should be performed only within cryptographic modules meeting the highest applicable recognised security standards. IT infrastructure should resist scenarios such as hacks of cryptographic or hardware security modules and access to any single set of encryption keys that could cause a complete system breach. Network security best practices should be applied, including firewalls, strong passwords, password management, multifactor authentication and encryption in transit and at rest. Secure storage and management of access credentials such as signing keys and access tokens is also required. Finally, policies must set out actions and responsibilities in the event of a breach of private and public keys or Client access credentials.",
+    "citations": [
+     "[19:68)]",
+     "[19:67)]",
+     "[3:17.5]",
+     "[19:62)]",
+     "[21:52)]",
+     "[21:46)]",
+     "[19:60)]",
+     "[19:57)]",
+     "[19:71)]"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0005554000000000001,
+    "seconds": 3.3893977999687195,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 9,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passage requires that, whether private keys are held on network-attached or offline devices, Authorised Persons have policies and procedures to ensure they are not compromised by malicious actors. The answer's opening sentence states exactly this. The additional detail it gives (key lifecycle procedures, encryption, network security, breach response) goes beyond the passage but does not contradict it.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "cryptographic key management security requirements",
+     "digital asset wallet storage custody controls",
+     "network-attached device risk key storage",
+     "cold storage hot wallet safeguards"
+    ],
+    "enough": true,
+    "again": [],
+    "read": [
+     "21:46)",
+     "19:62)",
+     "19:67)",
+     "3:17.5",
+     "19:60)",
+     "19:152)",
+     "19:146)",
+     "37:4.6",
+     "33:92)",
+     "19:68)",
+     "36:A.4.",
+     "11:9.3.16",
+     "21:31)",
+     "14:Part 6.Chapter 5"
+    ],
+    "answer": "Authorised Persons must have robust procedures and protective measures for the secure offline generation, storage, backup and destruction of public and private keys, for their own wallets and any wallet services offered to Clients. Encryption of data at rest and in transit should be in the security policy, with encryption and decryption of Virtual Asset private keys using strong protocols and algorithms broadly accepted by cyber security professionals. Critical cryptographic functions (encryption, decryption, private key generation, and digital signatures) should be performed only within cryptographic modules meeting the highest, internationally recognised applicable security standards. Whether private keys sit on network-attached devices or offline devices, Authorised Persons must have policies and procedures ensuring they are not compromised by malicious actors. IT infrastructure should resist scenarios such as successful hacks of a cryptographic or hardware security module or server, and access by hackers to any single set of encryption/decryption keys that could cause a complete system breach. Firms should also maintain procedures covering private key generation, exchange, storage, backup, destruction, access management, and public key sharing and re-use, together with a security plan and a risk management plan that addresses technology and hacking-related risks.",
+    "citations": [
+     "[19:67)]",
+     "[19:68)]",
+     "[19:62)]",
+     "[21:46)]",
+     "[19:60)]",
+     "[3:17.5]"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0013634,
+    "seconds": 9.358213400002569,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 6,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The only marked passage that bears on the question requires that, whether private keys are held on network-attached or offline devices, Authorised Persons have policies and procedures ensuring they are not compromised by malicious actors. The answer states this nearly verbatim and contradicts nothing. The other marked passages (storage facility fees, correspondent banking due diligence) are unrelated, and the answer's extra detail on key generation, backup, encryption and cryptographic modules goes beyond them without conflicting.",
+     "right": true
+    }
+   }
+  },
+  "cf89347f-e8fd-41b5-a3d9-8c784a692668": {
+   "single": {
+    "read": [
+     "7:6.6.9",
+     "11:10.1.5.Guidance.1.",
+     "7:6.6.1",
+     "11:10.1.5",
+     "6:PART 5.16.3.8",
+     "11:10.2.7",
+     "11:3.9.1",
+     "2:2.3.4.(3)",
+     "6:PART 5.16.4.5",
+     "7:6.6.8",
+     "6:PART 5.16.2",
+     "11:10.2.8",
+     "12:6.7.2.(5)",
+     "11:10.1.3A.(1)",
+     "6:PART 5.16.3.9",
+     "17:Part 6.Chapter 2.80."
+    ],
+    "answer": "The passages give only one specific requirement for a Public Listed Company Auditor's Report. An Authorised Person or Recognised Body must ensure that the Auditor states whether the financial statements have been properly prepared in accordance with MKT (Rule 6.6.9). Rule 6.6.1(6) requires a Public Listed Company Auditor's Report to be submitted in accordance with Rule 6.6.9. The passages do not list further items for this report. The more detailed statement items (true and fair view, accounting records, information and explanations) appear in the Fund Auditor's Report rule (6.6.8), which applies to funds rather than Public Listed Companies.",
+    "citations": [
+     "7:6.6.9",
+     "7:6.6.1"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0005985,
+    "seconds": 4.04983929998707,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 2,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passage 6.6.9 requires only that the Auditor state whether the financial statements have been properly prepared in accordance with MKT. The answer states exactly this, correctly notes that the passages give no further detailed MKT requirements, and contradicts nothing in the passages (the second passage concerns external auditor reports generally). The extra references to 6.6.1(6) and 6.6.8 are outside the marked passages but do not contradict them.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "MKT requirements financial statements",
+     "public listed company auditor's report",
+     "financial statements preparation standards PLC",
+     "MKT auditor's report requirements"
+    ],
+    "enough": false,
+    "again": [
+     "MKT Public Listed Company financial statements IFRS accounting standards requirement",
+     "MKT 6.6.9 Public Listed Company Auditor's Report contents and standards"
+    ],
+    "read": [
+     "7:6.6.9",
+     "11:3.9.1",
+     "39:5.2",
+     "6:PART 5.16.3.8",
+     "6:PART 5.16.2.1",
+     "7:6.6.1",
+     "11:10.1.5",
+     "11:10.1.5.Guidance.1.",
+     "12:6.6.6",
+     "6:PART 5.16.2",
+     "7:6.2",
+     "11:1.2.Guidance.9.",
+     "11:10.1.2.(2)",
+     "2:2.3.7.(6)",
+     "17:Part 6.Chapter 2.80.",
+     "28:160)"
+    ],
+    "answer": "The passages give only one direct requirement for a Public Listed Company Auditor's Report: the Authorised Person or Recognised Body must ensure the Auditor states whether the financial statements have been properly prepared in accordance with MKT. They do not list the specific MKT standards for that report. Related passages say a Reporting Entity must prepare and maintain its financial statements under IFRS or other financial reporting standards acceptable to the Regulator, and that a Public Listed Company's auditor must audit the financial statements under IAASB standards or other standards acceptable to the Regulator. Those related requirements come from a different part of the rules and are not stated as the Public Listed Company Auditor's Report criteria.",
+    "citations": [
+     "7:6.6.9",
+     "11:10.1.2.(2)",
+     "11:10.1.5.Guidance.1."
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0011963,
+    "seconds": 35.27720670006238,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 3,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passage 7:6.6.9 only requires that the Auditor state whether the financial statements were properly prepared in accordance with MKT; the other passage (27:3.2.20) concerns external auditor reporting under FSMR and says nothing about MKT standards. The answer captures this accurately and correctly notes that the passages do not enumerate specific MKT requirements. Its extra material about IFRS and IAASB is flagged as coming from other parts of the rules and does not contradict the marked passages.",
+     "right": true
+    }
+   }
+  },
+  "588527ac-c835-43ad-a25a-4ccbfa3d65e0": {
+   "single": {
+    "read": [
+     "10:4.7.7",
+     "24:3.15",
+     "6:PART 5.13.4.5.(2)",
+     "13:1.1.1.Guidance.4.",
+     "36:D.4.3.",
+     "36:D.6.2.",
+     "36:D.4.7.",
+     "13:4.5",
+     "13:6.Introduction.Guidance.1.",
+     "36:D.4.6.",
+     "36:D.6.",
+     "12:APP2.A2.3.Guidance.9.",
+     "13:APP11.A11.3.Guidance.4.",
+     "27:3.1.3",
+     "36:D.4.9.",
+     "12:APP2.A2.2.Guidance.2.",
+     "36:D.6.3.",
+     "27:3.1.14",
+     "36:D.7.6.",
+     "36:D.4.2.",
+     "13:6.2.2.Governing Body responsibilities.2.",
+     "36:D.1.2.",
+     "36:D.4.5.",
+     "12:APP2.A2.4.Guidance.3.",
+     "12:APP2.A2.3.Guidance.6."
+    ],
+    "answer": "The passages do not answer this question for VA firms. The only VA-specific passage (24:3.15) says the FSRA's risk-based supervision applies equally to VA firms and that firms must have sound risk management and controls proportionate to their business, but it does not address integrating operational risk assessment systems. The passages that do discuss integrating operational risk assessment into risk management (10:4.7.7 for Recognised Clearing Houses, and 13:6 and 12:APP2 for Authorised Persons and Insurers) do not refer to VA firms, so I cannot apply them to VA firms without assuming they extend to them.",
+    "citations": [],
+    "abstain": true,
+    "requests": 1,
+    "usd": 0.0007861,
+    "seconds": 4.690104499983136,
+    "score": {
+     "gold_cited": 0,
+     "gold": 2,
+     "cited": 0,
+     "gold_read": 2,
+     "abstained": true,
+     "verdict": "no",
+     "reason": "abstained",
+     "right": false
+    }
+   },
+   "agentic": {
+    "searches": [
+     "FSRA virtual asset operational risk assessment framework",
+     "FSRA VA firms risk management integration requirements",
+     "FSRA operational risk governance virtual asset service providers"
+    ],
+    "enough": false,
+    "again": [
+     "FSRA virtual asset firms operational risk management framework requirements",
+     "authorised persons operational risk integrated into enterprise risk management ADGM",
+     "virtual asset firm operational risk controls business continuity ADGM"
+    ],
+    "read": [
+     "33:13)",
+     "19:109)",
+     "29:4.3",
+     "19:124)",
+     "19:140)",
+     "24:3.15",
+     "24:3.13",
+     "24:3.16",
+     "27:3.2.14",
+     "36:D.4.6.",
+     "10:2.6.1",
+     "19:47)",
+     "19:176)",
+     "33:75)",
+     "19:14)",
+     "13:6.1.1.Guidance",
+     "10:4.7.7",
+     "13:6.2.2.Governing Body responsibilities.2.",
+     "13:6.2.2.Senior Management Responsibilities.2.",
+     "13:6.2.2.Guidance.2.",
+     "11:9.2.6",
+     "13:6.Introduction.Guidance.3.",
+     "12:APP2.A2.12",
+     "36:D.5.4.",
+     "27:2.5.10"
+    ],
+    "answer": "The passages do not set out a specific requirement for VA firms to integrate operational risk assessment systems into their overall risk management. The closest material is general and applies to Authorised Persons, which include VA firms. The Governing Body should approve and review an Operational Risk risk appetite and tolerance, review the Operational Risk policy against new products, activities and systems, and ensure independent review of the framework. Senior management should turn the framework into policies and procedures, assign clear accountability, and make sure management oversight suits each business unit's risks. For VA firms specifically, the FSRA expects sound risk management and controls proportionate to the nature and materiality of the business, and it applies a continuous risk assessment cycle and heightened focus on technology and governance controls. The explicit requirement that an operational risk assessment system be closely integrated into risk management processes appears only for Recognised Clearing Houses, not VA firms.",
+    "citations": [
+     "[13:6.2.2.Governing Body responsibilities.2.]",
+     "[13:6.2.2.Senior Management Responsibilities.2.]",
+     "[24:3.15]",
+     "[24:3.16]",
+     "[10:4.7.7]"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0015356,
+    "seconds": 10.54088500002399,
+    "score": {
+     "gold_cited": 0,
+     "gold": 2,
+     "cited": 5,
+     "gold_read": 2,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passages are the FSRA's general principle that VA firms need sound, proportionate risk management and controls, and the Recognised Clearing House rule requiring operational risk assessment to be closely integrated into risk management. The answer states both: it covers the proportionate risk management and controls expectation for VA firms and correctly notes that the explicit integration requirement appears only for Recognised Clearing Houses. It contradicts neither passage; the extra material on governing body and senior management duties does not conflict with them.",
+     "right": true
+    }
+   }
+  },
+  "4f9a49a8-6138-4d76-a6de-775914abf5e0": {
+   "single": {
+    "read": [
+     "18:3.2",
+     "18:2.4.(e)",
+     "37:3.7",
+     "4:3.8",
+     "17:Schedule 1.Part 2.Chapter 2",
+     "17:Schedule 1.Part 2.Chapter 2.16.",
+     "18:3.3",
+     "13:1.1.1.Guidance.2.",
+     "18:1.2",
+     "4:3.2.3",
+     "4:3.8.1",
+     "13:1.1.1.(2)",
+     "4:3.8.2",
+     "18:2.4.(b)",
+     "18:2.4.(c)",
+     "37:3.2.b.",
+     "3:2.4.4.Undertakings.Guidance.4",
+     "18:2.4.(d)",
+     "3:4.3.3.(b).Guidance.1",
+     "37:3.4",
+     "17:Schedule 1.Part 2.Chapter 4.35.(3)",
+     "18:2.4.(a)"
+    ],
+    "answer": "A VC Manager that wants to arrange co-investments must hold a Financial Services Permission that includes the Regulated Activity of Arranging Deals in Investments, and the activity must be limited to arranging co-investments in an investee company of a VC Fund that the VC Manager manages. Arranging Deals in Investments is one of the additional activities (alongside Advising on Investments or Credit) that a VC Manager may include in its FSP while remaining within the VC Framework, provided it is limited to activities necessary to bring about co-investments in investee companies of its own VC Fund. The FSP will carry restrictions suited to the VC Manager's business model. Where the arranging is only incidental to fund management, with no payment received (for example, securing a co-investment from an existing Fund investor), a separate permission may not be needed, but the Regulator considers this to apply only in limited circumstances. Authorisation and supervision fees are capped at USD 10,000 whether or not these co-investment activities are included, and a VC Manager restricted to VC Funds and co-investments in VC Fund assets pays no additional application or supervision fees for them. In practice, the VC Manager should structure its co-investment arrangements so they stay confined to its managed VC Fund's investee companies, and should not extend them to other assets.",
+    "citations": [
+     "[18:3.2]",
+     "[18:2.4.(e)]",
+     "[18:3.3]",
+     "[13:1.1.1.Guidance.2.]",
+     "[4:3.2.3]",
+     "[13:1.1.1.(2)]",
+     "[18:1.2]"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0006952999999999999,
+    "seconds": 3.87951499997871,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 7,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The marked passage (3.2) says VC Managers need an FSP for regulated activities involving VC Funds and co-investments, that Arranging Deals in Investments is an optional activity to facilitate co-investments in the investee company, that fees are capped at USD 10,000, and that the FSP carries restrictions suited to the business model. The answer covers all of these points (FSP including Arranging Deals, limited to co-investment, restrictions, fee cap) and contradicts none. The extra detail about incidental arranging is additional but not contradictory.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "ADGM venture capital fund manager arranging deals regulation",
+     "ADGM FSRA co-investment arrangement rules",
+     "ADGM Conduct of Business Rulebook arranging deals investments",
+     "ADGM Investment Funds Regulations VC manager obligations"
+    ],
+    "enough": false,
+    "again": [
+     "FSRA conduct of business rules for arranging deals in investments",
+     "VC fund co-investment conflicts of interest disclosure ADGM",
+     "co-investor due diligence and AML KYC requirements ADGM VC manager"
+    ],
+    "read": [
+     "4:3.2.3",
+     "13:1.1.1.(2)",
+     "13:1.1.1.Guidance.2.",
+     "7:5.2.8.(2).Guidance.2.",
+     "7:3.1.1.(5)",
+     "34:2)",
+     "6:PART 8.20.4.5",
+     "17:Part 11.Chapter 1.106.(5)",
+     "18:1.2",
+     "6:PART 2.2.1.10",
+     "17:Schedule 1.Part 2.Chapter 2",
+     "4:3.8",
+     "17:Schedule 1.Part 2.Chapter 2.16.",
+     "4:3.8.1",
+     "18:3.2",
+     "18:3.4.(d)",
+     "18:2.4.(b)",
+     "18:3.4.(c)",
+     "18:2.4.(e)",
+     "18:3.3",
+     "40:SECTION VIII.E.2.",
+     "18:2.4.(c)"
+    ],
+    "answer": "A VC Manager that wants to arrange deals to facilitate co-investments should first obtain a Financial Services Permission that includes Arranging Deals in Investments, since the passages say it needs one to do so. The FSP should carry restrictions suited to its business model, and the activity should be limited to arrangements that bring about co-investments in an investee company of a VC Fund the manager manages. A co-investment is an investment made alongside, but not as part of, a Fund's investment in a target company, so the arrangements should be structured that way. Where the permission is restricted to co-investments in assets in which a managed VC Fund has invested or will invest, only Sections 2.3 and 6.12 of the relevant rules apply, and the authorisation and supervision fees are capped at USD 10,000. If the arranging is done only incidentally and without payment, for example securing a co-investment from an existing Fund investor, separate permission may not be needed, but the Regulator says this applies only in limited circumstances. The manager must also keep the other obligations that still apply, such as audited financial statements, the ability to meet liabilities as they fall due, and annual audit of the VC Funds it manages.",
+    "citations": [
+     "[18:3.2]",
+     "[18:2.4.(e)]",
+     "[13:1.1.1.(2)]",
+     "[13:1.1.1.Guidance.2.]",
+     "[18:3.3]",
+     "[18:3.4.(d)]",
+     "[18:1.2]"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0015174,
+    "seconds": 10.818958699994255,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 7,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer correctly states the core marked requirement: a VC Manager needs an FSP that includes Arranging Deals in Investments to facilitate co-investments, the FSP carries restrictions suited to its business model, and the authorisation and supervision fees are capped at USD 10,000. It does not contradict the passages. However, it adds many unsupported details (Sections 2.3 and 6.12, the incidental/unpaid exemption, audited financial statements) and does not address the other marked passages on Investment Trusts or senior management responsibility, so it covers only part of what the passages say.",
+     "right": false
+    }
+   }
+  },
+  "4842ab02-201a-4ea6-95ed-d5b5baedaf55": {
+   "single": {
+    "read": [
+     "25:4.",
+     "25:5.",
+     "25:Definitions",
+     "25:11.",
+     "25:2.",
+     "25:12.",
+     "25:13.",
+     "25:3.",
+     "11:2.3.15.(4)",
+     "13:APP7.A7.1.1.Guidance.1.",
+     "13:APP7.A7.3.4.Guidance.3.",
+     "11:5.2.3.(1)",
+     "11:1.1.3.(2)"
+    ],
+    "answer": "The passages confirm the timing: a company incorporated in ADGM in 2020 falls under the ESG Disclosures Framework in the third year after incorporation, which is 2023, if it meets the Threshold Conditions. The passages do not set out a specific preparation plan for the current year. Grounded steps they support are: (1) test whether the company meets the turnover threshold (more than US$68 million in a financial year) or, for FSRA-licensed asset managers, the AUM threshold (more than US$6 billion), since the framework applies only if a threshold is met; (2) confirm the company is in scope and not an excluded entity such as a foundation, partnership, restricted scope company, investment company or branch; (3) if a larger group prepares consolidated accounts with broadly equivalent ESG disclosures, consider relying on that exemption; (4) because the framework uses a comply-or-explain approach, decide in advance which disclosures to make and be ready to explain any non-disclosure to the Registrar at monitoring@adgm.com; and (5) build a periodic internal review of the ESG reporting process into the internal audit framework. The passages do not say what systems or controls must be in place by 2023.",
+    "citations": [
+     "25:4.",
+     "25:5.",
+     "25:3.",
+     "25:13.",
+     "25:12.",
+     "25:11."
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0008196,
+    "seconds": 5.775909600022715,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 6,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer correctly captures the key point of the marked passage: the three-year grace period runs from incorporation or continuance, so a 2020 company must comply in 2023 if it meets the Threshold Conditions. It also candidly says the passages give no specific preparation plan. However, the specific thresholds (US$68 million, US$6 billion), the excluded entities, the consolidated-accounts exemption, the comply-or-explain mechanism, the monitoring@adgm.com address and the internal audit point do not appear in the marked passages, so they are unsupported by them. The branch passage is not reflected, though it is largely irrelevant. Coverage of the required content is therefore partial.",
+     "right": false
+    }
+   },
+   "agentic": {
+    "searches": [
+     "ADGM ESG Disclosures Framework grace period compliance",
+     "ADGM ESG disclosure requirements transition timeline",
+     "ADGM ESG disclosures preparatory steps entities incorporated 2020"
+    ],
+    "enough": false,
+    "again": [
+     "ADGM ESG Disclosures Framework Threshold Conditions section 399A(2) criteria",
+     "ADGM ESG disclosures required content standard IFRS sustainability",
+     "ADGM ESG disclosures preparation systems controls guidance"
+    ],
+    "read": [
+     "25:4.",
+     "25:2.",
+     "25:3.",
+     "25:Definitions",
+     "25:12.",
+     "6:PART 8.20",
+     "3:3.8.18",
+     "6:PART 8.20.4.6.Guidance.2",
+     "39:3.4",
+     "25:14.",
+     "25:5.",
+     "25:9.",
+     "25:10."
+    ],
+    "answer": "The passages do not set out a specific preparatory plan, but they support these steps for a company incorporated in ADGM in 2020. First, check whether the company is in scope: it is not a foundation, LLP, general or limited partnership, restricted scope company, qualifying listed company, investment company or branch, and it must meet a Threshold Condition, either turnover above US$68 million in a financial year or, for FSRA-licensed asset managers, AUM above US$6 billion. Since the grace period runs from incorporation, a 2020 company may be required to comply in 2023, so it should prepare now. Second, if a parent prepares group accounts, measure turnover on a group basis. Third, choose a globally recognised disclosure standard (such as GRI, TCFD, CDP or ISSB) that the directors reasonably consider globally recognised. Fourth, build the governance processes and systems needed to make the disclosures, since the RA accepts that this takes time. Fifth, if the company decides not to submit some disclosures, plan to explain its reasons and send them to monitoring@adgm.com. Finally, consider publishing the disclosures, which the ADGM encourages. Note that the framework is 'comply or explain', so full compliance means disclosing or explaining, not necessarily reporting every item.",
+    "citations": [
+     "25:4.",
+     "25:5.",
+     "25:9.",
+     "25:10.",
+     "25:12.",
+     "25:14.",
+     "25:3.",
+     "25:2."
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0013856,
+    "seconds": 11.041157800005749,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 8,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer captures the key point of passage 25:4: the three-year grace period runs from incorporation (not from amendment of the CR), so a company incorporated in 2020 may have to comply in 2023, and it is right to prepare now and to check whether the Threshold Conditions are met. However, it adds extensive material not found in the marked passages (specific thresholds, standards such as GRI/TCFD/ISSB, the comply-or-explain mechanics, the monitoring email, group-basis turnover). It also does not address the Branch/head-office corporate governance guidance in passage 7:3.3.41, apart from listing branches as out of scope, which is not what that passage says. So it covers part of what the passages require without contradicting them.",
+     "right": false
+    }
+   }
+  },
+  "4922bf5e-e0a3-4cc4-b862-d4f09c6ea05a": {
+   "single": {
+    "read": [
+     "1:4.3.1",
+     "1:8.1.2.Guidance.1.",
+     "1:9.1.2.Guidance.4.",
+     "17:Part 2.Chapter 4.15B.(5)",
+     "1:7.Guidance.3.",
+     "1:7.1.3.Guidance on the customer risk assessment.2.",
+     "1:5.1.1.Guidance.3.",
+     "1:8.1.2.Guidance.3.",
+     "1:2.Guidance.8.",
+     "1:8.3.6.Guidance on FATF Jurisdictions Under Increased Monitoring / Subject to a Call for Action.1.",
+     "1:8.6.2.Guidance.3.",
+     "1:6.2.1",
+     "1:2.Guidance.24."
+    ],
+    "answer": "A Relevant Person that is part of a Group must have developed and implemented policies and procedures for sharing information between Group entities, including information relating to CDD and money laundering risks. It must have adequate safeguards on the confidentiality and use of information exchanged between Group entities, including consideration of relevant data protection legislation. It must also remain aware of the Group's money laundering risks and its exposure to the Group and take active steps to mitigate them, contribute to a Group-wide money laundering risk assessment, and provide its Group-wide compliance, audit and AML/TFS functions with customer account and Transaction information from its Branches and Subsidiaries when necessary for AML/TFS purposes. Where data protection or secrecy legislation prevents access to CDD information on request without delay, the Relevant Person should undertake the relevant CDD itself rather than rely on the third party.",
+    "citations": [
+     "1:4.3.1",
+     "1:9.1.2.Guidance.4."
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.00046080000000000003,
+    "seconds": 4.108578199986368,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 2,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The answer restates every element of [1:4.3.1] (a)-(e): information-sharing policies including CDD and money laundering risk, confidentiality/use safeguards with data protection consideration, awareness and mitigation of Group risk, contribution to Group-wide risk assessment, and provision of customer account and Transaction information to Group functions. The final sentence about undertaking CDD itself where data protection or secrecy law blocks access goes beyond the marked passages, but it does not contradict them. Passage [10:2.9.2], on Recognised Body employee disclosure, is not relevant to this question.",
+     "right": true
+    }
+   },
+   "agentic": {
+    "searches": [
+     "Relevant Person group policies information sharing customer due diligence",
+     "group-wide AML policies procedures data protection money laundering",
+     "Relevant Person group sharing CDD data protection compliance"
+    ],
+    "enough": true,
+    "again": [],
+    "read": [
+     "1:4.3.1",
+     "1:8.8.3",
+     "17:Part 2.Chapter 4.15B.(4)",
+     "1:8.8",
+     "1:8.8.1.(1)",
+     "7:5.3.8",
+     "1:4.1.1.(1)",
+     "3:9.3.1",
+     "1:10.4.1",
+     "1:9.1.2.Guidance.4.",
+     "19:113)",
+     "1:4.5.1.Guidance",
+     "3:20.5.2.Guidance.2."
+    ],
+    "answer": "A Relevant Person that is part of a Group must have developed and implemented policies and procedures for sharing information between Group entities, including information relating to CDD and money laundering risks. It must also have in place adequate safeguards on the confidentiality and use of information exchanged between Group entities, including consideration of relevant data protection legislation. In addition, it must remain aware of the Group's money laundering risks and its exposure to the Group, take active steps to mitigate them, contribute to a Group-wide money laundering risk assessment, and provide its Group-wide compliance, audit and AML/TFS functions with customer account and Transaction information from its Branches and Subsidiaries when necessary for AML/TFS purposes.",
+    "citations": [
+     "[1:4.3.1]"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0007712,
+    "seconds": 7.181892699969467,
+    "score": {
+     "gold_cited": 0,
+     "gold": 2,
+     "cited": 1,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "yes",
+     "reason": "The answer accurately restates all five requirements of [1:4.3.1] (information-sharing policies incl. CDD/ML risk, confidentiality and data protection safeguards, awareness and mitigation of Group risk, Group-wide risk assessment contribution, and provision of customer/Transaction information to Group functions) and contradicts nothing. The other marked passage [10:2.9.2] concerns Recognised Bodies and employee disclosures to regulators, which is not really relevant to the question about Relevant Persons in a Group, so its omission does not detract.",
+     "right": true
+    }
+   }
+  },
+  "82719407-f8a9-4d4e-9fab-e733f357805a": {
+   "single": {
+    "read": [
+     "17:Part 1.Chapter 1.1.(3)",
+     "11:6.1.1.(2)",
+     "14:Part 2.4.(1)",
+     "17:Part 4.30.(3)",
+     "12:6.2.1",
+     "12:5.5.1",
+     "12:APP10.A10.1.3",
+     "2:6.12.1",
+     "19:113)",
+     "27:3.2.7",
+     "3:19.23.2.Guidance.2.",
+     "2:6.9.11",
+     "37:4.3",
+     "6:PART 4.9.5.3.Mandatory_statement.(1)",
+     "17:Part 8.95.(3)",
+     "10:4.7.16",
+     "11:4.3.4",
+     "3:22.3.1"
+    ],
+    "answer": "The passages do not list specific criteria the Regulator uses to judge whether protection is appropriate. They do state an objective: under Part 1, Chapter 1.1(3)(g), the Regulator must pursue the objective of securing an appropriate degree of protection for direct and indirect users, and prospective users, of the Abu Dhabi Global Market. Related guiding principles include, under Part 2.4(1)(d), reducing the risk to the public of financial loss due to the financial unsoundness of a person to whom the Regulations apply, and, under Part 2.4(1)(e), protecting public confidence in the ADGM. The passages do not set out how these are measured or applied.",
+    "citations": [
+     "17:Part 1.Chapter 1.1.(3)",
+     "14:Part 2.4.(1)"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0006064000000000001,
+    "seconds": 3.97337660001358,
+    "score": {
+     "gold_cited": 1,
+     "gold": 2,
+     "cited": 2,
+     "gold_read": 1,
+     "abstained": false,
+     "verdict": "partly",
+     "reason": "The answer correctly identifies the objective in 1.1(3)(g), securing an appropriate degree of protection for direct, indirect and prospective users. It also correctly says the passages give no explicit criteria for measuring that protection. However, it ignores the marked passage 3:2.6.2(a), which lists matters an Authorised Person must consider when assessing a Professional Client (knowledge, experience, transaction size, qualifications, portfolio, etc.). It also cites Part 2.4(1)(d) and (e), which are not among the marked passages, so it covers only part of the marked material.",
+     "right": false
+    }
+   },
+   "agentic": {
+    "searches": [
+     "ADGM FSRA criteria appropriate degree of investor protection",
+     "ADGM financial markets regulator user protection criteria",
+     "ADGM Financial Services and Markets Regulations market users protection"
+    ],
+    "enough": false,
+    "again": [
+     "FSMR regulatory objectives protection of users of ADGM markets",
+     "FSRA criteria investor protection market users ADGM"
+    ],
+    "read": [
+     "30:137)",
+     "31:96)",
+     "19:113)",
+     "19:117)",
+     "18:3.1",
+     "14:Part 2.4.(1)",
+     "22:1.(11)",
+     "14:Part 6.Chapter 1.45.(1)",
+     "21:31)",
+     "11:6.1.1.(2)",
+     "22:1.(1)",
+     "23:1.1.1",
+     "28:1)",
+     "29:1.1",
+     "29:3.5",
+     "27:10.7.3",
+     "33:114)",
+     "24:3.16"
+    ],
+    "answer": "The passages do not give a single test for an 'appropriate degree of protection' for users of ADGM markets. The closest answer is the set of guiding principles the Regulator must consider when performing its functions and exercising its powers. These include meeting the objectives of the Financial Services and Markets Regulations 2015; the financial stability of ADGM, including preventing contagion and maintaining market discipline; ensuring continuity of Critical Functions; reducing the risk to the public of financial loss from the financial unsoundness of a regulated person; and protecting and enhancing the reputation and integrity of ADGM and public confidence in it in commercial and financial matters. The Board may also set further principles.",
+    "citations": [
+     "14:Part 2.4.(1)"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.001556,
+    "seconds": 9.588603200041689,
+    "score": {
+     "gold_cited": 0,
+     "gold": 2,
+     "cited": 1,
+     "gold_read": 0,
+     "abstained": false,
+     "verdict": "no",
+     "reason": "The marked passages state the Regulator's statutory objectives, including objective (g) to secure an appropriate degree of protection for users and prospective users, along with a list of factors an Authorised Person considers when assessing a Professional Client. The answer instead describes a different set of 'guiding principles' (continuity of Critical Functions, reducing public risk of financial loss from unsound regulated persons, and so on) that appear nowhere in the marked passages. It does not cite the objectives list or objective (g), and it does not mention the client assessment criteria. It therefore covers none of what the passages require.",
+     "right": false
+    }
+   }
+  },
+  "f954f86f-2c1d-4501-8bd8-635858d70bcf": {
+   "single": {
+    "read": [
+     "11:11.8.4",
+     "30:69)",
+     "30:73)",
+     "30:71)",
+     "30:76)",
+     "30:75)",
+     "30:67)",
+     "11:11.8.3",
+     "30:68)",
+     "30:81)",
+     "30:88)",
+     "11:11.9.3"
+    ],
+    "answer": "The passages do not define 'reasonable basis' precisely. They say it must be judged case by case under the facts and circumstances and the FSMR. The guidance that applies to a Production Target partly based on an Exploration Target is: (1) The FSRA view is that Ore Reserves (Probable or Proved) generally provide a reasonable basis for a Production Target, and Indicated or Measured Mineral Resources may do so if the entity has sufficiently considered the modifying factors and clearly discloses its material assumptions. (2) Where the entity has disclosed Ore Reserves or Indicated/Measured Resources, it may have reasonable grounds to include some Exploration Target, provided it confirms that the Exploration Target proportion is not the determining factor in the Production Target's viability and does not feature as a significant proportion in the early mine plan. (3) Rule 11.8.3(7)(a) requires a statement of the factors that lead the entity to believe it has a reasonable basis for including an Exploration Target. (4) Reasonable grounds extend beyond the mineralisation to the modifying factors and to assumptions on price, capital and operating expenditure, which must be objectively reasonable. (5) The Production Target must be carefully vetted and signed off at a suitably senior level before disclosure. The Exploration Target cannot be the sole basis of a Production Target (Rule 11.8.1), and the Rule 11.8.3(7)(b) cautionary statement must also be included.",
+    "citations": [
+     "11:11.8.3",
+     "30:69)",
+     "30:68)",
+     "30:81)",
+     "30:67)",
+     "30:71)"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0010056,
+    "seconds": 6.601625800016336,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 6,
+     "gold_read": 0,
+     "abstained": false,
+     "right": false
+    }
+   },
+   "agentic": {
+    "searches": [
+     "Rule 11.8.3(7)(a) Production Target reasonable basis",
+     "Exploration Target Production Target disclosure guidance",
+     "ASX Listing Rules Chapter 11 mining exploration results production target"
+    ],
+    "enough": true,
+    "again": [],
+    "read": [
+     "11:11.8.4",
+     "30:76)",
+     "30:75)",
+     "30:69)",
+     "30:93)",
+     "11:11.8.3",
+     "11:11.8.1",
+     "30:73)",
+     "30:9)",
+     "30:31)",
+     "30:71)",
+     "30:36)"
+    ],
+    "answer": "The passages give only partial guidance. Rule 11.8.3(7)(a) requires a statement of the factors that lead the Mining Reporting Entity to believe it has a reasonable basis for a Production Target based in part on an Exploration Target, but the passages do not list what those factors are. Reasonable grounds are to be judged case by case on the facts and circumstances and the requirements of FSMR. The FSRA's view is that where Ore Reserves, Indicated or Measured Mineral Resources have been estimated, an entity may have reasonable grounds to include some Inferred Mineral Resources or Exploration Target, provided it confirms that those proportions are not the determining factors in the Production Target's viability and do not feature as a significant proportion of the early mine plan. A Production Target may combine Ore Reserves and/or Mineral Resources with an Exploration Target only if it complies with Rule 11.8.4 and the entity has reasonable grounds. A Production Target cannot be based wholly on an Exploration Target, or on a combination of Inferred Mineral Resources and an Exploration Target. Any statement about a Production Target is deemed misleading unless the maker has reasonable grounds for it. The passages do not explain what a sufficient statement of factors under 11.8.3(7)(a) must contain beyond these points.",
+    "citations": [
+     "30:69)",
+     "11:11.8.3",
+     "30:71)",
+     "11:11.8.1"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0015574,
+    "seconds": 10.857786699954886,
+    "score": {
+     "gold_cited": 0,
+     "gold": 3,
+     "cited": 4,
+     "gold_read": 0,
+     "abstained": false,
+     "right": false
+    }
+   }
+  },
+  "e683057b-88c6-4b1c-b0fa-65c903da2b85": {
+   "single": {
+    "read": [
+     "1:8.3.2.Guidance on CDD.3.",
+     "24:3.15",
+     "1:7.Guidance.1.",
+     "27:3.3.1",
+     "27:3.1.2",
+     "27:2.5.5",
+     "1:5.",
+     "1:5.1.1",
+     "27:1.1.1",
+     "1:8.1.2.(1)",
+     "1:8.1.2.Guidance.1.",
+     "27:3.1.1",
+     "1:7.Guidance.2.",
+     "27:6.2.2",
+     "1:9.2.2.Guidance.7.",
+     "27:3.1.8",
+     "27:3.2.15",
+     "1:7.Guidance.4.",
+     "1:7.1.1.(1)",
+     "27:3.1.3",
+     "10:6.3.3.Guidance.1.",
+     "1:8.6.2.Guidance.4.",
+     "27:8.4.1",
+     "13:APP11.A11.3.Guidance.12.",
+     "27:7.8.1",
+     "1:5.1",
+     "1:8.3.6.Guidance on FATF Jurisdictions Under Increased Monitoring / Subject to a Call for Action.1.",
+     "27:6.1.1",
+     "1:16.3.2.Guidance.3.",
+     "24:2.2"
+    ],
+    "answer": "Document each customer's risk assessment and rating before CDD is completed, and record the reasons for the resulting level of CDD. The assessment must be objective, proportionate to the risks, based on reasonable grounds, properly documented and updated at appropriate intervals. Every customer gets a risk-based assessment and a risk rating proportionate to its assessed money laundering risk. All customers receive standard CDD, high-risk customers also receive Enhanced CDD, and low-risk customers may receive modified (Simplified) CDD. Record the basis for the rating, including customer, product, transaction and jurisdiction exposure (screening against FATF lists where relevant). Where CDD information changes the risk rating, reflect that change in the degree of CDD applied. Where official documents are unavailable and alternative verification is used, re-assess the risk rating and the due diligence level. Set the frequency of ongoing CDD by the risk outcome, and re-apply CDD when circumstances relevant to the risk assessment change.",
+    "citations": [
+     "1:5.1.1",
+     "1:7.1.1.(1)",
+     "1:7.Guidance.1",
+     "1:7.Guidance.4",
+     "1:8.1.2.Guidance.1",
+     "1:8.1.2.(1)",
+     "1:8.6.2.Guidance.4",
+     "1:8.3.2.Guidance.3",
+     "1:8.3.6.Guidance on FATF Jurisdictions Under Increased Monitoring / Subject to a Call for Action.1"
+    ],
+    "abstain": false,
+    "requests": 1,
+    "usd": 0.0008561,
+    "seconds": 5.142724800040014,
+    "score": {
+     "gold_cited": 0,
+     "gold": 4,
+     "cited": 9,
+     "gold_read": 0,
+     "abstained": false,
+     "right": false
+    }
+   },
+   "agentic": {
+    "searches": [
+     "AML Rulebook risk-based approach customer due diligence",
+     "AML Rulebook firm risk assessment documentation justification",
+     "AML Rulebook CDD measures proportionate to customer risk",
+     "AML Rulebook record keeping customer risk rating"
+    ],
+    "enough": false,
+    "again": [
+     "Rule 8.4.1 enhanced customer due diligence high-risk measures text",
+     "Rule 8.5.1 simplified due diligence modification for low-risk customers",
+     "record-keeping requirements for customer risk assessments and CDD documentation (4.5 / 13.3)"
+    ],
+    "read": [
+     "1:5.",
+     "1:1.3.3.(2)",
+     "1:8.",
+     "1:8.2",
+     "1:8.3",
+     "1:5.1.1",
+     "27:3.2.15",
+     "1:2.Guidance.6.",
+     "1:1.1.1.(2)",
+     "27:3.1.10",
+     "1:5.1.1.Guidance.3.",
+     "1:8.1.2.Guidance.1.",
+     "1:7.Guidance.2.",
+     "1:7.Guidance.4.",
+     "1:14.4.1.Guidance.2.",
+     "1:5.1.1.Guidance.5.",
+     "1:2.Guidance.7.",
+     "1:1.2.1.(2)",
+     "1:4.5",
+     "1:13.3",
+     "1:8.4.1.Guidance.9.",
+     "1:8.3.2.Guidance on CDD.5.",
+     "1:8.4",
+     "1:8.1.1.(3)",
+     "1:8.1.1.(4)",
+     "1:8.8.2",
+     "1:7.Guidance.1.",
+     "1:8.5",
+     "1:7.1.3.Guidance on the customer risk assessment.2.",
+     "1:8.1.2.(1)"
+    ],
+    "answer": "The passages support a documented, proportionate, risk-based justification. Under Rule 5.1.1(b), any risk-based assessment must be objective and proportionate to the risks, based on reasonable grounds, properly documented, and updated at appropriate intervals. The firm should record the customer risk rating and the reasons for it, since that rating determines the CDD level: standard CDD under Rule 8.3.1 for all customers, Enhanced CDD under Rule 8.4.1 added for high-risk customers, and Simplified CDD under Rule 8.5.1 permitted only for low-risk customers. Even low-risk customers must receive at least simplified CDD, and the approach must not be a tick-box exercise. The risk assessment must be completed before the business relationship is established, and any CDD information that changes the risk rating should be reflected in the degree of CDD applied. Existing customers should be reviewed at a frequency suited to their risk rating and whenever circumstances relevant to the risk assessment change. The passages do not prescribe a specific documentation template or format, so the firm should apply the record-keeping requirements referenced in Section 4.5 and Chapter 13.",
+    "citations": [
+     "1:5.1.1",
+     "1:5.1.1.Guidance.3.",
+     "1:5.1.1.Guidance.5.",
+     "1:7.Guidance.1.",
+     "1:7.Guidance.4.",
+     "1:7.1.3.Guidance on the customer risk assessment.2.",
+     "1:8.1.1.(3)",
+     "1:8.1.1.(4)",
+     "1:8.1.2.Guidance.1.",
+     "1:8.1.2.(1)",
+     "1:4.5",
+     "1:13.3"
+    ],
+    "abstain": false,
+    "requests": 3,
+    "usd": 0.0014259000000000001,
+    "seconds": 10.813867099990603,
+    "score": {
+     "gold_cited": 0,
+     "gold": 4,
+     "cited": 12,
+     "gold_read": 0,
+     "abstained": false,
+     "right": false
+    }
+   }
+  }
+ },
+ "sample": [
+  "40b603bc-6beb-4cc4-b664-24bc61d61f84",
+  "f5a1cfab-e64e-4abe-ac28-b52ad1af6fa0",
+  "cf89347f-e8fd-41b5-a3d9-8c784a692668",
+  "588527ac-c835-43ad-a25a-4ccbfa3d65e0",
+  "4f9a49a8-6138-4d76-a6de-775914abf5e0",
+  "4842ab02-201a-4ea6-95ed-d5b5baedaf55",
+  "4922bf5e-e0a3-4cc4-b862-d4f09c6ea05a",
+  "82719407-f8a9-4d4e-9fab-e733f357805a",
+  "f954f86f-2c1d-4501-8bd8-635858d70bcf",
+  "e683057b-88c6-4b1c-b0fa-65c903da2b85"
+ ]
+}

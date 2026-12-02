@@ -1,0 +1,8 @@
+%% md
+# Part C. Agents that check their work
+
+The five agents in this part check what they produce before anyone relies on it. A grader with its own rubric sends a
+deliverable back, refuters try to disprove a reviewer's findings, filters keep only the generated tests that run, pass
+every time and add something, a harness moves a migration one file at a time through tests, and a coding agent writes
+a failing test before it fixes a bug. In each one the check is a separate step from the work it checks, so we can
+measure what it adds.

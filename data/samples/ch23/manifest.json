@@ -1,0 +1,12 @@
+{
+ "files": {
+  "train_300.json": {
+   "url": "https://huggingface.co/datasets/kchawla123/casino",
+   "bytes": 2373989,
+   "sha256": "710e850e3166488410136454a5941220d26d2a2074fd488c86bcbce828866f2b",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T18:26:50+00:00",
+   "note": "the first 300 CaSiNo dialogues, for their participants' priorities"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "files": {
+  "trips.json": {
+   "url": "https://huggingface.co/datasets/osunlp/TravelPlanner/resolve/c0edcef5486863c597a7a070c0fa1860430c6343/",
+   "bytes": 863851,
+   "sha256": "4e5bf78e1930eb7978dd38f5caf48dd4f126645bf8bcfc0b108c7f975887b0ca",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T11:55:13+00:00",
+   "note": "25 validation trips with their reference tables, seed 0; revision c0edcef5486863c597a7a070c0fa1860430c6343; source files sha256 validation.csv 0e54b26b13c0b6d5, validation_ref_info.jsonl 0555348b457226a7, train.csv 2c02c4a31bf08599, train_ref_info.jsonl f9eff8c9e3056c72"
+  },
+  "train_gold.json": {
+   "url": "https://huggingface.co/datasets/osunlp/TravelPlanner/resolve/c0edcef5486863c597a7a070c0fa1860430c6343/",
+   "bytes": 1584780,
+   "sha256": "dbc26bdc4c3d66c35a037163812ee462fb6f422b347c2db1e02a806a8159cc51",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T11:55:13+00:00",
+   "note": "the 45 train trips with their annotated plans, to test the scorer; revision c0edcef5486863c597a7a070c0fa1860430c6343; source files sha256 validation.csv 0e54b26b13c0b6d5, validation_ref_info.jsonl 0555348b457226a7, train.csv 2c02c4a31bf08599, train_ref_info.jsonl f9eff8c9e3056c72"
+  }
+ }
+}

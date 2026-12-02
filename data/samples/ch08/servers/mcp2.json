@@ -1,0 +1,1638 @@
+[
+ {
+  "name": "Weather_1_GetWeather",
+  "description": "Retrieves the weather forecast for a specified city on a particular date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "The name of the city for which weather information is requested.",
+     "type": "string"
+    },
+    "date": {
+     "description": "The date for which weather information is requested, in the format of 'YYYY-MM-DD'. If not provided, the current date is used.",
+     "default": "2019-03-01",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city"
+   ]
+  }
+ },
+ {
+  "name": "artwork_search.find",
+  "description": "Search for artworks based on type and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "description": "Type of the artwork. E.g., painting, sculpture, installation.",
+     "type": "string"
+    },
+    "location": {
+     "description": "Location or city where the artwork is.",
+     "type": "string"
+    },
+    "era": {
+     "description": "Time period of the artwork, can be 'contemporary', 'modern', 'renaissance', etc. Default 'contemporary'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "type",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "audio.generate",
+  "description": "Generate an audio signal given a frequency, amplitude, and duration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "frequency": {
+     "description": "Frequency of the audio signal in Hz.",
+     "type": "number"
+    },
+    "amplitude": {
+     "description": "Amplitude of the audio signal.",
+     "type": "number"
+    },
+    "duration": {
+     "description": "Duration of the audio signal in seconds. Default 1",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "frequency",
+    "amplitude"
+   ]
+  }
+ },
+ {
+  "name": "average_batting_score",
+  "description": "Get the average batting score of a cricketer for specified past matches.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "Name of the cricket player.",
+     "type": "string"
+    },
+    "matches": {
+     "description": "Number of past matches to consider for average calculation.",
+     "type": "integer"
+    },
+    "match_format": {
+     "description": "Format of the cricket matches considered (e.g., 'T20', 'ODI', 'Test'). Default is 'T20'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "player_name",
+    "matches"
+   ]
+  }
+ },
+ {
+  "name": "basketball.team_stats.get",
+  "description": "Get current statistics for a specific basketball team",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the team.",
+     "type": "string"
+    },
+    "stats_fields": {
+     "description": "List of statistical categories to be fetched, including total points, total assists, total rebounds, win rate.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "team_name",
+    "stats_fields"
+   ]
+  }
+ },
+ {
+  "name": "blackjack.check_winner",
+  "description": "Checks and determines the winner in a game of blackjack.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_cards": {
+     "description": "Cards held by the player.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "dealer_cards": {
+     "description": "Cards held by the dealer.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "ace_value": {
+     "description": "The value considered for the ace card, can be either 1 or 11.",
+     "default": 11,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "player_cards",
+    "dealer_cards"
+   ]
+  }
+ },
+ {
+  "name": "calculate_batting_average",
+  "description": "Calculate the batting average for a baseball player based on their number of hits and at-bats.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "hits": {
+     "description": "The number of hits.",
+     "type": "integer"
+    },
+    "at_bats": {
+     "description": "The number of at-bats.",
+     "type": "integer"
+    },
+    "decimal_places": {
+     "description": "The number of decimal places to return in the batting average. Default is 3.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hits",
+    "at_bats"
+   ]
+  }
+ },
+ {
+  "name": "calculate_magnetic_field_strength",
+  "description": "Calculate the magnetic field strength at a point a certain distance away from a long wire carrying a current.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "current": {
+     "description": "The current flowing through the wire in Amperes.",
+     "type": "integer"
+    },
+    "distance": {
+     "description": "The perpendicular distance from the wire to the point where the magnetic field is being calculated.",
+     "type": "integer"
+    },
+    "permeability": {
+     "description": "The permeability of the medium. Default is 12.57e-7 (Vacuum Permeability).",
+     "type": "number"
+    }
+   },
+   "required": [
+    "current",
+    "distance"
+   ]
+  }
+ },
+ {
+  "name": "calculate_vehicle_emission",
+  "description": "Calculate the annual carbon emissions produced by a specific type of vehicle based on mileage.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "vehicle_type": {
+     "description": "The type of vehicle. 'gas' refers to a gasoline vehicle, 'diesel' refers to a diesel vehicle, and 'EV' refers to an electric vehicle.",
+     "type": "string"
+    },
+    "miles_driven": {
+     "description": "The number of miles driven per year.",
+     "type": "integer"
+    },
+    "emission_factor": {
+     "description": "Optional emission factor to calculate emissions, in g/mile. Default factor is 355.48.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "vehicle_type",
+    "miles_driven"
+   ]
+  }
+ },
+ {
+  "name": "celebrity_net_worth.get",
+  "description": "Get the total net worth of a sports celebrity based on most recent data.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The full name of the sports celebrity.",
+     "type": "string"
+    },
+    "currency": {
+     "description": "The currency in which the net worth will be returned. Default is 'USD'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "currency"
+   ]
+  }
+ },
+ {
+  "name": "cellbio.get_proteins",
+  "description": "Get the list of proteins in a specific cell compartment.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "cell_compartment": {
+     "description": "The specific cell compartment.",
+     "type": "string"
+    },
+    "include_description": {
+     "description": "Set true if you want a brief description of each protein.",
+     "default": "false",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "cell_compartment"
+   ]
+  }
+ },
+ {
+  "name": "change_food",
+  "description": "Modifies the food item based on the customer's request, such as changing ingredients or preparation methods.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "food_item": {
+     "description": "The name of the food item to be modified.",
+     "type": "string"
+    },
+    "modification_request": {
+     "description": "Specific request detailing the changes to be made to the food item, such as 'no peanuts' or 'extra spicy'. If there are multiple requests, separate using comma with no space between comma",
+     "type": "string"
+    }
+   },
+   "required": [
+    "food_item",
+    "modification_request"
+   ]
+  }
+ },
+ {
+  "name": "chess_club_details.find",
+  "description": "Provides details about a chess club, including location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the chess club.",
+     "type": "string"
+    },
+    "city": {
+     "description": "The city in which the chess club is located.",
+     "type": "string"
+    },
+    "event": {
+     "description": "The event hosted by the club.",
+     "default": "null",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "city"
+   ]
+  }
+ },
+ {
+  "name": "concert.find_details",
+  "description": "Finds details of a concert event.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "artist": {
+     "description": "Name of the artist performing.",
+     "type": "string"
+    },
+    "month": {
+     "description": "Month in which the concert is happening.",
+     "type": "string"
+    },
+    "year": {
+     "description": "Year of the concert.",
+     "default": 2022,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "artist",
+    "month"
+   ]
+  }
+ },
+ {
+  "name": "concert_booking.book_ticket",
+  "description": "Book concert tickets for a specific artist in a specified city.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "artist": {
+     "description": "The artist you want to book tickets for.",
+     "type": "string"
+    },
+    "city": {
+     "description": "The city where the concert is.",
+     "type": "string"
+    },
+    "num_tickets": {
+     "description": "Number of tickets required. Default is 1.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "artist",
+    "city"
+   ]
+  }
+ },
+ {
+  "name": "convert_currency",
+  "description": "Converts an amount from a particular currency to another currency.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "base_currency": {
+     "description": "The base currency in which the original amount is present.",
+     "type": "string"
+    },
+    "target_currency": {
+     "description": "The currency to which you want to convert.",
+     "type": "string"
+    },
+    "amount": {
+     "description": "The amount you want to convert.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "base_currency",
+    "target_currency",
+    "amount"
+   ]
+  }
+ },
+ {
+  "name": "corporate_finance.revenue_forecast",
+  "description": "Estimate the revenue of a company by multiplying the sales units of the product with its selling price.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company that you want to calculate the revenue for.",
+     "type": "string"
+    },
+    "product": {
+     "description": "The product sold by the company.",
+     "type": "string"
+    },
+    "sales_units_increase_percentage": {
+     "description": "Percentage increase in the sales units. This value is optional and defaults to zero if not provided.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "company",
+    "product"
+   ]
+  }
+ },
+ {
+  "name": "distance_calculator.calculate",
+  "description": "Calculate the distance between two locations, considering terrain.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "origin": {
+     "description": "Starting location of the distance measurement.",
+     "type": "string"
+    },
+    "destination": {
+     "description": "Destination location of the distance measurement.",
+     "type": "string"
+    },
+    "consider_terrain": {
+     "description": "Whether to account for terrain in distance calculation, defaults to false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "origin",
+    "destination"
+   ]
+  }
+ },
+ {
+  "name": "electric_field.calculate",
+  "description": "Calculate the electric field based on the amount of charge and distance from the charge",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "Q": {
+     "description": "The amount of charge in coulombs.",
+     "type": "number"
+    },
+    "r": {
+     "description": "The distance from the charge in meters.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "Q",
+    "r"
+   ]
+  }
+ },
+ {
+  "name": "elephant_population_estimate",
+  "description": "Estimate future population of elephants given current population and growth rate.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "current_population": {
+     "description": "The current number of elephants.",
+     "type": "integer"
+    },
+    "growth_rate": {
+     "description": "The annual population growth rate of elephants.",
+     "type": "number"
+    },
+    "years": {
+     "description": "The number of years to project the population.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "current_population",
+    "growth_rate",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "employee.fetch_data",
+  "description": "Fetches the detailed data for a specific employee in a given company.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company_name": {
+     "description": "The name of the company.",
+     "type": "string"
+    },
+    "employee_id": {
+     "description": "The unique ID of the employee.",
+     "type": "integer"
+    },
+    "data_field": {
+     "description": "Fields of data to be fetched for the employee (Optional). Default is ['Personal Info']",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Personal Info",
+       "Job History",
+       "Payroll",
+       "Attendance"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "company_name",
+    "employee_id"
+   ]
+  }
+ },
+ {
+  "name": "european_history.battle_details",
+  "description": "Get details of a specific historical European battle.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "battle": {
+     "description": "Name of the battle",
+     "type": "string"
+    }
+   },
+   "required": [
+    "battle"
+   ]
+  }
+ },
+ {
+  "name": "european_history.get_events",
+  "description": "Provides a list of major historical events based on the specified country and century.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "Country name.",
+     "type": "string"
+    },
+    "century": {
+     "description": "Century as an integer. For example, for the 1700s, input '18'.",
+     "type": "integer"
+    },
+    "event_type": {
+     "description": "Type of the event such as 'war', 'invention', 'revolution' etc. This field is optional. Default is 'all'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "country",
+    "century"
+   ]
+  }
+ },
+ {
+  "name": "finance.predict_future_value",
+  "description": "Calculate the future value of an investment given its present value, interest rate, the number of compounding periods per year, and the time horizon.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "present_value": {
+     "description": "The present value of the investment.",
+     "type": "integer"
+    },
+    "annual_interest_rate": {
+     "description": "The annual interest rate of the investment.",
+     "type": "number"
+    },
+    "compounding_periods_per_year": {
+     "description": "The number of times that interest is compounded per year. Default is 1 (annually).",
+     "type": "integer"
+    },
+    "time_years": {
+     "description": "The investment horizon in years.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "present_value",
+    "annual_interest_rate",
+    "time_years"
+   ]
+  }
+ },
+ {
+  "name": "functions.zero",
+  "description": "Find the zero points of a function.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "function": {
+     "description": "Function given as a string with x as the variable, e.g. 3x+2",
+     "type": "string"
+    }
+   },
+   "required": [
+    "function"
+   ]
+  }
+ },
+ {
+  "name": "game_scores.get",
+  "description": "Retrieve scores and rankings based on player\u2019s performance in a certain game.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game": {
+     "description": "The name of the game.",
+     "type": "string"
+    },
+    "platform": {
+     "description": "The gaming platform e.g. Xbox, Playstation, PC",
+     "type": "string"
+    },
+    "level": {
+     "description": "The level of the game for which you want to retrieve the scores.",
+     "type": "integer"
+    },
+    "player": {
+     "description": "The name of the player for whom you want to retrieve scores. Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game",
+    "platform",
+    "level"
+   ]
+  }
+ },
+ {
+  "name": "get_air_quality_index",
+  "description": "Retrieve the air quality index at a specified location and time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location to get the air quality index for.",
+     "type": "string"
+    },
+    "time": {
+     "description": "The specific time to check the air quality. Default is the current time.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "get_boiling_melting_points",
+  "description": "Retrieve the boiling point and melting point of a substance based on its name and the sea level.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "substance": {
+     "description": "The name of the substance.",
+     "type": "string"
+    },
+    "sea_level": {
+     "description": "The sea level in meters.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "substance",
+    "sea_level"
+   ]
+  }
+ },
+ {
+  "name": "get_case_info",
+  "description": "Retrieve case details using a specific case docket number and court location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "docket": {
+     "description": "Docket number for the specific court case.",
+     "type": "string"
+    },
+    "court": {
+     "description": "Court in which the case was heard.",
+     "type": "string"
+    },
+    "info_type": {
+     "description": "Specify the information type needed for the case. i.e., victim, accused, verdict etc.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "docket",
+    "court",
+    "info_type"
+   ]
+  }
+ },
+ {
+  "name": "get_collectables_in_season",
+  "description": "Retrieve a list of collectable items in a specific game during a specified season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game_name": {
+     "description": "Name of the game.",
+     "type": "string"
+    },
+    "season": {
+     "description": "The season for which to retrieve the collectable items.",
+     "type": "string"
+    },
+    "item_type": {
+     "description": "The type of item to search for. Default is 'all'. Possible values: 'all', 'bug', 'fish', 'sea creatures', etc.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "game_name",
+    "season"
+   ]
+  }
+ },
+ {
+  "name": "get_coordinates_from_city",
+  "description": "Fetches the latitude and longitude of a specified city using the Maps.co Geocoding API. The function returns a tuple with the latitude and longitude or an error message if the city cannot be found or if there is an issue with the API request.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city_name": {
+     "description": "The name of the city to retrieve the coordinates for, in plain text, such as 'New York' or 'London'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city_name"
+   ]
+  }
+ },
+ {
+  "name": "get_items",
+  "description": "Retrieve a list of items that are analyzed for copyright detection purposes.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "description": "A list of item descriptors to be analyzed, such as 'yellow logo', 'signature tune', 'unique font'.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "items"
+   ]
+  }
+ },
+ {
+  "name": "get_population",
+  "description": "Retrieve population data for a specific year and population category",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "description": "The year for which to retrieve the population data",
+     "type": "integer"
+    },
+    "category": {
+     "description": "The population category (e.g., total, veterans, women)",
+     "type": "string"
+    }
+   },
+   "required": [
+    "year",
+    "category"
+   ]
+  }
+ },
+ {
+  "name": "get_stock_prices",
+  "description": "Retrieves stock prices for specified companies and duration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "companies": {
+     "description": "List of companies to retrieve stock prices for.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "duration": {
+     "description": "Time duration to retrieve stock prices for. E.g., '1 week', '2 weeks', '1 month', etc.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "companies",
+    "duration"
+   ]
+  }
+ },
+ {
+  "name": "get_team_score",
+  "description": "Retrieves the latest game score, individual player stats, and team stats for a specified sports team.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the sports team.",
+     "type": "string"
+    },
+    "league": {
+     "description": "The league that the team is part of.",
+     "type": "string"
+    },
+    "include_player_stats": {
+     "description": "Indicates if individual player statistics should be included in the result. Default is false.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "team_name",
+    "league"
+   ]
+  }
+ },
+ {
+  "name": "grocery_info.nutritional_info",
+  "description": "Retrieve nutritional information for a given food item from a particular store",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "store": {
+     "description": "The store where the item is available",
+     "type": "string"
+    },
+    "food": {
+     "description": "Food item for which information is needed.",
+     "type": "string"
+    },
+    "information": {
+     "description": "Nutritional details required.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Protein",
+       "Calories",
+       "Carbohydrates",
+       "Fat",
+       "Fiber"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "store",
+    "food",
+    "information"
+   ]
+  }
+ },
+ {
+  "name": "hotel_room_pricing.get",
+  "description": "Get pricing for a specific type of hotel room for specified number of nights.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "hotelName": {
+     "description": "The name of the hotel e.g. Hilton New York",
+     "type": "string"
+    },
+    "roomType": {
+     "description": "Type of the room to be booked.",
+     "type": "string"
+    },
+    "nights": {
+     "description": "Number of nights to book the room for.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hotelName",
+    "roomType",
+    "nights"
+   ]
+  }
+ },
+ {
+  "name": "hypothesis_testing.ttest_ind",
+  "description": "Conducts a hypothesis test for two independent samples.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "sample1": {
+     "description": "First set of observations (array of numbers).",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "sample2": {
+     "description": "Second set of observations (array of numbers).",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "significance_level": {
+     "description": "Significance level of the test (default: 0.05)",
+     "type": "number"
+    }
+   },
+   "required": [
+    "sample1",
+    "sample2"
+   ]
+  }
+ },
+ {
+  "name": "kinematics.final_velocity",
+  "description": "Find the final velocity of an object moving under constant acceleration.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_velocity": {
+     "description": "The initial velocity of the object in m/s.",
+     "type": "integer"
+    },
+    "time": {
+     "description": "The time in seconds the object has been moving.",
+     "type": "integer"
+    },
+    "acceleration": {
+     "description": "The acceleration of the object in m/s^2. Default value is -9.81 (Earth's gravity)",
+     "type": "number"
+    }
+   },
+   "required": [
+    "initial_velocity",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "law_case_search.find_historical",
+  "description": "Search for a historical law case based on specific criteria like the subject and year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "subject": {
+     "description": "The subject matter of the case, e.g., 'fraud'",
+     "type": "string"
+    },
+    "from_year": {
+     "description": "The start year for the range of the case. The case should happen after this year.",
+     "type": "integer"
+    },
+    "to_year": {
+     "description": "The end year for the range of the case. The case should happen before this year.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "subject",
+    "from_year",
+    "to_year"
+   ]
+  }
+ },
+ {
+  "name": "linear_regression.get_r_squared",
+  "description": "Calculate the coefficient of determination of a regression model.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "dataset_path": {
+     "description": "Path to the CSV dataset file.",
+     "type": "string"
+    },
+    "independent_variables": {
+     "description": "The independent variables to use in the regression model.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "dependent_variable": {
+     "description": "The dependent variable to predict in the regression model.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "dataset_path",
+    "independent_variables",
+    "dependent_variable"
+   ]
+  }
+ },
+ {
+  "name": "math.hcf",
+  "description": "Calculate the highest common factor of two numbers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number1": {
+     "description": "First number.",
+     "type": "integer"
+    },
+    "number2": {
+     "description": "Second number.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "number1",
+    "number2"
+   ]
+  }
+ },
+ {
+  "name": "music_shop.find_nearby",
+  "description": "Locate nearby music shops based on specific criteria like instrument lessons availability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Nashville, TN",
+     "type": "string"
+    },
+    "services": {
+     "description": "Types of instrument lessons offered in the shop. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Guitar Lessons",
+       "Violin Lessons",
+       "Piano Lessons",
+       "Ukulele Lessons"
+      ],
+      "type": "string"
+     }
+    },
+    "instruments": {
+     "description": "Types of instruments sold in the shop. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Guitars",
+       "Violins",
+       "Pianos",
+       "Drums"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "nfl_data.player_record",
+  "description": "Retrieve the record of an NFL player in a specified season.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The name of the NFL player.",
+     "type": "string"
+    },
+    "season_year": {
+     "description": "The year of the NFL season.",
+     "type": "integer"
+    },
+    "team": {
+     "description": "The NFL team that the player played for in that season. Default is all teams if not specified.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "player_name",
+    "season_year"
+   ]
+  }
+ },
+ {
+  "name": "physics.wave_velocity",
+  "description": "Calculate the velocity of a wave based on its frequency and wavelength.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "frequency": {
+     "description": "The frequency of the wave in Hz.",
+     "type": "number"
+    },
+    "wavelength": {
+     "description": "The wavelength of the wave in m.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "frequency",
+    "wavelength"
+   ]
+  }
+ },
+ {
+  "name": "player_stats.get_all_time_goals",
+  "description": "Fetch all-time goals scored by a particular football player for a specified team.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The name of the football player.",
+     "type": "string"
+    },
+    "team_name": {
+     "description": "The name of the team for which player has played.",
+     "type": "string"
+    },
+    "competition": {
+     "description": "Competition for which to fetch stats (optional). Default ''",
+     "type": "string"
+    }
+   },
+   "required": [
+    "player_name",
+    "team_name"
+   ]
+  }
+ },
+ {
+  "name": "probabilities.calculate_single",
+  "description": "Calculate the probability of an event.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "total_outcomes": {
+     "description": "The total number of outcomes.",
+     "type": "integer"
+    },
+    "event_outcomes": {
+     "description": "The number of outcomes where the event occurs.",
+     "type": "integer"
+    },
+    "round": {
+     "description": "Round the answer to a specified number of decimal places. Defaults to 2.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "total_outcomes",
+    "event_outcomes"
+   ]
+  }
+ },
+ {
+  "name": "probability_of_event",
+  "description": "Calculates the probability of an event.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "success_outcomes": {
+     "description": "The number of successful outcomes.",
+     "type": "integer"
+    },
+    "total_outcomes": {
+     "description": "The total number of possible outcomes.",
+     "type": "integer"
+    },
+    "format_as_ratio": {
+     "description": "When true, formats the output as a ratio instead of a decimal. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "success_outcomes",
+    "total_outcomes"
+   ]
+  }
+ },
+ {
+  "name": "raptor.mpn.specs",
+  "description": "Retrieve specifications for a given Manufacturer Part Number (MPN), Item Number, Stock Keeping Unit (SKU), or Part Number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "identifier": {
+     "description": "The unique identifier, which can be an MPN, Item Number, SKU, or Part Number, for searching the corresponding specs.",
+     "type": "string"
+    },
+    "search_type": {
+     "description": "The type of the provided identifier.",
+     "enum": [
+      "MPN",
+      "ItemNo",
+      "SKU",
+      "PartNumber"
+     ],
+     "default": "MPN",
+     "type": "string"
+    },
+    "include_images": {
+     "description": "Specify whether to include images in the search results.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "identifier"
+   ]
+  }
+ },
+ {
+  "name": "rectangle.area",
+  "description": "Calculate the area of a rectangle with given length and width",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "length": {
+     "description": "Length of the rectangle",
+     "type": "integer"
+    },
+    "width": {
+     "description": "Width of the rectangle",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "length",
+    "width"
+   ]
+  }
+ },
+ {
+  "name": "religion.history_info",
+  "description": "Provides comprehensive historical details about a specified religion till a specified century.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion": {
+     "description": "The name of the religion for which historical details are needed.",
+     "type": "string"
+    },
+    "till_century": {
+     "description": "The century till which historical details are needed.",
+     "type": "integer"
+    },
+    "include_people": {
+     "description": "To include influential people related to the religion during that time period, default is False",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "religion",
+    "till_century"
+   ]
+  }
+ },
+ {
+  "name": "route_planner.calculate_route",
+  "description": "Determines the best route between two points.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "description": "The starting point of the journey.",
+     "type": "string"
+    },
+    "destination": {
+     "description": "The destination of the journey.",
+     "type": "string"
+    },
+    "method": {
+     "description": "The method to use when calculating the route (default is 'fastest').",
+     "enum": [
+      "fastest",
+      "shortest",
+      "balanced"
+     ],
+     "default": "fastest",
+     "type": "string"
+    }
+   },
+   "required": [
+    "start",
+    "destination"
+   ]
+  }
+ },
+ {
+  "name": "run_linear_regression",
+  "description": "Build a linear regression model using given predictor variables and a target variable.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "predictors": {
+     "description": "Array containing the names of predictor variables.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "target": {
+     "description": "The name of target variable.",
+     "type": "string"
+    },
+    "standardize": {
+     "description": "Option to apply standardization on the predictors. Defaults to False.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "predictors",
+    "target"
+   ]
+  }
+ },
+ {
+  "name": "safeway.vegan_products",
+  "description": "Get available vegan products at specified Safeway store",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the Safeway store is located, e.g. Denver, CO",
+     "type": "string"
+    },
+    "categories": {
+     "description": "Product categories to search within. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "vegan",
+       "gluten-free"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "soccer_scores.get_scores",
+  "description": "Retrieve soccer scores for a specific team and league within a certain range of rounds.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "description": "The soccer team whose scores are to be retrieved.",
+     "type": "string"
+    },
+    "league": {
+     "description": "The league in which the team competes.",
+     "type": "string"
+    },
+    "rounds": {
+     "description": "Number of past rounds for which to retrieve the scores.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "team",
+    "league",
+    "rounds"
+   ]
+  }
+ },
+ {
+  "name": "sports_celebrity.get_major_achievements",
+  "description": "Returns a list of major achievements of a particular sports celebrity.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "celebrity_name": {
+     "description": "Name of the sports celebrity.",
+     "type": "string"
+    },
+    "sports": {
+     "description": "Type of sports the celebrity involved in. Default is Football.",
+     "type": "string"
+    },
+    "team": {
+     "description": "Optional. Team where celebrity currently plays. Default is 'all'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "celebrity_name"
+   ]
+  }
+ },
+ {
+  "name": "temperature",
+  "description": "Return the current temperature for a specified location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location for which the temperature is requested, in the format of 'City, Country', (e.g., 'Beijing, China').",
+     "type": "string"
+    },
+    "units": {
+     "description": "The unit of temperature measurement.",
+     "enum": [
+      "Celsius",
+      "Fahrenheit",
+      "Kelvin"
+     ],
+     "default": "Celsius",
+     "type": "string"
+    },
+    "time": {
+     "description": "The desired time for the temperature reading in ISO 8601 format (e.g., '2023-04-12T14:00:00Z'). If not provided, the current temperature is returned.",
+     "default": null,
+     "type": "string"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "timezone.convert",
+  "description": "Convert time from one time zone to another.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "time": {
+     "description": "The local time you want to convert, e.g. 3pm",
+     "type": "string"
+    },
+    "from_timezone": {
+     "description": "The time zone you want to convert from.",
+     "type": "string"
+    },
+    "to_timezone": {
+     "description": "The time zone you want to convert to.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "time",
+    "from_timezone",
+    "to_timezone"
+   ]
+  }
+ },
+ {
+  "name": "traffic_estimate",
+  "description": "Estimate traffic from one location to another for a specific time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_location": {
+     "description": "Starting location for the journey.",
+     "type": "string"
+    },
+    "end_location": {
+     "description": "Ending location for the journey.",
+     "type": "string"
+    },
+    "time_period": {
+     "description": "Specify a time frame to estimate the traffic, 'now' for current, 'weekend' for the coming weekend. Default 'now'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "start_location",
+    "end_location"
+   ]
+  }
+ },
+ {
+  "name": "update_user_info",
+  "description": "Update user information in the database.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "user_id": {
+     "description": "The user ID of the customer.",
+     "type": "integer"
+    },
+    "update_info": {
+     "description": "The new information to update.",
+     "type": "object",
+     "properties": {
+      "name": {
+       "description": "The customer's updated name.",
+       "type": "string"
+      },
+      "email": {
+       "description": "The customer's updated email.",
+       "type": "string"
+      }
+     }
+    },
+    "database": {
+     "description": "The database where the user's information is stored.",
+     "default": "CustomerInfo",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_id",
+    "update_info"
+   ]
+  }
+ },
+ {
+  "name": "us_economy.gdp_by_state_year",
+  "description": "Retrieve historical GDP data for a specific U.S. state and year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "description": "The U.S. state for which to retrieve the GDP.",
+     "type": "string"
+    },
+    "year": {
+     "description": "The year for which to retrieve the GDP.",
+     "type": "integer"
+    },
+    "adjustment": {
+     "description": "The type of adjustment for inflation, 'Real' or 'Nominal'. Optional, 'Nominal' by default.",
+     "enum": [
+      "Real",
+      "Nominal"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "state",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "user.mandates",
+  "description": "Fetches a list of mandates for a user given the user's ID and the status of the mandates. The user ID is a required parameter, while the status is optional and can be used to filter the mandates by their current status.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "user_id": {
+     "description": "The unique identifier of the user for whom the mandates need to be fetched.",
+     "type": "string"
+    },
+    "status": {
+     "description": "The current status of the mandates to fetch. If not specified, mandates with all statuses are fetched.",
+     "enum": [
+      "active",
+      "pending",
+      "inactive"
+     ],
+     "default": "active",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_id"
+   ]
+  }
+ },
+ {
+  "name": "weather_forecast_detailed",
+  "description": "Retrieve a detailed weather forecast for a specific city like Boston and time frame.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the weather for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of days for the forecast.",
+     "type": "integer"
+    },
+    "details": {
+     "description": "Provide detailed weather information or not.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "location",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "wildlife_population.assess_growth",
+  "description": "Assesses the population growth of a specific species in a specified location over a period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "description": "The species for which the growth is to be calculated.",
+     "type": "string"
+    },
+    "location": {
+     "description": "The area where the species is present.",
+     "type": "string"
+    },
+    "duration": {
+     "description": "The time period for which the population growth should be calculated in years.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "species",
+    "location",
+    "duration"
+   ]
+  }
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "files": {
+  "test_100.json": {
+   "url": "https://huggingface.co/datasets/eth-nlped/mathdial",
+   "bytes": 323289,
+   "sha256": "671457f7aa6572a8848605412441c73d41273f4f1058e37d6291970fe377792f",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T17:54:37+00:00",
+   "note": "the first 100 rows of MathDial's test split"
+  }
+ }
+}

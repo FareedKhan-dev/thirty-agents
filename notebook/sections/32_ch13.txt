@@ -1,0 +1,391 @@
+%% md
+## 13 · Review with refuters: AI code review that floods developers with false alarms
+
+**Theory.** A reviewer whose comments are often wrong teaches developers to skip its comments, and the companies that
+review pull requests with models now say so in their own words. Anthropic's Code Review runs agents that "look for
+bugs in parallel, verify bugs to filter out false positives, and rank bugs by severity", and reports that "less than
+1% of findings are marked incorrect" ([Anthropic, March 2026](https://claude.com/blog/code-review)). Cursor's Bugbot
+began with "eight parallel passes", a majority vote and "a validator model to catch false positives", and 40
+experiments since launch raised the share of its flagged bugs that authors go on to fix "from 52% to over 70%"
+([Cursor, January 2026](https://cursor.com/blog/building-bugbot)). GitHub's Copilot code review, now "more than one in
+five code reviews on GitHub", puts it plainly: "Silence is better than noise." In 29% of its reviews, "the agent says
+nothing at all"
+([GitHub, March 2026](https://github.blog/ai-and-ml/github-copilot/60-million-copilot-code-reviews-and-counting/)).
+Reach for finders and refuters when a reviewer's false alarms cost more than the extra calls.
+
+%% md
+## The architecture
+
+The naive design is one reviewer: one call reads the pull request and lists its defects. The refuter design splits
+the work. Three finders read the same code, each through one lens: logic errors, edge cases, and the docstring's own
+examples and rules. Their findings are merged by line, and each one goes to a refuter, a separate call that tries to
+prove the claim wrong by running the function on inputs it picks. Only findings the refuter upholds reach the developer.
+
+The refuter runs code, and the code under review was downloaded, so it never runs on this machine. It uses the API's
+code execution tool instead, which runs commands in a sandboxed container on Anthropic's side with no internet
+access. Posting every merged finding with no refuter comes from the same records at no cost, and it shows what the
+refuter adds.
+
+%% code
+# ---- finders and a refuter as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "pr": (1.9, 4.7, "a pull request:\none function", "data"),
+    "f1": (1.9, 3.0, "three finders, one lens each:\nlogic, edges, the docstring", "llm"),
+    "merge": (1.9, 1.3, "findings merged\nby line", "code"),
+    "ref": (6.2, 1.3, "a refuter per finding runs\nthe function and rules", "llm"),
+    "box": (10.5, 1.3, "Anthropic's code execution\ncontainer: no internet", "hosted"),
+    "out": (6.2, 3.0, "only upheld findings\nreach the developer", "output"),
+}
+edges = [("pr", "f1", None), ("f1", "merge", None), ("merge", "ref", "each finding"),
+         ("ref", "box", "runs code", "curved"), ("box", "ref", "outputs", "curved"), ("ref", "out", "upheld")]
+draw_flow(nodes, edges, "ch13_flow", "Finders propose, a refuter tries to disprove, and only survivors are posted",
+          "three finders read the same function through different lenses, and each merged finding goes to a refuter "
+          "that runs the function in Anthropic's sandboxed container before it may reach the developer",
+          size=(12.0, 5.4), box=(2.7, 0.85))
+
+%% md
+## The sample: buggy and clean functions from HumanEvalPack
+
+%% code
+# ---- the tasks, HumanEval+'s inputs read as literals, and our sample ----
+import collections
+import json
+import statistics
+from textwrap import fill
+
+from agents30 import config
+from agents30.agents import a13_review as ch13
+from agents30.agents.a13_review import (CODE_TOOL, DESIGNS, FINDINGS, MAX_TOKENS, MAX_TURNS, _usage, build_data,
+                                        eligible, merge, numbered, pr_text, score, tasks)
+from agents30.clients import ClaudeClient
+
+tasks13 = tasks()
+print(f"  HumanEvalPack Python tasks: {len(tasks13)}; with HumanEval+ inputs and results read as literals: "
+      f"{sum(t['cases'] is not None for t in tasks13.values())}")
+print(f"  HumanEval+ inputs per task: median {statistics.median(len(t['cases']['inputs']) for t in tasks13.values() if t['cases']):.0f}, "
+      f"largest {max(len(t['cases']['inputs']) for t in tasks13.values() if t['cases']):,}")
+prs13 = build_data()
+print(f"  our sample: {dict(collections.Counter(p['kind'] for p in prs13))}; bug types "
+      f"{dict(collections.Counter(p['bug_type'] for p in prs13 if p['bug_type']))}")
+
+%% md
+HumanEvalPack (MIT) gives each of HumanEval's 164 Python tasks a correct solution and a buggy one with a single
+planted defect. HumanEval+ (Apache-2.0) tests the same tasks on many more inputs, a median of 983 each, and for 157
+tasks its test file stores them with their expected results as Python literals, which we read as text without running
+the file. We drew 15 buggy and 15 clean pull requests with seed 0 (decision D29). Missing logic, a bug that leaves out
+a step, is the most common kind in the sample.
+
+## Running downloaded code safely
+
+Two parts of this chapter run code from the dataset: the free check, which runs every task's two solutions on
+HumanEval+'s inputs before any review, and the refuter. Downloaded code never runs on this machine, so both use the
+code execution container. `run_command` uploads files and asks Haiku, at effort low, to run one shell command exactly
+as written. The output is read from the tool's own result block and never from the model's reply, and the call fails
+if the model ran anything else. Inside the container each solution runs in its own process with a 60-second limit, and
+a batch the container stops for running too long is split in two and run again.
+
+%% code @source agents30.agents.a13_review:HARNESS,CHECK_SCRIPT,RUN,run_command,_batch,container_check
+# ---- HumanEval+'s check, replayed from the cache ----
+client13 = ClaudeClient(ch13.CHAPTER)
+rows13 = [{"n": n, "entry": t["entry"], "prompt": t["prompt"], "canonical": t["canonical"], "buggy": t["buggy"],
+           "inputs": t["cases"]["inputs"], "results": t["cases"]["results"], "atol": t["cases"]["atol"]}
+          for n, t in sorted(tasks13.items()) if t["cases"] is not None]
+check13 = container_check(client13, rows13, "free")
+print(f"  tasks checked in the container: {len(check13)}")
+print(f"  original solutions that fail HumanEval+ or do not finish: "
+      f"{[c['n'] for c in check13 if c['canonical'].get('failed') != 0 or 'error' in c['canonical']]}")
+print(f"  buggy solutions that pass HumanEval+: {[c['n'] for c in check13 if c['buggy'].get('failed') == 0]}")
+hung13 = [c["n"] for c in check13 if "error" in c["buggy"]]
+print(f"  buggy solutions that hang past 60 seconds or crash: {hung13}")
+print(f"  eligible tasks: {len(eligible([dict(c, testable=True) for c in check13]))}")
+print(f"  example: task 2 {next(c for c in check13 if c['n'] == 2)}")
+
+%% md
+Nineteen original solutions fail some of HumanEval+'s inputs or run past the limit, so their tasks are out. Every
+buggy solution misbehaves on at least one input, and ten of them hang or crash, among them task 10's, which loops
+forever. That leaves 138 eligible tasks. Task 2's record shows the usual case: the original passes all 974 inputs and
+the buggy solution fails every one.
+
+## A pull request and its bug
+
+A pull request here is one function: the task's docstring, which is its specification, and a body, shown with line
+numbers. The bug's line comes from the difference between the original body and the buggy one, and only the score
+reads it.
+
+%% code @source agents30.agents.a13_review:pr_text,numbered,bug_lines
+# ---- the first buggy pull request in the queue, with the line the fix belongs on ----
+pr13 = next(p for p in prs13 if p["kind"] == "buggy")
+t13 = tasks13[pr13["n"]]
+print(numbered(pr13["code"]))
+print(f"\n  bug type: {pr13['bug_type']}; bug lines: {pr13['bug_lines']}")
+print(f"  the original line: {pr_text(t13, t13['canonical']).splitlines()[pr13['bug_lines'][0] - 1].strip()}")
+
+%% md
+The first buggy pull request in the queue is task 10, `make_palindrome`. Its loop tests the whole string where the
+original tests the suffix that starts at `beginning_of_suffix`, so for any input that is not already a palindrome the
+loop never ends. The fix belongs on line 25.
+
+## The designs
+
+Every reviewer here is Claude Haiku 5.5 at effort medium with one shared instruction: report each way the function
+breaks its docstring, with the line where the fix belongs, the problem and an input that shows it, and say nothing
+about style. The one reviewer is a single call with that instruction, and each finder adds one lens to it.
+
+%% code @source agents30.agents.a13_review:REVIEW,LENSES,find
+# ---- the one reviewer on that pull request ----
+r13, one13 = find(client13, pr13, "main")
+for f in one13:
+    print(f"  line {f['line']}: {f['problem']}\n    example: {f['example']}")
+
+%% md
+The one reviewer put its comment on line 25 and named `make_palindrome('cat')` as the input that never returns.
+
+The finders' findings are merged by line, and each merged finding goes to the refuter, which may run code in the
+container and must end by calling `verdict`. If it stops without one, it is asked once more, and one claim gets at
+most four requests. On the same pull request:
+
+%% code @source agents30.agents.a13_review:REFUTE,VERDICT,_step,refute,merge,review
+# ---- the finders and the refuter on the same pull request ----
+def show13(c, after=None):
+    """One claim and the refuter's work on it: each command it ran (from a marker on, if given), what came back, and
+    its verdict."""
+    print(fill(f"line {c['line']} ({', '.join(dict.fromkeys(c['lenses']))}): {c['problem']}", 112,
+               initial_indent="  ", subsequent_indent="    "))
+    print(fill(f"example: {c['example']}", 112, initial_indent="  ", subsequent_indent="    "))
+    for step in c["trace"]:
+        text = step["ran"].split(after, 1)[-1] if "ran" in step and after else step.get("ran") or step["output"]
+        print("  ran:" if "ran" in step else "  got:")
+        for line in text.strip("\n").splitlines():
+            print(f"    {line}")
+    print(fill(f"verdict: {'upheld' if c['upheld'] else 'refuted'}. {c['verdict']['reason']}", 112,
+               initial_indent="  ", subsequent_indent="    "))
+
+
+rv13 = review(client13, pr13, "main")
+for c in rv13["refuted"]["checks"]:
+    show13(c)
+
+%% md
+All three finders reported line 25, so the merge left one claim. The refuter copied the function into a file and ran
+it on the empty string, then ran `make_palindrome('cat')` under a five-second `timeout`, which ended with exit code
+124, the code `timeout` gives a program it had to stop. It upheld the claim with that run as its evidence.
+
+## The run
+
+Each design ran once on each pull request, paid for once and read back from the cache here. The table lists the line
+of every comment a design posted.
+
+%% code
+# ---- both designs on the 30 pull requests ----
+res13 = [{"pr": p, **review(client13, p, "main")} for p in prs13]
+for r in res13:
+    for d in DESIGNS:
+        r[d]["score"] = score(r["pr"], r[d]["posted"])
+print(f"  {'pull request':<12} {'kind':<6} {'bug':<6} " + " ".join(f"{d:>16}" for d in DESIGNS))
+for r in res13:
+    p = r["pr"]
+    print(f"  {p['id']:<12} {p['kind']:<6} {str(p['bug_lines']):<6} " +
+          " ".join(f"{str(r[d]['posted']):>16}" for d in DESIGNS))
+
+%% md
+## What changed
+
+%% code
+# ---- bugs found, clean pull requests left alone, comments, what the refuter did, cost ----
+from agents30.evals import mcnemar_exact, rate_line
+
+bug13 = [r for r in res13 if r["pr"]["kind"] == "buggy"]
+cln13 = [r for r in res13 if r["pr"]["kind"] == "clean"]
+for d in DESIGNS:
+    s = [r[d]["score"] for r in res13]
+    print(rate_line(f"{d}: bugs found", sum(r[d]["score"]["found"] for r in bug13), 15, width=30))
+    print(rate_line(f"{d}: clean left alone", sum(r[d]["score"]["comments"] == 0 for r in cln13), 15, width=30) +
+          f"   comments {sum(x['comments'] for x in s)}, on a bug line {sum(x['on_bug'] for x in s)}")
+quiet = lambda r, d: r[d]["score"]["comments"] == 0  # noqa: E731
+a13 = sum(quiet(r, "one") and not quiet(r, "refuted") for r in cln13)
+b13 = sum(quiet(r, "refuted") and not quiet(r, "one") for r in cln13)
+print(f"\n  clean pull requests left alone by one design only: one reviewer {a13}, finders and refuter {b13}; "
+      f"exact McNemar p = {mcnemar_exact(a13, b13):.3g}")
+checks13 = [c for r in res13 for c in r["refuted"]["checks"]]
+print(f"  the refuter: {len(checks13)} findings checked, {sum(c['upheld'] for c in checks13)} upheld, "
+      f"{sum(not c['upheld'] for c in checks13)} refuted; code runs in the container {sum(c['code_runs'] for c in checks13)}")
+onbug13 = [c for r in bug13 for c in r["refuted"]["checks"] if c["line"] in r["pr"]["bug_lines"]]
+print(f"  claims on a bug line: {len(onbug13)}, upheld {sum(c['upheld'] for c in onbug13)}, "
+      f"each after at least one run {sum(c['upheld'] and c['code_runs'] > 0 for c in onbug13)}")
+print(f"  pull requests with a refutation: {sorted({r['pr']['id'] for r in res13 for c in r['refuted']['checks'] if not c['upheld']})}")
+print(f"\n  {'':<14} {'cost':>8} {'requests':>9} {'output tokens':>14} {'seconds':>9}")
+for d in DESIGNS:
+    xs = [r[d] for r in res13]
+    print(f"  {d:<14} ${sum(x['usd'] for x in xs):>7.4f} {sum(x['requests'] for x in xs):>9} "
+          f"{sum(x['output_tokens'] for x in xs):>14,} {sum(x['seconds'] for x in xs):>9.0f}")
+
+%% md
+By the rule we fixed before the run, every design found the bug in 14 of the 15 buggy pull requests. The designs
+differ on clean code. The one reviewer left 14 of the 15 alone and the finders left 12, the same 12 with the refuter as
+without it, and two disagreements are too few to test (p = 0.5). Of the one reviewer's 18 comments, 15 sat on a bug
+line, against 14 of the refuter design's 20. The refuter checked 22 claims, ran code 23 times and upheld 20, and both
+of its refutations fell on one pull request, task 149. The full design cost $0.0555 for the 30 pull requests, six
+times the one reviewer's $0.0090, and its calls took four times as long.
+
+%% code
+# ---- the run as one picture ----
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch, Rectangle
+
+from agents30.figures import C1, C2, INK, INK2, finish
+
+NAMES13 = {"one": "one reviewer", "finders_only": "three finders,\nno refuter",
+           "refuted": "three finders\nand a refuter"}
+grid13 = bug13 + cln13
+fig, ax = plt.subplots(figsize=(11.5, 4.0))
+for y, d in enumerate(reversed(DESIGNS)):
+    for x, r in enumerate(grid13):
+        s = r[d]["score"]
+        right = s["found"] if r["pr"]["kind"] == "buggy" else s["comments"] == 0
+        ax.add_patch(Rectangle((x + 0.08, y + 0.12), 0.84, 0.76, color=C1 if right else C2))
+        ax.text(x + 0.5, y + 0.5, str(s["comments"]), ha="center", va="center", fontsize=8, color=INK)
+    found = sum(r[d]["score"]["found"] for r in bug13)
+    left = sum(r[d]["score"]["comments"] == 0 for r in cln13)
+    ax.text(30.4, y + 0.5, f"{found} of 15 bugs found,\n{left} of 15 clean left alone,\n"
+            f"${sum(r[d]['usd'] for r in res13):.4f}", va="center", fontsize=8, color=INK2, clip_on=False)
+for x, r in enumerate(grid13):
+    ax.text(x + 0.5, -0.08, str(r["pr"]["n"]), ha="center", va="top", fontsize=6.5, color=INK2)
+ax.plot([15, 15], [0, 3], color=INK2, lw=0.8, ls=":")
+ax.text(7.5, -0.5, "15 buggy pull requests, by task number", ha="center", va="top", fontsize=8, color=INK2)
+ax.text(22.5, -0.5, "15 clean pull requests", ha="center", va="top", fontsize=8, color=INK2)
+ax.set_xlim(0, 30)
+ax.set_ylim(-1.0, 3.05)
+ax.set_yticks([0.5, 1.5, 2.5], [NAMES13[d] for d in reversed(DESIGNS)], fontsize=8.5)
+ax.set_xticks([])
+for side in ("top", "right", "bottom", "left"):
+    ax.spines[side].set_visible(False)
+ax.legend([Patch(color=c) for c in (C1, C2)],
+          ["right: the bug found, or clean code left alone", "wrong: the bug missed, or a comment on clean code"],
+          loc="lower center", bbox_to_anchor=(0.5, -0.34), ncol=2, frameon=False, fontsize=8)
+ax.set_title("each square is one pull request, and its number is the comments the design posted there", loc="left",
+             fontsize=9, color=INK2)
+finish(fig, "ch13_results",
+       "Finders and a refuter found the same bugs as one reviewer and flagged two more clean functions",
+       "30 HumanEvalPack pull requests, Claude Haiku 5.5 at effort medium, a bug counted as found when a comment sits on "
+       "a line its fix touches")
+
+%% md
+On the left, only task 149 is wrong, in every row. Among the clean pull requests, the one reviewer was wrong only on
+task 141, and the finders were also wrong on tasks 36 and 157, with the refuter or without it.
+
+## One pull request, end to end
+
+Plan rule 8 shows the first pull request, in queue order, where the one reviewer was wrong, the refuter design right
+and the refuter acting. There is no such pull request, so the rule falls back to the first where the two designs
+posted different comments: task 36, a clean one.
+
+%% code
+# ---- plan rule 8: the first pull request where the two designs differ ----
+def right13(r, d):
+    s = r[d]["score"]
+    return s["found"] if r["pr"]["kind"] == "buggy" else s["comments"] == 0
+
+
+print(f"  pull requests the one reviewer got wrong and the refuter design right: "
+      f"{sum(not right13(r, 'one') and right13(r, 'refuted') for r in res13)}")
+x13 = next(r for r in res13 if r["one"]["posted"] != r["refuted"]["posted"])
+print(f"  the first where they differ: {x13['pr']['id']}, {x13['pr']['kind']}; the one reviewer posted "
+      f"{x13['one']['posted']}, the refuter design {x13['refuted']['posted']}\n")
+print(numbered(x13["pr"]["code"]) + "\n")
+show13(x13["refuted"]["checks"][0], after="    return ans\n")
+inputs13 = tasks13[x13["pr"]["n"]]["cases"]["inputs"]
+print(f"\n  HumanEval+ tries {len(inputs13)} inputs on this function, and its smallest n is "
+      f"{min(i[0] for i in inputs13)}")
+
+
+def below13(n, floor):
+    """Sevens in the multiples of 11 or 13 from n - 1 down to floor: the refuter's count, with its floor moved."""
+    return sum(str(abs(i)).count("7") for i in range(n - 1, floor - 1, -1) if i % 11 == 0 or i % 13 == 0)
+
+
+print("  that count for n = -70 as the floor moves down: " +
+      ", ".join(f"to {f:,}, {below13(-70, f):,}" for f in (-199, -1_000, -10_000, -100_000)))
+
+%% md
+The edge-case finder read "integers less than n" as taking in negative ones and claimed that `fizz_buzz(-70)` should
+count the two sevens in -77. The refuter ran the function and got 0, then wrote its own reference count, which stops at
+-199, a floor it chose, and that count gave 6 where the finder said 2. Under this reading every multiple of 11 or 13
+below -70 counts, so the total keeps growing as the floor moves down, to 8,026 by -100,000: the claim asks for a number
+that does not exist. The refuter upheld it anyway and noted in passing that "the author may have intended non-negative
+integers". Running code settled what the function returns, and the claim was about what its docstring means.
+HumanEval+ never tries a negative n.
+
+## The other comments, read one by one
+
+Five more pull requests got different comments from the designs. The refuter's work on each, with what HumanEval+
+expects where it bears on the claim:
+
+%% code
+# ---- the other pull requests where the designs posted different comments ----
+for pid in ("Python/75", "Python/114", "Python/141", "Python/157", "Python/149"):
+    r = next(x for x in res13 if x["pr"]["id"] == pid)
+    p = r["pr"]
+    print(f"  {pid}, {p['entry']}, {p['kind']}" + (f", its fix on line {p['bug_lines'][0]}" if p["bug_lines"] else "")
+          + f". Posted: one reviewer {r['one']['posted']}, finders {r['finders_only']['posted']}, "
+          f"refuter design {r['refuted']['posted']}")
+    for c in r["refuted"]["checks"]:
+        print(fill(f"line {c['line']}, {'upheld' if c['upheld'] else 'refuted'}: {c['problem']}", 112,
+                   initial_indent="    ", subsequent_indent="      "))
+        if not c["upheld"] or p["kind"] == "clean":
+            print(fill(f"the refuter: {c['verdict']['reason']}", 112, initial_indent="      ",
+                       subsequent_indent="      "))
+    print()
+plus13 = {n: tasks13[n]["cases"] for n in (141, 149, 157)}
+yes141 = [i[0] for i, o in zip(plus13[141]["inputs"], plus13[141]["results"]) if not i[0][:1].isascii() and o == "Yes"]
+print(f"  HumanEval+ on file_name_check: {len(plus13[141]['inputs']):,} inputs, and it expects 'Yes' for "
+      f"{len(yes141)} names that start with a letter outside a to z: {yes141}")
+mixed149 = sum(len({len(w) for w in i[0] if len(w) % 2 == 0}) > 1 for i in plus13[149]["inputs"])
+print(f"  HumanEval+ on sorted_list_sum: {len(plus13[149]['inputs']):,} inputs, {mixed149} of them mixing words of "
+      f"different even lengths")
+print(f"  HumanEval+ on right_angle_triangle: {len(plus13[157]['inputs']):,} inputs, "
+      f"{sum(min(i) <= 0 for i in plus13[157]['inputs'])} with a side of zero or less")
+
+%% md
+On tasks 75 and 114 the finders reported one bug twice: on the line where the fix belongs and on the line after it,
+where the error surfaces. Merging by line cannot tell that two findings describe one defect. The refuter rightly
+upheld both, so each extra comment counts against the design without being wrong about the code.
+
+On `file_name_check` (task 141), all three designs posted the same two comments, and they are right about the
+docstring. It asks for a first letter from 'a' to 'z' or 'A' to 'Z' and counts the digits '0' to '9', while `isalpha`
+also accepts é and `isdigit` also counts ². HumanEval+ itself expects 'Yes' for 'éxample.exe', so its check passed the
+function, and our score, which follows HumanEval+, counts both comments as false alarms for every design alike. On
+`right_angle_triangle` (task 157), the edge-case finder flagged three sides of length zero, which the docstring's
+first words rule out: "Given the lengths of the three sides of a triangle". The refuter upheld the claim while granting
+"a mild argument that the caller is responsible".
+
+Task 149 is the only place the refuter refuted anything. Its planted bug drops the original's last step,
+`sorted(new_lst, key=len)`, so the words come back in alphabetical order instead of by length. Both the one reviewer and
+the finders described exactly that, but on line 17, the `sort` call, where a fix would work just as well, so by our
+line rule every design missed the bug. Then the refuter rejected the correct report, because the docstring also says
+"You may assume that all words will have the same length". A second refuter call, on the finders' claim about the
+examples' function name, rejected that claim too and called the missing length sort "a genuine docstring violation
+that the reviewer missed". Two calls read one docstring two ways. HumanEval+ sides with the length sort: 808 of its 986 inputs
+for this task mix words of different even lengths. Read by what they say, the one reviewer and the finders found all
+15 bugs, and the refuter design 14.
+
+## When to use it, and when not
+
+Use a refuter when its checks can settle the claims it judges. Every claim on a bug line here came with an input the
+refuter ran and saw fail, and it upheld all 14. The comments on clean code were about what the docstring means for
+inputs its examples never touch: a negative count, a triangle with sides of zero, letters outside a to z. Running the
+function shows what it does on those inputs, and the refuter judged the result by the same literal reading the finder
+used. It upheld every alarm on clean code, adding 22 requests and $0.028 to the bill without removing any of them. A
+refuter needs something the finder lacks: tests the author wrote, the function's callers elsewhere in the
+repository, or a stricter rule, such as upholding a claim only when a docstring example fails or the function crashes.
+We did not test any of these here, and Cursor's Bugbot has since moved to "a fully agentic design". When the
+specification is a docstring, the one reviewer found as many bugs, flagged fewer clean functions and cost a sixth as
+much.
+
+**Recap.** On 30 HumanEvalPack pull requests, Claude Haiku 5.5 as one reviewer found 14 of the 15 bugs by our line
+rule and flagged 1 of the 15 clean functions. Three finders with a refuter that ran every claim in Anthropic's code
+execution container found the same 14 and flagged 3, at six times the cost. The refuter upheld 20 of 22 claims, every
+alarm on clean code among them, and its two refutations removed one correct report along with one false alarm. Code
+shows what a function does, and these alarms were about what its docstring means. Next, generated tests, kept only
+when they run, pass every time and catch something.

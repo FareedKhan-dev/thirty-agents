@@ -1,0 +1,276 @@
+%% md
+## 20 · Ambient clinical scribe, fact first: a note built only from what was said
+
+**Theory.** An ambient scribe listens to a visit and drafts the clinician's note, and it now runs at scale. At
+Kaiser Permanente, between October 2023 and December 2024, "the tool was used by 7,260 TPMG physicians to assist in
+2,576,627 patient encounters"
+([Kaiser Permanente](https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/)),
+and Microsoft's ambient technology "has assisted over 3 million ambient patient conversations across 600 healthcare
+organizations in the past month alone"
+([Microsoft](https://news.microsoft.com/source/2025/03/03/microsoft-dragon-copilot-provides-the-healthcare-industrys-first-unified-voice-ai-assistant-that-enables-clinicians-to-streamline-clinical-documentation-surface-information-and-automate-task/)).
+A draft can fail in two ways: it can state something nobody said, or leave out something that was said. Abridge
+checks every claim with a model "designed to detect and assess the level of support of each claim in the note", and
+"Once a claim is detected and assessed as being unsupported, then we correct it using another automated system"
+([Abridge](https://www.abridge.com/ai/science-confabulation-hallucination-elimination)). Its clinicians can also "map
+any word or phrase in the note to the source transcript or audio in real-time"
+([Abridge](https://www.abridge.com/press-release/abridge-inside-emory)). Our agent builds the note fact first: it
+lists the conversation's facts with the lines that say them, writes each sentence only from facts it cites, checks
+the numbers in code, and shows the clinician every fact it did not use. The baseline is one call that writes the note
+from the conversation under the same instruction.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "conv": (1.7, 4.6, "conversation,\nnumbered lines", "data"),
+    "extract": (5.0, 4.6, "list the facts, each with\nits lines and negation", "llm"),
+    "check": (8.4, 4.6, "code: hold a fact whose\nnumbers are not on its lines", "code"),
+    "write": (8.4, 2.8, "write sentences from kept\nfacts, each citing its ids", "llm"),
+    "guard": (5.0, 2.8, "code: drop a sentence with\nno fact or a new number", "code"),
+    "note": (1.7, 2.8, "visit note", "output"),
+    "review": (5.0, 1.1, "for the clinician: facts\nunused or held back", "output"),
+}
+edges = [("conv", "extract", None), ("extract", "check", "facts"), ("check", "write", "kept facts"),
+         ("write", "guard", "sentences"), ("guard", "note", None), ("guard", "review", None)]
+draw_flow(nodes, edges, "ch20_flow", "The note is written from facts, never from the conversation itself",
+          "a model lists the conversation's facts with their lines, code checks the numbers, a second model call "
+          "writes sentences that cite facts, code checks them again, and what no sentence used goes to the clinician",
+          size=(10.6, 5.6), box=(2.7, 0.85))
+
+%% md
+## The sample: ten ACI-Bench visits
+
+ACI-Bench pairs role-played doctor-patient conversations with the visit notes people wrote from them
+([ACI-Bench](https://github.com/wyim/aci-bench), CC BY 4.0). We draw 10 of the 40 visits in its first test set with
+seed 0. The conversations are transcribed speech: lower case, with the fillers kept, and the dataset warns that the
+speech recognizer swapped some speaker tags, which every prompt in this chapter mentions. The free check counts, by
+pattern and with no model, the kinds of line a note can get wrong. Every conversation has lines with a negation and
+lines with a number, while a dose is said in only three of the ten.
+
+%% code
+# ---- the ten visits, and the free check: negations and numbers in every conversation ----
+import json
+from concurrent.futures import ThreadPoolExecutor
+
+from agents30 import config
+from agents30.agents import a20_scribe as ch20
+from agents30.agents.a20_scribe import (CHECKLIST_SCHEMA, EFFORT, FACTS_SCHEMA, JUDGE_SCHEMA, NEAR, NOTE_SCHEMA,
+                                        SECTIONS, SPEAKERS, WRITE_SCHEMA, free_check, lines, numbered,
+                                        numbered_note, parse_note, sample, sentences_of, surfaced, _sonnet, _usage)
+from agents30.agents.a20_scribe import NUMBER_WORDS, SCALE, _cardinal, _digits, _fmt, _spoken, _tokens
+from agents30.clients import ClaudeClient
+
+items20 = sample()
+client20 = ClaudeClient(ch20.CHAPTER)
+print(f"  {'visit':<7} {'source':<11} {'lines':>5} {'words':>5} {'negation':>8} {'number':>6} {'dose':>4} "
+      f"{'reference sentences':>19}")
+for r in free_check(items20):
+    print(f"  {r['id']:<7} {r['dataset']:<11} {r['lines']:>5} {r['words']:>5} {r['negation_lines']:>8} "
+          f"{r['number_lines']:>6} {r['dose_lines']:>4} {r['reference_sentences']:>19}")
+print("\n  the first lines of " + items20[0]["id"] + ", as the scribes see them:")
+for line in numbered(items20[0]["dialogue"]).split("\n")[4:9]:
+    print("    " + line[:112])
+
+%% md
+## The build
+
+The baseline is one call to Claude Haiku 5.5 with the whole conversation and a careful instruction: six fixed
+sections, full sentences, nothing that was not said, and every negative finding kept negative. The agent splits that
+call in two and puts code after each half.
+
+%% code @source agents30.agents.a20_scribe:NOTE,one_call
+# ---- the baseline: one call writes the note ----
+base20 = one_call(client20, items20[0], "main-naive")
+print(f"  {items20[0]['id']}: {sum(len(s) for _, s in base20['sections'])} sentences in "
+      f"{len(base20['sections'])} sections")
+
+%% md
+Numbers matter most in a clinical note, and in a conversation they are spoken. The code reads a number from digits
+and from words, and for the conversation it keeps every reading a phrase allows, so a fact is never held back for the
+way a number was pronounced. A written claim gets a single reading, and names such as COVID-19 or A1c carry none:
+
+%% code @source agents30.agents.a20_scribe:numbers_said,numbers_stated
+# ---- numbers as they were spoken, and as a note states them ----
+for said in ("three hundred milligrams", "one forty over ninety", "hundred ten micrograms", "covid-19"):
+    print(f"  said {said!r:<28} can mean {sorted(numbers_said(said))}")
+print(f"  stated 'BP 140/90 on 20 mg' means {sorted(numbers_stated('BP 140/90 on 20 mg'))}")
+
+%% md
+The first call lists the conversation's facts, each with its kind, whether it is negated, who said it and the
+numbers of the lines that say it. Code then holds a fact back for the clinician when it cites no real line, or when
+it states a number that is not said on its lines or one line either side. Line 73 of the first visit raises Lantus
+to 20 units, so a fact claiming 30 units is held:
+
+%% code @source agents30.agents.a20_scribe:EXTRACT,check_facts
+# ---- facts with their lines, and the hold on a number nobody said there ----
+conv20 = lines(items20[0]["dialogue"])
+for f in check_facts([{"text": "Lantus 20 units at night", "lines": [73]},
+                      {"text": "Lantus 30 units at night", "lines": [73]}], conv20):
+    print(f"  {f['text']!r:<28} cited to line 73: {f['held'] or 'kept'}")
+
+%% md
+The second call never sees the conversation. It gets the kept facts with their ids, and every sentence it writes
+must list the facts it states. Code drops a sentence that cites no kept fact, or one that states a number its facts
+do not give, and every kept fact that no sentence used goes to the clinician's review list with the held ones:
+
+%% code @source agents30.agents.a20_scribe:WRITE,fact_list,check_sentences,fact_first
+# ---- the agent: facts first, then sentences that cite them ----
+agent20 = fact_first(client20, items20[0], "main-agent")
+print(f"  {items20[0]['id']}: {len(agent20['facts'])} facts, {len(agent20['held'])} held; "
+      f"{len(agent20['written'])} written sentences kept, {len(agent20['dropped'])} dropped, "
+      f"{len(agent20['unused'])} facts unused; {sum(len(s) for _, s in agent20['sections'])} sentences once split at "
+      f"full stops, as the judge reads them")
+
+%% md
+On the first visit the checks had nothing to do: no fact was held, no sentence was dropped, and the writer used all
+29 facts.
+
+## The run and the score
+
+Neither scribe has any part in the scoring. Claude Sonnet 5.5, a different model with its own prompts, first lists
+the facts in the people's reference note that the conversation supports, once per visit: that list is the checklist.
+Then it reads each note against the conversation, labels every sentence supported, unsupported or contradicted, and
+marks each checklist fact covered or not. The reference note goes through the same judge, to show how strict the
+judge is with a note that people wrote.
+
+%% code @source agents30.agents.a20_scribe:CHECKLIST,JUDGE,checklist,judge,score_item,run_designs
+# ---- both scribes on the ten visits, every note judged, replayed from the cache ----
+res20 = run_designs(client20)
+ids20 = [it["id"] for it in items20]
+
+
+def bad20(j):
+    """Sentences the judge did not find supported: unsupported or contradicted."""
+    return j["unsupported"] + j["contradicted"]
+
+
+print(f"  {'visit':<7} {'one call: sent bad left out':>28}   {'fact first: sent bad left out held dropped unused':>49}"
+      f"   {'reference: sent bad':>19}")
+for v in ids20:
+    x = res20["items"][v]
+    nj, aj, rj = (x[d]["judged"] for d in ("naive", "agent", "reference"))
+    ag = x["agent"]
+    print(f"  {v:<7} {nj['sentences']:>14} {bad20(nj):>3} {len(nj['missing']):>8}   {aj['sentences']:>16} {bad20(aj):>3} "
+          f"{len(aj['missing']):>8} {len(ag['held']):>4} {len(ag['dropped']):>7} {len(ag['unused']):>6}   "
+          f"{rj['sentences']:>15} {bad20(rj):>3}")
+for d, name in (("naive", "one call"), ("agent", "fact first"), ("reference", "reference")):
+    js = [res20["items"][v][d]["judged"] for v in ids20]
+    print(f"\n  {name:<10} {sum(j['sentences'] for j in js)} sentences: {sum(j['unsupported'] for j in js)} unsupported, "
+          f"{sum(j['contradicted'] for j in js)} contradicted; checklist facts covered "
+          f"{sum(j['covered'] for j in js)} of {sum(j['checklist'] for j in js)}")
+    if d != "reference":
+        xs = [res20["items"][v][d] for v in ids20]
+        print(f"  {'':<10} {sum(x['calls'] for x in xs)} model calls, {sum(x['input_tokens'] for x in xs):,} input and "
+              f"{sum(x['output_tokens'] for x in xs):,} output tokens, ${sum(x['usd'] for x in xs):.4f}, "
+              f"{sum(x['seconds'] for x in xs):.0f} s")
+sur20 = [res20["items"][v]["agent"]["surfaced"] for v in ids20]
+print(f"\n  fact first left out {sum(s['missing'] for s in sur20)} checklist facts; its review list held "
+      f"{sum(s['listed'] for s in sur20)} of them")
+
+%% md
+
+The one call covered 241 of the 249 checklist facts and the fact-first scribe 225. Both stayed close to the
+conversation: 6 of the one call's 297 sentences were unsupported, against 4 unsupported and 1 contradicted among the
+fact-first scribe's 261, and neither stated a dose that nobody said. The judge is strict. It flagged 55 of the 340
+sentences in the reference notes, such as "no wheezes, rales or rhonchi" where the doctor said only that the lungs
+sounded clear. It also found only 243 of the reference notes' own 249 checklist facts in them. A difference of a few facts
+says little, while 16 is well beyond that. The fact-first scribe also cost more: $0.0248 in 20 calls against $0.0108
+in 10.
+
+%% code
+# ---- checklist facts each note left out, and the sentences the judge did not find supported ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, MUTED, finish
+
+x20 = np.arange(len(ids20))
+miss20 = {d: [len(res20["items"][v][d]["judged"]["missing"]) for v in ids20] for d in ("naive", "agent")}
+shown20 = [res20["items"][v]["agent"]["surfaced"]["listed"] for v in ids20]
+silent20 = [m - s for m, s in zip(miss20["agent"], shown20)]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.6), gridspec_kw={"width_ratios": [3, 1.25]})
+ax1.bar(x20 - 0.2, miss20["naive"], 0.38, color=C1, label="one call")
+ax1.bar(x20 + 0.2, silent20, 0.38, color=C2, label="fact first, left out")
+ax1.bar(x20 + 0.2, shown20, 0.38, bottom=silent20, color=C2, alpha=0.35, hatch="///", edgecolor=C2,
+        label="fact first, in its review list")
+ax1.set_xticks(x20, ids20, fontsize=7.5)
+ax1.set_ylabel("checklist facts left out")
+ax1.set_ylim(0, max(miss20["agent"] + miss20["naive"]) + 2.5)
+ax1.legend(loc="upper left", ncol=3, fontsize=7.5)
+rows20 = [("reference", MUTED), ("naive", C1), ("agent", C2)]
+names20 = {"reference": "reference note", "naive": "one call", "agent": "fact first"}
+for k, (d, c) in enumerate(rows20):
+    js = [res20["items"][v][d]["judged"] for v in ids20]
+    n, b = sum(j["sentences"] for j in js), sum(bad20(j) for j in js)
+    ax2.barh(k, 100 * b / n, color=c, height=0.55)
+    ax2.text(100 * b / n + 0.6, k, f"{b} of {n}", va="center", fontsize=7.5, color=INK2)
+ax2.set_yticks(range(3), [names20[d] for d, _ in rows20], fontsize=8)
+ax2.set_xlabel("sentences not supported, %")
+ax2.set_xlim(0, 25)
+ax2.invert_yaxis()
+left20 = {d: sum(miss20[d]) for d in ("naive", "agent")}
+finish(fig, "ch20_results", f"One call left out {left20['naive']} checklist facts, fact first {left20['agent']}; "
+                            f"{sum(shown20)} of those reached its review list",
+       "ten ACI-Bench visits; Claude Sonnet 5.5 builds a checklist from the people's reference note and judges every "
+       "note sentence against the conversation; the reference note is scored too, as the judge's base rate")
+
+%% md
+
+The hatched bars are the 7 missing facts that the review list states, facts the scribe had and set aside, and
+every check behind them was a false alarm. Four facts were held for numbers said in other words. Three wrote "one"
+where the speaker said "a": "under one year", "about one month" and "one beer a day". The fourth was an A1c of 6.7,
+which speech recognition wrote as "six . seven". And the one dropped sentence had its pronoun in "the most
+recent one" read as the number 1. None of the other 17 missing facts was in the review list, by the judge's reading.
+
+%% code
+# ---- the first visit where the one call says something unsupported, fact first does not, and its checks acted ----
+ex20 = next(v for v in ids20 if bad20(res20["items"][v]["naive"]["judged"]) > 0
+            and bad20(res20["items"][v]["agent"]["judged"]) == 0
+            and (res20["items"][v]["agent"]["held"] or res20["items"][v]["agent"]["dropped"]))
+x = res20["items"][ex20]
+sents = [s for _, ss in x["naive"]["sections"] for s in ss]
+print(f"  {ex20}, one call:")
+for n, lab in x["naive"]["judged"]["labels"].items():
+    if lab["label"] != "supported":
+        print(f"    [{n}] {sents[int(n) - 1]}\n         judge: {lab['why']}")
+print(f"\n  {ex20}, fact first, the facts its check held back:")
+for f in x["agent"]["facts"]:
+    if f["held"]:
+        print(f"    F{f['id']} {f['text']}\n         held: {f['held']}, cites line {f['lines']}")
+said20 = lines(next(it for it in items20 if it["id"] == ex20)["dialogue"])
+for f in x["agent"]["facts"]:
+    if f["held"]:
+        text = said20[f["lines"][0] - 1]["text"]
+        print(f"         line {f['lines'][0]} ends: ...{text[-120:]}")
+plan20 = dict((name, ss) for name, ss in x["agent"]["sections"]).get("ASSESSMENT AND PLAN", [])
+print(f"\n  {ex20}, fact first, its ASSESSMENT AND PLAN:")
+for s in plan20:
+    print(f"    {s}")
+which = set(x["agent"]["surfaced"].get("which", []))
+print(f"\n  checklist facts its note left out (* in its review list):")
+for k in x["agent"]["judged"]["missing"]:
+    print(f"    {'*' if k in which else ' '} {x['checklist'][k - 1]}")
+
+%% md
+
+On this visit the one call wrote that the patient was not clearly asked about numbness or tingling, a claim with
+nothing behind it in the conversation, and the fact-first note has no such sentence. Its check held back the whole plan, though,
+because the fact said "about one month" where the doctor said "about a month". So the note ends without the
+injection, the physical therapy referral and the follow-up, and a clinician would find all three only by reading the
+review list.
+
+## When to use it, and when not
+
+Fact-first drafting earns its cost when every sentence has to trace back to the words behind it, for a clinician checking
+a draft or an auditor checking a claim. On these ten visits a careful single call was already faithful: it invented
+no dose, kept negatives negative, and covered more of each visit. The fact-first design paid for its traceability in
+two places. Its first step caps the note, since a fact it never lists can be neither written nor shown. And its
+checks need judgment that literal number matching lacks: each of the five times one acted, it was wrong. Pair the
+checks with a model that reviews a held fact and corrects it, and measure what the review list catches before
+trusting it as a safety net.
+
+**Recap.** On ten ACI-Bench visits, Claude Haiku 5.5 writing the note in one call covered 241 of 249 checklist
+facts, and writing it only from extracted facts covered 225. Both notes had a few unsupported sentences and no
+invented dose. The fact-first checks acted five times and were wrong each time, and its review list held 7
+of its 24 missing facts. Next, Part E puts agents into conversations, starting with handoffs between specialists.

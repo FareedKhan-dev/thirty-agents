@@ -1,0 +1,1640 @@
+[
+ {
+  "name": "US_president.in_year",
+  "description": "Retrieve the name of the U.S. president in a given year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "description": "The year in question.",
+     "type": "integer"
+    },
+    "full_name": {
+     "description": "Option to return full name with middle initial, if applicable.",
+     "default": true,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "basketball.player_stats.get",
+  "description": "Get current statistics for a specified basketball player",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The name of the player.",
+     "type": "string"
+    },
+    "stats_fields": {
+     "description": "List of statistical categories to be fetched, including points, assists, rebounds, minutes.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "player_name",
+    "stats_fields"
+   ]
+  }
+ },
+ {
+  "name": "basketball_scores.get_scores",
+  "description": "Retrieve basketball scores for a specific team and league within a certain range of rounds.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team": {
+     "description": "The basketball team whose scores are to be retrieved.",
+     "type": "string"
+    },
+    "league": {
+     "description": "The league in which the team competes.",
+     "type": "string"
+    },
+    "rounds": {
+     "description": "Number of past rounds for which to retrieve the scores.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "team",
+    "league",
+    "rounds"
+   ]
+  }
+ },
+ {
+  "name": "board_game_info",
+  "description": "Get the information about a board game from a database. ",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "game_name": {
+     "description": "Name of the board game.",
+     "type": "string"
+    },
+    "info_required": {
+     "description": "Array of information requested for the game.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "average_review_rating",
+       "age_range",
+       "number_of_players",
+       "playing_time",
+       "genre"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "game_name",
+    "info_required"
+   ]
+  }
+ },
+ {
+  "name": "book_room",
+  "description": "Book a room in a specified hotel.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "hotel_name": {
+     "description": "The name of the hotel.",
+     "type": "string"
+    },
+    "room_type": {
+     "description": "The type of room to be booked.",
+     "type": "string"
+    },
+    "num_nights": {
+     "description": "The number of nights to book the room for.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hotel_name",
+    "room_type",
+    "num_nights"
+   ]
+  }
+ },
+ {
+  "name": "calculate_area_under_curve",
+  "description": "Calculate the area under a mathematical function within a given interval.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "function": {
+     "description": "The mathematical function as a string.",
+     "type": "string"
+    },
+    "interval": {
+     "description": "An array that defines the interval to calculate the area under the curve from the start to the end point.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "method": {
+     "description": "The numerical method to approximate the area under the curve. The default value is 'trapezoidal'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "function",
+    "interval"
+   ]
+  }
+ },
+ {
+  "name": "calculate_circumference",
+  "description": "Calculates the circumference of a circle with a given radius.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "description": "The radius of the circle in the unit given.",
+     "type": "integer"
+    },
+    "unit": {
+     "description": "The unit of measurement for the radius. Default is 'cm'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "calculate_fitness",
+  "description": "Calculate the expected evolutionary fitness of a creature based on the individual values and contributions of its traits.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "trait_values": {
+     "description": "List of trait values, which are decimal numbers between 0 and 1, where 1 represents the trait maximally contributing to fitness.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "trait_contributions": {
+     "description": "List of the percentage contributions of each trait to the overall fitness, which must sum to 1.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "trait_values",
+    "trait_contributions"
+   ]
+  }
+ },
+ {
+  "name": "card_games.poker_determine_winner",
+  "description": "Determines the winner in a game of Poker based on the cards in each players' hands.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player1": {
+     "description": "The first player's name.",
+     "type": "string"
+    },
+    "hand1": {
+     "description": "The list of cards (as strings) in first player's hand. E.g ['10\u2660', 'J\u2660']",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "player2": {
+     "description": "The second player's name.",
+     "type": "string"
+    },
+    "hand2": {
+     "description": "The list of cards (as strings) in second player's hand. E.g ['9\u2665', '10\u2665']",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "player1",
+    "hand1",
+    "player2",
+    "hand2"
+   ]
+  }
+ },
+ {
+  "name": "civil_cases.retrieve",
+  "description": "Retrieve civil cases based on given parameters, including year, crime type, and location.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "description": "Year of the cases",
+     "type": "integer"
+    },
+    "crime_type": {
+     "description": "Type of the crime.",
+     "type": "string"
+    },
+    "location": {
+     "description": "Location of the case in the format of city name.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "year",
+    "crime_type",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "classify",
+  "description": "Classifies input queries into predefined categories based on the content.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "clean_hello": {
+     "description": "An array of strings containing queries that are casual greetings or informal hellos.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "faq_link_accounts_start": {
+     "description": "An array of strings with queries related to linking accounts within the bank's system.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "clean_hello",
+    "faq_link_accounts_start"
+   ]
+  }
+ },
+ {
+  "name": "corporate_finance.product_price",
+  "description": "Fetch the current selling price of the product.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company": {
+     "description": "The company that sells the product.",
+     "type": "string"
+    },
+    "product": {
+     "description": "The product whose price we want to fetch.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "company",
+    "product"
+   ]
+  }
+ },
+ {
+  "name": "correlation.calculate",
+  "description": "Calculate the correlation coefficient between two arrays of numbers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "array1": {
+     "description": "The first array of numbers.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "array2": {
+     "description": "The second array of numbers.",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "type": {
+     "description": "Optional: The type of correlation coefficient to calculate. Default is 'pearson'.",
+     "enum": [
+      "pearson",
+      "spearman"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "array1",
+    "array2"
+   ]
+  }
+ },
+ {
+  "name": "country_info.largest_city",
+  "description": "Fetch the largest city of a specified country.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "country": {
+     "description": "Name of the country.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "database.query",
+  "description": "Query the database based on certain conditions.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "table": {
+     "description": "Name of the table to query.",
+     "type": "string"
+    },
+    "conditions": {
+     "description": "Conditions for the query.",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "field": {
+        "description": "The field to apply the condition.",
+        "type": "string"
+       },
+       "operation": {
+        "description": "The operation to be performed.",
+        "enum": [
+         "<",
+         ">",
+         "=",
+         ">=",
+         "<="
+        ],
+        "type": "string"
+       },
+       "value": {
+        "description": "The value to be compared.",
+        "type": "string"
+       }
+      },
+      "required": [
+       "field",
+       "operation",
+       "value"
+      ]
+     }
+    }
+   },
+   "required": [
+    "table",
+    "conditions"
+   ]
+  }
+ },
+ {
+  "name": "dice_roll_probability",
+  "description": "Calculate the probability of a specific sum appearing from rolling two dice.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "desired_sum": {
+     "description": "The sum for which to calculate the probability.",
+     "type": "integer"
+    },
+    "n_rolls": {
+     "description": "Number of dice to be rolled. Default is 1",
+     "type": "integer"
+    },
+    "sides_per_die": {
+     "description": "Number of sides on each die.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "desired_sum",
+    "sides_per_die"
+   ]
+  }
+ },
+ {
+  "name": "electric_force.calculate",
+  "description": "Calculate the electric force between two charges at a distance",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "Q1": {
+     "description": "The amount of the first charge in coulombs.",
+     "type": "number"
+    },
+    "Q2": {
+     "description": "The amount of the second charge in coulombs.",
+     "type": "number"
+    },
+    "r": {
+     "description": "The distance between the two charges in meters.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "Q1",
+    "Q2",
+    "r"
+   ]
+  }
+ },
+ {
+  "name": "estimate_mutual_fund_return",
+  "description": "Calculate the estimated return on a mutual fund given the yearly yield, the investment amount and the time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "yearly_yield": {
+     "description": "The yearly yield of the mutual fund as a percentage.",
+     "type": "number"
+    },
+    "investment_amount": {
+     "description": "The initial investment amount in the mutual fund.",
+     "type": "integer"
+    },
+    "years": {
+     "description": "The time period for which the investment is made in years.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "yearly_yield",
+    "investment_amount",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "festival.book_ticket",
+  "description": "Book a ticket for a festival at a specific location with various add-ons like camping access.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "festival": {
+     "description": "Name of the festival.",
+     "type": "string"
+    },
+    "location": {
+     "description": "City where the festival will take place.",
+     "type": "string"
+    },
+    "add_ons": {
+     "description": "Add-ons for the festival. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Camping Pass",
+       "VIP Seating",
+       "Parking Pass"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "festival",
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "final_velocity",
+  "description": "Calculate the final velocity of an object given its initial velocity, acceleration, and time.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_velocity": {
+     "description": "The initial velocity of the object in meters/second.",
+     "type": "integer"
+    },
+    "acceleration": {
+     "description": "The acceleration of the object in meters/second^2.",
+     "type": "integer"
+    },
+    "time": {
+     "description": "The time over which the acceleration is applied in seconds.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "initial_velocity",
+    "acceleration",
+    "time"
+   ]
+  }
+ },
+ {
+  "name": "finance.inflation_adjustment",
+  "description": "Adjusts a sum of money for inflation based on the consumer price index (CPI).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "initial_sum": {
+     "description": "The initial sum of money.",
+     "type": "number"
+    },
+    "years": {
+     "description": "The number of years over which inflation is calculated.",
+     "type": "integer"
+    },
+    "inflation_rate": {
+     "description": "The annual rate of inflation. Default 0.0",
+     "type": "number"
+    }
+   },
+   "required": [
+    "initial_sum",
+    "years"
+   ]
+  }
+ },
+ {
+  "name": "finance.loan_repayment",
+  "description": "Calculates the monthly repayment for a loan.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "loan_amount": {
+     "description": "The amount borrowed or loaned.",
+     "type": "number"
+    },
+    "interest_rate": {
+     "description": "The annual interest rate.",
+     "type": "number"
+    },
+    "loan_term": {
+     "description": "The term of the loan in years.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "loan_amount",
+    "interest_rate",
+    "loan_term"
+   ]
+  }
+ },
+ {
+  "name": "financial.compound_interest",
+  "description": "Calculates compound interest.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "principle": {
+     "description": "The initial amount of money that is being compounded.",
+     "type": "integer"
+    },
+    "rate": {
+     "description": "The annual interest rate, as a decimal. E.g., an annual interest rate of 5% would be represented as 0.05.",
+     "type": "number"
+    },
+    "time": {
+     "description": "The amount of time, in years, that the money is to be compounded for.",
+     "type": "integer"
+    },
+    "n": {
+     "description": "The number of times interest applied per time period.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "principle",
+    "rate",
+    "time",
+    "n"
+   ]
+  }
+ },
+ {
+  "name": "game_list.get_games",
+  "description": "Get a list of video games based on release year, multiplayer functionality and ESRB rating",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "release_year": {
+     "description": "The year the game was released.",
+     "type": "integer"
+    },
+    "multiplayer": {
+     "description": "Whether the game has multiplayer functionality.",
+     "type": "boolean"
+    },
+    "ESRB_rating": {
+     "description": "The ESRB rating of the game.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "release_year",
+    "multiplayer",
+    "ESRB_rating"
+   ]
+  }
+ },
+ {
+  "name": "geodistance.find",
+  "description": "Find the distance between two cities on the globe.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "origin": {
+     "description": "The originating city for the distance calculation.",
+     "type": "string"
+    },
+    "destination": {
+     "description": "The destination city for the distance calculation.",
+     "type": "string"
+    },
+    "unit": {
+     "description": "The unit of measure for the distance calculation.",
+     "default": "miles",
+     "type": "string"
+    }
+   },
+   "required": [
+    "origin",
+    "destination"
+   ]
+  }
+ },
+ {
+  "name": "geometry.calculate_cone_volume",
+  "description": "Calculate the volume of a cone given the radius and height.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "radius": {
+     "description": "Radius of the cone base.",
+     "type": "integer"
+    },
+    "height": {
+     "description": "Height of the cone.",
+     "type": "integer"
+    },
+    "round_off": {
+     "description": "Number of decimal places to round off the answer. Default 0",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "radius",
+    "height"
+   ]
+  }
+ },
+ {
+  "name": "geometry_rectangle.calculate",
+  "description": "Calculates the area and perimeter of a rectangle given the width and length.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "width": {
+     "description": "The width of the rectangle.",
+     "type": "integer"
+    },
+    "length": {
+     "description": "The length of the rectangle.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "width",
+    "length"
+   ]
+  }
+ },
+ {
+  "name": "get_criminal_records",
+  "description": "Retrieve the criminal records of a specific person in a specific area during a certain time period.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the person.",
+     "type": "string"
+    },
+    "location": {
+     "description": "The city and state, e.g. New York, NY",
+     "type": "string"
+    },
+    "from_year": {
+     "description": "The start year of the time frame.",
+     "type": "integer"
+    },
+    "to_year": {
+     "description": "The end year of the time frame.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "name",
+    "location",
+    "from_year",
+    "to_year"
+   ]
+  }
+ },
+ {
+  "name": "get_lawsuit_cases",
+  "description": "Retrieve all lawsuit cases related to a specific company during a particular year.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "company_name": {
+     "description": "The name of the company.",
+     "type": "string"
+    },
+    "year": {
+     "description": "The specific year to search for lawsuit cases.",
+     "type": "integer"
+    },
+    "status": {
+     "description": "The status of the lawsuit cases to retrieve. If not specified, defaults to 'all'.",
+     "enum": [
+      "open",
+      "closed",
+      "all"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "company_name",
+    "year"
+   ]
+  }
+ },
+ {
+  "name": "get_news",
+  "description": "Fetches the latest news on a specific topic.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "topic": {
+     "description": "The subject for the news topic.",
+     "type": "string"
+    },
+    "quantity": {
+     "description": "Number of articles to fetch.",
+     "type": "integer"
+    },
+    "region": {
+     "description": "The geographical region for the news. Default is 'US'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "topic",
+    "quantity"
+   ]
+  }
+ },
+ {
+  "name": "get_plants_for_slope",
+  "description": "Retrieve the list of plants suitable for slope based on erosion control ability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "slope_type": {
+     "description": "The type of slope like steep, moderate etc.",
+     "type": "string"
+    },
+    "num_results": {
+     "description": "The number of top results needed. Default is 5.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "slope_type",
+    "num_results"
+   ]
+  }
+ },
+ {
+  "name": "get_team_rank",
+  "description": "Get the team ranking in a sports league based on season and type.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "team_name": {
+     "description": "The name of the sports team.",
+     "type": "string"
+    },
+    "league": {
+     "description": "The name of the league in which the team competes.",
+     "type": "string"
+    },
+    "season": {
+     "description": "The season for which the team's ranking is sought.",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of the season: regular or playoff.",
+     "enum": [
+      "regular",
+      "playoff"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "team_name",
+    "league",
+    "season",
+    "type"
+   ]
+  }
+ },
+ {
+  "name": "get_temperature",
+  "description": "Retrieves the current temperature and returns it in a specified format.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "units": {
+     "description": "The unit of measurement for the temperature value.",
+     "enum": [
+      "Celsius",
+      "Fahrenheit",
+      "Kelvin"
+     ],
+     "type": "string"
+    },
+    "location": {
+     "description": "The location for which the temperature is being requested, in the format of 'City, Country' such as 'Paris, France' or 'Tokyo, Japan'.",
+     "default": "Current location",
+     "type": "string"
+    },
+    "time": {
+     "description": "The time for which the temperature is being requested, in the format of 'YYYY-MM-DD HH:MM:SS'. If null, the current time is used.",
+     "default": null,
+     "type": "string"
+    }
+   },
+   "required": [
+    "units"
+   ]
+  }
+ },
+ {
+  "name": "get_theater_movie_releases",
+  "description": "Retrieve the list of movie releases in specific theaters for a specified period. in the format of city shorten name like SF.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The location of the theaters.",
+     "type": "string"
+    },
+    "timeframe": {
+     "description": "The number of days for which releases are required from current date.",
+     "type": "integer"
+    },
+    "format": {
+     "description": "Format of movies - could be 'IMAX', '2D', '3D', '4DX' etc. Default is 'all'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "timeframe"
+   ]
+  }
+ },
+ {
+  "name": "get_time_difference",
+  "description": "Get the time difference between two places.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "place1": {
+     "description": "The first place for time difference.",
+     "type": "string"
+    },
+    "place2": {
+     "description": "The second place for time difference.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "place1",
+    "place2"
+   ]
+  }
+ },
+ {
+  "name": "github_star",
+  "description": "Generates a URL for tracking the star history of specified GitHub repositories, with the option to align them on the same timeline.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "repos": {
+     "description": "A comma-separated list of GitHub repositories to track, each in the 'owner/repo' format, such as 'octocat/Hello-World,octo-org/octo-repo'.",
+     "type": "string"
+    },
+    "aligned": {
+     "description": "Whether to align the repositories on the same timeline for comparison. If true, the star history of all repositories will start from the same point.",
+     "default": false,
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "repos"
+   ]
+  }
+ },
+ {
+  "name": "greet_partner",
+  "description": "Generate a greeting message for the partner of the user.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "user_name": {
+     "description": "The name of the user sending the greeting.",
+     "type": "string"
+    },
+    "partner_name": {
+     "description": "The name of the user's partner to whom the greeting is addressed.",
+     "type": "string"
+    },
+    "relationship": {
+     "description": "The relationship of the partner to the user.",
+     "enum": [
+      "wife",
+      "husband",
+      "partner"
+     ],
+     "default": "partner",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_name",
+    "partner_name"
+   ]
+  }
+ },
+ {
+  "name": "house_price_trends",
+  "description": "Find the average house price in a specific area.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state, e.g. New York, NY.",
+     "type": "string"
+    },
+    "period": {
+     "description": "The period over which to check the price trend. Default 'Yearly'",
+     "enum": [
+      "Daily",
+      "Weekly",
+      "Monthly",
+      "Yearly"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "lawyer.search",
+  "description": "Search for a lawyer based on area of expertise and location",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Los Angeles, CA",
+     "type": "string"
+    },
+    "expertise": {
+     "description": "Area of legal expertise. For example, 'Marriage', 'Criminal', 'Business'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "expertise"
+   ]
+  }
+ },
+ {
+  "name": "map_routing.fastest_route",
+  "description": "Finds the fastest route from one location to another, with an option to avoid toll roads.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start_location": {
+     "description": "The starting location for the journey.",
+     "type": "string"
+    },
+    "end_location": {
+     "description": "The destination for the journey.",
+     "type": "string"
+    },
+    "avoid_tolls": {
+     "description": "Option to avoid toll roads during the journey. Default is false.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "start_location",
+    "end_location"
+   ]
+  }
+ },
+ {
+  "name": "math.lcm",
+  "description": "Calculates the least common multiple of two numbers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "num1": {
+     "description": "The first number.",
+     "type": "integer"
+    },
+    "num2": {
+     "description": "The second number.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "num1",
+    "num2"
+   ]
+  }
+ },
+ {
+  "name": "math.roots.polynomial",
+  "description": "Calculate the roots of a polynomial equation.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coefficients": {
+     "description": "Array of coefficients of the polynomial equation starting from highest degree term.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "degree": {
+     "description": "Degree of the polynomial equation. Default 0",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "coefficients"
+   ]
+  }
+ },
+ {
+  "name": "math.sqrt",
+  "description": "Calculates the square root of a number.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "num": {
+     "description": "The number.",
+     "type": "number"
+    },
+    "accuracy": {
+     "description": "The number of decimal places in the result. Default to 0",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "num"
+   ]
+  }
+ },
+ {
+  "name": "math.triangle_area_base_height",
+  "description": "Calculates the area of a triangle using the formula (1/2)base*height.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "base": {
+     "description": "The base length of the triangle.",
+     "type": "number"
+    },
+    "height": {
+     "description": "The height of the triangle.",
+     "type": "number"
+    }
+   },
+   "required": [
+    "base",
+    "height"
+   ]
+  }
+ },
+ {
+  "name": "movie_showtimes",
+  "description": "Retrieve movie showtimes for a specific location and for a future date.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city that you want to get the movie showtimes for.",
+     "type": "string"
+    },
+    "days": {
+     "description": "Number of future days for which to retrieve the showtimes.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "location",
+    "days"
+   ]
+  }
+ },
+ {
+  "name": "music.generate",
+  "description": "Generate a piece of music given a key, tempo, and time signature.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "The key of the piece, e.g., C Major.",
+     "type": "string"
+    },
+    "tempo": {
+     "description": "Tempo of the piece in beats per minute.",
+     "type": "integer"
+    },
+    "time_signature": {
+     "description": "Time signature of the piece, e.g., 4/4. Default '4/4'",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "tempo"
+   ]
+  }
+ },
+ {
+  "name": "musical_scale",
+  "description": "Get the musical scale of a specific key in music theory.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "The musical key for which the scale will be found.",
+     "type": "string"
+    },
+    "scale_type": {
+     "description": "The type of musical scale.",
+     "default": "major",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key"
+   ]
+  }
+ },
+ {
+  "name": "number_theory.gcd",
+  "description": "Compute the greatest common divisor of two given integers.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "number1": {
+     "description": "The first integer.",
+     "type": "integer"
+    },
+    "number2": {
+     "description": "The second integer.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "number1",
+    "number2"
+   ]
+  }
+ },
+ {
+  "name": "parking_lot.find_nearest",
+  "description": "Locate the nearest parking lot based on a specific location and radius.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The reference location e.g. Central Park, NY",
+     "type": "string"
+    },
+    "radius": {
+     "description": "The maximum distance from the location in miles. Default is 5 miles",
+     "type": "integer"
+    },
+    "type": {
+     "description": "The type of parking lot. Default is 'public'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "location",
+    "radius"
+   ]
+  }
+ },
+ {
+  "name": "parks.find_nearby",
+  "description": "Locate nearby parks based on specific criteria like tennis court availability.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. London, UK",
+     "type": "string"
+    },
+    "amenities": {
+     "description": "Preferred amenities in park. Default is ['Running Track']",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Tennis Court",
+       "Picnic Area",
+       "Playground",
+       "Running Track"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "player_stats.getLastGame",
+  "description": "Get last game statistics for a specific player in basketball",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "player_name": {
+     "description": "The name of the basketball player.",
+     "type": "string"
+    },
+    "team": {
+     "description": "The team that player currently plays for.",
+     "type": "string"
+    },
+    "metrics": {
+     "description": "Specific metrics to retrieve. If no value is specified, all available metrics will be returned by default.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Points",
+       "Rebounds",
+       "Assists",
+       "Blocks"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "player_name",
+    "team"
+   ]
+  }
+ },
+ {
+  "name": "public_library.find_nearby",
+  "description": "Locate nearby public libraries based on specific criteria like English fiction availability and Wi-Fi.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "The city and state, e.g. Boston, MA",
+     "type": "string"
+    },
+    "facilities": {
+     "description": "Facilities and sections in public library.",
+     "type": "array",
+     "items": {
+      "enum": [
+       "Wi-Fi",
+       "Reading Room",
+       "Fiction",
+       "Children Section",
+       "Cafe"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location",
+    "facilities"
+   ]
+  }
+ },
+ {
+  "name": "random_forest.train",
+  "description": "Train a Random Forest Model on given data",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "n_estimators": {
+     "description": "The number of trees in the forest.",
+     "type": "integer"
+    },
+    "max_depth": {
+     "description": "The maximum depth of the tree.",
+     "type": "integer"
+    },
+    "data": {
+     "description": "The training data for the model."
+    }
+   },
+   "required": [
+    "n_estimators",
+    "max_depth",
+    "data"
+   ]
+  }
+ },
+ {
+  "name": "recipe.find",
+  "description": "Locate cooking recipes based on specific criteria such as main ingredient and number of ingredients",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "mainIngredient": {
+     "description": "Main ingredient for the recipe.",
+     "type": "string"
+    },
+    "ingredientLimit": {
+     "description": "Max number of ingredients the recipe should use.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "mainIngredient",
+    "ingredientLimit"
+   ]
+  }
+ },
+ {
+  "name": "religion.get_core_beliefs",
+  "description": "Retrieves the core beliefs and practices of a specified religion.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion": {
+     "description": "Name of the religion for which to retrieve the core beliefs and practices.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "religion"
+   ]
+  }
+ },
+ {
+  "name": "religion_history.get_reformations",
+  "description": "Retrieves a list of major reformations in a specified religion.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "religion": {
+     "description": "Name of the religion for which to retrieve the reformations.",
+     "type": "string"
+    },
+    "count": {
+     "description": "Number of top reformations to retrieve.",
+     "default": 3,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "religion",
+    "count"
+   ]
+  }
+ },
+ {
+  "name": "restaurant_finder",
+  "description": "Locate restaurants based on certain criteria such as cuisine, city, and dietary preferences.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "description": "City where you are looking for the restaurant.",
+     "type": "string"
+    },
+    "cuisine": {
+     "description": "Type of cuisine you are interested in.",
+     "type": "string"
+    },
+    "diet": {
+     "description": "Dietary preferences. e.g. 'Vegetarian', 'Gluten-free', etc. Default 'Vegetarian'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "city",
+    "cuisine"
+   ]
+  }
+ },
+ {
+  "name": "sculpture.get_details",
+  "description": "Retrieve details of a sculpture based on the artist and the title of the sculpture.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "artist": {
+     "description": "The artist who made the sculpture.",
+     "type": "string"
+    },
+    "title": {
+     "description": "The title of the sculpture.",
+     "type": "string"
+    },
+    "detail": {
+     "description": "The specific detail wanted about the sculpture. Default is 'general information'.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "artist",
+    "title"
+   ]
+  }
+ },
+ {
+  "name": "set_volume",
+  "description": "Set the global volume for all audio playback. The volume level can be specified as an integer percentage between 0 (mute) and 100 (maximum volume).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "volume": {
+     "description": "The volume level as a percentage from 0 (silent) to 100 (full volume).",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "volume"
+   ]
+  }
+ },
+ {
+  "name": "shuffle_card_probability",
+  "description": "Calculate the probability of a specific card appearing from a shuffled deck.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "desired_card": {
+     "description": "The card for which to calculate the probability.",
+     "type": "string"
+    },
+    "n_decks": {
+     "description": "Number of decks to shuffle. Default 1",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "desired_card"
+   ]
+  }
+ },
+ {
+  "name": "species_distribution_modeling.project_range_shift",
+  "description": "Predict the potential future geographic distribution of a species under a specified climate change scenario.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "species": {
+     "description": "The species of animal.",
+     "type": "string"
+    },
+    "climate_scenario": {
+     "description": "The name of the climate change scenario.",
+     "type": "string"
+    },
+    "future_time": {
+     "description": "The future time in years for the prediction.",
+     "default": 100,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "species",
+    "climate_scenario"
+   ]
+  }
+ },
+ {
+  "name": "translate",
+  "description": "Translate text from a specified source language to a specified target language.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "description": "The text to be translated.",
+     "type": "string"
+    },
+    "source_language": {
+     "description": "The language the text is currently in.",
+     "type": "string"
+    },
+    "target_language": {
+     "description": "The language the text will be translated to.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "source_language",
+    "target_language"
+   ]
+  }
+ },
+ {
+  "name": "walmart.vegan_products",
+  "description": "Get available vegan products at specified Walmart store",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "description": "City and state where the Walmart store is located, e.g. Denver, CO",
+     "type": "string"
+    },
+    "categories": {
+     "description": "Product categories to search within. Default empty array",
+     "type": "array",
+     "items": {
+      "enum": [
+       "vegan",
+       "gluten-free"
+      ],
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "location"
+   ]
+  }
+ },
+ {
+  "name": "weather.get_forecast_by_coordinates",
+  "description": "Get the weather forecast for a specific geographical coordinates.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "coordinates": {
+     "description": "The geographical coordinates for which to retrieve the weather. The first element of the tuple is the latitude and the second is the longitude.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "days_ahead": {
+     "description": "Number of days to forecast from current date (optional, default is 7).",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "coordinates"
+   ]
+  }
+ }
+]

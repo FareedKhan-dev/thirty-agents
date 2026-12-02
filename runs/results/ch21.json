@@ -1,0 +1,1425 @@
+{
+ "items": {
+  "joined-1": {
+   "flows": [
+    "purchase_dispute",
+    "product_defect"
+   ],
+   "one": [
+    {
+     "turn": 7,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix",
+       "DI80TS1CVZ"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.002683225
+    },
+    {
+     "turn": 10,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "record-reason",
+      "values": [
+       "competitor"
+      ]
+     },
+     "pred": {
+      "action": "record-reason",
+      "values": [
+       "competitor"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00027479
+    },
+    {
+     "turn": 13,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandro phoenix",
+       "di80ts1cvz",
+       "5072719843"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "DI80TS1CVZ",
+       "5072719843"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00032779
+    },
+    {
+     "turn": 19,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "promo-code",
+      "values": []
+     },
+     "pred": {
+      "action": "promo-code",
+      "values": []
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00031809000000000004
+    },
+    {
+     "turn": 29,
+     "issue": "product_defect",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00035469
+    },
+    {
+     "turn": 34,
+     "issue": "product_defect",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrophoenix421",
+       "alessandrophoenix421@email.com",
+       "4583269211"
+      ]
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrophoenix421",
+       "alessandrophoenix421@email.com",
+       "4583269211"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00037738999999999996
+    }
+   ],
+   "handoffs": [
+    {
+     "turn": 7,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix",
+       "DI80TS1CVZ"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.0004889750000000001,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 10,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "record-reason",
+      "values": [
+       "competitor"
+      ]
+     },
+     "pred": {
+      "action": "record-reason",
+      "values": [
+       "competitor"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00010687,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 13,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandro phoenix",
+       "di80ts1cvz",
+       "5072719843"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "DI80TS1CVZ",
+       "5072719843"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00012937000000000002,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 19,
+     "issue": "purchase_dispute",
+     "gold": {
+      "action": "promo-code",
+      "values": []
+     },
+     "pred": {
+      "action": "promo-code",
+      "values": []
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00011117000000000002,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 29,
+     "issue": "product_defect",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00023427000000000002,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 34,
+     "issue": "product_defect",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrophoenix421",
+       "alessandrophoenix421@email.com",
+       "4583269211"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "4583269211"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00016625,
+     "flow": "order_issue"
+    }
+   ],
+   "switches": 1
+  },
+  "joined-2": {
+   "flows": [
+    "subscription_inquiry",
+    "product_defect"
+   ],
+   "one": [
+    {
+     "turn": 8,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "joyce wu"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.002831025
+    },
+    {
+     "turn": 10,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "joyce wu",
+       "t4tk2fb0tm",
+       "1970956910"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM",
+       "1970956910"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00036409
+    },
+    {
+     "turn": 11,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "1970956910"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00036049
+    },
+    {
+     "turn": 14,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "update-order",
+      "values": [
+       "89"
+      ]
+     },
+     "pred": {
+      "action": "update-order",
+      "values": [
+       "89"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00039049
+    },
+    {
+     "turn": 28,
+     "issue": "product_defect",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "joyce wu"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Joyce Wu"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00037519
+    },
+    {
+     "turn": 31,
+     "issue": "product_defect",
+     "gold": {
+      "action": "shipping-status",
+      "values": [
+       "order received"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00047639
+    },
+    {
+     "turn": 35,
+     "issue": "product_defect",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "normanbouchard681",
+       "normanbouchard681@email.com",
+       "8617298656"
+      ]
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "normanbouchard681",
+       "normanbouchard681@email.com",
+       "8617298656"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00045859000000000004
+    },
+    {
+     "turn": 39,
+     "issue": "product_defect",
+     "gold": {
+      "action": "update-order",
+      "values": [
+       "by mail"
+      ]
+     },
+     "pred": {
+      "action": "offer-refund",
+      "values": []
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00066979
+    }
+   ],
+   "handoffs": [
+    {
+     "turn": 8,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "joyce wu"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.0006761750000000001,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 10,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "joyce wu",
+       "t4tk2fb0tm",
+       "1970956910"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM",
+       "1970956910"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00036156999999999997,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 11,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu",
+       "T4TK2FB0TM",
+       "1970956910"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00028647000000000004,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 14,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "update-order",
+      "values": [
+       "89"
+      ]
+     },
+     "pred": {
+      "action": "update-order",
+      "values": [
+       "give credit"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.00034997,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 28,
+     "issue": "product_defect",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "joyce wu"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00024055000000000002,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 31,
+     "issue": "product_defect",
+     "gold": {
+      "action": "shipping-status",
+      "values": [
+       "order received"
+      ]
+     },
+     "pred": {
+      "action": "shipping-status",
+      "values": [
+       "Order Received"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00026775,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 35,
+     "issue": "product_defect",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "normanbouchard681",
+       "normanbouchard681@email.com",
+       "8617298656"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Joyce Wu",
+       "normanbouchard681",
+       "normanbouchard681@email.com",
+       "8617298656"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00027145,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 39,
+     "issue": "product_defect",
+     "gold": {
+      "action": "update-order",
+      "values": [
+       "by mail"
+      ]
+     },
+     "pred": {
+      "action": "offer-refund",
+      "values": [
+       "89"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00027715,
+     "flow": "order_issue"
+    }
+   ],
+   "switches": 1
+  },
+  "joined-3": {
+   "flows": [
+    "single_item_query",
+    "storewide_query"
+   ],
+   "one": [
+    {
+     "turn": 5,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "search-faq",
+      "values": []
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.002725225
+    },
+    {
+     "turn": 6,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "search-shirt",
+      "values": []
+     },
+     "pred": {
+      "action": "search-faq",
+      "values": []
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00023519
+    },
+    {
+     "turn": 7,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "select-faq",
+      "values": [
+       "shirt_how_2"
+      ]
+     },
+     "pred": {
+      "action": "search-shirt",
+      "values": [
+       "Micael Kors shirt",
+       "how to wash"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00024439000000000004
+    },
+    {
+     "turn": 18,
+     "issue": "storewide_query",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "search-faq",
+      "values": []
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00039799000000000003
+    },
+    {
+     "turn": 19,
+     "issue": "storewide_query",
+     "gold": {
+      "action": "search-pricing",
+      "values": []
+     },
+     "pred": {
+      "action": "search-pricing",
+      "values": []
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00044209
+    }
+   ],
+   "handoffs": [
+    {
+     "turn": 5,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "search-faq",
+      "values": [
+       "shirt",
+       "how to wash the shirt"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.0002478,
+     "flow": "single_item_query"
+    },
+    {
+     "turn": 6,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "search-shirt",
+      "values": []
+     },
+     "pred": {
+      "action": "search-faq",
+      "values": [
+       "shirt",
+       "how to wash the shirt"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 4.9300000000000006e-05,
+     "flow": "single_item_query"
+    },
+    {
+     "turn": 7,
+     "issue": "single_item_query",
+     "gold": {
+      "action": "select-faq",
+      "values": [
+       "shirt_how_2"
+      ]
+     },
+     "pred": {
+      "action": "search-shirt",
+      "values": [
+       "how to wash the shirt"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 4.9e-05,
+     "flow": "single_item_query"
+    },
+    {
+     "turn": 18,
+     "issue": "storewide_query",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "search-pricing",
+      "values": [
+       "overnight shipping charges"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00024794,
+     "flow": "shipping_issue"
+    },
+    {
+     "turn": 19,
+     "issue": "storewide_query",
+     "gold": {
+      "action": "search-pricing",
+      "values": []
+     },
+     "pred": {
+      "action": "search-pricing",
+      "values": [
+       "overnight shipping charges"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.00017254000000000003,
+     "flow": "shipping_issue"
+    }
+   ],
+   "switches": 1
+  },
+  "joined-4": {
+   "flows": [
+    "shipping_issue",
+    "subscription_inquiry"
+   ],
+   "one": [
+    {
+     "turn": 8,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "chloe zhang"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Chloe Zhang"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.002734625
+    },
+    {
+     "turn": 13,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "chloe zhang",
+       "r9cz5751la",
+       "4219970225"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "R9CZ5751LA",
+       "4219970225"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00032999
+    },
+    {
+     "turn": 19,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "cz180252",
+       "cz180252@email.com",
+       "4219970225"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "R9CZ5751LA",
+       "4219970225",
+       "cz180252@email.com"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00040719
+    },
+    {
+     "turn": 22,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "ask-the-oracle",
+      "values": [
+       "Did the company make an error on rush shipping for order 4219970225 (account R9CZ5751LA, boots, 9 days waiting)?"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.00046349
+    },
+    {
+     "turn": 32,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "chloe zhang"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "CXTHNDWKUD",
+       "2294113058"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00042269
+    },
+    {
+     "turn": 33,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "chloe zhang",
+       "cxthndwkud",
+       "2294113058"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "CXTHNDWKUD",
+       "2294113058"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00044888999999999997
+    },
+    {
+     "turn": 36,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "membership",
+      "values": [
+       "gold"
+      ]
+     },
+     "pred": {
+      "action": "membership",
+      "values": [
+       "Gold"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00037659000000000005
+    },
+    {
+     "turn": 41,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "offer-refund",
+      "values": [
+       "40"
+      ]
+     },
+     "pred": {
+      "action": "offer-refund",
+      "values": [
+       "40"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00035209000000000005
+    }
+   ],
+   "handoffs": [
+    {
+     "turn": 8,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "chloe zhang"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Chloe Zhang"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.000552225,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 13,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "chloe zhang",
+       "r9cz5751la",
+       "4219970225"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "R9CZ5751LA",
+       "4219970225"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00012774000000000002,
+     "flow": "shipping_issue"
+    },
+    {
+     "turn": 19,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "cz180252",
+       "cz180252@email.com",
+       "4219970225"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "cz180252@email.com"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00032905,
+     "flow": "account_access"
+    },
+    {
+     "turn": 22,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "cz180252@email.com"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00035089999999999996,
+     "flow": "account_access"
+    },
+    {
+     "turn": 32,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "chloe zhang"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "CXTHNDWKUD",
+       "2294113058"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00026767,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 33,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "chloe zhang",
+       "cxthndwkud",
+       "2294113058"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Chloe Zhang",
+       "CXTHNDWKUD",
+       "2294113058"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.0004781000000000001,
+     "flow": "subscription_inquiry"
+    },
+    {
+     "turn": 36,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "membership",
+      "values": [
+       "gold"
+      ]
+     },
+     "pred": {
+      "action": "membership",
+      "values": [
+       "Gold"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00022587,
+     "flow": "purchase_dispute"
+    },
+    {
+     "turn": 41,
+     "issue": "subscription_inquiry",
+     "gold": {
+      "action": "offer-refund",
+      "values": [
+       "40"
+      ]
+     },
+     "pred": {
+      "action": "update-order",
+      "values": [
+       "give credit"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00018337,
+     "flow": "purchase_dispute"
+    }
+   ],
+   "switches": 5
+  },
+  "joined-5": {
+   "flows": [
+    "shipping_issue",
+    "account_access"
+   ],
+   "one": [
+    {
+     "turn": 2,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.002705825
+    },
+    {
+     "turn": 3,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": []
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00038109000000000005
+    },
+    {
+     "turn": 10,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandrop481@email.com",
+       "chtu26ip6h",
+       "7304934647"
+      ]
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrop481@email.com",
+       "7304934647"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00036179
+    },
+    {
+     "turn": 11,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrop481@email.com",
+       "chtu26ip6h",
+       "7304934647"
+      ]
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrop481@email.com",
+       "7304934647"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.00035969
+    },
+    {
+     "turn": 12,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrop481@email.com",
+       "7304934647"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00034019
+    },
+    {
+     "turn": 27,
+     "issue": "account_access",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00036559000000000006
+    },
+    {
+     "turn": 31,
+     "issue": "account_access",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandro phoenix",
+       "alessandrop481@email.com",
+       "(438) 327-8035"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "(438) 327-8035",
+       "alessandrop481@email.com"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00039359000000000003
+    }
+   ],
+   "handoffs": [
+    {
+     "turn": 2,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.00030565,
+     "flow": "shipping_issue"
+    },
+    {
+     "turn": 3,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "search-faq",
+      "values": []
+     },
+     "pred": {
+      "action": "validate-purchase",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00026014,
+     "flow": "shipping_issue"
+    },
+    {
+     "turn": 10,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandrop481@email.com",
+       "chtu26ip6h",
+       "7304934647"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "7304934647"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": false,
+     "usd": 0.00017695,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 11,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "validate-purchase",
+      "values": [
+       "alessandrop481@email.com",
+       "chtu26ip6h",
+       "7304934647"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "7304934647"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00022085,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 12,
+     "issue": "shipping_issue",
+     "gold": {
+      "action": "ask-the-oracle",
+      "values": []
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "alessandrop481@email.com",
+       "7304934647"
+      ]
+     },
+     "action_ok": false,
+     "full_ok": false,
+     "usd": 0.00032785000000000003,
+     "flow": "order_issue"
+    },
+    {
+     "turn": 27,
+     "issue": "account_access",
+     "gold": {
+      "action": "pull-up-account",
+      "values": [
+       "alessandro phoenix"
+      ]
+     },
+     "pred": {
+      "action": "pull-up-account",
+      "values": [
+       "Alessandro Phoenix"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.0001989,
+     "flow": "account_access"
+    },
+    {
+     "turn": 31,
+     "issue": "account_access",
+     "gold": {
+      "action": "verify-identity",
+      "values": [
+       "alessandro phoenix",
+       "alessandrop481@email.com",
+       "(438) 327-8035"
+      ]
+     },
+     "pred": {
+      "action": "verify-identity",
+      "values": [
+       "Alessandro Phoenix",
+       "(438) 327-8035",
+       "alessandrop481@email.com"
+      ]
+     },
+     "action_ok": true,
+     "full_ok": true,
+     "usd": 0.0001644,
+     "flow": "account_access"
+    }
+   ],
+   "switches": 2
+  }
+ }
+}

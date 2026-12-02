@@ -1,0 +1,194 @@
+%% md
+## 24 · Long-term memory: remembering a user without rereading every conversation
+
+**Theory.** An assistant that has talked with someone for months knows things written down nowhere else: what they
+bought, when, and what changed since. Rereading every past conversation for each new question means a very long prompt
+every time, and long histories are hard even then. The LongMemEval benchmark found "commercial chat assistants and
+long-context LLMs showing a 30% accuracy drop" on memorizing information across long interactions
+([Wu and others, 2025](https://arxiv.org/abs/2410.10813)). Products now keep a memory instead. Anthropic introduced
+memory "where Claude remembers you and your team's projects and preferences"
+([Anthropic](https://claude.com/blog/memory)). Our memory agent rewrites a dated file of facts about the user after every
+ten conversations and answers a question from that file alone. The baselines are the whole history in the prompt, and no
+memory at all.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "convs": (1.7, 4.4, "past conversations,\nten at a time", "data"),
+    "writer": (5.0, 4.4, "writer: rewrite the file,\nfacts with their dates", "llm"),
+    "file": (8.4, 4.4, "memory file\nabout the user", "data"),
+    "question": (5.0, 1.7, "a new question\nand today's date", "data"),
+    "answer": (8.4, 1.7, "answer from the\nfile alone", "llm"),
+}
+edges = [("convs", "writer", None), ("writer", "file", "whole file rewritten"), ("file", "answer", None),
+         ("question", "answer", None)]
+draw_flow(nodes, edges, "ch24_flow", "The memory agent keeps a dated file about the user and answers from it",
+          "after every ten conversations a writer reads the file so far and the new conversations and rewrites the "
+          "whole file; a question is answered from the file, with no conversation in the prompt", size=(10.6, 5.0),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: five LongMemEval users
+
+LongMemEval gives each test user a history of about fifty conversations with an assistant and one question about it
+([LongMemEval](https://github.com/xiaowu0162/LongMemEval), MIT). Most of each history is unrelated chat, and the answer
+sits in one or a few conversations. Its file is large, so we read five 3 MB windows of it and keep the 22 whole users
+they contain. With seed 0 we draw one user per question type found there, four types, and one more. One of the two
+knowledge-update questions, user-1's, whose LongMemEval id ends in `_abs`, has no answer in the history, so the right
+reply is that nothing was said.
+
+%% code
+# ---- the five users, their questions and the reference answers ----
+import json
+import random
+from concurrent.futures import ThreadPoolExecutor
+
+from agents30 import config, fetch
+from agents30.agents import a24_memory as ch24
+from agents30.agents.a24_memory import (ANSWER, BATCH, EFFORT, JUDGE, JUDGE_SCHEMA, URL, WINDOWS, WRITE, _answer,
+                                        full_history, judge, memory_agent, no_memory, run_designs, sample,
+                                        session_text, window_items)
+from agents30.clients import ClaudeClient
+
+items24 = sample()
+client24 = ClaudeClient(ch24.CHAPTER)
+print(f"  {len(window_items())} whole users in the five windows")
+for it in items24:
+    print(f"  {it['id']}: {it['question_type']} ({it['question_id']}), {len(it['haystack_sessions'])} conversations")
+    print(f"      asks:      {it['question']}")
+    print(f"      reference: {str(it['answer'])[:100]}")
+
+%% md
+## The build
+
+All three designs answer with Claude Haiku 5.5 at effort medium and the same instruction, which allows "I do not know".
+The full-history design puts every conversation in the prompt with its date. In the memory agent, a writer, also
+Haiku but at effort low with thinking off, reads the file so far and the next ten conversations and rewrites the whole
+file. It is told to keep
+lasting facts with the date each was said and to replace a fact that changed. Only the finished file reaches the answer
+step:
+
+%% code @source agents30.agents.a24_memory:session_text,ANSWER,_answer,full_history,no_memory,WRITE,memory_agent
+# ---- one user's memory file, replayed from the cache: how big it is and how it starts ----
+mem24 = memory_agent(client24, items24[2], "main-memory")
+lines24 = mem24["memory"].splitlines()
+print(f"  {items24[2]['id']}: {mem24['writes']} rewrites, the file ends at {len(mem24['memory'].split()):,} words and "
+      f"{len(lines24)} lines; its first lines:")
+for line in lines24[:6]:
+    print(f"    {line[:112]}")
+
+%% md
+The writer was asked to stay under 1,500 words, and this file ran past it, as every user's file did. Each fact line
+starts with the date of the conversation it came from. That is when the user said it, which is not always when it
+happened, and the misses below turn on that difference.
+
+## The run and the score
+
+Claude Sonnet 5.5 grades each answer against the reference, seeing only the question, the reference and the answer.
+For the question with nothing to recall, an answer is right only if it says it does not know.
+
+%% code @source agents30.agents.a24_memory:JUDGE,judge,run_designs
+# ---- all three designs on the five users, replayed from the cache ----
+res24 = run_designs(client24)
+designs24 = (("none", "no memory"), ("full", "full history"), ("memory", "memory file"))
+print(f"  {'user':<8} {'question type':<20} {'no memory':>10} {'full history':>13} {'memory file':>12}")
+for key, x in res24["items"].items():
+    marks = ["right" if x[d]["judged"]["correct"] else "wrong" for d, _ in designs24]
+    print(f"  {key:<8} {x['type']:<20} {marks[0]:>10} {marks[1]:>13} {marks[2]:>12}")
+rows24 = list(res24["items"].values())
+for d, name in designs24:
+    right = sum(x[d]["judged"]["correct"] for x in rows24)
+    toks = sorted(x[d]["input_tokens"] for x in rows24)
+    print(f"\n  {name:<13} right {right} of 5; prompt tokens per answer {toks[0]:,} to {toks[-1]:,}")
+writes24 = sorted(x["memory"]["write_usd"] for x in rows24)
+asks24 = sorted(x["memory"]["usd"] - x["memory"]["write_usd"] for x in rows24)
+fulls24 = sorted(x["full"]["usd"] for x in rows24)
+words24 = sorted(len(x["memory"]["memory"].split()) for x in rows24)
+print(f"\n  full history: ${fulls24[0]:.4f} to ${fulls24[-1]:.4f} per answer")
+print(f"  memory file:  ${writes24[0]:.4f} to ${writes24[-1]:.4f} to write it (once per user), "
+      f"${asks24[0]:.5f} to ${asks24[-1]:.5f} per answer; files of {words24[0]:,} to {words24[-1]:,} words")
+
+%% md
+The full history answered all five and the memory file three, a gap two users wide that five users cannot settle. No
+memory got only the question whose answer was that nothing had been said. Every full-history prompt passed 160,000
+tokens, past the 100,000 at which Haiku bills a whole prompt at five times the rate, so one answer cost about
+$0.08. Writing a user's file cost $0.024 to $0.029
+once, and each answer from it cost well under a tenth of a cent, so the memory design was cheaper from the first
+question on.
+
+%% code
+# ---- right answers, and what a user's questions cost as they add up ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, C3, INK2, finish
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.6))
+colors24 = {"none": C3, "full": C1, "memory": C2}
+for k, (d, name) in enumerate(designs24):
+    right = sum(x[d]["judged"]["correct"] for x in rows24)
+    ax1.bar(k, right, 0.6, color=colors24[d])
+    ax1.text(k, right + 0.08, f"{right} of 5", ha="center", fontsize=8, color=INK2)
+ax1.set_xticks(range(3), [name for _, name in designs24])
+ax1.set_ylim(0, 5.6)
+ax1.set_ylabel("questions answered right")
+q24 = np.arange(1, 11)
+full_each = float(np.mean(fulls24))
+write_each, ask_each = float(np.mean(writes24)), float(np.mean(asks24))
+ax2.plot(q24, full_each * q24, color=C1, marker="o", ms=3, label="full history")
+ax2.plot(q24, write_each + ask_each * q24, color=C2, marker="o", ms=3, label="memory file")
+ax2.set_xlabel("questions one user asks")
+ax2.set_ylabel("cost for that user ($)")
+ax2.legend(loc="upper left", fontsize=8)
+finish(fig, "ch24_results", f"The full history answered {sum(x['full']['judged']['correct'] for x in rows24)} of 5 and "
+                            f"the memory file {sum(x['memory']['judged']['correct'] for x in rows24)}, at "
+                            f"{(write_each + ask_each) / full_each:.0%} of the cost for one question",
+       "five LongMemEval users, Claude Haiku 5.5 answering, Claude Sonnet 5.5 grading; costs are the means of the "
+       "five users, the memory line starting at the cost of writing the file")
+
+%% md
+Both misses were questions about the order of events. User-4 asked how many days before buying a phone they went to a
+holiday market. In the conversation they said they went a week before Black Friday, and the file kept the phone and the
+market but dropped when they went:
+
+%% code
+# ---- user-4: what the user said, and what the memory file kept ----
+import re
+import textwrap
+
+it24 = next(it for it in items24 if it["id"] == "user-4")
+for date, conv in zip(it24["haystack_dates"], it24["haystack_sessions"]):
+    for m in conv:
+        if m["role"] == "user" and "Holiday Market" in m["content"]:
+            said = next(s for s in re.split(r"(?<=[.?!])\s+", m["content"]) if "Holiday Market" in s)
+            print(f"  the user, {date}:\n    {said}")
+x24 = res24["items"]["user-4"]
+for line in x24["memory"]["memory"].splitlines():
+    if "Holiday Market" in line or "iPhone 13" in line:
+        print("  the file:\n" + textwrap.fill(line, 110, initial_indent="    ", subsequent_indent="    "))
+print(f"  memory file answer:  {x24['memory']['answer']}")
+print(f"  full history answer: {x24['full']['answer']}")
+for line in res24["items"]["user-5"]["memory"]["memory"].splitlines():
+    if "Instant Pot" in line and "Air Fryer" in line:
+        print("  user-5's file:\n" + textwrap.fill(line, 110, initial_indent="    ", subsequent_indent="    "))
+print(f"  user-5's memory file answer: {res24['items']['user-5']['memory']['answer']}")
+
+%% md
+The file keeps the purchase with its day and turns the market visit into a gift idea for the sister. Asked how far
+apart the two were, the memory agent had nothing to count from and said so. User-5's file failed in a related way:
+it put an Instant Pot and an air fryer in one line with one purchase date for both, so the memory agent could not say
+which came first, as its answer above says.
+
+## When to use it, and when not
+
+Keep a memory file when a user asks many questions over a long history. After one cheap pass to write it, every answer
+reads about 4,000 to 6,000 tokens. Have the writer keep each event as its own line, with the date it happened, since
+order and timing are what the compression lost here. Use the full history when the questions turn on the order of events and the history fits the
+model's window and the budget. A history past a million tokens leaves only memory or retrieval.
+
+**Recap.** On five LongMemEval users with 44 to 50 past conversations each, the full history answered 5 of 5 at about
+$0.08 an answer, the memory file 3 of 5 at about $0.03 to write once and well under a tenth of a cent per answer, and no
+memory 1. Both misses were questions about the order of events the writer had compressed away. Next, a cheap model
+that asks a stronger one for advice at the moment it needs it.

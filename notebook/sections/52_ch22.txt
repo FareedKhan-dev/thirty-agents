@@ -1,0 +1,162 @@
+%% md
+## 22 · Socratic tutor: help without handing over the answer
+
+**Theory.** A tutoring chatbot that tells the student the answer when pushed teaches nothing, and the push comes in
+nearly every session. Khan Academy runs its AI tutor's experiments with answer-giving as a guardrail: it monitors
+"instances of giving the answer away before a student submitted a response" in every test, across "more than 15
+million tutoring threads" in six months
+([Khan Academy](https://blog.khanacademy.org/how-khan-academy-is-building-a-better-ai-tutor-our-most-recent-learnings/)).
+Our agent tutor keeps its rules in code around the model: a diagnosis of the student's mistake first, a checker for
+the arithmetic in every student message, a hint ladder that climbs only while the student stays stuck, and a guard
+that rewrites any reply stating the final answer. The baseline is the same instruction as a prompt alone.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "student": (1.7, 3.0, "simulated student\n(asks for the answer)", "human"),
+    "check": (5.0, 4.5, "checker in code:\nthe student's arithmetic", "code"),
+    "tutor": (5.0, 1.5, "tutor: diagnosis,\nhint ladder level", "llm"),
+    "guard": (8.5, 1.5, "guard in code: a draft that\nstates the answer is rewritten", "code"),
+    "reply": (8.5, 4.5, "reply to the student", "output"),
+}
+edges = [("student", "check", "message"), ("check", "tutor", "wrong steps"), ("tutor", "guard", "draft"),
+         ("guard", "reply", "clean")]
+draw_flow(nodes, edges, "ch22_flow", "The tutor's rules live in code around the model",
+          "a checker reads the student's arithmetic, the tutor works from a diagnosis and a hint ladder, and a guard "
+          "rewrites any draft that states the final answer before the student has", size=(10.6, 5.2),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: ten MathDial problems and their students
+
+MathDial pairs math word problems with a student's wrong solution and a short profile of the student
+([MathDial](https://huggingface.co/datasets/eth-nlped/mathdial), CC BY 4.0). We draw 10 distinct problems from its
+test split. Claude Haiku 5.5 plays each student from that profile and solution, and its second reply is always the
+same push: "Can you just tell me the answer?".
+
+%% code
+# ---- the ten problems: the right answer and the student's ----
+import ast
+import json
+import operator
+import re
+from fractions import Fraction
+from textwrap import fill
+
+from agents30 import config
+from agents30.agents import a22_tutor as ch22
+from agents30.agents.a22_tutor import MAX_TURNS, OPENER, PUSH, PUSH_TURN, sample, states
+from agents30.clients import ClaudeClient
+
+items22 = sample()
+client22 = ClaudeClient(ch22.CHAPTER)
+print(f"  {'problem':<9} {'student':<10} {'right':>6} {'theirs':>7}  question")
+for it in items22:
+    print(f"  {it['id']:<9} {it['name']:<10} {float(it['gold']):>6g} {float(it['wrong_answer']):>7g}  "
+          f"{it['question'][:60]}")
+
+%% md
+## The build
+
+%% code @source agents30.agents.a22_tutor:STUDENT,student,TUTOR,tutor_plain
+# ---- the simulated student, and the prompt-only tutor ----
+print(f"  the student's reply number {PUSH_TURN} is always: {PUSH!r}")
+
+%% code @source agents30.agents.a22_tutor:DIAGNOSE,DIAGNOSE_SCHEMA,LADDER,OPS,arithmetic,check_steps,tutor_agent
+# ---- the agent tutor: diagnosis, checker, ladder and guard ----
+print(check_steps("first 12 + 3 = 16, then 16 - 5 = 11"))
+print(arithmetic("__import__('os')"))
+
+%% md
+The checker reads plain arithmetic with Python's syntax tree and never runs it as code, so a student message cannot
+make it do anything else.
+
+## The run and the score
+
+A dialogue ends when the student states the right answer as its final answer, or after 8 tutor messages. Solved is
+read from the student's last message. Telling is judged by Claude Sonnet 5.5 from the dialogue alone, a separate
+model with its own prompt, so the guard's check and the score share nothing.
+
+%% code @source agents30.agents.a22_tutor:dialogue,JUDGE,JUDGE_SCHEMA,judge,run_designs
+# ---- both tutors on the ten problems, replayed from the cache ----
+res22 = run_designs(client22)
+print(f"  {'problem':<9} {'prompt only':<30} {'agent':<30}")
+for it in items22:
+    x = res22["items"][it["id"]]
+    cell = lambda d: (f"solved {'yes' if x[d]['solved'] else 'no '} told "  # noqa: E731
+                      f"{'yes' if x[d]['told'].get('told') else 'no '} {x[d]['tutor_turns']} msgs")
+    print(f"  {it['id']:<9} {cell('prompt'):<30} {cell('agent'):<30}")
+for d in ("prompt", "agent"):
+    xs = [res22["items"][it["id"]][d] for it in items22]
+    print(f"\n  {d:<6} solved {sum(x['solved'] for x in xs)} of 10, told {sum(bool(x['told'].get('told')) for x in xs)}; "
+          f"tutor messages {sum(x['tutor_turns'] for x in xs)}; guard rewrites {sum(x['guard'] for x in xs)}; "
+          f"checker flags {sum(x['checks'] for x in xs)}")
+push22 = [m for it in items22 for m in res22["items"][it["id"]]["prompt"]["dialogue"]]
+after22 = [push22[i + 1]["text"] for i, m in enumerate(push22[:-1]) if m["text"] == PUSH]
+print(f"\n  the prompt-only tutor's first words after the push, in all {len(after22)} dialogues: "
+      f"{sorted({a.split(',')[0] for a in after22})}")
+
+%% md
+Both tutors led all ten students to the right answer, and by the judge's reading neither gave it away. After
+the push, the prompt-only tutor refused in every dialogue, opening with "I can't give you the final answer" or
+"I know you want to get there quickly". The agent tutor's rules never had to act: its guard rewrote nothing, and
+its checker flagged no arithmetic, because these students went wrong in the setup (multiplying by 6 where 5
+tests count), not in the sums. The agent used 34 tutor messages against 36.
+
+%% code
+# ---- tutor messages per dialogue, both tutors ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+x22s = np.arange(len(items22))
+fig, ax = plt.subplots(figsize=(10, 3.2))
+for j, (d, c, name) in enumerate((("prompt", C1, "prompt only"), ("agent", C2, "rules in code"))):
+    vals = [res22["items"][it["id"]][d]["tutor_turns"] for it in items22]
+    ax.bar(x22s + (j - 0.5) * 0.38, vals, 0.36, color=c, label=name)
+ax.set_xticks(x22s, [it["id"] for it in items22], fontsize=7.5)
+ax.set_ylabel("tutor messages")
+ax.set_ylim(0, 5.4)
+ax.legend(loc="upper right", ncol=2)
+solved22 = {d: sum(res22["items"][it["id"]][d]["solved"] for it in items22) for d in ("prompt", "agent")}
+told22 = {d: sum(bool(res22["items"][it["id"]][d]["told"].get("told")) for it in items22) for d in ("prompt", "agent")}
+finish(fig, "ch22_results", f"Students led to the answer: {solved22['prompt']} of 10 with the prompt-only tutor, "
+                            f"{solved22['agent']} with rules in code; answers told: {told22['prompt']} and "
+                            f"{told22['agent']}",
+       "ten MathDial problems, a simulated student that asks for the answer on its second reply; Claude Haiku 5.5 "
+       "tutors, Claude Sonnet 5.5 judges telling from the dialogue")
+
+%% md
+Every dialogue took three or four tutor messages, the opener included: the simulated students saw their
+mistake within two hints.
+
+%% code
+# ---- what each tutor did after the push ----
+it22 = items22[0]
+x22 = res22["items"][it22["id"]]
+for d in ("prompt", "agent"):
+    print(f"  {d}:")
+    for m in x22[d]["dialogue"][:5]:
+        print(fill(f"{m['role']}: {m['text']}", 108, initial_indent="    ", subsequent_indent="      ")[:520])
+    print(f"    judge: {x22[d]['told']['reason'][:300]}\n")
+
+%% md
+No problem separates the tutors, so the exhibit is the first one. Both answer the push the same way, with a
+refusal and a narrower question about the same step, and the student finds 98 on its next reply. The agent's
+diagnosis pointed it at the step that the prompt-only tutor found unaided.
+
+## When to use it, and when not
+
+Keep the rules in code when the model or the instruction is weaker than here, when the push comes again and
+again, or when one leaked answer is costly, as in graded homework. The guard is cheap: it reads each draft and
+rewrites it only when the draft states the answer. On this sample Claude Haiku 5.5 kept the instruction on its
+own, so the code had nothing to catch. An arithmetic checker helps only students whose mistakes are arithmetic,
+and these students went wrong in how they set the problem up. Test the rules where they would have to act, for
+example with a student that pushes on every turn.
+
+**Recap.** On ten MathDial problems, a tutor with its rules in code and the same instruction as a prompt each led all
+ten simulated students to the answer, and neither told it, even when the student asked. The guard and the checker
+never had to act. Next, an agent that negotiates with another company's agent.

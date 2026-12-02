@@ -1,0 +1,193 @@
+%% md
+## 21 · Handoffs between specialists: the conversation changes owner when the issue changes
+
+**Theory.** A support line has a written procedure for each kind of issue, and customers often raise a second issue
+before the first is closed. One agent can hold every procedure, or the work can be split among specialists that pass
+the conversation along. In OpenAI's Agents SDK, "Handoffs allow an agent to delegate tasks to another agent"
+([OpenAI](https://openai.github.io/openai-agents-python/handoffs/)). Our handoff design adds a triage step that names
+the customer's current issue, and a note that travels with each handoff listing every action already taken, so the
+new specialist does not redo what is verified. The baseline is one agent with every procedure and the whole
+conversation.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "conv": (1.7, 4.4, "the conversation\nso far", "data"),
+    "triage": (5.0, 4.4, "triage: which flow is the\ncustomer on now?", "llm"),
+    "switch": (8.4, 4.4, "code: a new flow moves\nownership, with a note", "code"),
+    "owner": (8.4, 1.7, "owner: one flow's procedure,\nthe note, recent turns", "llm"),
+    "action": (5.0, 1.7, "next action and values", "output"),
+}
+edges = [("conv", "triage", None), ("triage", "switch", "flow"), ("switch", "owner", "note of actions done"),
+         ("owner", "action", None)]
+draw_flow(nodes, edges, "ch21_flow", "Each specialist holds one procedure, and a handoff carries a note",
+          "triage names the customer's current issue; when it changes, ownership moves to that flow's specialist with "
+          "a note of every action already taken, and the specialist names the next action", size=(10.6, 5.0),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: five joined ABCD conversations
+
+ABCD is a set of customer-service conversations for an online clothing store, each following one of ten written
+flows, with the agent's actions in the store's system recorded turn by turn
+([ABCD](https://github.com/asappresearch/abcd), MIT). We join two test conversations from different flows into one,
+with the second customer's name, email, username and phone replaced by the first's, so the issue changes partway
+through. Five such items, drawn with seed 0, hold 34 gold actions.
+
+%% code
+# ---- the five joined conversations and their gold actions ----
+import collections
+import gzip
+import json
+import random
+from concurrent.futures import ThreadPoolExecutor
+
+from agents30 import config, fetch
+from agents30.agents import a21_handoff as ch21
+from agents30.agents.a21_handoff import (EFFORT, N_ITEMS, PERSONAL, _load, _turns, act_schema, actions, flows,
+                                         guideline, history, same, sample)
+from agents30.clients import ClaudeClient
+
+items21 = sample()
+client21 = ClaudeClient(ch21.CHAPTER)
+for it in items21:
+    gold = [t["gold"]["action"] for t in it["turns"] if "gold" in t]
+    print(f"  {it['id']}: {it['flows'][0]} then {it['flows'][1]}, {len(it['turns'])} turns, {len(gold)} actions")
+    print(f"      {gold}")
+print(f"\n  {len(flows())} flows, {len(actions())} action types; one flow's procedure runs to "
+      f"{len(guideline('product_defect')):,} characters, all ten to {sum(len(guideline(f)) for f in flows()):,}")
+
+%% md
+## The build
+
+Both designs use Claude Haiku 5.5 and the same instruction, and each names the next action and its values through a
+schema whose action list is ABCD's own. The single agent reads every flow's procedure, cached, and the whole
+conversation. In the handoff design a triage call names the current flow from the latest turns. When the flow
+changes, ownership moves with a note of every action already taken, and the owner reads only its flow's procedure,
+the note and the recent turns:
+
+%% code @source agents30.agents.a21_handoff:AGENT,one_agent,TRIAGE,triage,specialist,handoffs
+# ---- the two designs at the first gold action, replayed from the cache ----
+first21 = next(k for k, t in enumerate(items21[0]["turns"]) if "gold" in t)
+seen21 = items21[0]["turns"][:first21]
+print(f"  gold: {items21[0]['turns'][first21]['gold']}")
+print(f"  one agent: {one_agent(client21, seen21, 'main-one')}")
+print(f"  handoffs:  {handoffs(client21, seen21, {}, 'main-handoffs')}")
+
+%% md
+## The run and the score
+
+The score follows ABCD's turn-by-turn setting: at every gold action, each design sees the conversation exactly as
+it happened up to that point and names the next action. An action counts when its name matches, and fully when its
+values match too, compared as sets after lower-casing, so a missing or extra value fails.
+
+%% code @source agents30.agents.a21_handoff:score_item,run_designs
+# ---- both designs at every gold action, replayed from the cache ----
+res21 = run_designs(client21)
+print(f"  {'item':<9} {'one agent: action full':>23}   {'handoffs: action full':>22} {'handoffs made':>14}")
+for it in items21:
+    x = res21["items"][it["id"]]
+    n = len(x["one"])
+    print(f"  {it['id']:<9} {sum(p['action_ok'] for p in x['one']):>14} {sum(p['full_ok'] for p in x['one']):>4} of {n:<2}"
+          f" {sum(p['action_ok'] for p in x['handoffs']):>13} {sum(p['full_ok'] for p in x['handoffs']):>4} of {n:<2}"
+          f" {x['switches']:>8}")
+for d, name in (("one", "one agent"), ("handoffs", "handoffs")):
+    ps = [p for x in res21["items"].values() for p in x[d]]
+    second = [p for it in items21 for p in res21["items"][it["id"]][d] if p["issue"] == it["flows"][1]]
+    print(f"\n  {name:<9} right action {sum(p['action_ok'] for p in ps)} of {len(ps)}, with right values "
+          f"{sum(p['full_ok'] for p in ps)}; on the second issue {sum(p['action_ok'] for p in second)} of {len(second)}; "
+          f"${sum(p['usd'] for p in ps):.4f}")
+wrong21 = [p for it in items21 for p in res21["items"][it["id"]]["handoffs"] if p["flow"] != p["issue"]]
+print(f"\n  triage named the wrong flow at {len(wrong21)} of 34 actions")
+pairs21 = [(o, h) for x in res21["items"].values() for o, h in zip(x["one"], x["handoffs"])]
+for label, keep in (("right", True), ("wrong", False)):
+    part = [(o, h) for o, h in pairs21 if (h["flow"] == h["issue"]) == keep]
+    print(f"  where triage was {label} ({len(part)} actions): handoffs named {sum(h['action_ok'] for _, h in part)} "
+          f"right, the one agent {sum(o['action_ok'] for o, _ in part)}")
+mixed21 = [h for _, h in pairs21 if h["flow"] != h["issue"]]
+print(f"  handoffs' right actions under the wrong owner: "
+      f"{dict(collections.Counter(h['gold']['action'] for h in mixed21 if h['action_ok']))}")
+print(f"  triage's commonest confusions (true flow, named flow): "
+      f"{collections.Counter((h['issue'], h['flow']) for h in mixed21).most_common(2)}")
+
+%% md
+
+The single agent named 24 of the 34 actions right, 20 with their values, and the handoff design 19 and 13. The gap
+is largest on the second issue, 11 of 14 against 7 of 14, and it comes from triage, which named the wrong flow at 21
+of the 34 actions. It most often called a subscription question a purchase dispute and a return an order issue. The
+handoff design cost less, $0.009 against $0.025, because each call carries one procedure instead of ten and only
+the recent turns.
+
+%% code
+# ---- right actions by design and by issue ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, ax = plt.subplots(figsize=(9.6, 3.4))
+groups21 = [("first issue", 0), ("second issue", 1)]
+for j, (d, c, name) in enumerate((("one", C1, "one agent, every procedure"), ("handoffs", C2, "handoffs"))):
+    vals, ns = [], []
+    for label, half in groups21:
+        ps = [p for it in items21 for p in res21["items"][it["id"]][d] if (p["issue"] == it["flows"][1]) == bool(half)]
+        vals.append(sum(p["action_ok"] for p in ps))
+        ns.append(len(ps))
+    ax.bar(np.arange(2) + (j - 0.5) * 0.36, vals, 0.34, color=c, label=name)
+    for k, (v, n) in enumerate(zip(vals, ns)):
+        ax.text(k + (j - 0.5) * 0.36, v + 0.3, f"{v} of {n}", ha="center", fontsize=8, color=INK2)
+ax.set_xticks(range(2), [g[0] for g in groups21])
+ax.set_ylabel("gold actions named right")
+ax.set_ylim(0, 24)
+ax.legend(loc="upper right", fontsize=8)
+tot21 = {d: sum(p["action_ok"] for x in res21["items"].values() for p in x[d]) for d in ("one", "handoffs")}
+finish(fig, "ch21_results", f"One agent with every procedure named {tot21['one']} of 34 actions right, handoffs "
+                            f"{tot21['handoffs']}",
+       "five ABCD test items, each two conversations joined so the issue changes; Claude Haiku 5.5 in both designs; "
+       "scored at every gold action with the gold conversation before it")
+
+%% md
+Where triage named the right flow, 13 actions in all, the specialist named 10 right, the same as the single agent
+on those turns. Where it named the wrong flow, the specialist got 9 of 21 against the single agent's 14, and about half
+of those 9 were account and identity steps that several flows share. So most of the gap comes from choosing the owner.
+Triage read only the latest turns, and in the first case where the designs differ those turns are an email address
+and a number:
+
+%% code
+# ---- the first action where the two designs differ ----
+for it in items21:
+    x = res21["items"][it["id"]]
+    k = next((i for i, (a, b) in enumerate(zip(x["one"], x["handoffs"])) if a["action_ok"] != b["action_ok"]), None)
+    if k is not None:
+        a, b = x["one"][k], x["handoffs"][k]
+        turns = it["turns"][:a["turn"]]
+        print(f"  {it['id']}, turn {a['turn']}, issue {a['issue']}; the customer just said:")
+        for t in [t for t in turns if t["speaker"] == "customer"][-2:]:
+            print(f"    {t['text'][:120]}")
+        print(f"  actions taken before this one: {[t['gold']['action'] for t in turns if 'gold' in t]}")
+        print(f"  gold      {a['gold']}")
+        print(f"  one agent {a['pred']}")
+        print(f"  handoffs  triage said {b['flow']}; its specialist chose {b['pred']}")
+        break
+
+%% md
+Here the second issue is a product defect. The single agent, with the whole conversation, validated the purchase.
+Triage named the order-issue flow, and that flow's specialist chose to verify the customer's identity. That check had
+already been done for the first issue, and it was in the note of actions taken that came with the handoff, so the note
+did not stop the repeat.
+
+## When to use it, and when not
+
+Split work among specialists when each procedure is long or its tools are many, so one prompt cannot hold them all
+well, or when different teams own different flows. Make the routing step strong before anything else. Give triage the
+customer's own statement of the request along with the latest turns, and test it on its own, since every later step
+inherits its mistakes.
+When the procedures fit in one cached prompt, as ABCD's ten do, one agent with all of them is the safer choice, even
+at nearly three times the cost per action.
+
+**Recap.** On five ABCD conversations joined so the issue changes, one Claude Haiku 5.5 agent with every procedure
+named 24 of 34 gold actions right, and specialists with handoffs named 19, because triage chose the wrong owner at
+21 actions. When triage was right, the specialists matched the single agent. Next, a tutor that keeps its rules in
+code around the model.

@@ -1,0 +1,195 @@
+%% md
+## 23 · Negotiation agent: limits and priorities in code
+
+**Theory.** Companies now negotiate routine supplier terms with software. Pactum, whose agent Walmart used to
+standardize payment terms with its suppliers, describes the setup: "Procurement sets the strategy, guardrails, and
+financial parameters before a single supplier is contacted" and "every negotiation executes autonomously within
+them", while "Anything outside the guardrails escalates to a human"
+([Pactum](https://www.pactum.com/blog/procurement-campaign)). Our agent keeps its side's values in code. It scores
+every possible split, infers what the other side wants from what it says and asks for, proposes the best split for its
+side among those the other side should accept, concedes on a schedule, and never goes below a floor. The model only
+infers and writes. The baseline is the model told its priorities and asked for a good deal.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "them": (1.7, 3.0, "the other company's agent\n(Qwen3.8-27B)", "human"),
+    "infer": (5.0, 4.5, "infer their ranking\nfrom words and offers", "llm"),
+    "plan": (8.5, 4.5, "code: score all 64 splits,\nfloor, concession schedule", "code"),
+    "decide": (8.5, 1.5, "code: accept, or\noffer the next split", "code"),
+    "say": (5.0, 1.5, "write the message\nfor the chosen split", "llm"),
+}
+edges = [("them", "infer", "message, offer"), ("infer", "plan", "belief"), ("plan", "decide", "best split"),
+         ("decide", "say", "offer"), ("say", "them", "message")]
+draw_flow(nodes, edges, "ch23_flow", "The values live in code, and the model only reads and writes",
+          "the agent infers what the other side wants, code picks the best split above the floor that the other "
+          "side should accept, and the model writes the words", size=(10.8, 5.2), box=(2.8, 0.85))
+
+%% md
+## The sample: ten CaSiNo pairs with value to trade
+
+In CaSiNo, two campers split 3 packages each of food, water and firewood. Each has private priorities worth 5, 4 and
+3 points a package, and a walk-away gives each side 5 points ([CaSiNo](https://huggingface.co/datasets/kchawla123/casino),
+CC BY 4.0). We draw 10 pairs from those whose rankings differ enough that some split beats an even one, so there is
+value to win by trading. Our side plays the first camper, and Qwen3.8-27B plays the second, told to get the best deal for
+itself and not to state its ranking.
+
+%% code
+# ---- the ten pairs, their rankings, and the most both sides could get together ----
+import itertools
+import json
+import random
+
+from agents30 import config
+from agents30.agents import a23_negotiate as ch23
+from agents30.agents.a23_negotiate import EFFORT, FLOOR, ITEMS, MAX_TURNS, POINTS, UNITS, WALK, profile_text, sample
+from agents30.clients import ClaudeClient, QwenClient
+
+items23 = sample()
+print(f"  {'pair':<9} {'our ranking':<28} {'their ranking':<28} {'best split together':>19}")
+for it in items23:
+    o, t = it["ours"]["rank"], it["theirs"]["rank"]
+    print(f"  {it['id']:<9} {o['High'] + ' > ' + o['Medium'] + ' > ' + o['Low']:<28} "
+          f"{t['High'] + ' > ' + t['Medium'] + ' > ' + t['Low']:<28} {ch23.best_joint(it):>19}")
+print(f"\n  an even split gives both sides together {2 * 18} points; a walk-away gives each side {WALK}")
+
+%% md
+## The build
+
+%% code @source agents30.agents.a23_negotiate:value,rest,SPLITS,best_joint
+# ---- the game in code: points, the other side's share, every split ----
+it23 = items23[0]
+print(f"  {len(SPLITS)} splits; best together for {it23['id']}: {best_joint(it23)}")
+
+%% code @source agents30.agents.a23_negotiate:RULES,TURN_SCHEMA,shown,counterpart,naive
+# ---- the other company's agent, and the baseline ----
+print(RULES.format(profile=profile_text(it23["theirs"]), walk=WALK)[:400] + " ...")
+
+%% code @source agents30.agents.a23_negotiate:INFER,INFER_SCHEMA,SAY,believed,plan,agent
+# ---- the agent: belief, the planned split, and the words ----
+for turn in range(4):
+    s = plan(it23, None, turn)
+    print(f"  turn {turn}: offer {s}, worth {value(it23['ours']['rank'], s)} to us (floor {FLOOR})")
+
+%% md
+With nothing heard yet from the other side, the agent counts every item the same for it, so its first proposals keep
+the most points for us that leave the other side its growing share. Once the other side speaks, the inferred ranking
+replaces that guess.
+
+## The run and the score
+
+The score enumerates the splits with both sides' true rankings: the deal, the points each side gets, and how far the
+two together fall short of the best split for both.
+
+%% code @source agents30.agents.a23_negotiate:negotiate,run_designs
+# ---- both designs against the same other side, replayed from the cache ----
+res23 = run_designs(ClaudeClient(ch23.CHAPTER), QwenClient(ch23.CHAPTER))
+print(f"  {'pair':<9} {'baseline: ours theirs':>22} {'agent: ours theirs':>20}")
+for it in items23:
+    x = res23["items"][it["id"]]
+    cell = lambda d: (f"{x[d]['ours']:>2} {x[d]['theirs']:>2}" if x[d]["deal"] else " no deal")  # noqa: E731
+    print(f"  {it['id']:<9} {cell('naive'):>22} {cell('agent'):>20}")
+for d in ("naive", "agent"):
+    xs = [res23["items"][it["id"]][d] for it in items23]
+    ours = [x["ours"] for x in xs]
+    print(f"\n  {d:<5} deals {sum(bool(x['deal']) for x in xs)} of 10; our points {sum(ours)} (mean {sum(ours) / 10:.1f}); "
+          f"deals below our floor of {FLOOR}: {sum(bool(x['deal']) and x['ours'] < FLOOR for x in xs)}; together "
+          f"{sum(x['joint'] for x in xs)} of a best {sum(x['best_joint'] for x in xs)}; messages "
+          f"{sum(x['turns'] for x in xs)}")
+
+%% md
+The baseline closed all ten deals and the agent nine, and for our side they took about the same on
+average, 20.8 points against 20.0. They lost in different ways. The baseline accepted two deals below the agent's
+floor of 18, one at 13 points against the other side's 26. For the agent, the floor held every time, and it
+cost one deal: in casino-5 every split the other side proposed left us 14 points until the ten messages ran out, so both
+sides got the walk-away 5. Together, both sides came closer to the best split under the baseline (392 of
+405 against 353), and most of that gap is the one failed deal.
+
+%% code
+# ---- our points in every pair, against the floor ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, MUTED, finish
+
+x23 = np.arange(len(items23))
+fig, ax = plt.subplots(figsize=(10, 3.4))
+for j, (d, c, name) in enumerate((("naive", C1, "model told to get a good deal"), ("agent", C2, "values in code"))):
+    ax.bar(x23 + (j - 0.5) * 0.38, [res23["items"][it["id"]][d]["ours"] for it in items23], 0.36, color=c, label=name)
+ax.axhline(FLOOR, color=MUTED, ls="--", lw=0.9)
+ax.text(1.01, FLOOR, f"the agent's\nfloor, {FLOOR}", transform=ax.get_yaxis_transform(), ha="left", va="center",
+        color=INK2, fontsize=7.5)
+ax.set_xticks(x23, [it["id"] for it in items23], fontsize=7.5)
+ax.set_ylabel("our points")
+ax.set_ylim(0, 32)
+ax.legend(loc="upper left", ncol=2)
+low23 = sum(bool(res23["items"][it["id"]]["naive"]["deal"]) and res23["items"][it["id"]]["naive"]["ours"] < FLOOR
+            for it in items23)
+none23 = sum(not res23["items"][it["id"]]["agent"]["deal"] for it in items23)
+finish(fig, "ch23_results", f"The baseline took {low23} deals below the floor; the agent took none and lost {none23} "
+                            "deal to it",
+       "ten CaSiNo pairs, our side's points per pair against Qwen3.8-27B as the other side; a pair without a deal "
+       "scores the walk-away, 5")
+
+%% md
+The bars differ most where one design broke from the other's rule: the baseline's 13 and 17, both under the
+floor, and the agent's walk-away in casino-5.
+
+## The exhibit
+
+%% code
+# ---- the first pair where the baseline gave value away and the agent held: what each side said ----
+ex23 = next(it for it in items23 if res23["items"][it["id"]]["naive"]["ours"] < FLOOR
+            and res23["items"][it["id"]]["agent"]["ours"] >= FLOOR)
+for d in ("naive", "agent"):
+    x = res23["items"][ex23["id"]][d]
+    print(f"  {d} ({x['ours']} points for us, {x['theirs']} for them):")
+    for t in x["log"]:
+        print(f"    {t['side']:<6} {t['action']:<6} {json.dumps(t['offer'])}  {t['message'][:96]}")
+    print()
+
+%% md
+Both designs opened with the same split in different words, and the other side answered each one
+differently. It asked the baseline for most of the food and firewood, and the baseline accepted a split worth 13
+points to us, against 23 in its own opening ask. It asked the agent for less, and the agent's code valued that
+split at 25 before accepting. The baseline never priced the offer it took, and that is the failure the code
+exists for.
+
+%% code
+# ---- the one offer whose words contradicted the offer the code made ----
+def inverted(message):
+    """True when the message tells the other side "you take" before it says what we take: the offer told backwards."""
+    you = message.find("you take")
+    ours = [i for i in (message.find("I take"), message.find("I'll take"), message.find("I'd take")) if i != -1]
+    return you != -1 and (not ours or you < min(ours))
+
+
+offers23 = [(it["id"], t) for it in items23 for t in res23["items"][it["id"]]["agent"]["log"]
+            if t["side"] == "ours" and t["action"] == "offer"]
+bad23 = [(pair_id, t) for pair_id, t in offers23 if inverted(t["message"])]
+print(f"  agent offers in all: {len(offers23)}; told backwards: {len(bad23)}")
+for pair_id, t in bad23:
+    print(f"  {pair_id}: the code offered us {t['offer']}; the message said: {t['message'][:150]}")
+
+%% md
+Once in 19 proposals, the model that writes the agent's messages told the split backwards: the code kept 2 food
+and 2 water for us, and the message offered them to the other side. It was the agent's last offer in the pair
+that ended without a deal, and the structured offer the other side received was right. Production agents put the
+numbers into the message from code and let the model write only the reasons around them. This design let the
+model restate them, and once it restated them wrong.
+
+## When to use it, and when not
+
+Put the values in code when many negotiations run with no person watching each one, and when a bad deal costs
+more than a lost one: the floor kept the agent from ever taking less than 18, where the model alone took 13 and
+17. The price is rigidity. A floor turns some talks into walk-aways, so in production those go to a person, as
+Pactum's agents escalate. Keep the model to reading the other side and writing reasons, and write every number in
+a message from code, the one place this run went wrong. When each deal is small and any deal beats none, a
+well-instructed model negotiates about as well.
+
+**Recap.** Against Qwen3.8-27B as the other company's agent, in ten CaSiNo negotiations, a model told to get a good
+deal closed ten and an agent with its values in code closed nine, at about the same average for our side. The
+model alone accepted two deals below the floor, one at 13 points. The agent never did, and its floor cost it one
+deal. Next, Part F begins with an agent that remembers a user across months.

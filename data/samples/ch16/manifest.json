@@ -1,0 +1,28 @@
+{
+ "files": {
+  "github_prs.json": {
+   "url": "https://api.github.com/repos/more-itertools/more-itertools",
+   "bytes": 87127,
+   "sha256": "afc896ae46c3b7de84e3c6a469c34813acc74df3b938429695e4133514f5b753",
+   "license": "GitHub public API data; the texts belong to their authors",
+   "fetched_utc": "2026-11-30T16:17:20+00:00",
+   "note": "30 fix pull requests and the 24 issues they name, read Nov 30 2026"
+  },
+  "candidates.json": {
+   "url": "https://github.com/more-itertools/more-itertools",
+   "bytes": 36313,
+   "sha256": "d1a2e3fe86b9848baf76586b3a77ba5e64df3c9872c538089d741ed129987234",
+   "license": "MIT (code); issue texts belong to their authors",
+   "fetched_utc": "2026-11-30T17:05:25+00:00",
+   "note": "bug fixes merged in 2026 that close an issue, with the issue's text, read from the clone with git and from GitHub's public API"
+  },
+  "free_check.json": {
+   "url": "https://github.com/more-itertools/more-itertools",
+   "bytes": 276079,
+   "sha256": "a6be9f463700079205e89e1f939a6b45c4c4f8d11323bed9640e32a00d02b2be",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T17:20:40+00:00",
+   "note": "the newest bug fixes' own tests run in Anthropic's code execution container before and after each fix; computed here"
+  }
+ }
+}

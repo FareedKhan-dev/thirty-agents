@@ -1,0 +1,102 @@
+[
+ {
+  "id": "D2N090",
+  "dataset": "virtassist",
+  "lines": 84,
+  "words": 1471,
+  "negation_lines": 12,
+  "number_lines": 8,
+  "dose_lines": 1,
+  "reference_sentences": 53
+ },
+ {
+  "id": "D2N099",
+  "dataset": "virtscribe",
+  "lines": 100,
+  "words": 1882,
+  "negation_lines": 19,
+  "number_lines": 8,
+  "dose_lines": 0,
+  "reference_sentences": 36
+ },
+ {
+  "id": "D2N104",
+  "dataset": "virtscribe",
+  "lines": 33,
+  "words": 776,
+  "negation_lines": 6,
+  "number_lines": 6,
+  "dose_lines": 0,
+  "reference_sentences": 18
+ },
+ {
+  "id": "D2N107",
+  "dataset": "aci",
+  "lines": 43,
+  "words": 916,
+  "negation_lines": 10,
+  "number_lines": 5,
+  "dose_lines": 0,
+  "reference_sentences": 21
+ },
+ {
+  "id": "D2N112",
+  "dataset": "aci",
+  "lines": 33,
+  "words": 1362,
+  "negation_lines": 10,
+  "number_lines": 7,
+  "dose_lines": 0,
+  "reference_sentences": 35
+ },
+ {
+  "id": "D2N113",
+  "dataset": "aci",
+  "lines": 43,
+  "words": 1018,
+  "negation_lines": 8,
+  "number_lines": 6,
+  "dose_lines": 0,
+  "reference_sentences": 36
+ },
+ {
+  "id": "D2N114",
+  "dataset": "aci",
+  "lines": 35,
+  "words": 1239,
+  "negation_lines": 7,
+  "number_lines": 6,
+  "dose_lines": 0,
+  "reference_sentences": 32
+ },
+ {
+  "id": "D2N118",
+  "dataset": "aci",
+  "lines": 108,
+  "words": 1765,
+  "negation_lines": 22,
+  "number_lines": 17,
+  "dose_lines": 3,
+  "reference_sentences": 39
+ },
+ {
+  "id": "D2N119",
+  "dataset": "aci",
+  "lines": 51,
+  "words": 1706,
+  "negation_lines": 10,
+  "number_lines": 10,
+  "dose_lines": 2,
+  "reference_sentences": 38
+ },
+ {
+  "id": "D2N120",
+  "dataset": "aci",
+  "lines": 48,
+  "words": 1007,
+  "negation_lines": 11,
+  "number_lines": 5,
+  "dose_lines": 0,
+  "reference_sentences": 32
+ }
+]

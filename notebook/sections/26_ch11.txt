@@ -1,0 +1,157 @@
+%% md
+## 11 · Computer use that repairs a brittle script: the script runs first, a model fixes only the step that broke
+
+**Theory.** Plenty of business software has a screen and no API, and teams automate it with recorded scripts:
+click this element, type into that one. A recorded script is fast and free to run, and it breaks the day a redesign
+renames an element. Models that operate interfaces now run in production for this kind of work. Google describes its
+computer use model as "a specialized model built on Gemini 2.5 Pro's capabilities to power agents that can interact
+with user interfaces", and reports that "Google teams have already deployed the model to production for use cases
+including UI testing" ([Google](https://blog.google/technology/google-deepmind/gemini-computer-use-model/)). Our
+design keeps the script and calls a model only for a step that breaks. The model reads the page's form
+elements and names a new selector, code checks that it matches exactly one element, and the fixed step is written back
+into the script. The baseline is the recorded script alone.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "script": (1.7, 4.4, "recorded script,\none step at a time", "data"),
+    "step": (5.0, 4.4, "code: run the step\nin the browser", "code"),
+    "done": (8.4, 4.4, "form saved", "output"),
+    "model": (5.0, 1.7, "model: read the page's\nelements, name a selector", "llm"),
+    "check": (8.4, 1.7, "code: exactly one match?\nkeep it in the script", "code"),
+}
+edges = [("script", "step", None), ("step", "done", "every step worked"), ("step", "model", "step broke"),
+         ("model", "check", "new selector"), ("check", "step", "healed step", "curved")]
+draw_flow(nodes, edges, "ch11_flow", "The script runs first, and the model is called only for a step that broke",
+          "a step that finds no element sends the page's form elements to the model; code accepts its selector only "
+          "if it matches one element, then writes it into the script for every later record", size=(10.6, 5.0),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: five profiles and three versions of a form
+
+The pages are ours: one customer-profile form in three versions, the one the script was recorded on and two
+redesigns. A first redesign renames every element, regroups and relabels the fields and renames the button. The second
+drops the ids and the visible labels, so the fields keep only generic names, placeholders, one aria label and two image
+icons, and the save button becomes an icon with an aria label. Five customer profiles, drawn with seed 0 from the 500
+in tau2-bench's airline database ([tau2-bench](https://github.com/sierra-research/tau2-bench), MIT), are typed into
+them. They are synthetic records written for the benchmark, so no real person's data is involved. No model is needed for the free check: the recorded script saves every profile on its own
+page and breaks at its first step on both redesigns:
+
+%% code
+# ---- the profiles, and the recorded script on each version of the page ----
+import json
+import os
+import random
+from concurrent.futures import ThreadPoolExecutor
+
+from loguru import logger
+from playwright.sync_api import sync_playwright
+
+from agents30 import config
+from agents30.agents import a11_computer as ch11
+from agents30.agents.a11_computer import (CHROME, EFFORT, FIELDS, INTENT, PAGES, REPAIR, REPAIR_SCHEMA, STEP_MS,
+                                          Browser, _run_designs, customer_count, do, elements, free_check, in_thread,
+                                          recorded_script, records, repair, replay, run_designs, script_alone,
+                                          script_with_repair, submitted_right)
+from agents30.clients import ClaudeClient
+
+recs11 = records()
+client11 = ClaudeClient(ch11.CHAPTER)
+print(f"  {len(recs11)} profiles drawn from {customer_count()} customers:")
+for r in recs11:
+    print(f"  {r['user_id']:<18} {r['first_name']} {r['last_name']}, {r['email']}, born {r['dob']}, "
+          f"{r['address1']}, {r['city']} {r['state']} {r['zip']}")
+free11 = free_check()
+for v, alone in free11["alone"].items():
+    print(f"  page {v}: the recorded script saved {sum(a['ok'] for a in alone)} of 5"
+          + (f"; it broke at {alone[0]['broke_at']}: {alone[0]['why']}" if alone[0]["broke_at"] else ""))
+print("\n  what the model sees of page v3:\n  " + free11["v3_elements"].replace("\n", "\n  "))
+
+%% md
+## The build
+
+A step runs only if its selector matches exactly one element. Playwright, a library that drives a real browser from
+code, waits briefly for the element, and an error, a miss or more than one match counts as a broken step. A profile
+counts as saved when the page's own save handler receives every field equal to the record, so a value typed into the
+wrong box fails. The repair prompt carries the step's purpose, the old selector, the reason it broke and
+the element list above. A selector that matches more or fewer than one element goes back once with the count. The
+records run in order on each page, so a step repaired for the first record is already healed for the next:
+
+%% code @source agents30.agents.a11_computer:do,REPAIR,repair,script_with_repair,in_thread,run_designs
+# ---- both designs on every version of the page, replayed from the cache ----
+res11 = run_designs(client11)
+print(f"  {'page':<5} {'script alone':>13} {'with repair':>12} {'model calls by record':>23} {'healed replay':>14}")
+for v, x in res11["pages"].items():
+    rows = x["repair"]["rows"]
+    print(f"  {v:<5} {sum(a['ok'] for a in x['alone']):>8} of 5 {sum(r['ok'] for r in rows):>7} of 5 "
+          f"{str([r['repairs'] for r in rows]):>23} {sum(x['replay']):>9} of 5")
+calls11 = [c for x in res11["pages"].values() for r in x["repair"]["rows"] for c in r["calls"]]
+print(f"\n  model calls {len(calls11)}, accepted on the first try {sum(c['matches'] == 1 for c in calls11)}, "
+      f"${sum(c['usd'] for c in calls11):.4f}")
+print("  healed script on v2: " + ", ".join(f"{s['field']} {s['selector']}" for s in res11["pages"]["v2"]["repair"]["script"]))
+
+%% md
+The recorded script saved none of the ten profiles on the redesigned pages. With repair all fifteen were saved. The
+model was called nine times on each redesign, once per step, all for the first profile, and every selector it named
+matched one element on the first try. The other four profiles ran the healed script with no model, and the healed
+scripts replayed on fresh pages with no model saved every profile again.
+
+%% code
+# ---- profiles saved, and model calls per profile ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.4))
+vers11 = list(res11["pages"])
+for j, (key, c, name) in enumerate((("alone", C1, "script alone"), ("repair", C2, "with repair"))):
+    vals = [sum(a["ok"] for a in (x["alone"] if key == "alone" else x["repair"]["rows"]))
+            for x in res11["pages"].values()]
+    ax1.bar(np.arange(3) + (j - 0.5) * 0.36, vals, 0.34, color=c, label=name)
+ax1.set_xticks(range(3), ["recorded page", "redesign 1", "redesign 2"])
+ax1.set_ylabel("profiles saved right (of 5)")
+ax1.set_ylim(0, 7.5)
+ax1.legend(loc="upper center", fontsize=8, ncols=2)
+for j, v in enumerate(vers11[1:]):
+    calls = [r["repairs"] for r in res11["pages"][v]["repair"]["rows"]]
+    ax2.plot(range(1, 6), calls, marker=("o", "x")[j], ms=(9, 7)[j], color=(C1, C2)[j], label=f"redesign {j + 1}")
+ax2.set_xticks(range(1, 6))
+ax2.set_xlabel("profile, in the order run")
+ax2.set_ylabel("model calls")
+ax2.legend(loc="upper right", fontsize=8)
+finish(fig, "ch11_results", f"Repair saved {sum(r['ok'] for x in res11['pages'].values() for r in x['repair']['rows'])}"
+                            f" of 15 profiles with {len(calls11)} model calls, all on the first profile of each "
+                            "redesign",
+       "our three versions of a profile form, five benchmark customer records, Claude Haiku 5.5 naming selectors from the "
+       "page's element list")
+
+%% md
+The second redesign is the harder one, with no ids and no visible labels. Here is each broken step, the selector the model
+named, and its reason:
+
+%% code
+# ---- redesign 2: the old step, the repaired one, and why ----
+for step, call in zip(recorded_script(), res11["pages"]["v3"]["repair"]["rows"][0]["calls"]):
+    print(f"  {step['selector']:<12} -> {call['selector']:<38} {call['why'][:70]}")
+
+%% md
+To find each field the model read what a person would read: the placeholder "Surname" for the last name, the icon's
+alt text beside the street box, the aria label on the icon button. Where a field had a placeholder or label, the
+selector it wrote uses it. The street and city boxes have neither, so their selectors use the generic names f5 and f6,
+which work on this page and would break again if the names changed. Those two are the repairs a person should check.
+
+## When to use it, and when not
+
+Keep the recorded script and add repair when the screens change now and then and the volume is high, so a few model
+calls per redesign heal thousands of runs. Check every repaired selector in code before keeping it, and review the
+healed script like any code change. When a screen changes on every visit or the task needs judgment at each step, a
+model must drive every step, and a script adds little.
+
+**Recap.** On three versions of a profile form with five benchmark customer records, the recorded script saved 5 of 15
+profiles, all on its own page. With repair it saved 15 of 15, using nine model calls per redesign, all on the first
+record, for a fraction of a cent. The healed scripts then ran with no model. Next, agents that check their own work,
+starting with a grader that sends a draft back.

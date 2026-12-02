@@ -1,0 +1,20 @@
+{
+ "files": {
+  "gold.json": {
+   "url": "https://query.wikidata.org/sparql",
+   "bytes": 1720,
+   "sha256": "088112c0f5c739acbec6bfcf5150d2ef113a05537164180bb81cc9d563bcf9aa",
+   "license": "CC0-1.0",
+   "fetched_utc": "2026-12-01T05:13:10+00:00",
+   "note": "Nobel Prize in Physics laureates 2020 to 2024 with P569 and P19"
+  },
+  "pages.json": {
+   "url": "https://en.wikipedia.org/w/api.php",
+   "bytes": 143772,
+   "sha256": "76e90a04a199c53d37de2663ff1c0c77ab5ca359adcb6c2be47530881b5fa5e0",
+   "license": "CC BY-SA 4.0",
+   "fetched_utc": "2026-12-01T05:15:16+00:00",
+   "note": "English Wikipedia articles (plain-text extracts) at the revision ids stored with each; text by Wikipedia contributors"
+  }
+ }
+}

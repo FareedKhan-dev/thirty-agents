@@ -1,0 +1,144 @@
+{
+ "rows": [
+  {
+   "id": "test_014",
+   "gold_lines": 6,
+   "naive": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "discount"
+    ],
+    "gates_failed": [
+     "total"
+    ],
+    "calls": 1,
+    "cost": 0.0006587
+   },
+   "chain": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "discount"
+    ],
+    "status": "review",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 1",
+      "failed": [
+       "total"
+      ]
+     },
+     {
+      "step": "reread 2",
+      "failed": [
+       "total"
+      ]
+     }
+    ],
+    "calls": 4,
+    "cost": 0.0021671
+   }
+  },
+  {
+   "id": "test_020",
+   "gold_lines": 5,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.000306
+   },
+   "chain": {
+    "right": false,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": false,
+    "wrong_fields": [
+     "service",
+     "total"
+    ],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 2,
+    "cost": 0.00038060000000000004
+   }
+  },
+  {
+   "id": "test_028",
+   "gold_lines": 3,
+   "naive": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "gates_failed": [],
+    "calls": 1,
+    "cost": 0.00039970000000000007
+   },
+   "chain": {
+    "right": true,
+    "line_f1": 1.0,
+    "lines_right": true,
+    "summary_right": true,
+    "wrong_fields": [],
+    "status": "passed",
+    "steps": [
+     {
+      "step": "extract",
+      "failed": []
+     }
+    ],
+    "calls": 2,
+    "cost": 0.00046170000000000006
+   }
+  }
+ ],
+ "score": {
+  "n": 3,
+  "naive": {
+   "right": 2,
+   "wrong_a_gate_would_catch": 1,
+   "wrong_that_pass_the_gates": 0,
+   "line_f1": 1.0,
+   "cost": 0.0013644,
+   "calls": 3
+  },
+  "chain": {
+   "right": 1,
+   "status": {
+    "passed": 2,
+    "fixed": 0,
+    "review": 1
+   },
+   "wrong_into_the_books": 1,
+   "right_sent_to_review": 0,
+   "wrong_sent_to_review": 1,
+   "line_f1": 1.0,
+   "cost": 0.0030094,
+   "calls": 8
+  }
+ },
+ "spent_usd": 0.0036701000000000004,
+ "wall_s": 15.1
+}

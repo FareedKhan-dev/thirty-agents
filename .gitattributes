@@ -1,0 +1,14 @@
+* text=auto eol=lf
+# the samples, the vendored benchmarks and the run records stay byte for byte as written: the manifests carry the
+# sha256 of every sample file, and uploads to the code execution container are cached by their content
+data/** -text
+vendor/** -text
+runs/** -text
+*.ipynb -text
+*.png binary
+*.jpg binary
+*.gif binary
+*.sqlite binary
+*.parquet binary
+*.bundle binary
+*.gz binary

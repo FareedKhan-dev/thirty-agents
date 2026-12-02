@@ -1,0 +1,487 @@
+[
+ {
+  "id": "ecoutils.get_profile",
+  "module": "ecoutils",
+  "name": "get_profile",
+  "path": "boltons/ecoutils.py",
+  "start": 290,
+  "end": 354,
+  "body": [
+   291,
+   354
+  ],
+  "statements": 34,
+  "human": [
+   "tests/test_ecoutils.py::test_basic",
+   "tests/test_ecoutils.py::test_scrub",
+   "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host",
+   "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd"
+  ],
+  "nondeterminism": [
+   "os",
+   "socket"
+  ]
+ },
+ {
+  "id": "fileutils.iter_find_files",
+  "module": "fileutils",
+  "name": "iter_find_files",
+  "path": "boltons/fileutils.py",
+  "start": 492,
+  "end": 552,
+  "body": [
+   493,
+   552
+  ],
+  "statements": 28,
+  "human": [
+   "tests/test_fileutils.py::test_iter_find_files_pathlike",
+   "tests/test_fileutils.py::test_iter_find_files"
+  ],
+  "nondeterminism": [
+   "os"
+  ]
+ },
+ {
+  "id": "fileutils.rotate_file",
+  "module": "fileutils",
+  "name": "rotate_file",
+  "path": "boltons/fileutils.py",
+  "start": 695,
+  "end": 728,
+  "body": [
+   696,
+   728
+  ],
+  "statements": 21,
+  "human": [
+   "tests/test_fileutils.py::test_rotate_file_no_rotation",
+   "tests/test_fileutils.py::test_rotate_file_one_rotation",
+   "tests/test_fileutils.py::test_rotate_file_full_rotation",
+   "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext"
+  ],
+  "nondeterminism": [
+   "os"
+  ]
+ },
+ {
+  "id": "formatutils.get_format_args",
+  "module": "formatutils",
+  "name": "get_format_args",
+  "path": "boltons/formatutils.py",
+  "start": 148,
+  "end": 192,
+  "body": [
+   149,
+   192
+  ],
+  "statements": 25,
+  "human": [
+   "tests/test_formatutils.py::test_get_fstr_args"
+  ],
+  "nondeterminism": [
+   "set"
+  ]
+ },
+ {
+  "id": "funcutils.format_invocation",
+  "module": "funcutils",
+  "name": "format_invocation",
+  "path": "boltons/funcutils.py",
+  "start": 310,
+  "end": 338,
+  "body": [
+   311,
+   338
+  ],
+  "statements": 15,
+  "human": [
+   "tests/test_funcutils.py::test_format_invocation"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.backoff_iter",
+  "module": "iterutils",
+  "name": "backoff_iter",
+  "path": "boltons/iterutils.py",
+  "start": 584,
+  "end": 681,
+  "body": [
+   585,
+   681
+  ],
+  "statements": 41,
+  "human": [
+   "tests/test_iterutils.py::test_backoff_repeat"
+  ],
+  "nondeterminism": [
+   "random"
+  ]
+ },
+ {
+  "id": "iterutils.chunk_ranges",
+  "module": "iterutils",
+  "name": "chunk_ranges",
+  "path": "boltons/iterutils.py",
+  "start": 361,
+  "end": 412,
+  "body": [
+   362,
+   412
+  ],
+  "statements": 17,
+  "human": [
+   "tests/test_iterutils.py::test_chunk_ranges"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.default_exit",
+  "module": "iterutils",
+  "name": "default_exit",
+  "path": "boltons/iterutils.py",
+  "start": 1075,
+  "end": 1095,
+  "body": [
+   1078,
+   1095
+  ],
+  "statements": 15,
+  "human": [
+   "tests/test_iterutils.py::TestRemap::test_path",
+   "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+   "tests/test_iterutils.py::TestRemap::test_add_length"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.get_path",
+  "module": "iterutils",
+  "name": "get_path",
+  "path": "boltons/iterutils.py",
+  "start": 1324,
+  "end": 1382,
+  "body": [
+   1325,
+   1382
+  ],
+  "statements": 19,
+  "human": [
+   "tests/test_iterutils.py::TestGetPath::test_depth_one",
+   "tests/test_iterutils.py::TestGetPath::test_depth_two"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.partition",
+  "module": "iterutils",
+  "name": "partition",
+  "path": "boltons/iterutils.py",
+  "start": 764,
+  "end": 817,
+  "body": [
+   765,
+   817
+  ],
+  "statements": 18,
+  "human": [
+   "tests/test_iterutils.py::test_partition_default",
+   "tests/test_iterutils.py::test_partition_multiple"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.remap",
+  "module": "iterutils",
+  "name": "remap",
+  "path": "boltons/iterutils.py",
+  "start": 1098,
+  "end": 1301,
+  "body": [
+   1106,
+   1301
+  ],
+  "statements": 77,
+  "human": [
+   "tests/test_iterutils.py::TestRemap::test_basic_clone",
+   "tests/test_iterutils.py::TestRemap::test_empty",
+   "tests/test_iterutils.py::TestRemap::test_unremappable",
+   "tests/test_iterutils.py::TestRemap::test_basic_upper",
+   "tests/test_iterutils.py::TestRemap::test_item_drop",
+   "tests/test_iterutils.py::TestRemap::test_noncallables",
+   "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+   "tests/test_iterutils.py::TestRemap::test_root_selfref",
+   "tests/test_iterutils.py::TestRemap::test_duperef",
+   "tests/test_iterutils.py::TestRemap::test_namedtuple",
+   "tests/test_iterutils.py::TestRemap::test_path",
+   "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+   "tests/test_iterutils.py::TestRemap::test_drop_nones",
+   "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+   "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+   "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+   "tests/test_iterutils.py::TestRemap::test_add_length",
+   "tests/test_iterutils.py::TestRemap::test_prepop",
+   "tests/test_iterutils.py::TestRemap::test_remap_set",
+   "tests/test_iterutils.py::TestRemap::test_remap_file"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "iterutils.windowed_iter",
+  "module": "iterutils",
+  "name": "windowed_iter",
+  "path": "boltons/iterutils.py",
+  "start": 472,
+  "end": 510,
+  "body": [
+   473,
+   510
+  ],
+  "statements": 15,
+  "human": [
+   "tests/test_iterutils.py::test_windowed_filled"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "jsonutils.reverse_iter_lines",
+  "module": "jsonutils",
+  "name": "reverse_iter_lines",
+  "path": "boltons/jsonutils.py",
+  "start": 51,
+  "end": 108,
+  "body": [
+   52,
+   108
+  ],
+  "statements": 27,
+  "human": [
+   "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding",
+   "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+   "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached"
+  ],
+  "nondeterminism": [
+   "os"
+  ]
+ },
+ {
+  "id": "namedutils.namedlist",
+  "module": "namedutils",
+  "name": "namedlist",
+  "path": "boltons/namedutils.py",
+  "start": 282,
+  "end": 385,
+  "body": [
+   283,
+   385
+  ],
+  "statements": 47,
+  "human": [
+   "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+   "tests/test_namedutils.py::test_empty_type_name_raises_value_error",
+   "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+  ],
+  "nondeterminism": [
+   "set"
+  ]
+ },
+ {
+  "id": "pathutils.augpath",
+  "module": "pathutils",
+  "name": "augpath",
+  "path": "boltons/pathutils.py",
+  "start": 53,
+  "end": 131,
+  "body": [
+   55,
+   131
+  ],
+  "statements": 16,
+  "human": [
+   "tests/test_pathutils.py::test_augpath",
+   "tests/test_pathutils.py::test_augpath_multidot"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "strutils.args2cmd",
+  "module": "strutils",
+  "name": "args2cmd",
+  "path": "boltons/strutils.py",
+  "start": 807,
+  "end": 883,
+  "body": [
+   808,
+   883
+  ],
+  "statements": 28,
+  "human": [
+   "tests/test_strutils.py::test_args2cmd_sep"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "strutils.ellipsize",
+  "module": "strutils",
+  "name": "ellipsize",
+  "path": "boltons/strutils.py",
+  "start": 1333,
+  "end": 1391,
+  "body": [
+   1334,
+   1391
+  ],
+  "statements": 20,
+  "human": [
+   "tests/test_strutils.py::test_ellipsize"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "strutils.format_int_list",
+  "module": "strutils",
+  "name": "format_int_list",
+  "path": "boltons/strutils.py",
+  "start": 923,
+  "end": 1010,
+  "body": [
+   924,
+   1010
+  ],
+  "statements": 34,
+  "human": [
+   "tests/test_strutils.py::test_format_int_list"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "strutils.singularize",
+  "module": "strutils",
+  "name": "singularize",
+  "path": "boltons/strutils.py",
+  "start": 201,
+  "end": 239,
+  "body": [
+   202,
+   239
+  ],
+  "statements": 19,
+  "human": [
+   "tests/test_strutils.py::test_singularize_double_s"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "timeutils.daterange",
+  "module": "timeutils",
+  "name": "daterange",
+  "path": "boltons/timeutils.py",
+  "start": 310,
+  "end": 421,
+  "body": [
+   311,
+   421
+  ],
+  "statements": 39,
+  "human": [
+   "tests/test_timeutils.py::test_daterange_years",
+   "tests/test_timeutils.py::test_daterange_years_step",
+   "tests/test_timeutils.py::test_daterange_infinite",
+   "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+   "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+   "tests/test_timeutils.py::test_daterange_wrong_direction",
+   "tests/test_timeutils.py::test_daterange_datetime_hourly"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "timeutils.decimal_relative_time",
+  "module": "timeutils",
+  "name": "decimal_relative_time",
+  "path": "boltons/timeutils.py",
+  "start": 202,
+  "end": 248,
+  "body": [
+   203,
+   248
+  ],
+  "statements": 15,
+  "human": [
+   "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+  ],
+  "nondeterminism": [
+   "datetime",
+   "now"
+  ]
+ },
+ {
+  "id": "typeutils.make_sentinel",
+  "module": "typeutils",
+  "name": "make_sentinel",
+  "path": "boltons/typeutils.py",
+  "start": 42,
+  "end": 105,
+  "body": [
+   43,
+   105
+  ],
+  "statements": 25,
+  "human": [
+   "tests/test_typeutils.py::test_sentinel_copy"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "urlutils.find_all_links",
+  "module": "urlutils",
+  "name": "find_all_links",
+  "path": "boltons/urlutils.py",
+  "start": 136,
+  "end": 209,
+  "body": [
+   137,
+   209
+  ],
+  "statements": 32,
+  "human": [
+   "tests/test_urlutils.py::test_find_all_links_basic",
+   "tests/test_urlutils.py::test_find_all_links"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "urlutils.parse_qsl",
+  "module": "urlutils",
+  "name": "parse_qsl",
+  "path": "boltons/urlutils.py",
+  "start": 952,
+  "end": 971,
+  "body": [
+   953,
+   971
+  ],
+  "statements": 16,
+  "human": [
+   "tests/test_urlutils.py::test_parse_qsl_encoding"
+  ],
+  "nondeterminism": []
+ },
+ {
+  "id": "urlutils.parse_url",
+  "module": "urlutils",
+  "name": "parse_url",
+  "path": "boltons/urlutils.py",
+  "start": 885,
+  "end": 946,
+  "body": [
+   886,
+   946
+  ],
+  "statements": 33,
+  "human": [
+   "tests/test_urlutils.py::test_parse_url"
+  ],
+  "nondeterminism": []
+ }
+]

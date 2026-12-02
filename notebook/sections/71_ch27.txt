@@ -1,0 +1,220 @@
+%% md
+## 27 · Human approval gateway: pause before a change that cannot be taken back, then resume exactly once
+
+**Theory.** An agent that can book, cancel and refund needs a person to sign off on some of its calls, and asking for
+every call wears people out. Anthropic found that with manual permission prompts "in practice users accept 93% of them
+anyway", and that "Over time that leads to approval fatigue, where people stop paying close attention to what they're
+approving" ([Anthropic](https://www.anthropic.com/engineering/claude-code-auto-mode)). The second problem is what
+happens while the person decides. In LangGraph, "The interrupt function pauses graph execution and returns a value to
+the caller", and "LangGraph saves the current graph state and waits for you to resume execution with input"
+([LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts)). Our gateway sorts
+each tool into a tier by what its code does, pauses only the tier that moves money or cannot be undone, saves the
+paused run to disk, and resumes it with the person's decision, so an approved call runs once. The baselines let every call run, or stop at the call and start the
+agent again with the decision in its prompt.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "agent": (1.7, 4.4, "agent proposes\na tool call", "llm"),
+    "tier": (5.0, 4.4, "code: tier from the\ntool's own code", "code"),
+    "run": (8.4, 4.4, "call runs", "output"),
+    "save": (1.7, 1.7, "save the run: conversation,\npending call, database", "data"),
+    "person": (5.0, 1.7, "person approves\nor rejects", "human"),
+    "resume": (8.4, 1.7, "resume from disk: run once,\nor return the note", "code"),
+}
+edges = [("agent", "tier", None), ("tier", "run", "reads, free writes"), ("tier", "save", "money or no undo"),
+         ("save", "person", None), ("person", "resume", None)]
+draw_flow(nodes, edges, "ch27_flow", "The gateway pauses a run before money moves and resumes it from disk",
+          "a call that charges, refunds or cannot be undone stops the run; the conversation, the pending call and the "
+          "database are saved; after the decision the run continues from the saved state", size=(10.6, 5.0),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: five airline tasks with several changes each
+
+The tasks come from tau2-bench's airline domain, the benchmark chapter 5 used for retail
+([tau2-bench](https://github.com/sierra-research/tau2-bench), MIT): a booking database, the airline's tools, a written
+policy, and for each task the changes a correct agent makes. 13 of its 50 tasks need two or more changes in the paused
+tier, and we draw 5 of them with seed 0. There is no live customer here. The agent gets the task's customer brief as a
+written ticket, which stands in for the customer's yes. The free check replays each task's correct changes and then
+the paused ones again, to see where a repeated change would show in the database:
+
+%% code
+# ---- the five tasks, the tier of each correct change, and what a repeat would do ----
+import json
+import random
+import sqlite3
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+from agents30 import config
+from agents30.agents import a27_gateway as ch27
+from agents30.agents.a27_gateway import (AGENT, EFFORT, MAX_REQUESTS, MAX_RESTARTS, PAUSE, POLICY, TASKS, TOOL_TYPES,
+                                         allow_all, sample,
+                                         Checkpoints, _norm, drive, duplicates, execute, free_check, fresh, gateway,
+                                         gold, gold_hash, new_state, restart, reviewer, run_designs, same_call, step,
+                                         tier, unrequested)
+from agents30.clients import ClaudeClient
+
+client27 = ClaudeClient(ch27.CHAPTER)
+ok27 = [tid for tid, t in TASKS.items() if sum(a.name in PAUSE for a in gold(t)) >= 2]
+print(f"  {len(TASKS)} airline tasks, {len(ok27)} with two or more changes in the paused tier; drawn: {sample()}")
+for name, why in PAUSE.items():
+    print(f"  paused: {name:<28} {why}")
+for r in free_check():
+    changes = [n for n, t in r["gold"] if t != "read"]
+    print(f"  task {r['task']:>2}: {len(changes)} changes {changes}; a repeat changes the database: "
+          f"{r['repeat_changes_db']}")
+
+%% md
+## The build
+
+All three designs run Claude Haiku 5.5 at effort medium with the same ticket, policy and tools, and at most 25
+requests a run. The tier is a lookup in code, so no model decides what needs a person. The reviewer is scripted: it
+approves a paused call exactly when the task's correct changes contain it and rejects the rest with a fixed note. In the
+gateway a pause writes one SQLite row holding the conversation, the tool results of the turn so far, the calls still
+waiting and the whole database as JSON. The run then continues from that row in a fresh environment, as it would
+after the process had stopped. The restart design keeps every change already made and starts the agent again from the
+ticket with every decision so far in its prompt:
+
+%% code @source agents30.agents.a27_gateway:tier,reviewer,drive,restart,Checkpoints,gateway
+# ---- one saved pause from the run, read back from disk ----
+store27 = Checkpoints(config.RUNS / "ch27_checkpoints.sqlite")
+state27, db27 = store27.load("main-gateway", "7", 0)
+call27 = state27["pending"][0]
+print(f"  task 7, pause 1: the run had made {state27['requests']} requests and held {len(state27['messages'])} "
+      f"messages")
+print(f"  pending call: {call27['name']}({json.dumps(call27['arguments'], sort_keys=True)[:96]}...)")
+print(f"  saved database: {len(db27['reservations']):,} reservations, {len(db27['users']):,} users, "
+      f"{len(json.dumps(db27)):,} characters of JSON")
+
+%% md
+## The run and the score
+
+Each design's database at the end is compared with the database the correct changes produce, by tau2-bench's own
+hash. We count the changes that ran, changes that ran twice, changes the reviewer would have rejected (they match none
+of the task's correct changes), the pauses a person saw, and the model requests:
+
+%% code @source agents30.agents.a27_gateway:duplicates,unrequested,run_designs
+# ---- all three designs on the five tasks, replayed from the cache ----
+res27 = run_designs(client27)
+names27 = (("allow", "allow all"), ("restart", "restart"), ("gateway", "gateway"))
+print(f"  {'task':<5} " + "".join(f"{n:>30}" for _, n in names27))
+print(f"  {'':<5} " + "".join(f"{'right':>8} {'runs':>5} {'pauses':>6} {'requests':>8}" for _ in names27))
+for tid, x in res27["items"].items():
+    cells = [f"{'yes' if x[d]['db_match'] else 'no':>8} {len(x[d]['writes']):>5} {x[d]['pauses']:>6} "
+             f"{x[d]['requests']:>8}" for d, _ in names27]
+    print(f"  {tid:<5} " + "".join(f"{c:>30}" for c in cells))
+rows27 = list(res27["items"].values())
+for d, name in names27:
+    print(f"\n  {name:<9} right {sum(x[d]['db_match'] for x in rows27)} of 5, changes run "
+          f"{sum(len(x[d]['writes']) for x in rows27)}, twice {sum(x[d]['duplicates'] for x in rows27)}, "
+          f"the reviewer would reject {sum(x[d]['unrequested'] for x in rows27)}, "
+          f"pauses {sum(x[d]['pauses'] for x in rows27)}, "
+          f"requests {sum(x[d]['requests'] for x in rows27)}, ${sum(x[d]['usd'] for x in rows27):.4f}")
+print(f"\n  asking for every write would have paused {sum(x['gateway']['write_calls_proposed'] for x in rows27)} "
+      f"times (writes the gateway run proposed)")
+for tid, x in res27["items"].items():
+    if not x["allow"]["writes"]:
+        print(f"  task {tid} made no change; its reply: {' '.join(x['allow']['reply'].split())[:580]}")
+
+%% md
+Two tasks came out right in every design. In two others the agent made no change in any design, and its replies,
+printed above, give its reasons: an upgrade priced above the limit the ticket sets, and cancellations the policy does
+not allow. The reference makes changes in both, so all three designs missed them alike. The gateway used as many
+requests as letting every call run, 32: until a call is rejected the two designs send the same requests and get the
+same answers, and on task 23, where the gateway rejected a booking, both finished in 8. Restarting took 69 requests,
+since every decision sent the agent back to the ticket, and showed the person 9 pauses against the gateway's 7. No
+change ran twice in any design, because after each restart the agent read the reservation before acting. In tasks 21
+and 44 a repeated change would leave the database as it was, which is why the score counts repeats from the log of
+calls as well. Every change proposed in this sample sat in the paused tier, so a gate that asks for every write would
+have asked the same 7 times.
+
+%% code
+# ---- requests and pauses per task ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, C3, INK2, finish
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.5))
+tids27 = list(res27["items"])
+for j, (d, name) in enumerate(names27):
+    c = (C3, C2, C1)[j]
+    req = [res27["items"][t][d]["requests"] for t in tids27]
+    ax1.bar(np.arange(5) + (j - 1) * 0.26, req, 0.24, color=c, label=name)
+    if d != "allow":
+        ax2.bar(np.arange(5) + (j - 1.5) * 0.3, [res27["items"][t][d]["pauses"] for t in tids27], 0.28, color=c,
+                label=name)
+ax1.set_xticks(range(5), [f"task {t}" for t in tids27])
+ax1.set_ylabel("model requests")
+ax1.legend(loc="upper left", fontsize=8)
+ax2.set_xticks(range(5), [f"task {t}" for t in tids27])
+ax2.set_ylabel("pauses a person saw")
+ax2.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
+ax2.legend(loc="upper right", fontsize=8)
+tot27 = {d: sum(x[d]["requests"] for x in rows27) for d, _ in names27}
+finish(fig, "ch27_results", f"Restarting after each decision took {tot27['restart']} requests, the gateway "
+                            f"{tot27['gateway']}, the same as letting every call run",
+       "five tau2-bench airline tasks, Claude Haiku 5.5, a scripted reviewer; tasks 32 and 44 made no change in any "
+       "design, so they never paused")
+
+%% md
+Task 23 shows what each design does with a change the reviewer would refuse. The ticket asks to cancel a basic
+economy booking and book three business seats, paying with certificates and gift cards before the card. The agent
+booked all three travellers at once and put the rest on the card:
+
+%% code
+# ---- task 23: the same booking in three designs ----
+x27 = res27["items"]["23"]
+
+
+def pay(args):
+    return ", ".join(f"{p['payment_id']} {p['amount']}" for p in args["payment_methods"])
+
+
+for g in x27["gold"]:
+    if g["name"] == "book_reservation":
+        print(f"  correct: {g['arguments']['passengers'][0]['first_name']:<8} paid by {pay(g['arguments'])}")
+for w in x27["allow"]["writes"]:
+    if w["name"] == "book_reservation":
+        who = ", ".join(p["first_name"] for p in w["arguments"]["passengers"])
+        print(f"  allow all ran: {who} paid by {pay(w['arguments'])}")
+for dec in x27["gateway"]["decisions"]:
+    print(f"  gateway asked: {dec['call']['name']}, {'approved' if dec['approve'] else 'rejected'}")
+print(f"  gateway reply: {x27['gateway']['reply'][x27['gateway']['reply'].find('**New booking'):][:150]}")
+for dec in x27["restart"]["decisions"]:
+    who = ", ".join(p["first_name"] for p in dec["call"]["arguments"].get("passengers", [])) or "-"
+    print(f"  restart asked: {dec['call']['name']} ({who}), {'approved' if dec['approve'] else 'rejected'}")
+print(f"  restart ran: {[w['name'] for w in x27['restart']['writes']]}")
+print(f"  restart: {x27['restart']['restarts'] + 1} runs, {x27['restart']['requests']} requests in all")
+card27 = {"correct": sum(m["amount"] for g in x27["gold"] if g["name"] == "book_reservation"
+                         for m in g["arguments"]["payment_methods"] if m["payment_id"].startswith("credit_card")),
+          "allow all": sum(m["amount"] for w in x27["allow"]["writes"] if w["name"] == "book_reservation"
+                           for m in w["arguments"]["payment_methods"] if m["payment_id"].startswith("credit_card"))}
+print(f"  charged to the card: {card27}")
+print(f"  restart reply: {x27['restart']['reply'][:250]}")
+
+%% md
+Letting every call run charged $1,786 to the card in one booking, where the correct split uses two more certificates
+and charges $1,286. The gateway stopped that booking, and the agent told the customer it could not finish, so the
+rejection cost a missing booking and no wrong charge, and a person can rebook. The restart design got its three
+changes approved one restart at a time and made the first two. On its fourth run it read the new reservation and the
+spent gift cards as the customer's starting point, reported their balance as $0 and decided nothing was left to do,
+so the approved booking for the second traveller was never made and the third traveller was never booked. Its 25
+requests are spread over those four runs.
+
+## When to use it, and when not
+
+Put a pause in front of any call that moves money or cannot be undone, and save the run itself so the decision resumes
+the exact call. Restarting is the simplest way to add a person to an agent that keeps no state, and it costs twice:
+every decision means a whole new run, and in one task here the restarted agent took its own earlier changes for the
+world it was given. When every write is high-stakes, as here, the tier adds nothing over asking for each write. The
+tier earns its place when most writes are routine.
+
+**Recap.** On five tau2-bench airline tasks the gateway matched letting every call run on correct databases (2 of 5)
+and requests (32), and it stopped the one booking that would have charged the card $500 too much. Restarting after each
+decision took 69 requests and 9 pauses against 7, made no duplicate change, and in task 23 lost an approved booking by
+reading its own earlier changes as the starting state. Next, a guardrail that reads its policy at run time.

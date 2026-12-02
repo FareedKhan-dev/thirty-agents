@@ -1,0 +1,36 @@
+{
+ "files": {
+  "humanevalpack_python.parquet": {
+   "url": "https://huggingface.co/datasets/bigcode/humanevalpack/resolve/9a41762f73a8cb23bb5811b73d5aab164efcf378/python/test-00000-of-00001.parquet",
+   "bytes": 191279,
+   "sha256": "ed5f15d789156e21222bfcd556c425a39042355c84ae1e8b058abd6a3d7f8075",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T13:30:56+00:00",
+   "note": "bigcode/humanevalpack revision 9a41762f, python test split"
+  },
+  "humanevalplus.parquet": {
+   "url": "https://huggingface.co/datasets/evalplus/humanevalplus/resolve/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/data/test-00000-of-00001-5973903632b82d40.parquet",
+   "bytes": 2902210,
+   "sha256": "4436f5c03d77c17e0cbc57543b90665b5c1266f55a43992a5ed7922cd34a7558",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T13:30:58+00:00",
+   "note": "evalplus/humanevalplus revision d32357cf, test split"
+  },
+  "plus_check.json": {
+   "url": "https://huggingface.co/datasets/evalplus/humanevalplus/resolve/d32357cf319e50e9c8d8dab5ea876c72b0fd321b/data/test-00000-of-00001-5973903632b82d40.parquet",
+   "bytes": 27661,
+   "sha256": "4b9aafeed41e3a768134763837728a8c3b6dd1af3030326ff7d485ac35c1b046",
+   "license": "Apache-2.0",
+   "fetched_utc": "2026-11-30T14:37:56+00:00",
+   "note": "each HumanEvalPack solution run on HumanEval+'s inputs in Anthropic's code execution container (never on this machine); computed here"
+  },
+  "prs.json": {
+   "url": "https://huggingface.co/datasets/bigcode/humanevalpack/resolve/9a41762f73a8cb23bb5811b73d5aab164efcf378/python/test-00000-of-00001.parquet",
+   "bytes": 49906,
+   "sha256": "bba5cf90b43b737b2f510c1b117e3eadf25f520723cc16dccc601942c1468249",
+   "license": "MIT",
+   "fetched_utc": "2026-11-30T14:38:19+00:00",
+   "note": "15 buggy and 15 clean HumanEvalPack Python functions, seed 0, from tasks whose original solution passes HumanEval+'s inputs and whose buggy solution fails them"
+  }
+ }
+}

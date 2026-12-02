@@ -1,0 +1,340 @@
+%% md
+## 15 · Migration harness across sessions: a change too long for one session
+
+**Theory.** Some changes touch more files than one session can carry. A cheap model's prompt grows with every file it
+reads and writes, passes the step where its price rises fivefold, gets compacted, and one crash loses the work done so
+far. Airbnb moved nearly 3.5K test files to a new testing library in per-file steps, "moving the file to the next
+state only after validation on the previous state passed", and finished in 6 weeks against an estimate of 1.5 years
+by hand ([Airbnb](https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/)).
+Anthropic's harness for long-running agents rests on the same idea: progress written to files, one piece of work per
+session, because "compaction isn't sufficient"
+([Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). We migrate bottle's
+unittest suite to pytest three ways: a codemod, one long session with compaction, and the harness.
+
+%% md
+## The architecture
+
+The harness keeps the state of the work outside the model, in files that a restart reads:
+
+- **A backlog** of the 25 files, each with a status (todo, done or failed) and the original suite's counts.
+- **A guide**, written once by an initializer session that reads the shared helpers and two test files, plus a short
+  note that each finished file leaves for the sessions after it.
+- **A fresh session per file**, with the guide, the notes and four tools: read a file, write the file it migrates, run
+  that file's tests in the container, and finish.
+- **Gates in code** on every finish: no unittest left, and the same tests collected, passing and skipped as in the
+  original. A file that fails goes back to its session, at most 3 times.
+- **A commit log**, one line per finished file, which a restart reads to go on from the next file.
+
+%% code
+# ---- the harness as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "backlog": (1.9, 4.7, "backlog: 25 files,\na status and counts each", "code"),
+    "init": (6.2, 4.7, "initializer session writes\nthe migration guide", "llm"),
+    "file": (6.2, 3.0, "a fresh session per file:\nguide, notes, tools", "llm"),
+    "box": (10.5, 3.0, "Anthropic's code execution\ncontainer runs its tests", "hosted"),
+    "gates": (6.2, 1.3, "gates in code: no unittest,\nsame tests pass and skip", "code"),
+    "commit": (1.9, 1.3, "commit log, status,\nnote for the next session", "output"),
+}
+edges = [("backlog", "init", None), ("init", "file", "guide"), ("file", "box", "run_tests", "curved"),
+         ("box", "file", "results", "curved"), ("file", "gates", "finish"), ("gates", "file", "send back", "dashed curved"),
+         ("gates", "commit", "pass"), ("commit", "backlog", "next file")]
+draw_flow(nodes, edges, "ch15_flow", "The harness keeps the work outside the model and gives every file a fresh session",
+          "a backlog, a guide and short notes carry what one session learned to the next, gates check every file "
+          "before it is committed, and a restart reads the backlog and goes on from the next file",
+          size=(12.0, 5.4), box=(2.7, 0.85))
+
+%% md
+## The sample: bottle's 25 unittest test files
+
+%% code
+# ---- the suite, each file's size, and the free check in the container ----
+import ast
+import collections
+import hashlib
+import io
+import json
+import random
+import statistics
+import tempfile
+import textwrap
+import tokenize
+from pathlib import Path
+from textwrap import fill
+
+from agents30 import config, fetch
+from agents30.agents import a15_migrate as ch15
+from agents30.agents.a15_migrate import (CHAPTER, COMPACT_AT, GATE_ROUNDS, GUIDE_CHARS, HARNESS_TURNS, LONG_TURNS,
+                                         MAX_TOKENS, N_MUTANTS, RULES, RUNNER15, _usage, bundle, container, counts,
+                                         files, mutate, run_command, run_file, test_files, unittest_calls)
+from agents30.clients import ClaudeClient
+from agents30.tools import Toolset, tool
+
+fs15 = files()
+paths15 = test_files(fs15)
+client15 = ClaudeClient(ch15.CHAPTER)
+check15 = ch15.free_check(client15)
+print(f"  bottle {ch15.VERSION}: bottle.py has {fs15['bottle.py'].count(chr(10)):,} lines; {len(paths15)} test files, "
+      f"{sum(unittest_calls(fs15[p]) for p in paths15)} unittest assertion calls, "
+      f"{sum(len(fs15[p]) for p in paths15):,} characters")
+print(f"  {'file':<28} {'tests':>5} {'calls':>5} {'tokens':>7}")
+for p in paths15:
+    print(f"  {p:<28} {check15['counts'][p]['collected']:>5} {unittest_calls(fs15[p]):>5} {check15['tokens'][p]:>7,}")
+tot15 = sum(check15['tokens'].values())
+print(f"  {'all':<28} {sum(c['collected'] for c in check15['counts'].values()):>5} "
+      f"{sum(unittest_calls(fs15[p]) for p in paths15):>5} {tot15:>7,}")
+print(f"\n  in the container every test passes: "
+      f"{all(c['passed'] == c['collected'] for c in check15['counts'].values())}; "
+      f"lines of bottle.py the suite runs: {check15['covered_lines']:,}")
+print(f"  reading every file and writing it back is at least {2 * tot15:,} tokens of test code, past the "
+      f"{COMPACT_AT:,}-token step where the model's price rises fivefold")
+
+%% md
+bottle's suite is small in tests (377) and long in text: test_multipart.py alone is 27,920 tokens and test_environ.py
+16,681. A session that keeps every file in its context has to pass the 100,000-token step at least once. In the
+container every original test passes, and the suite runs 2,232 lines of bottle.py.
+
+## Running tests in the container
+
+%% code @source agents30.agents.a15_migrate:DEPS,deps,prepare,container,counts,run_file
+# ---- one test file run in the container, replayed from the cache ----
+r15 = run_file(client15, fs15, "test/test_mdict.py", fs15["test/test_mdict.py"], "free")
+print(f"  {r15['counts']}; stopped {r15['stopped']}")
+
+%% md
+Nothing from bottle runs on this machine. Each run sends the file as it now reads to a fresh code execution container,
+together with bottle's original suite and our runner, and reads back each test's outcome. The job file is named by its
+content, so the same check always makes the same request and replays from the cache. Here the original test_mdict.py
+collects 4 tests, and all 4 pass.
+
+## Mutants of bottle.py, to score the migrated tests
+
+%% code @source agents30.agents.a15_migrate:bottle_mutants
+# ---- the 40 mutants and the files that kill them ----
+ms15 = check15["mutants"]
+orig15 = check15["original"]["files"]
+killed15 = set().union(*[set(f["kills"]) for f in orig15.values()])
+print(f"  mutants: {len(ms15)} in {len({m['function'] for m in ms15})} functions and methods; the original suite "
+      f"kills {len(killed15)}")
+for m in ms15[:3]:
+    print(f"  {m['id']}: {m['change']} on line {m['line']}, in {m['function']}")
+print(f"\n  files that kill at least one mutant: {sum(bool(f['kills']) for f in orig15.values())} of {len(paths15)}")
+
+%% md
+Each mutant is one change on a line the suite runs, at most two per function, drawn with chapter 14's mutator. The
+original suite kills 33 of the 40. A migrated suite should kill the same 33, so a check that was dropped or weakened
+shows up as a kill lost, whatever the gates said.
+
+## The tools every model design gets
+
+%% code @source agents30.agents.a15_migrate:RULES,workspace_tools
+# ---- the four tools, tried on a working copy ----
+copy15 = dict(fs15)
+tools15 = workspace_tools(client15, fs15, copy15, {"test/test_app.py"}, "free", lambda note: "noted")
+print(tools15.run("read_file", {"path": "test/test_app.py", "start": 1, "end": 8})[0])
+print("\n" + tools15.run("write_file", {"path": "bottle.py", "content": "x = 1"})[0])
+print(tools15.run("write_file", {"path": "test/test_app.py", "content": "def broken(:"})[0])
+
+%% md
+The tools refuse what a migration must not do: bottle.py cannot be changed, and a file that does not parse is never
+saved.
+
+## The harness
+
+Every model design runs through the same session loop. The model works with the tools until it calls finish, the
+requests run out, or it stops three times without finishing. A reply cut off at the output limit in the middle of a
+tool call gets an error back for that call, since half a call cannot run (D34). The gates are plain code:
+
+%% code @source agents30.agents.a15_migrate:prompt_tokens,compacted,CUT,session,unittest_left,gate
+# ---- a session, and the gates ----
+print(unittest_left(fs15["test/test_auth.py"]))
+print(gate(client15, fs15, "test/test_mdict.py", fs15["test/test_mdict.py"], check15["counts"]["test/test_mdict.py"],
+           "free")[0])
+
+%% md
+`unittest_left` reads a file's syntax tree: test_auth.py still derives a class from ServerTestBase, and test_mdict.py
+imports unittest. `gate` adds a container run and compares the counts with the original. Only a file that passes
+both is committed.
+
+%% code @source agents30.agents.a15_migrate:Crash,_save,init_state,GUIDE,initializer,ONE_FILE,migrate_file,commit,run_harness
+# ---- the harness on all 25 files, replayed from the cache: a crash after 12, then the restart ----
+folder15 = Path(tempfile.mkdtemp(prefix="harness15_"))
+try:
+    run_harness(client15, fs15, folder15, check15["counts"], "main", crash_after=12)
+except Crash as e:
+    print(f"  {e}; the commit log holds {len((folder15 / 'commits.jsonl').read_text().splitlines())} commits")
+backlog15 = run_harness(client15, fs15, folder15, check15["counts"], "main")
+print(f"  after the restart: {collections.Counter(i['status'] for i in backlog15)}; commits "
+      f"{len((folder15 / 'commits.jsonl').read_text().splitlines())}")
+guide15 = initializer(client15, fs15, folder15, "main")
+print(f"\n  the guide ({len(guide15):,} characters), first lines:")
+for line in guide15.splitlines()[:6]:
+    print(f"    {line[:140]}")
+print(f"\n  {'file':<28} {'status':<7} {'rounds':>6} {'requests':>8} {'tokens':>8} {'cost':>8}")
+for i in backlog15:
+    r = i["result"]
+    print(f"  {i['path']:<28} {i['status']:<7} {r['rounds']:>6} {r['requests']:>8} {r['tokens']:>8,} ${r['usd']:>7.4f}")
+for i in [i for i in backlog15 if i["status"] == "failed"]:
+    print(f"\n  {i['path']} was not committed. The gate found: {'; '.join(i['result']['problems'])}")
+usd_files15 = [i["result"]["usd"] for i in backlog15]
+print(f"  the failed file cost ${max(usd_files15):.4f}, the other 24 together ${sum(usd_files15) - max(usd_files15):.4f}")
+
+%% md
+The forced crash came after 12 files. The restart read the commit log and went on from file 13, and nothing was done
+twice. 24 files passed their gates at the first finish, 19 of them in 3 requests. One did not: test_multipart.py, the
+longest file, used all 16 requests and over 1.2 million input tokens, and its last version collected no tests at all.
+The gate kept that version out, so the file stayed as it was, and it cost more than the other 24 files together.
+
+## The long session
+
+%% code @source agents30.agents.a15_migrate:LONG,run_long
+# ---- one conversation over all 25 files, replayed from the cache ----
+long15 = run_long(client15, fs15, check15["counts"], "main")
+per15 = long15["per_request"]
+print(f"  finished: {long15['finished']}; requests {long15['requests']}; compactions "
+      f"{sum(r['compacted'] for r in per15)}; largest prompt {max(r['tokens'] for r in per15):,} tokens; "
+      f"${long15['usd']:.4f}")
+print(f"  files it wrote: {sum(long15['texts'][p] != fs15[p] for p in paths15)} of {len(paths15)}")
+print(f"  requests at or over {COMPACT_AT:,} prompt tokens: {sum(r['tokens'] >= COMPACT_AT for r in per15)}; "
+      f"tool calls cut off at the output limit: {sum(c['result'] == 'cut off' for c in long15['calls'])}")
+
+%% md
+The long session wrote all 25 files in 50 requests. Its prompt passed 100,000 tokens three times, and each time the
+server compacted the conversation into a summary and carried on. One reply reached the output limit halfway through a
+write_file call and got an error back for that call (D34).
+
+## The codemod
+
+%% code @source agents30.agents.a15_migrate:WHEELS,PLATFORMDIRS,run_codemod
+# ---- unittest2pytest over every file, replayed from the cache ----
+mod15 = run_codemod(client15, fs15, "main")
+print(f"  installed: exit {mod15['install'].get('code')}; files changed "
+      f"{sum(mod15['texts'][p] != fs15[p] for p in paths15)} of {len(paths15)}")
+print("\n" + mod15["texts"]["test/test_auth.py"][:400])
+
+%% md
+unittest2pytest changed 24 of the 25 files, and only their assertions. Every test class still derives from
+unittest.TestCase, so by our target it migrated none of them. A codemod does the mechanical part in one container run
+and leaves the part that needs judgment: the classes, setUp and the shared helpers.
+
+## The score
+
+%% code @source agents30.agents.a15_migrate:scorer_unittest,checks_in,mutant_runs,score_suite
+# ---- every arm's final suite, scored apart from the gates ----
+arms15 = {"codemod": mod15["texts"], "long session": long15["texts"],
+          "harness": {p: (folder15 / p).read_text(encoding="utf-8") if (folder15 / p).exists() else fs15[p]
+                      for p in paths15}}
+sc15 = {a: score_suite(client15, fs15, t, ms15, "score") for a, t in arms15.items()}
+
+
+def done15(f, o):
+    """A file fully migrated: no unittest left, and the same tests collected, passed and skipped."""
+    return (not f["unittest"] and f["collected"] == o["collected"] and f["passed"] == o["passed"]
+            and f["skipped"] == o["skipped"] and not f["failed"] and not f["errors"])
+
+
+print(f"  {'':<13} {'migrated':>8} {'unittest left':>13} {'collected':>9} {'passed':>6} {'failed':>6} "
+      f"{'checks':>7} {'kills lost':>10}")
+for a, s in sc15.items():
+    f = s["files"]
+    print(f"  {a:<13} {sum(done15(f[p], check15['counts'][p]) for p in paths15):>8} "
+          f"{sum(bool(f[p]['unittest']) for p in paths15):>13} {sum(f[p]['collected'] for p in paths15):>9} "
+          f"{sum(f[p]['passed'] for p in paths15):>6} {sum(f[p]['failed'] + f[p]['errors'] for p in paths15):>6} "
+          f"{sum(f[p]['checks'] for p in paths15):>7} "
+          f"{sum(len(set(orig15[p]['kills']) - set(f[p]['kills'])) for p in paths15):>10}")
+print(f"  {'original':<13} {'':>8} {len(paths15):>13} {sum(o['collected'] for o in orig15.values()):>9} "
+      f"{sum(o['passed'] for o in orig15.values()):>6} {0:>6} {sum(o['checks'] for o in orig15.values()):>7} {0:>10}")
+
+%% md
+Scored apart from the gates, the harness migrated 24 files and broke nothing: 377 tests pass, as in the original, and
+no mutant kill was lost, because the file it failed on stayed as it was. The long session also migrated 24 files
+cleanly, and it left one failing test in test_multipart.py and one lost kill in test_sendfile.py. The codemod
+migrated none.
+
+%% code
+# ---- the prompt a request carries: one long session against a fresh session per file ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, INK2, MUTED, finish
+
+tokens15 = [r["tokens"] for r in per15]
+marks15 = [i + 1 for i, r in enumerate(per15) if r["compacted"]]
+mean15 = [i["result"]["tokens"] / i["result"]["requests"] for i in backlog15]
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw={"width_ratios": [1.25, 1]})
+ax1.plot(range(1, len(tokens15) + 1), tokens15, color=C1, lw=1.6, marker="o", ms=2.5)
+ax1.axhline(COMPACT_AT, color=MUTED, ls="--", lw=0.9)
+ax1.text(24.5, COMPACT_AT * 0.93, "compaction and price step at 100K", color=INK2, fontsize=7.5)
+for m in marks15:
+    ax1.axvline(m, color=C2, lw=0.8, alpha=0.6)
+ax1.set_xlabel("request")
+ax1.set_ylabel("prompt tokens")
+ax1.set_title(f"one long session: {len(tokens15)} requests, {len(marks15)} compactions (orange)", fontsize=8.5,
+              color=INK2, loc="left")
+colors15 = [C2 if i["status"] == "failed" else C1 for i in backlog15]
+ax2.bar(range(1, len(mean15) + 1), mean15, color=colors15)
+ax2.axhline(COMPACT_AT, color=MUTED, ls="--", lw=0.9)
+ax2.set_xlabel("file, in backlog order")
+ax2.set_ylabel("mean prompt tokens per request")
+ax2.set_title("the harness: one fresh session per file (orange: the failed file)", fontsize=8.5, color=INK2,
+              loc="left")
+for ax in (ax1, ax2):
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v / 1000:.0f}K"))
+finish(fig, "ch15_tokens",
+       f"The long session's prompt passed 100,000 tokens {sum(t >= COMPACT_AT for t in tokens15)} times; a fresh "
+       f"session per file used a median of {statistics.median(mean15):,.0f} tokens a request",
+       "prompt tokens of every request in bottle's migration, Claude Haiku 5.5 at effort medium; the long session is "
+       "compacted by the server at 100,000 input tokens")
+
+%% md
+The long session's prompt climbs file after file until the server compacts it, and then climbs again. A session per
+file starts small every time. The one tall bar is test_multipart.py, the file the harness failed on, where a single
+session's prompt grew the same way.
+
+## The exhibit
+
+No file meets all three conditions of our exhibit rule: the harness's gate fired only on the file it failed, and the
+long session's broken file is that same file. The first file where the two designs differ is test_multipart.py, and
+the next is test_sendfile.py, where the long session lost a check:
+
+%% code
+# ---- where the long session and the harness differ: one file the gate kept out, one check the long session lost ----
+long_mp15, harness_mp15 = sc15["long session"]["files"], sc15["harness"]["files"]
+p15 = "test/test_multipart.py"
+print(f"  {p15}: long session collected {long_mp15[p15]['collected']}, passed {long_mp15[p15]['passed']}, failed "
+      f"{long_mp15[p15]['failed']}; harness left the original in place, collected {harness_mp15[p15]['collected']}, "
+      f"passed {harness_mp15[p15]['passed']}")
+sf15 = "test/test_sendfile.py"
+m13 = next(m for m in ms15 if m["id"] == "bottle-m13")
+print(f"\n  mutant {m13['id']}: {m13['change']} on line {m13['line']} of bottle.py, in Bottle.{m13['function']}; "
+      f"in the original suite {sum(m13['id'] in f['kills'] for f in orig15.values())} files kill it")
+versions15 = {"original": (fs15[sf15], orig15[sf15]["kills"]),
+              "long session": (arms15["long session"][sf15], sc15["long session"]["files"][sf15]["kills"]),
+              "harness": (arms15["harness"][sf15], sc15["harness"]["files"][sf15]["kills"])}
+for name, (text, kills) in versions15.items():
+    rows = text.split("\n")
+    start = next(i for i, line in enumerate(rows) if "class TestSendFile" in line)
+    print(f"\n  {name}, the start of TestSendFile ({'kills' if m13['id'] in kills else 'misses'} {m13['id']}):")
+    for line in [line for line in rows[start + 1:start + 9] if line.strip()][:6]:
+        print("    " + line.rstrip())
+
+%% md
+In test_sendfile.py, the original setUp builds `b = Bottle()` and never uses `b`. The long session dropped that line
+as dead code while it turned setUp into a fixture. But a new Bottle app installs two plugins, each install calls
+`Bottle.reset`, and in this file that line was the only code that reached the mutant in `reset`. The harness kept the
+line. Other files still kill this mutant, so the suite as a whole loses nothing here, but the file lost a check, and
+counts alone would never show it. Only the mutants did.
+
+## When to use it, and when not
+
+Use a harness when a change spans more files than one session holds, when a crash must not cost the work done, and
+when every piece can be checked on its own. Here the gates and the commit log did their job. The restart lost nothing,
+and the one file the model could not migrate stayed untouched, where the long session committed its broken version.
+The harness is not cheaper by default: a session that cannot finish its file burns through its requests, so cap the
+requests per file and send what fails to a person, as Airbnb did with its last 3% of files. For a mechanical change,
+run the codemod first. It cost one container run here and did the assertions in 24 files.
+
+**Recap.** On bottle's 25 unittest files, the harness migrated 24 and kept the suite green, through a forced crash
+after file 12. One long session migrated 24 too, with three compactions, one failing test and one lost check. The
+codemod converted assertions and left every class on unittest. Next, a coding agent that turns an issue into a
+tested fix.

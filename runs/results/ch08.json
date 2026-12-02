@@ -1,0 +1,5280 @@
+{
+ "rows": [
+  {
+   "id": "simple_python_348",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     9327
+    ],
+    "input_tokens": 9327,
+    "cost": 0.0009852,
+    "seconds": 1.61
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     19323
+    ],
+    "input_tokens": 19323,
+    "cost": 0.0019848,
+    "seconds": 2.29
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     97130
+    ],
+    "input_tokens": 97130,
+    "cost": 0.012190875,
+    "seconds": 2.64
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1652
+    ],
+    "input_tokens": 2284,
+    "cost": 0.0003064,
+    "seconds": 3.31
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1772
+    ],
+    "input_tokens": 2404,
+    "cost": 0.00031840000000000004,
+    "seconds": 2.97
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1773
+    ],
+    "input_tokens": 2405,
+    "cost": 0.0003185,
+    "seconds": 3.19
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create new player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     2635
+    ],
+    "input_tokens": 2635,
+    "cost": 0.0003455,
+    "seconds": 2.68
+   }
+  },
+  {
+   "id": "simple_python_175",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     10531
+    ],
+    "input_tokens": 10531,
+    "cost": 0.0010956000000000002,
+    "seconds": 0.81
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     20159
+    ],
+    "input_tokens": 20159,
+    "cost": 0.0020584,
+    "seconds": 1.14
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     97121
+    ],
+    "input_tokens": 97121,
+    "cost": 0.00102325,
+    "seconds": 3.18
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1294
+    ],
+    "input_tokens": 1917,
+    "cost": 0.00026520000000000005,
+    "seconds": 1.61
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1465
+    ],
+    "input_tokens": 2088,
+    "cost": 0.00028230000000000003,
+    "seconds": 1.55
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1566
+    ],
+    "input_tokens": 2189,
+    "cost": 0.00029240000000000006,
+    "seconds": 1.84
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience months bankruptcy cases"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     2514
+    ],
+    "input_tokens": 2514,
+    "cost": 0.0003449,
+    "seconds": 1.59
+   }
+  },
+  {
+   "id": "simple_python_320",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     10054
+    ],
+    "input_tokens": 10054,
+    "cost": 0.0010609,
+    "seconds": 1.53
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     19474
+    ],
+    "input_tokens": 19474,
+    "cost": 0.0020029,
+    "seconds": 0.9
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     97126
+    ],
+    "input_tokens": 97126,
+    "cost": 0.00106475,
+    "seconds": 1.76
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1113
+    ],
+    "input_tokens": 1741,
+    "cost": 0.00025610000000000005,
+    "seconds": 1.94
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1431
+    ],
+    "input_tokens": 2059,
+    "cost": 0.0002879,
+    "seconds": 2.12
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1489
+    ],
+    "input_tokens": 2117,
+    "cost": 0.00029370000000000004,
+    "seconds": 2.41
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings 2022-2023 season"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     2592
+    ],
+    "input_tokens": 2592,
+    "cost": 0.0004132,
+    "seconds": 2.24
+   }
+  },
+  {
+   "id": "simple_python_370",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": false,
+    "why": "value of items: ['olive oil', 'rice (5 pound bag)']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "olive oil",
+      "rice (5 pound bag)"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 1,
+    "prompts": [
+     10314
+    ],
+    "input_tokens": 10314,
+    "cost": 0.0010934,
+    "seconds": 1.74
+   },
+   "all_tools_100": {
+    "right": false,
+    "why": "value of items: ['olive oil', 'rice (5 pound bag)']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "olive oil",
+      "rice (5 pound bag)"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 1,
+    "prompts": [
+     19680
+    ],
+    "input_tokens": 19680,
+    "cost": 0.00203,
+    "seconds": 1.45
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "value of items: ['Olive oil', 'Rice (5 pound bag)']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "Olive oil",
+      "Rice (5 pound bag)"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 1,
+    "prompts": [
+     97125
+    ],
+    "input_tokens": 97125,
+    "cost": 0.00104415,
+    "seconds": 3.73
+   },
+   "search_50": {
+    "right": false,
+    "why": "value of items: ['Olive oil', 'Rice, 5 lb bag']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "Olive oil",
+      "Rice, 5 lb bag"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [
+     "Safeway order groceries"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     890
+    ],
+    "input_tokens": 1517,
+    "cost": 0.0002422,
+    "seconds": 2.48
+   },
+   "search_100": {
+    "right": false,
+    "why": "value of items: ['olive oil bottle', 'rice, 5 lb bag']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "olive oil bottle",
+      "rice, 5 lb bag"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [
+     "Safeway order groceries"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     1557
+    ],
+    "input_tokens": 2184,
+    "cost": 0.00030940000000000004,
+    "seconds": 2.04
+   },
+   "search_all": {
+    "right": false,
+    "why": "value of items: ['olive oil bottle', '5 pound bag of rice']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "olive oil bottle",
+      "5 pound bag of rice"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [
+     "Safeway order groceries"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     1572
+    ],
+    "input_tokens": 2199,
+    "cost": 0.0003104,
+    "seconds": 2.0
+   },
+   "hosted_all": {
+    "right": false,
+    "why": "value of items: ['olive oil', 'rice (5 lb bag)']",
+    "called": "safeway.order",
+    "arguments": {
+     "location": "Palo Alto, CA",
+     "items": [
+      "olive oil",
+      "rice (5 lb bag)"
+     ],
+     "quantity": [
+      3,
+      1
+     ]
+    },
+    "searches": [
+     "order groceries Safeway Palo Alto"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"safeway.order\"}",
+    "requests": 1,
+    "prompts": [
+     2524
+    ],
+    "input_tokens": 2524,
+    "cost": 0.00034839999999999996,
+    "seconds": 1.86
+   }
+  },
+  {
+   "id": "simple_python_193",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 1,
+    "prompts": [
+     10206
+    ],
+    "input_tokens": 10206,
+    "cost": 0.0010620999999999998,
+    "seconds": 0.85
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 1,
+    "prompts": [
+     18972
+    ],
+    "input_tokens": 18972,
+    "cost": 0.0019387,
+    "seconds": 1.28
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 1,
+    "prompts": [
+     97116
+    ],
+    "input_tokens": 97116,
+    "cost": 0.00102175,
+    "seconds": 1.01
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [
+     "local nurseries search",
+     "annual plants garden center Toronto"
+    ],
+    "found_gold": true,
+    "loaded": 6,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 2,
+    "prompts": [
+     618,
+     1998
+    ],
+    "input_tokens": 2616,
+    "cost": 0.0003571,
+    "seconds": 2.0
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [
+     "local nurseries Toronto annual plants"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 2,
+    "prompts": [
+     618,
+     1605
+    ],
+    "input_tokens": 2223,
+    "cost": 0.0002938,
+    "seconds": 1.63
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [
+     "local nurseries search",
+     "annual plants garden center"
+    ],
+    "found_gold": true,
+    "loaded": 9,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 2,
+    "prompts": [
+     618,
+     2569
+    ],
+    "input_tokens": 3187,
+    "cost": 0.00041220000000000004,
+    "seconds": 2.02
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "local_nursery.find",
+    "arguments": {
+     "location": "Toronto",
+     "plant_types": [
+      "Annual"
+     ]
+    },
+    "searches": [
+     "nursery search local Toronto annual plants"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"local_nursery.find\"}",
+    "requests": 1,
+    "prompts": [
+     3018
+    ],
+    "input_tokens": 3018,
+    "cost": 0.0003768,
+    "seconds": 1.86
+   }
+  },
+  {
+   "id": "simple_python_21",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "number_theory.gcd",
+    "arguments": {
+     "number1": 36,
+     "number2": 48
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"number_theory.gcd\"}",
+    "requests": 1,
+    "prompts": [
+     9876
+    ],
+    "input_tokens": 9876,
+    "cost": 0.0010251,
+    "seconds": 1.36
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "number_theory.gcd",
+    "arguments": {
+     "number1": 36,
+     "number2": 48
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"number_theory.gcd\"}",
+    "requests": 1,
+    "prompts": [
+     19365
+    ],
+    "input_tokens": 19365,
+    "cost": 0.001974,
+    "seconds": 1.81
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "called calculate_gcd",
+    "called": "calculate_gcd",
+    "arguments": {
+     "num1": 36,
+     "num2": 48
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"calculate_gcd\"}",
+    "requests": 1,
+    "prompts": [
+     97123
+    ],
+    "input_tokens": 97123,
+    "cost": 0.00101795,
+    "seconds": 1.84
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "number_theory.gcd",
+    "arguments": {
+     "number1": 36,
+     "number2": 48
+    },
+    "searches": [
+     "greatest common divisor GCD"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"number_theory.gcd\"}",
+    "requests": 2,
+    "prompts": [
+     625,
+     1014
+    ],
+    "input_tokens": 1639,
+    "cost": 0.0002299,
+    "seconds": 2.17
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "number_theory.gcd",
+    "arguments": {
+     "number1": 36,
+     "number2": 48
+    },
+    "searches": [
+     "greatest common divisor GCD"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"number_theory.gcd\"}",
+    "requests": 2,
+    "prompts": [
+     625,
+     1014
+    ],
+    "input_tokens": 1639,
+    "cost": 0.0002299,
+    "seconds": 2.31
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "number_theory.gcd",
+    "arguments": {
+     "number1": 36,
+     "number2": 48
+    },
+    "searches": [
+     "greatest common divisor GCD"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"number_theory.gcd\"}",
+    "requests": 2,
+    "prompts": [
+     625,
+     1468
+    ],
+    "input_tokens": 2093,
+    "cost": 0.00030230000000000003,
+    "seconds": 2.72
+   },
+   "hosted_all": {
+    "right": false,
+    "why": "called calculate_gcd",
+    "called": "calculate_gcd",
+    "arguments": {
+     "num1": 36,
+     "num2": 48,
+     "algorithm": "euclidean"
+    },
+    "searches": [
+     "greatest common divisor GCD of two numbers"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"calculate_gcd\"}",
+    "requests": 1,
+    "prompts": [
+     2439
+    ],
+    "input_tokens": 2439,
+    "cost": 0.0003629,
+    "seconds": 2.05
+   }
+  },
+  {
+   "id": "simple_python_120",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 1,
+    "prompts": [
+     10049
+    ],
+    "input_tokens": 10049,
+    "cost": 0.0010699000000000001,
+    "seconds": 0.92
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 1,
+    "prompts": [
+     19100
+    ],
+    "input_tokens": 19100,
+    "cost": 0.001975,
+    "seconds": 1.96
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 1,
+    "prompts": [
+     97151
+    ],
+    "input_tokens": 97151,
+    "cost": 0.00104875,
+    "seconds": 3.48
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [
+     "two sample t-test equal variance"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 2,
+    "prompts": [
+     653,
+     1598
+    ],
+    "input_tokens": 2251,
+    "cost": 0.0003506,
+    "seconds": 2.29
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [
+     "two sample t-test"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 2,
+    "prompts": [
+     653,
+     1521
+    ],
+    "input_tokens": 2174,
+    "cost": 0.0003434,
+    "seconds": 2.39
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [
+     "two sample t-test"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 2,
+    "prompts": [
+     653,
+     1747
+    ],
+    "input_tokens": 2400,
+    "cost": 0.00035350000000000003,
+    "seconds": 2.89
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "run_two_sample_ttest",
+    "arguments": {
+     "group1": [
+      3,
+      4,
+      5,
+      6,
+      4
+     ],
+     "group2": [
+      7,
+      8,
+      9,
+      8,
+      7
+     ],
+     "equal_variance": true
+    },
+    "searches": [
+     "two sample t-test equal variance"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"run_two_sample_ttest\"}",
+    "requests": 1,
+    "prompts": [
+     2802
+    ],
+    "input_tokens": 2802,
+    "cost": 0.00043569999999999997,
+    "seconds": 3.02
+   }
+  },
+  {
+   "id": "simple_python_229",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 1,
+    "prompts": [
+     9195
+    ],
+    "input_tokens": 9195,
+    "cost": 0.0009575,
+    "seconds": 0.77
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 1,
+    "prompts": [
+     18850
+    ],
+    "input_tokens": 18850,
+    "cost": 0.001923,
+    "seconds": 0.8
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 1,
+    "prompts": [
+     97125
+    ],
+    "input_tokens": 97125,
+    "cost": 0.0010191500000000001,
+    "seconds": 2.03
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [
+     "Big Five personality trait scores"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     909
+    ],
+    "input_tokens": 1536,
+    "cost": 0.0002336,
+    "seconds": 2.38
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [
+     "Big Five personality trait scores"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     1141
+    ],
+    "input_tokens": 1768,
+    "cost": 0.0002553,
+    "seconds": 3.17
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [
+     "Big Five personality trait scores"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 2,
+    "prompts": [
+     627,
+     1836
+    ],
+    "input_tokens": 2463,
+    "cost": 0.0003243,
+    "seconds": 2.25
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "get_bigfive_scores",
+    "arguments": {
+     "characteristics": [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    },
+    "searches": [
+     "Big Five personality trait scores"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"get_bigfive_scores\"}",
+    "requests": 1,
+    "prompts": [
+     2785
+    ],
+    "input_tokens": 2785,
+    "cost": 0.000365,
+    "seconds": 2.15
+   }
+  },
+  {
+   "id": "simple_python_218",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 1,
+    "prompts": [
+     10507
+    ],
+    "input_tokens": 10507,
+    "cost": 0.0011032000000000001,
+    "seconds": 1.24
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 1,
+    "prompts": [
+     20298
+    ],
+    "input_tokens": 20298,
+    "cost": 0.0020823,
+    "seconds": 1.29
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 1,
+    "prompts": [
+     97122
+    ],
+    "input_tokens": 97122,
+    "cost": 0.0010333500000000002,
+    "seconds": 1.58
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [
+     "brain MRI report patient diagnostic report status concluded"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     1384
+    ],
+    "input_tokens": 2008,
+    "cost": 0.0002858,
+    "seconds": 2.07
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [
+     "brain MRI report patient diagnostic report status concluded"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     1384
+    ],
+    "input_tokens": 2008,
+    "cost": 0.0002858,
+    "seconds": 1.94
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [
+     "brain MRI report patient diagnostic report status concluded"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     2027
+    ],
+    "input_tokens": 2651,
+    "cost": 0.0003501,
+    "seconds": 1.78
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "patient.get_mri_report",
+    "arguments": {
+     "patient_id": "546382",
+     "status": "concluded",
+     "mri_type": "brain"
+    },
+    "searches": [
+     "brain MRI report patient diagnostic report status"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"patient.get_mri_report\"}",
+    "requests": 1,
+    "prompts": [
+     2989
+    ],
+    "input_tokens": 2989,
+    "cost": 0.00039690000000000005,
+    "seconds": 2.16
+   }
+  },
+  {
+   "id": "simple_python_186",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 1,
+    "prompts": [
+     10481
+    ],
+    "input_tokens": 10481,
+    "cost": 0.0010986000000000001,
+    "seconds": 1.16
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 1,
+    "prompts": [
+     19685
+    ],
+    "input_tokens": 19685,
+    "cost": 0.002019,
+    "seconds": 0.85
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 1,
+    "prompts": [
+     97119
+    ],
+    "input_tokens": 97119,
+    "cost": 0.0010635500000000001,
+    "seconds": 3.44
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [
+     "current weather temperature humidity city"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1807
+    ],
+    "input_tokens": 2428,
+    "cost": 0.0003218,
+    "seconds": 1.85
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [
+     "current weather temperature humidity city"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1719
+    ],
+    "input_tokens": 2340,
+    "cost": 0.000313,
+    "seconds": 1.73
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [
+     "current weather temperature humidity city"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1765
+    ],
+    "input_tokens": 2386,
+    "cost": 0.0003516,
+    "seconds": 1.95
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "current_weather_condition",
+    "arguments": {
+     "city": "Tokyo",
+     "country": "Japan",
+     "measurement": "c"
+    },
+    "searches": [
+     "current weather temperature humidity city"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"current_weather_condition\"}",
+    "requests": 1,
+    "prompts": [
+     2718
+    ],
+    "input_tokens": 2718,
+    "cost": 0.00037380000000000003,
+    "seconds": 2.13
+   }
+  },
+  {
+   "id": "multiple_64",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 1,
+    "prompts": [
+     9483
+    ],
+    "input_tokens": 9483,
+    "cost": 0.0009893,
+    "seconds": 0.93
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 1,
+    "prompts": [
+     19372
+    ],
+    "input_tokens": 19372,
+    "cost": 0.0019782,
+    "seconds": 1.75
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 1,
+    "prompts": [
+     97117
+    ],
+    "input_tokens": 97117,
+    "cost": 0.00102135,
+    "seconds": 0.84
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [
+     "UV index forecast"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1019
+    ],
+    "input_tokens": 1638,
+    "cost": 0.0002313,
+    "seconds": 1.7
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [
+     "UV index forecast"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1552
+    ],
+    "input_tokens": 2171,
+    "cost": 0.00028460000000000003,
+    "seconds": 1.64
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [
+     "UV index forecast"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1428
+    ],
+    "input_tokens": 2047,
+    "cost": 0.0002722,
+    "seconds": 1.63
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "uv_index.get_future",
+    "arguments": {
+     "location": "Tokyo",
+     "date": "06-01-2023"
+    },
+    "searches": [
+     "UV index forecast Tokyo"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"uv_index.get_future\"}",
+    "requests": 1,
+    "prompts": [
+     2521
+    ],
+    "input_tokens": 2521,
+    "cost": 0.0003421,
+    "seconds": 1.66
+   }
+  },
+  {
+   "id": "multiple_70",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "european_history.get_monarchs",
+    "arguments": {
+     "country": "France",
+     "century": 18
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp3\", \"tool\": \"european_history.get_monarchs\"}",
+    "requests": 1,
+    "prompts": [
+     9209
+    ],
+    "input_tokens": 9209,
+    "cost": 0.0009584000000000001,
+    "seconds": 0.92
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "european_history.get_monarchs",
+    "arguments": {
+     "country": "France",
+     "century": 18
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp3\", \"tool\": \"european_history.get_monarchs\"}",
+    "requests": 1,
+    "prompts": [
+     19599
+    ],
+    "input_tokens": 19599,
+    "cost": 0.0019974000000000003,
+    "seconds": 1.47
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "european_history.get_monarchs",
+    "arguments": {
+     "century": 18,
+     "country": "France"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp3\", \"tool\": \"european_history.get_monarchs\"}",
+    "requests": 1,
+    "prompts": [
+     97106
+    ],
+    "input_tokens": 97106,
+    "cost": 0.00101675,
+    "seconds": 2.06
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "european_history.get_monarchs",
+    "arguments": {
+     "country": "France",
+     "century": 18
+    },
+    "searches": [
+     "kings of France 18th century"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp3\", \"tool\": \"european_history.get_monarchs\"}",
+    "requests": 2,
+    "prompts": [
+     608,
+     1325
+    ],
+    "input_tokens": 1933,
+    "cost": 0.00031130000000000003,
+    "seconds": 2.49
+   },
+   "search_100": {
+    "right": false,
+    "why": "no call",
+    "called": null,
+    "arguments": null,
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "end_turn",
+    "mcp": "",
+    "requests": 1,
+    "prompts": [
+     608
+    ],
+    "input_tokens": 608,
+    "cost": 0.0003903,
+    "seconds": 6.04
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "european_history.get_monarchs",
+    "arguments": {
+     "country": "France",
+     "century": 18
+    },
+    "searches": [
+     "kings of France 18th century history"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp3\", \"tool\": \"european_history.get_monarchs\"}",
+    "requests": 2,
+    "prompts": [
+     608,
+     1784
+    ],
+    "input_tokens": 2392,
+    "cost": 0.0003822,
+    "seconds": 2.86
+   },
+   "hosted_all": {
+    "right": false,
+    "why": "no call",
+    "called": null,
+    "arguments": null,
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "end_turn",
+    "mcp": "",
+    "requests": 1,
+    "prompts": [
+     764
+    ],
+    "input_tokens": 764,
+    "cost": 0.0003724,
+    "seconds": 3.53
+   }
+  },
+  {
+   "id": "multiple_5",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 1,
+    "prompts": [
+     10228
+    ],
+    "input_tokens": 10228,
+    "cost": 0.0011073,
+    "seconds": 1.24
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 1,
+    "prompts": [
+     18986
+    ],
+    "input_tokens": 18986,
+    "cost": 0.0019981,
+    "seconds": 1.33
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 1,
+    "prompts": [
+     97131
+    ],
+    "input_tokens": 97131,
+    "cost": 0.00106075,
+    "seconds": 2.49
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [
+     "historical weather wind speed temperature by coordinates date"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 2,
+    "prompts": [
+     633,
+     1773
+    ],
+    "input_tokens": 2406,
+    "cost": 0.00032110000000000005,
+    "seconds": 1.86
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [
+     "historical weather wind speed temperature by coordinates date"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 2,
+    "prompts": [
+     633,
+     1731
+    ],
+    "input_tokens": 2364,
+    "cost": 0.00031690000000000006,
+    "seconds": 1.71
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [
+     "historical weather wind speed temperature by coordinates date"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 2,
+    "prompts": [
+     633,
+     1856
+    ],
+    "input_tokens": 2489,
+    "cost": 0.00032940000000000004,
+    "seconds": 1.76
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "weather.get_by_coordinates_date",
+    "arguments": {
+     "coordinates": [
+      46.603354,
+      1.888334
+     ],
+     "date": "2019-12-13"
+    },
+    "searches": [
+     "historical weather wind speed temperature by coordinates date"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"weather.get_by_coordinates_date\"}",
+    "requests": 1,
+    "prompts": [
+     2830
+    ],
+    "input_tokens": 2830,
+    "cost": 0.000378,
+    "seconds": 1.67
+   }
+  },
+  {
+   "id": "multiple_39",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 1,
+    "prompts": [
+     10056
+    ],
+    "input_tokens": 10056,
+    "cost": 0.0010590999999999999,
+    "seconds": 0.89
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 1,
+    "prompts": [
+     19495
+    ],
+    "input_tokens": 19495,
+    "cost": 0.002003,
+    "seconds": 1.53
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 1,
+    "prompts": [
+     97115
+    ],
+    "input_tokens": 97115,
+    "cost": 0.00103365,
+    "seconds": 3.1
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [
+     "find ride New York to Philadelphia"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 2,
+    "prompts": [
+     617,
+     1569
+    ],
+    "input_tokens": 2186,
+    "cost": 0.0003016,
+    "seconds": 1.7
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [
+     "find ride New York to Philadelphia"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 2,
+    "prompts": [
+     617,
+     1624
+    ],
+    "input_tokens": 2241,
+    "cost": 0.00030710000000000004,
+    "seconds": 1.84
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [
+     "find ride New York to Philadelphia"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 2,
+    "prompts": [
+     617,
+     1607
+    ],
+    "input_tokens": 2224,
+    "cost": 0.00030540000000000005,
+    "seconds": 2.0
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "ride_hailing.get_rides",
+    "arguments": {
+     "source": "New York",
+     "destination": "Philadelphia",
+     "max_cost": 50
+    },
+    "searches": [
+     "find ride New York to Philadelphia max cost"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"ride_hailing.get_rides\"}",
+    "requests": 1,
+    "prompts": [
+     2522
+    ],
+    "input_tokens": 2522,
+    "cost": 0.00035670000000000005,
+    "seconds": 1.88
+   }
+  },
+  {
+   "id": "multiple_85",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 1,
+    "prompts": [
+     10226
+    ],
+    "input_tokens": 10226,
+    "cost": 0.0010761,
+    "seconds": 0.9
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 1,
+    "prompts": [
+     19906
+    ],
+    "input_tokens": 19906,
+    "cost": 0.0020441,
+    "seconds": 1.91
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 1,
+    "prompts": [
+     97122
+    ],
+    "input_tokens": 97122,
+    "cost": 0.00103435,
+    "seconds": 0.92
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [
+     "soccer scores La Liga"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     1076
+    ],
+    "input_tokens": 1700,
+    "cost": 0.0002515,
+    "seconds": 2.14
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [
+     "soccer scores La Liga"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     1228
+    ],
+    "input_tokens": 1852,
+    "cost": 0.00026670000000000003,
+    "seconds": 1.95
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [
+     "soccer scores La Liga"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 2,
+    "prompts": [
+     624,
+     1643
+    ],
+    "input_tokens": 2267,
+    "cost": 0.0003082,
+    "seconds": 2.34
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "soccer_scores.get_scores",
+    "arguments": {
+     "team": "Real Madrid",
+     "league": "La Liga",
+     "rounds": 5
+    },
+    "searches": [
+     "soccer scores La Liga Real Madrid recent rounds"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"soccer_scores.get_scores\"}",
+    "requests": 1,
+    "prompts": [
+     2715
+    ],
+    "input_tokens": 2715,
+    "cost": 0.000373,
+    "seconds": 1.7
+   }
+  },
+  {
+   "id": "multiple_82",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 1,
+    "prompts": [
+     10732
+    ],
+    "input_tokens": 10732,
+    "cost": 0.0011452,
+    "seconds": 1.14
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 1,
+    "prompts": [
+     20038
+    ],
+    "input_tokens": 20038,
+    "cost": 0.0020403,
+    "seconds": 1.58
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 1,
+    "prompts": [
+     97111
+    ],
+    "input_tokens": 97111,
+    "cost": 0.00107175,
+    "seconds": 1.31
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [
+     "play song key tempo bpm"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 2,
+    "prompts": [
+     613,
+     873
+    ],
+    "input_tokens": 1486,
+    "cost": 0.00021310000000000003,
+    "seconds": 1.69
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [
+     "play song key tempo bpm"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 2,
+    "prompts": [
+     613,
+     1372
+    ],
+    "input_tokens": 1985,
+    "cost": 0.000291,
+    "seconds": 2.1
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [
+     "play song key tempo bpm"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 2,
+    "prompts": [
+     613,
+     1681
+    ],
+    "input_tokens": 2294,
+    "cost": 0.0003334,
+    "seconds": 2.04
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "music.generate",
+    "arguments": {
+     "key": "C Major",
+     "tempo": 120
+    },
+    "searches": [
+     "play song key tempo bpm"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"music.generate\"}",
+    "requests": 1,
+    "prompts": [
+     2646
+    ],
+    "input_tokens": 2646,
+    "cost": 0.00038060000000000004,
+    "seconds": 2.06
+   }
+  },
+  {
+   "id": "multiple_68",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "Historical Fiction"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 1,
+    "prompts": [
+     9236
+    ],
+    "input_tokens": 9236,
+    "cost": 0.0009646,
+    "seconds": 0.79
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "Historical Fiction"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 1,
+    "prompts": [
+     18825
+    ],
+    "input_tokens": 18825,
+    "cost": 0.0019235,
+    "seconds": 1.37
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "value of location: 'New York Public Library, New York, NY'",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library, New York, NY",
+     "genre": "Historical fiction"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 1,
+    "prompts": [
+     97109
+    ],
+    "input_tokens": 97109,
+    "cost": 0.0010590500000000002,
+    "seconds": 1.37
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "historical fiction"
+    },
+    "searches": [
+     "New York public library book search",
+     "library catalog historical fiction"
+    ],
+    "found_gold": true,
+    "loaded": 6,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 2,
+    "prompts": [
+     611,
+     2307
+    ],
+    "input_tokens": 2918,
+    "cost": 0.00038480000000000003,
+    "seconds": 1.8
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "Historical fiction"
+    },
+    "searches": [
+     "New York Public Library book search catalog"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 2,
+    "prompts": [
+     611,
+     1477
+    ],
+    "input_tokens": 2088,
+    "cost": 0.0002938,
+    "seconds": 1.8
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "Historical fiction"
+    },
+    "searches": [
+     "New York public library book search"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 2,
+    "prompts": [
+     611,
+     1441
+    ],
+    "input_tokens": 2052,
+    "cost": 0.0002722,
+    "seconds": 1.78
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "library.search_books",
+    "arguments": {
+     "location": "New York Public Library",
+     "genre": "Historical Fiction"
+    },
+    "searches": [
+     "New York public library book search historical fiction"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"library.search_books\"}",
+    "requests": 1,
+    "prompts": [
+     2491
+    ],
+    "input_tokens": 2491,
+    "cost": 0.0003751,
+    "seconds": 2.4
+   }
+  },
+  {
+   "id": "multiple_47",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 1,
+    "prompts": [
+     10199
+    ],
+    "input_tokens": 10199,
+    "cost": 0.0010679,
+    "seconds": 0.84
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 1,
+    "prompts": [
+     19772
+    ],
+    "input_tokens": 19772,
+    "cost": 0.0020252,
+    "seconds": 1.27
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 1,
+    "prompts": [
+     97128
+    ],
+    "input_tokens": 97128,
+    "cost": 0.0010294500000000001,
+    "seconds": 1.43
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [
+     "cosine similarity vectors"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 2,
+    "prompts": [
+     630,
+     917
+    ],
+    "input_tokens": 1547,
+    "cost": 0.00023069999999999997,
+    "seconds": 1.73
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [
+     "cosine similarity vectors"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 2,
+    "prompts": [
+     630,
+     917
+    ],
+    "input_tokens": 1547,
+    "cost": 0.00023069999999999997,
+    "seconds": 1.63
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [
+     "cosine similarity vectors"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 2,
+    "prompts": [
+     630,
+     1091
+    ],
+    "input_tokens": 1721,
+    "cost": 0.0002481,
+    "seconds": 1.64
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "cosine_similarity.calculate",
+    "arguments": {
+     "vector1": [
+      3,
+      2,
+      1
+     ],
+     "vector2": [
+      1,
+      2,
+      3
+     ]
+    },
+    "searches": [
+     "cosine similarity between two vectors"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"cosine_similarity.calculate\"}",
+    "requests": 1,
+    "prompts": [
+     2695
+    ],
+    "input_tokens": 2695,
+    "cost": 0.0003885,
+    "seconds": 2.88
+   }
+  },
+  {
+   "id": "multiple_81",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 1,
+    "prompts": [
+     9699
+    ],
+    "input_tokens": 9699,
+    "cost": 0.0010259000000000002,
+    "seconds": 0.88
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 1,
+    "prompts": [
+     19992
+    ],
+    "input_tokens": 19992,
+    "cost": 0.0020551999999999996,
+    "seconds": 0.89
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 1,
+    "prompts": [
+     97127
+    ],
+    "input_tokens": 97127,
+    "cost": 0.00103735,
+    "seconds": 2.49
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [
+     "book concert ticket",
+     "Eminem concert tickets New York backstage"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 2,
+    "prompts": [
+     629,
+     2107
+    ],
+    "input_tokens": 2736,
+    "cost": 0.00041410000000000004,
+    "seconds": 3.11
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [
+     "book concert ticket"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 2,
+    "prompts": [
+     629,
+     1578
+    ],
+    "input_tokens": 2207,
+    "cost": 0.00032570000000000006,
+    "seconds": 2.27
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [
+     "book concert ticket backstage access"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 2,
+    "prompts": [
+     629,
+     1661
+    ],
+    "input_tokens": 2290,
+    "cost": 0.00033800000000000003,
+    "seconds": 2.5
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "concert.book_ticket",
+    "arguments": {
+     "artist": "Eminem",
+     "location": "New York City",
+     "add_ons": [
+      "Backstage Pass"
+     ]
+    },
+    "searches": [
+     "book concert ticket backstage access"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"concert.book_ticket\"}",
+    "requests": 1,
+    "prompts": [
+     2689
+    ],
+    "input_tokens": 2689,
+    "cost": 0.00037690000000000005,
+    "seconds": 3.37
+   }
+  },
+  {
+   "id": "multiple_57",
+   "file": "BFCL_v4_multiple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 1,
+    "prompts": [
+     9154
+    ],
+    "input_tokens": 9154,
+    "cost": 0.0009754000000000001,
+    "seconds": 1.52
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 1,
+    "prompts": [
+     18835
+    ],
+    "input_tokens": 18835,
+    "cost": 0.0019435,
+    "seconds": 0.89
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 1,
+    "prompts": [
+     97134
+    ],
+    "input_tokens": 97134,
+    "cost": 0.0010935500000000002,
+    "seconds": 1.42
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [
+     "compound interest calculator"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 2,
+    "prompts": [
+     636,
+     1139
+    ],
+    "input_tokens": 1775,
+    "cost": 0.0002645,
+    "seconds": 1.7
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [
+     "compound interest calculator",
+     "compound interest principal rate periods"
+    ],
+    "found_gold": true,
+    "loaded": 6,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 2,
+    "prompts": [
+     636,
+     2667
+    ],
+    "input_tokens": 3303,
+    "cost": 0.00044429999999999996,
+    "seconds": 1.92
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [
+     "compound interest calculator"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 2,
+    "prompts": [
+     636,
+     1780
+    ],
+    "input_tokens": 2416,
+    "cost": 0.0004096,
+    "seconds": 2.44
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "financial.compound_interest",
+    "arguments": {
+     "principle": 1000,
+     "rate": 0.05,
+     "time": 10,
+     "n": 4
+    },
+    "searches": [
+     "compound interest calculator"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp7\", \"tool\": \"financial.compound_interest\"}",
+    "requests": 1,
+    "prompts": [
+     2896
+    ],
+    "input_tokens": 2896,
+    "cost": 0.00043910000000000005,
+    "seconds": 3.15
+   }
+  },
+  {
+   "id": "live_simple_117-73-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "reverse_input",
+    "arguments": {
+     "input_value": "say hi"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"reverse_input\"}",
+    "requests": 1,
+    "prompts": [
+     9483
+    ],
+    "input_tokens": 9483,
+    "cost": 0.0009748000000000001,
+    "seconds": 2.27
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "reverse_input",
+    "arguments": {
+     "input_value": "say hi"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"reverse_input\"}",
+    "requests": 1,
+    "prompts": [
+     19192
+    ],
+    "input_tokens": 19192,
+    "cost": 0.0019457,
+    "seconds": 0.72
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "called perform.string_reverse",
+    "called": "perform.string_reverse",
+    "arguments": {
+     "input_string": "say hi"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"perform.string_reverse\"}",
+    "requests": 1,
+    "prompts": [
+     97098
+    ],
+    "input_tokens": 97098,
+    "cost": 0.00100645,
+    "seconds": 1.55
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "reverse_input",
+    "arguments": {
+     "input_value": "say hi"
+    },
+    "searches": [
+     "reverse string"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"reverse_input\"}",
+    "requests": 2,
+    "prompts": [
+     600,
+     1001
+    ],
+    "input_tokens": 1601,
+    "cost": 0.00022860000000000003,
+    "seconds": 1.73
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "reverse_input",
+    "arguments": {
+     "input_value": "say hi"
+    },
+    "searches": [
+     "reverse text"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"reverse_input\"}",
+    "requests": 2,
+    "prompts": [
+     600,
+     863
+    ],
+    "input_tokens": 1463,
+    "cost": 0.00021980000000000003,
+    "seconds": 1.71
+   },
+   "search_all": {
+    "right": false,
+    "why": "called perform.string_reverse",
+    "called": "perform.string_reverse",
+    "arguments": {
+     "input_string": "say hi"
+    },
+    "searches": [
+     "reverse string"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"perform.string_reverse\"}",
+    "requests": 2,
+    "prompts": [
+     600,
+     1408
+    ],
+    "input_tokens": 2008,
+    "cost": 0.0002723,
+    "seconds": 2.79
+   },
+   "hosted_all": {
+    "right": false,
+    "why": "called perform.string_reverse",
+    "called": "perform.string_reverse",
+    "arguments": {
+     "input_string": "say hi"
+    },
+    "searches": [
+     "reverse string"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"perform.string_reverse\"}",
+    "requests": 1,
+    "prompts": [
+     2351
+    ],
+    "input_tokens": 2351,
+    "cost": 0.0003221,
+    "seconds": 2.4
+   }
+  },
+  {
+   "id": "live_simple_123-79-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior?"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 1,
+    "prompts": [
+     9810
+    ],
+    "input_tokens": 9810,
+    "cost": 0.001139,
+    "seconds": 1.92
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior?"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 1,
+    "prompts": [
+     19940
+    ],
+    "input_tokens": 19940,
+    "cost": 0.002134,
+    "seconds": 1.95
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "value of question: 'How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the furniture placement, use of open space, clutter-free surfaces, color palette, materials, and how these elements work together to create a minimalist aesthetic.'",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the furniture placement, use of open space, clutter-free surfaces, color palette, materials, and how these elements work together to create a minimalist aesthetic."
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 1,
+    "prompts": [
+     97267
+    ],
+    "input_tokens": 97267,
+    "cost": 0.0011313500000000002,
+    "seconds": 3.19
+   },
+   "search_50": {
+    "right": false,
+    "why": "value of question: 'How does the arrangement of furniture contribute to the minimalist design of the interior? Describe in detail the placement, spacing, number and type of furniture pieces, the use of open space, the color palette, the flooring, the staircase, and the wall-mounted plasma TV, and explain how each element supports a minimalist aesthetic.'",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior? Describe in detail the placement, spacing, number and type of furniture pieces, the use of open space, the color palette, the flooring, the staircase, and the wall-mounted plasma TV, and explain how each element supports a minimalist aesthetic."
+    },
+    "searches": [
+     "analyze image from URL"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 2,
+    "prompts": [
+     769,
+     1011
+    ],
+    "input_tokens": 1780,
+    "cost": 0.0003545,
+    "seconds": 2.47
+   },
+   "search_100": {
+    "right": false,
+    "why": "value of question: 'How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the placement of each piece of furniture, the use of open space and negative space, the clutter level, the color palette and materials, the relationship between the staircase, the plasma TV, and the laminate flooring, and how these elements together create a minimalist aesthetic.'",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the placement of each piece of furniture, the use of open space and negative space, the clutter level, the color palette and materials, the relationship between the staircase, the plasma TV, and the laminate flooring, and how these elements together create a minimalist aesthetic."
+    },
+    "searches": [
+     "analyze image from URL"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 2,
+    "prompts": [
+     769,
+     1578
+    ],
+    "input_tokens": 2347,
+    "cost": 0.0004617,
+    "seconds": 2.83
+   },
+   "search_all": {
+    "right": false,
+    "why": "value of question: 'How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the placement and spacing of each furniture piece, the use of open floor space and negative space, the sparsity or restraint of decorative objects, the color palette and materials (such as laminate flooring), how the staircase and wall-mounted plasma TV are integrated into the layout, and how these choices together create a sense of simplicity, clarity, and calm.'",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior? Describe the placement and spacing of each furniture piece, the use of open floor space and negative space, the sparsity or restraint of decorative objects, the color palette and materials (such as laminate flooring), how the staircase and wall-mounted plasma TV are integrated into the layout, and how these choices together create a sense of simplicity, clarity, and calm."
+    },
+    "searches": [
+     "analyze image describe interior"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 2,
+    "prompts": [
+     769,
+     1827
+    ],
+    "input_tokens": 2596,
+    "cost": 0.00047910000000000004,
+    "seconds": 3.12
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "pipeline",
+    "arguments": {
+     "image_path": "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg",
+     "question": "How does the arrangement of furniture contribute to the minimalist design of the interior?"
+    },
+    "searches": [
+     "analyze image from URL describe interior design question"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"pipeline\"}",
+    "requests": 1,
+    "prompts": [
+     3206
+    ],
+    "input_tokens": 3206,
+    "cost": 0.0004961,
+    "seconds": 3.12
+   }
+  },
+  {
+   "id": "live_simple_23-5-1",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 1,
+    "prompts": [
+     9633
+    ],
+    "input_tokens": 9633,
+    "cost": 0.0009913,
+    "seconds": 0.69
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 1,
+    "prompts": [
+     20066
+    ],
+    "input_tokens": 20066,
+    "cost": 0.0020346,
+    "seconds": 2.63
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 1,
+    "prompts": [
+     97097
+    ],
+    "input_tokens": 97097,
+    "cost": 0.00100635,
+    "seconds": 1.88
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [
+     "order pizza"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 2,
+    "prompts": [
+     599,
+     855
+    ],
+    "input_tokens": 1454,
+    "cost": 0.00022390000000000002,
+    "seconds": 2.26
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [
+     "order pizza"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 2,
+    "prompts": [
+     599,
+     855
+    ],
+    "input_tokens": 1454,
+    "cost": 0.0002294,
+    "seconds": 2.84
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [
+     "order pizza"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 2,
+    "prompts": [
+     599,
+     1558
+    ],
+    "input_tokens": 2157,
+    "cost": 0.0004397,
+    "seconds": 4.07
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "ChaFod",
+    "arguments": {
+     "TheFod": "PIZZA"
+    },
+    "searches": [
+     "order pizza"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"ChaFod\"}",
+    "requests": 1,
+    "prompts": [
+     2551
+    ],
+    "input_tokens": 2551,
+    "cost": 0.0005106,
+    "seconds": 3.92
+   }
+  },
+  {
+   "id": "live_simple_88-49-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": false,
+    "why": "value of food_name: 'chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "chai tea with half and half",
+     "portion_amount": 16,
+     "meal_name": "snack",
+     "portion_unit": "ounces"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 1,
+    "prompts": [
+     10076
+    ],
+    "input_tokens": 10076,
+    "cost": 0.0010741,
+    "seconds": 1.21
+   },
+   "all_tools_100": {
+    "right": false,
+    "why": "value of food_name: 'chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "chai tea with half and half",
+     "portion_amount": 16,
+     "meal_name": "snack",
+     "portion_unit": "ounces"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 1,
+    "prompts": [
+     19564
+    ],
+    "input_tokens": 19564,
+    "cost": 0.0020229000000000002,
+    "seconds": 2.22
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "value of food_name: 'chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "chai tea with half and half",
+     "portion_amount": 16,
+     "meal_name": "snack",
+     "portion_unit": "ounces"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 1,
+    "prompts": [
+     97142
+    ],
+    "input_tokens": 97142,
+    "cost": 0.0010493500000000001,
+    "seconds": 1.55
+   },
+   "search_50": {
+    "right": false,
+    "why": "value of food_name: 'chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "chai tea with half and half",
+     "portion_amount": 16,
+     "portion_unit": "ounces",
+     "meal_name": "snack"
+    },
+    "searches": [
+     "log drink intake chai tea snack ounces"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 2,
+    "prompts": [
+     644,
+     1050
+    ],
+    "input_tokens": 1694,
+    "cost": 0.00026639999999999997,
+    "seconds": 1.95
+   },
+   "search_100": {
+    "right": false,
+    "why": "value of food_name: 'Chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "Chai tea with half and half",
+     "portion_amount": 16,
+     "meal_name": "snack",
+     "portion_unit": "ounces"
+    },
+    "searches": [
+     "log drink intake chai tea snack",
+     "record food diary entry"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 2,
+    "prompts": [
+     644,
+     2414
+    ],
+    "input_tokens": 3058,
+    "cost": 0.00042679999999999997,
+    "seconds": 1.99
+   },
+   "search_all": {
+    "right": false,
+    "why": "value of food_name: 'Chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "Chai tea with half and half",
+     "portion_amount": 16,
+     "meal_name": "snack",
+     "portion_unit": "ounces"
+    },
+    "searches": [
+     "log drink intake beverage snack ounces"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 2,
+    "prompts": [
+     644,
+     1241
+    ],
+    "input_tokens": 1885,
+    "cost": 0.0002855,
+    "seconds": 2.08
+   },
+   "hosted_all": {
+    "right": false,
+    "why": "value of food_name: 'Chai tea with half and half'",
+    "called": "log_food",
+    "arguments": {
+     "food_name": "Chai tea with half and half",
+     "portion_amount": 16,
+     "portion_unit": "ounces",
+     "meal_name": "snack"
+    },
+    "searches": [
+     "log food drink intake snack chai tea ounces"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp8\", \"tool\": \"log_food\"}",
+    "requests": 1,
+    "prompts": [
+     2776
+    ],
+    "input_tokens": 2776,
+    "cost": 0.00039010000000000005,
+    "seconds": 2.17
+   }
+  },
+  {
+   "id": "live_simple_192-116-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 1,
+    "prompts": [
+     9413
+    ],
+    "input_tokens": 9413,
+    "cost": 0.0009838000000000002,
+    "seconds": 1.12
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 1,
+    "prompts": [
+     18371
+    ],
+    "input_tokens": 18371,
+    "cost": 0.0018796000000000002,
+    "seconds": 1.87
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 1,
+    "prompts": [
+     97117
+    ],
+    "input_tokens": 97117,
+    "cost": 0.00102285,
+    "seconds": 1.8
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [
+     "weather forecast historical date"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1807
+    ],
+    "input_tokens": 2426,
+    "cost": 0.0003391,
+    "seconds": 3.76
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [
+     "weather forecast historical date location"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1852
+    ],
+    "input_tokens": 2471,
+    "cost": 0.0003711000000000001,
+    "seconds": 2.86
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [
+     "weather forecast historical date location"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 2,
+    "prompts": [
+     619,
+     1604
+    ],
+    "input_tokens": 2223,
+    "cost": 0.00032230000000000003,
+    "seconds": 2.54
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "Weather_1_GetWeather",
+    "arguments": {
+     "city": "Pacifica",
+     "date": "2023-04-11"
+    },
+    "searches": [
+     "weather forecast historical date location"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"Weather_1_GetWeather\"}",
+    "requests": 1,
+    "prompts": [
+     2542
+    ],
+    "input_tokens": 2542,
+    "cost": 0.00035670000000000005,
+    "seconds": 1.87
+   }
+  },
+  {
+   "id": "live_simple_164-97-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Coca-Cola logo",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 1,
+    "prompts": [
+     9857
+    ],
+    "input_tokens": 9857,
+    "cost": 0.0010482,
+    "seconds": 1.66
+   },
+   "all_tools_100": {
+    "right": false,
+    "why": "value of copyright_content: 'Image containing the Coca-Cola logo, a registered trademark of The Coca-Cola Company'",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Image containing the Coca-Cola logo, a registered trademark of The Coca-Cola Company",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 1,
+    "prompts": [
+     19773
+    ],
+    "input_tokens": 19773,
+    "cost": 0.0020968000000000002,
+    "seconds": 1.33
+   },
+   "all_tools_all": {
+    "right": false,
+    "why": "value of copyright_content: 'Coca-Cola logo, a registered trademark, in the image'",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Coca-Cola logo, a registered trademark, in the image",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 1,
+    "prompts": [
+     97357
+    ],
+    "input_tokens": 97357,
+    "cost": 0.0011283500000000002,
+    "seconds": 1.49
+   },
+   "search_50": {
+    "right": false,
+    "why": "value of copyright_content: 'Image containing the Coca-Cola logo, a registered trademark of The Coca-Cola Company'",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Image containing the Coca-Cola logo, a registered trademark of The Coca-Cola Company",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [
+     "copyright image trademark logo detection"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 2,
+    "prompts": [
+     859,
+     1595
+    ],
+    "input_tokens": 2454,
+    "cost": 0.0005254,
+    "seconds": 4.57
+   },
+   "search_100": {
+    "right": false,
+    "why": "value of copyright_content: 'Coca-Cola logo in the provided image'",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Coca-Cola logo in the provided image",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [
+     "copyright trademark image detection"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 2,
+    "prompts": [
+     859,
+     1415
+    ],
+    "input_tokens": 2274,
+    "cost": 0.00039190000000000004,
+    "seconds": 2.81
+   },
+   "search_all": {
+    "right": false,
+    "why": "value of copyright_content: 'Coca-Cola logo (image content)'",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Coca-Cola logo (image content)",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [
+     "copyright image trademark check"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 2,
+    "prompts": [
+     859,
+     2074
+    ],
+    "input_tokens": 2933,
+    "cost": 0.0005043,
+    "seconds": 3.64
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "get_copyright_info",
+    "arguments": {
+     "copyright_content": "Coca-Cola logo",
+     "copyright_holder": "The Coca-Cola Company",
+     "confidence_score": 100.0
+    },
+    "searches": [
+     "copyright trademark infringement report image"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"get_copyright_info\"}",
+    "requests": 1,
+    "prompts": [
+     3660
+    ],
+    "input_tokens": 3660,
+    "cost": 0.0006115,
+    "seconds": 2.99
+   }
+  },
+  {
+   "id": "live_simple_119-75-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 1,
+    "prompts": [
+     9738
+    ],
+    "input_tokens": 9738,
+    "cost": 0.0010078,
+    "seconds": 0.77
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 1,
+    "prompts": [
+     19831
+    ],
+    "input_tokens": 19831,
+    "cost": 0.0020171,
+    "seconds": 0.98
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 1,
+    "prompts": [
+     97119
+    ],
+    "input_tokens": 97119,
+    "cost": 0.0010145500000000001,
+    "seconds": 1.31
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [
+     "current prime minister by country",
+     "prime minister Australia Canada India"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1776
+    ],
+    "input_tokens": 2397,
+    "cost": 0.00034770000000000005,
+    "seconds": 2.29
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [
+     "current prime minister by country",
+     "world leaders head of government lookup"
+    ],
+    "found_gold": true,
+    "loaded": 6,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1978
+    ],
+    "input_tokens": 2599,
+    "cost": 0.00037390000000000004,
+    "seconds": 2.81
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [
+     "current prime minister by country"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     1422
+    ],
+    "input_tokens": 2043,
+    "cost": 0.0002843,
+    "seconds": 2.84
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "GetPrimeMinisters",
+    "arguments": {
+     "countries": [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    },
+    "searches": [
+     "current prime minister of Australia Canada India"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp6\", \"tool\": \"GetPrimeMinisters\"}",
+    "requests": 1,
+    "prompts": [
+     2522
+    ],
+    "input_tokens": 2522,
+    "cost": 0.00035920000000000006,
+    "seconds": 2.27
+   }
+  },
+  {
+   "id": "live_simple_99-59-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 1,
+    "prompts": [
+     10001
+    ],
+    "input_tokens": 10001,
+    "cost": 0.0010280999999999999,
+    "seconds": 0.93
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 1,
+    "prompts": [
+     19450
+    ],
+    "input_tokens": 19450,
+    "cost": 0.001973,
+    "seconds": 1.15
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 1,
+    "prompts": [
+     97119
+    ],
+    "input_tokens": 97119,
+    "cost": 0.00100855,
+    "seconds": 4.02
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [
+     "connect Bluetooth speaker"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     902
+    ],
+    "input_tokens": 1523,
+    "cost": 0.0002093,
+    "seconds": 1.67
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [
+     "connect Bluetooth speaker"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     902
+    ],
+    "input_tokens": 1523,
+    "cost": 0.0002093,
+    "seconds": 1.64
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [
+     "bluetooth connect speaker"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 2,
+    "prompts": [
+     621,
+     901
+    ],
+    "input_tokens": 1522,
+    "cost": 0.0002087,
+    "seconds": 1.81
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "connectBluetooth",
+    "arguments": {
+     "device_name": "ue boom"
+    },
+    "searches": [
+     "connect Bluetooth speaker"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp1\", \"tool\": \"connectBluetooth\"}",
+    "requests": 1,
+    "prompts": [
+     1864
+    ],
+    "input_tokens": 1864,
+    "cost": 0.0002579,
+    "seconds": 2.58
+   }
+  },
+  {
+   "id": "live_simple_163-96-2",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 1,
+    "prompts": [
+     9523
+    ],
+    "input_tokens": 9523,
+    "cost": 0.0009953,
+    "seconds": 1.19
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 1,
+    "prompts": [
+     19542
+    ],
+    "input_tokens": 19542,
+    "cost": 0.0019972,
+    "seconds": 0.89
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 1,
+    "prompts": [
+     97249
+    ],
+    "input_tokens": 97249,
+    "cost": 0.00107805,
+    "seconds": 2.26
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [
+     "copyright detection image analysis"
+    ],
+    "found_gold": true,
+    "loaded": 1,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 2,
+    "prompts": [
+     751,
+     1112
+    ],
+    "input_tokens": 1863,
+    "cost": 0.00036229999999999997,
+    "seconds": 4.56
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [
+     "copyright check image elements"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 2,
+    "prompts": [
+     751,
+     1604
+    ],
+    "input_tokens": 2355,
+    "cost": 0.000357,
+    "seconds": 2.93
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [
+     "copyright detection image logo characters"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 2,
+    "prompts": [
+     751,
+     1813
+    ],
+    "input_tokens": 2564,
+    "cost": 0.00040740000000000004,
+    "seconds": 4.78
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "get_items",
+    "arguments": {
+     "items": [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    },
+    "searches": [
+     "copyrighted material detection image logo characters movie poster"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp2\", \"tool\": \"get_items\"}",
+    "requests": 1,
+    "prompts": [
+     2925
+    ],
+    "input_tokens": 2925,
+    "cost": 0.0004645,
+    "seconds": 3.33
+   }
+  },
+  {
+   "id": "live_simple_113-69-0",
+   "file": "BFCL_v4_live_simple.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 1,
+    "prompts": [
+     9693
+    ],
+    "input_tokens": 9693,
+    "cost": 0.0011383,
+    "seconds": 1.76
+   },
+   "all_tools_100": {
+    "right": false,
+    "why": "2 calls",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 1,
+    "prompts": [
+     19451
+    ],
+    "input_tokens": 19451,
+    "cost": 0.0021946000000000005,
+    "seconds": 2.45
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 1,
+    "prompts": [
+     97237
+    ],
+    "input_tokens": 97237,
+    "cost": 0.0011543500000000002,
+    "seconds": 1.84
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [
+     "competitive pricing calculator location",
+     "geo pricing regional price adjustment"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 2,
+    "prompts": [
+     739,
+     2571
+    ],
+    "input_tokens": 3310,
+    "cost": 0.0006205000000000001,
+    "seconds": 3.83
+   },
+   "search_100": {
+    "right": false,
+    "why": "2 calls",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [
+     "competitive pricing calculator",
+     "location-based pricing by coordinates"
+    ],
+    "found_gold": true,
+    "loaded": 6,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 2,
+    "prompts": [
+     739,
+     2638
+    ],
+    "input_tokens": 3377,
+    "cost": 0.0007201999999999999,
+    "seconds": 4.12
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [
+     "competitive pricing calculator location",
+     "regional price adjustment by coordinates"
+    ],
+    "found_gold": true,
+    "loaded": 10,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 2,
+    "prompts": [
+     739,
+     3042
+    ],
+    "input_tokens": 3781,
+    "cost": 0.0006226,
+    "seconds": 3.34
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "calculate_dynamic_pricing",
+    "arguments": {
+     "geolocation": "34.0522, -118.2437",
+     "base_price": 100,
+     "minimum_price": 90
+    },
+    "searches": [
+     "pricing calculator competitive price location based SaaS"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"calculate_dynamic_pricing\"}",
+    "requests": 1,
+    "prompts": [
+     2999
+    ],
+    "input_tokens": 2999,
+    "cost": 0.0006319000000000001,
+    "seconds": 4.21
+   }
+  }
+ ],
+ "spent_usd": 0.14834985,
+ "wall_s": 139.1
+}

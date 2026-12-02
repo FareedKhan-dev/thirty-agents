@@ -1,0 +1,142 @@
+%% md
+## 19 · Wide research: the same facts for many entities, one worker each
+
+**Theory.** Some research questions ask for the same few facts about every member of a list: each company's founding
+year, each drug's approval date, each laureate's birthplace. One agent working down the list carries every page it has
+read in one context, which grows with every row. A wide research team gives each entity its
+own worker with a clean context and assembles the rows in code. Anthropic reported that a lead agent with parallel
+subagents "outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval", and that "multi-agent
+systems use about 15× more tokens than chats"
+([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)). Our team runs one Claude Haiku 5.5
+worker per person, and every cell must carry a quote, which the score checks against the page it came from. The baseline is one agent
+with the whole list and the same tools.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "list": (1.7, 4.4, "the list of people", "data"),
+    "split": (5.0, 4.4, "code: one task per person", "code"),
+    "workers": (8.4, 4.4, "worker per person, own context:\nread the page, fill one row", "llm"),
+    "pages": (8.4, 1.7, "saved Wikipedia pages,\npinned revisions", "tool"),
+    "table": (5.0, 1.7, "code: assemble the table,\ncheck every quote", "output"),
+}
+edges = [("list", "split", None), ("split", "workers", "in parallel"), ("workers", "pages", "read_page", "curved"),
+         ("pages", "workers", "page text", "curved"), ("workers", "table", "typed row with quotes")]
+draw_flow(nodes, edges, "ch19_flow", "Each person gets a worker with a clean context, and code builds the table",
+          "every worker reads one person's saved page and returns a typed row whose cells each carry a quote; code "
+          "assembles the rows and checks that every quote is on its page", size=(10.6, 5.0), box=(2.7, 0.85))
+
+%% md
+## The sample: twelve Physics laureates
+
+The list is every winner of the Nobel Prize in Physics from 2020 to 2024, taken from Wikidata (CC0) together with
+each person's date and place of birth as the reference. Each person's English Wikipedia article is saved once as plain
+text with its revision id (CC BY-SA 4.0, text by Wikipedia contributors), so every run reads the same pages. The free
+check keeps the people whose two reference facts both appear on their page: 12 of the 14. Anton Zeilinger drops out
+because Wikidata's place of birth for him has no English label and prints as an item id, which no text search can
+find, and Ferenc Krausz because his page does not name his birthplace.
+
+%% code
+# ---- the free check: which reference facts are written on each page ----
+import json
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import httpx
+
+from agents30 import config, fetch
+from agents30.agents import a19_wide as ch19
+from agents30.agents.a19_wide import (EFFORT, MAX_SINGLE, MAX_WORKER, PAGE_CHARS, READ, SUBMIT, SUBMIT_ROW, TASK,
+                                      _loop, _squash, date_forms, free_check, gold, pages, people_list, read_page,
+                                      run_designs, sample, score, single, team, worker)
+from agents30.clients import ClaudeClient
+
+client19 = ClaudeClient(ch19.CHAPTER)
+for r in free_check():
+    print(f"  {r['year']} {r['name']:<18} born {r['dob']}, {r['pob']:<24} on the page: date {r['dob_on_page']!s:<5} "
+          f"place {r['pob_on_page']!s:<5} ({r['chars']:,} characters, revision {pages()[r['title']]['revid']})")
+people19 = sample()
+print(f"\n  {len(people19)} of {len(gold())} people in the sample, "
+      f"{sum(len(read_page(p['title'])) for p in people19):,} characters of pages in all")
+
+%% md
+## The build
+
+Both designs run Claude Haiku 5.5 at effort medium with the same instruction and two tools: one reads a saved page by
+its title, and one submits the answer through a JSON schema whose cells each need a quote. The single agent gets all
+twelve people and submits the table. In the team, code starts one worker per person with that person alone and
+collects the rows:
+
+%% code @source agents30.agents.a19_wide:TASK,_loop,single,worker,team,score
+# ---- both designs on the twelve people, replayed from the cache ----
+res19 = run_designs(client19)
+for d, name in (("single", "one agent"), ("team", "one worker each")):
+    s = res19[d]["score"]
+    print(f"  {name:<16} rows {sum(x['row'] for x in s)}, dates {sum(x['date'] for x in s)}, places "
+          f"{sum(x['place'] for x in s)}, both quotes on the page {sum(x['quotes'] for x in s)} (of {len(s)}); "
+          f"{res19[d]['requests']} requests, {len(res19[d]['reads'])} pages read, largest prompt "
+          f"{res19[d]['prompt_tokens']:,} tokens, ${res19[d]['usd']:.4f}")
+    for x in s:
+        if not all((x["row"], x["date"], x["place"], x["quotes"])):
+            print(f"      missed: {x['name']} (place {x['place']}, quotes {x['quotes']})")
+print(f"  the team cost {res19['team']['usd'] / res19['single']['usd']:.2f} times the single agent")
+
+%% md
+The two designs tied. Each found all 12 people, gave every date right, and had both of a row's quotes found on the page for 11 rows.
+The single agent read all twelve pages in one turn and submitted in its second request, with a prompt of about 49,000
+tokens. The team made 24 requests whose largest prompt was about 10,000 tokens, and cost 28% more. Twelve short
+pages fit easily in one context, so the long-list failure the team exists for never had room to appear.
+
+%% code
+# ---- cells right, by design ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, ax = plt.subplots(figsize=(9.2, 3.2))
+parts19 = ("row", "date", "place", "quotes")
+for j, (d, c, name) in enumerate((("single", C1, "one agent"), ("team", C2, "one worker each"))):
+    vals = [sum(x[k] for x in res19[d]["score"]) for k in parts19]
+    ax.bar(np.arange(4) + (j - 0.5) * 0.36, vals, 0.34, color=c, label=name)
+    for k, v in enumerate(vals):
+        ax.text(k + (j - 0.5) * 0.36, v + 0.2, str(v), ha="center", fontsize=8, color=INK2)
+ax.set_xticks(range(4), ["row found", "date right", "place right", "quotes on the page"])
+ax.set_ylabel("people (of 12)")
+ax.set_ylim(0, 14.5)
+ax.legend(loc="upper right", fontsize=8, ncols=2)
+finish(fig, "ch19_results", "One agent and one worker per person tied on all twelve laureates",
+       "Nobel Prize in Physics 2020 to 2024, Claude Haiku 5.5, reference facts from Wikidata, pages saved from "
+       "Wikipedia; the miss in both is Alain Aspect's birthplace")
+
+%% md
+The miss is the same in both designs, and it is a flaw in our free check. It searched for the reference town as plain
+text, and "Agen" sits inside "Agenais", so Alain Aspect stayed in the sample although his page names no birth town:
+
+%% code
+# ---- Alain Aspect: the page, and what each design wrote ----
+text19 = pages()["Alain Aspect"]["text"]
+at19 = text19.find("Agenais")
+print(f"  the page: ...{text19[at19 - 50:at19 + 60]}...")
+for d in ("single", "team"):
+    row = next(x for x in res19[d]["rows"] if "Aspect" in x["name"])
+    print(f"  {d:<6} place: {row['place_of_birth']!r}\n         quote: {row['place_quote'][:150]}")
+
+%% md
+Both designs refused to invent a town and said the page does not give one, which is the right answer to the question
+as the page stands. The score counts it as a miss, and we leave the sample as it was run.
+
+## When to use it, and when not
+
+Use a team of workers when the list is long, the sources are long, or the work per entity needs many steps, so that
+one context would fill up and the late rows would get less care. Each worker's context stays small, and a failure in
+one row cannot spread to the others. For a dozen short pages, as here, one agent reads everything at once and matches
+the team for less. The team then only adds requests, so test the single agent on the real list length first.
+
+**Recap.** On twelve of the fourteen Physics laureates of 2020 to 2024, one Claude Haiku 5.5 agent and a team of one
+worker per person both got every date and 11 of 12 places, with both quotes found on the page for 11 rows. The single agent needed 2
+requests and the team 24, at 28% more cost. The shared miss is a page that names no town, which our free check let
+in. Next, a scribe that writes a clinical note only from facts it first pulled out of the conversation.

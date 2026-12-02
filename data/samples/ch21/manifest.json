@@ -1,0 +1,68 @@
+{
+ "files": {
+  "LICENSE": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/LICENSE",
+   "bytes": 1071,
+   "sha256": "3ab7e179a7f13027b7bc64293541f0e9beacca3701cade67fb8fce78c2d9317b",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:44+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "README.md": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/README.md",
+   "bytes": 7326,
+   "sha256": "b08125bfdbeadd5b6086aabe5534cc2c8778cbd203de843eae0186ebf1cb549d",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:45+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "abcd_sample.json": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/data/abcd_sample.json",
+   "bytes": 38934,
+   "sha256": "151e0c487493ab376bb5115538f3bfd6d2f460c94f9daa5cdf04e55bccdf4808",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:45+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "guidelines.json": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/data/guidelines.json",
+   "bytes": 95293,
+   "sha256": "9264557941df24fe075138a632a2345172971573124a354ccb2ceee2a12e4c2a",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:46+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "ontology.json": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/data/ontology.json",
+   "bytes": 5770,
+   "sha256": "2e1c1d763518ba084ada7f7bc8b54f0b489c81da3b170875cf9340891e06524c",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:47+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "kb.json": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/data/kb.json",
+   "bytes": 5186,
+   "sha256": "7b1cdb1002e3353451f9a3c3f389f1eabd8ae5d46c1d76f567c71819711f3857",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:23:47+00:00",
+   "note": "ABCD at commit 6b8700ce67c6"
+  },
+  "abcd_v1.1.json.gz": {
+   "url": "https://raw.githubusercontent.com/asappresearch/abcd/6b8700ce67c6b37b062dd7a60abc76d7ef832a97/data/abcd_v1.1.json.gz",
+   "bytes": 36985084,
+   "sha256": "2bdf53ac359543dcdc38d55bc6513e78df120363f8f44870716e909f4606de15",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:38:23+00:00",
+   "note": "ABCD v1.1 conversations, read once to draw the sample"
+  },
+  "joined_sample.json": {
+   "url": "https://github.com/asappresearch/abcd",
+   "bytes": 29221,
+   "sha256": "d055b5d129aa00eb66a73ee793b740b527a9aaef4f5556e5511d5840e1c18c7f",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:39:15+00:00",
+   "note": "5 joined test conversations (seed 0), built from abcd_v1.1.json.gz"
+  }
+ }
+}

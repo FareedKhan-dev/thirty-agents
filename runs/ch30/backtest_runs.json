@@ -1,0 +1,302 @@
+[
+ {
+  "time": "2026-10-31T13:00:00Z",
+  "release": "2026.10.30",
+  "released": "2026-10-30T17:02:45.3665Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7ccba8e1223ccec82d12c7736bf3fae11e5bee86/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01LzkanoGbn3ThnitDdfyQ5R",
+  "stop": "end_turn",
+  "cost": 0.0013370127777777778
+ },
+ {
+  "time": "2026-11-01T13:00:00Z",
+  "release": "2026.10.30",
+  "released": "2026-10-30T17:02:45.3665Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7ccba8e1223ccec82d12c7736bf3fae11e5bee86/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01B5rQuY1TKfa7MD6B5Cu3Sn",
+  "stop": "end_turn",
+  "cost": 0.0010653494444444445
+ },
+ {
+  "time": "2026-11-02T13:00:00Z",
+  "release": "2026.10.30",
+  "released": "2026-10-30T17:02:45.3665Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7ccba8e1223ccec82d12c7736bf3fae11e5bee86/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01Efvtf3bYTQPcLFnLZfXy1o",
+  "stop": "end_turn",
+  "cost": 0.00102098
+ },
+ {
+  "time": "2026-11-03T13:00:00Z",
+  "release": "2026.10.30",
+  "released": "2026-10-30T17:02:45.3665Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7ccba8e1223ccec82d12c7736bf3fae11e5bee86/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01FS3KUfsZLwuUvgASED9r6S",
+  "stop": "end_turn",
+  "cost": 0.00101621
+ },
+ {
+  "time": "2026-11-04T13:00:00Z",
+  "release": "2026.11.03",
+  "released": "2026-11-03T20:00:24.8741Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/fee9528c7588002b356d4f3288834169677d207b/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_014LYFxL8GE8p9HvoeAGP5M4",
+  "stop": "end_turn",
+  "cost": 0.0013014861111111111
+ },
+ {
+  "time": "2026-11-05T13:00:00Z",
+  "release": "2026.11.04",
+  "released": "2026-11-04T20:00:05.774Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7411529f9cf070b9c13a965fc6f3314a6b630c14/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01LLTyDpC9gQGRVqCZNdy7a5",
+  "stop": "end_turn",
+  "cost": 0.0018243800000000002
+ },
+ {
+  "time": "2026-11-06T13:00:00Z",
+  "release": "2026.11.04",
+  "released": "2026-11-04T20:00:05.774Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/7411529f9cf070b9c13a965fc6f3314a6b630c14/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01AH1SiRS64Jo7SB5d1Pi8SA",
+  "stop": "end_turn",
+  "cost": 0.0010561955555555556
+ },
+ {
+  "time": "2026-11-07T13:00:00Z",
+  "release": "2026.11.06",
+  "released": "2026-11-06T19:44:45.1797Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/e5b3a9b25050a8da26c96266c5bfe438ee0bdebc/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01Q2sQoNrZgEMDcJtdSWrdF4",
+  "stop": "end_turn",
+  "cost": 0.0013862122222222221
+ },
+ {
+  "time": "2026-11-08T13:00:00Z",
+  "release": "2026.11.06",
+  "released": "2026-11-06T19:44:45.1797Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/e5b3a9b25050a8da26c96266c5bfe438ee0bdebc/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01KPZfZAHBqNxJwP954gow1d",
+  "stop": "end_turn",
+  "cost": 0.0012055594444444447
+ },
+ {
+  "time": "2026-11-09T13:00:00Z",
+  "release": "2026.11.06",
+  "released": "2026-11-06T19:44:45.1797Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/e5b3a9b25050a8da26c96266c5bfe438ee0bdebc/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_014mEE8MdvEJcuWXpzQTyHiR",
+  "stop": "end_turn",
+  "cost": 0.0010444583333333334
+ },
+ {
+  "time": "2026-11-10T13:00:00Z",
+  "release": "2026.11.09",
+  "released": "2026-11-09T19:54:37.4945Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/2db0708eb3cd0aad3cecee8e072f34d8e011b3a6/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01JbUciNRpfBWNiwgLtxUMiQ",
+  "stop": "end_turn",
+  "cost": 0.002315412222222222
+ },
+ {
+  "time": "2026-11-11T13:00:00Z",
+  "release": "2026.11.10",
+  "released": "2026-11-10T19:03:29.8375Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/6b8d7ba579672e4f84e2b1f255724aa97c8455b4/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01NMvn1BpeA1SsL9Cbe4edNE",
+  "stop": "end_turn",
+  "cost": 0.002223426666666667
+ },
+ {
+  "time": "2026-11-12T13:00:00Z",
+  "release": "2026.11.10",
+  "released": "2026-11-10T19:03:29.8375Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/6b8d7ba579672e4f84e2b1f255724aa97c8455b4/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_017vFrJi9dtYGLYzjy4FzoPn",
+  "stop": "end_turn",
+  "cost": 0.0011139700000000002
+ },
+ {
+  "time": "2026-11-14T13:00:00Z",
+  "release": "2026.11.13",
+  "released": "2026-11-13T20:24:18.3008Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/574763c593fe6b0ba0fadd1805caa01cdc73deff/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01V8288ow9xYN8cHFxM5Eytc",
+  "stop": "end_turn",
+  "cost": 0.00119721
+ },
+ {
+  "time": "2026-11-14T15:00:00Z",
+  "release": "2026.11.13",
+  "released": "2026-11-13T20:24:18.3008Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/574763c593fe6b0ba0fadd1805caa01cdc73deff/known_exploited_vulnerabilities.json",
+  "retry": true,
+  "session": "sesn_01Qd6v65JBh47NksJQYAmKLG",
+  "stop": "end_turn",
+  "cost": 0.0010108694444444445
+ },
+ {
+  "time": "2026-11-15T13:00:00Z",
+  "release": "2026.11.13",
+  "released": "2026-11-13T20:24:18.3008Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/574763c593fe6b0ba0fadd1805caa01cdc73deff/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01Peh1PPpd1PoqbyUV7ez3Gy",
+  "stop": "end_turn",
+  "cost": 0.0010260366666666669
+ },
+ {
+  "time": "2026-11-16T13:00:00Z",
+  "release": "2026.11.13",
+  "released": "2026-11-13T20:24:18.3008Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/574763c593fe6b0ba0fadd1805caa01cdc73deff/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_015yaXcMWqjPtVJiwHvFx9RH",
+  "stop": "end_turn",
+  "cost": 0.0010327161111111111
+ },
+ {
+  "time": "2026-11-17T13:00:00Z",
+  "release": "2026.11.13",
+  "released": "2026-11-13T20:24:18.3008Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/574763c593fe6b0ba0fadd1805caa01cdc73deff/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01PkQCz2Vce2H2oH95fSYmcQ",
+  "stop": "end_turn",
+  "cost": 0.0010442938888888889
+ },
+ {
+  "time": "2026-11-18T13:00:00Z",
+  "release": "2026.11.17",
+  "released": "2026-11-17T17:53:15.5664Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/2b7b13557a4f585212ef3c4725cd2d8f7281d61a/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_016bioQHuP5uxgRd1MLwLsNh",
+  "stop": "end_turn",
+  "cost": 0.0012310227777777777
+ },
+ {
+  "time": "2026-11-19T13:00:00Z",
+  "release": "2026.11.18",
+  "released": "2026-11-18T19:17:41.0354Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/a705bb0fa3ba6fc554cf8694c9c321364a4a094e/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_019geB5tjKxQKxAMByoLFcgb",
+  "stop": "end_turn",
+  "cost": 0.0014735277777777778
+ },
+ {
+  "time": "2026-11-20T13:00:00Z",
+  "release": "2026.11.18",
+  "released": "2026-11-18T19:17:41.0354Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/a705bb0fa3ba6fc554cf8694c9c321364a4a094e/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01XbW8qbGgfTVTKXmpDp6oox",
+  "stop": "end_turn",
+  "cost": 0.001151327777777778
+ },
+ {
+  "time": "2026-11-21T13:00:00Z",
+  "release": "2026.11.20",
+  "released": "2026-11-20T17:48:39.1516Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/9c564f4dfa6dab393748a3b37038cde6a11b3585/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01NDDTXkhMKAncSfzAibPahR",
+  "stop": "end_turn",
+  "cost": 0.0010573911111111112
+ },
+ {
+  "time": "2026-11-22T13:00:00Z",
+  "release": "2026.11.20",
+  "released": "2026-11-20T17:48:39.1516Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/9c564f4dfa6dab393748a3b37038cde6a11b3585/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_014vK3Q8Uz97naKQztCJCYz4",
+  "stop": "end_turn",
+  "cost": 0.0010291844444444444
+ },
+ {
+  "time": "2026-11-23T13:00:00Z",
+  "release": "2026.11.20",
+  "released": "2026-11-20T17:48:39.1516Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/9c564f4dfa6dab393748a3b37038cde6a11b3585/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01L6C5BgATLUXaoy6KiuGFwU",
+  "stop": "end_turn",
+  "cost": 0.0008409944444444444
+ },
+ {
+  "time": "2026-11-24T13:00:00Z",
+  "release": "2026.11.23",
+  "released": "2026-11-23T19:43:55.7979Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/6192ecdda713e91373a589a5d0e71d9e6b31d872/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01DBF631sby2cACFQGPhN3hV",
+  "stop": "end_turn",
+  "cost": 0.0012625477777777779
+ },
+ {
+  "time": "2026-11-25T13:00:00Z",
+  "release": "2026.11.24",
+  "released": "2026-11-24T17:47:46.199Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/02cf8df0c1e2a06cc12842214d3c5e9b0ece97d9/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_012G3ajYsQULqBJo7uW5aNZc",
+  "stop": "end_turn",
+  "cost": 0.0014910650000000002
+ },
+ {
+  "time": "2026-11-25T15:00:00Z",
+  "release": "2026.11.24",
+  "released": "2026-11-24T17:47:46.199Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/02cf8df0c1e2a06cc12842214d3c5e9b0ece97d9/known_exploited_vulnerabilities.json",
+  "retry": true,
+  "session": "sesn_01Af9uE7o22tgw9D8mYPixyN",
+  "stop": "end_turn",
+  "cost": 0.0010800011111111111
+ },
+ {
+  "time": "2026-11-26T13:00:00Z",
+  "release": "2026.11.25",
+  "released": "2026-11-25T19:48:12.4344Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01BgWwNzdam11Vm4YSDFjA7v",
+  "stop": "end_turn",
+  "cost": 0.0014148544444444445
+ },
+ {
+  "time": "2026-11-27T13:00:00Z",
+  "release": "2026.11.25",
+  "released": "2026-11-25T19:48:12.4344Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01KxDSRX723ctkVrAHa5wEG2",
+  "stop": "end_turn",
+  "cost": 0.0009436872222222223
+ },
+ {
+  "time": "2026-11-29T13:00:00Z",
+  "release": "2026.11.27",
+  "released": "2026-11-27T18:03:12.5733Z",
+  "feed": "https://raw.githubusercontent.com/cisagov/kev-data/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json",
+  "retry": false,
+  "session": "sesn_01WLVCQ3FfRxoChfn5zokAFy",
+  "stop": "end_turn",
+  "cost": 0.0015300961111111113
+ }
+]

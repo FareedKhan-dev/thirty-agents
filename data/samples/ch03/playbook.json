@@ -1,0 +1,122 @@
+[
+ {
+  "rule": 1,
+  "category": "Non-Compete",
+  "description": "Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?",
+  "yes_in_sample": 7
+ },
+ {
+  "rule": 2,
+  "category": "Exclusivity",
+  "description": "Is there an exclusive dealing  commitment with the counterparty? This includes a commitment to procure all “requirements” from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on  collaborating or working with other parties), whether during the contract or  after the contract ends (or both).",
+  "yes_in_sample": 15
+ },
+ {
+  "rule": 3,
+  "category": "Competitive Restriction Exception",
+  "description": "This category includes the exceptions or carveouts to Non-Compete, Exclusivity and No-Solicit of Customers above.",
+  "yes_in_sample": 7
+ },
+ {
+  "rule": 4,
+  "category": "Termination for Convenience",
+  "description": "Can a party terminate this  contract without cause (solely by giving a notice and allowing a waiting  period to expire)?",
+  "yes_in_sample": 13
+ },
+ {
+  "rule": 5,
+  "category": "Rofr/Rofo/Rofn",
+  "description": "Is there a clause granting one party a right of first refusal, right of first offer or right of first negotiation to purchase, license, market, or distribute equity interest, technology, assets, products or services?",
+  "yes_in_sample": 10
+ },
+ {
+  "rule": 6,
+  "category": "Change of Control",
+  "description": "Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?",
+  "yes_in_sample": 7
+ },
+ {
+  "rule": 7,
+  "category": "Revenue/Profit Sharing",
+  "description": "Is one party required to share revenue or profit with the counterparty for any technology, goods, or services?",
+  "yes_in_sample": 11
+ },
+ {
+  "rule": 8,
+  "category": "Minimum Commitment",
+  "description": "Is there a minimum order size or minimum amount or units per-time period that one party must buy from the counterparty under the contract?",
+  "yes_in_sample": 18
+ },
+ {
+  "rule": 9,
+  "category": "Volume Restriction",
+  "description": "Is there a fee increase or consent requirement, etc. if one party’s use of the product/services exceeds certain threshold?",
+  "yes_in_sample": 7
+ },
+ {
+  "rule": 10,
+  "category": "IP Ownership Assignment",
+  "description": "Does intellectual property created  by one party become the property of the counterparty, either per the terms of the contract or upon the occurrence of certain events?",
+  "yes_in_sample": 9
+ },
+ {
+  "rule": 11,
+  "category": "Joint IP Ownership",
+  "description": "Is there any clause providing for joint or shared ownership of intellectual property between the parties to the contract?",
+  "yes_in_sample": 4
+ },
+ {
+  "rule": 12,
+  "category": "License Grant",
+  "description": "Does the contract contain a license granted by one party to its counterparty?",
+  "yes_in_sample": 19
+ },
+ {
+  "rule": 13,
+  "category": "Non-Transferable License",
+  "description": "Does the contract limit the ability of a party to transfer the license being granted to a third party?",
+  "yes_in_sample": 10
+ },
+ {
+  "rule": 14,
+  "category": "Irrevocable or Perpetual License",
+  "description": "Does the contract contain a  license grant that is irrevocable or perpetual?",
+  "yes_in_sample": 8
+ },
+ {
+  "rule": 15,
+  "category": "Post-Termination Services",
+  "description": "Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?",
+  "yes_in_sample": 12
+ },
+ {
+  "rule": 16,
+  "category": "Audit Rights",
+  "description": "Does a party have the right to  audit the books, records, or physical locations of the counterparty to ensure compliance with the contract?",
+  "yes_in_sample": 19
+ },
+ {
+  "rule": 17,
+  "category": "Uncapped Liability",
+  "description": "Is a party’s liability uncapped upon the breach of its obligation in the contract? This also includes uncap liability for a particular type of breach such as IP infringement or breach of confidentiality obligation.",
+  "yes_in_sample": 12
+ },
+ {
+  "rule": 18,
+  "category": "Liquidated Damages",
+  "description": "Does the contract contain a clause that would award either party liquidated damages for breach or a fee upon the termination of a contract (termination fee)?",
+  "yes_in_sample": 4
+ },
+ {
+  "rule": 19,
+  "category": "Insurance",
+  "description": "Is there a requirement for insurance that must be maintained by one party for the benefit of the counterparty?",
+  "yes_in_sample": 18
+ },
+ {
+  "rule": 20,
+  "category": "Covenant Not to Sue",
+  "description": "Is a party restricted from contesting the validity of the counterparty’s ownership of intellectual property or otherwise bringing a claim against the counterparty for matters unrelated to the contract?",
+  "yes_in_sample": 5
+ }
+]

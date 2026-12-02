@@ -1,0 +1,5422 @@
+[
+ {
+  "id": "ecoutils.get_profile",
+  "passing": [
+   "tests/test_ecoutils.py::test_basic",
+   "tests/test_ecoutils.py::test_scrub",
+   "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd",
+   "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host"
+  ],
+  "not_passing": [],
+  "lines": [
+   307,
+   308,
+   310,
+   312,
+   313,
+   315,
+   316,
+   319,
+   320,
+   321,
+   322,
+   323,
+   329,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   338,
+   339,
+   340,
+   341,
+   342,
+   344,
+   345,
+   346,
+   348,
+   350,
+   351,
+   352,
+   354
+  ],
+  "every": [
+   307,
+   308,
+   309,
+   310,
+   312,
+   313,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   323,
+   329,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   338,
+   339,
+   340,
+   341,
+   342,
+   344,
+   345,
+   346,
+   348,
+   350,
+   351,
+   352,
+   354
+  ],
+  "mutants": [
+   {
+    "id": "ecoutils.get_profile-m3",
+    "change": "return None",
+    "line": 354,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m13",
+    "change": "5 to 6",
+    "line": 328,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m1",
+    "change": "condition negated",
+    "line": 312,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m7",
+    "change": "3 to 4",
+    "line": 342,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m10",
+    "change": "2 to 3",
+    "line": 325,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m11",
+    "change": "3 to 4",
+    "line": 326,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m5",
+    "change": "0 to 1",
+    "line": 334,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m6",
+    "change": "1 to 2",
+    "line": 335,
+    "set": "filter"
+   },
+   {
+    "id": "ecoutils.get_profile-m8",
+    "change": "0 to 1",
+    "line": 323,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m0",
+    "change": "condition negated",
+    "line": 308,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m4",
+    "change": "False to True",
+    "line": 307,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m2",
+    "change": "condition negated",
+    "line": 348,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m12",
+    "change": "4 to 5",
+    "line": 327,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m9",
+    "change": "1 to 2",
+    "line": 324,
+    "set": "held_out"
+   },
+   {
+    "id": "ecoutils.get_profile-m14",
+    "change": "2 to 3",
+    "line": 342,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "ecoutils.get_profile-m3": [
+    "tests/test_ecoutils.py::test_basic",
+    "tests/test_ecoutils.py::test_scrub",
+    "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd",
+    "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host"
+   ],
+   "ecoutils.get_profile-m13": [
+    "tests/test_ecoutils.py::test_basic",
+    "tests/test_ecoutils.py::test_scrub",
+    "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd",
+    "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host"
+   ],
+   "ecoutils.get_profile-m1": [
+    "tests/test_ecoutils.py::test_scrub"
+   ],
+   "ecoutils.get_profile-m7": [],
+   "ecoutils.get_profile-m10": [],
+   "ecoutils.get_profile-m11": [],
+   "ecoutils.get_profile-m5": [],
+   "ecoutils.get_profile-m6": [],
+   "ecoutils.get_profile-m8": [],
+   "ecoutils.get_profile-m0": [
+    "tests/test_ecoutils.py::test_basic",
+    "tests/test_ecoutils.py::test_scrub",
+    "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd",
+    "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host"
+   ],
+   "ecoutils.get_profile-m4": [
+    "tests/test_ecoutils.py::test_basic"
+   ],
+   "ecoutils.get_profile-m2": [
+    "tests/test_ecoutils.py::test_basic",
+    "tests/test_ecoutils.py::test_scrub"
+   ],
+   "ecoutils.get_profile-m12": [],
+   "ecoutils.get_profile-m9": [],
+   "ecoutils.get_profile-m14": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "fileutils.iter_find_files",
+  "passing": [
+   "tests/test_fileutils.py::test_iter_find_files",
+   "tests/test_fileutils.py::test_iter_find_files_pathlike"
+  ],
+  "not_passing": [],
+  "lines": [
+   524,
+   526,
+   528,
+   529,
+   532,
+   533,
+   534,
+   535,
+   536,
+   537,
+   538,
+   546,
+   547,
+   548,
+   550,
+   551,
+   552
+  ],
+  "every": [
+   524,
+   525,
+   526,
+   528,
+   529,
+   530,
+   531,
+   532,
+   533,
+   534,
+   535,
+   536,
+   537,
+   538,
+   539,
+   540,
+   541,
+   542,
+   543,
+   544,
+   546,
+   547,
+   548,
+   549,
+   550,
+   551,
+   552
+  ],
+  "mutants": [
+   {
+    "id": "fileutils.iter_find_files-m6",
+    "change": "and to or",
+    "line": 536,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m9",
+    "change": "Gt to LtE",
+    "line": 536,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m10",
+    "change": "condition negated",
+    "line": 540,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m0",
+    "change": "condition negated",
+    "line": 524,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m13",
+    "change": "condition negated",
+    "line": 541,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m14",
+    "change": "and to or",
+    "line": 548,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m7",
+    "change": "condition negated",
+    "line": 547,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m15",
+    "change": "and to or",
+    "line": 541,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.iter_find_files-m2",
+    "change": "False to True",
+    "line": 492,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m3",
+    "change": "condition negated",
+    "line": 530,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m8",
+    "change": "IsNot to Is",
+    "line": 536,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m5",
+    "change": "condition negated",
+    "line": 538,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m12",
+    "change": "Sub to Add",
+    "line": 536,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m4",
+    "change": "condition negated",
+    "line": 536,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m1",
+    "change": "condition negated",
+    "line": 528,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.iter_find_files-m11",
+    "change": "condition negated",
+    "line": 548,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "fileutils.iter_find_files-m6": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m9": [
+    "tests/test_fileutils.py::test_iter_find_files"
+   ],
+   "fileutils.iter_find_files-m10": [],
+   "fileutils.iter_find_files-m0": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m13": [],
+   "fileutils.iter_find_files-m14": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m7": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m15": [],
+   "fileutils.iter_find_files-m2": [],
+   "fileutils.iter_find_files-m3": [],
+   "fileutils.iter_find_files-m8": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m5": [],
+   "fileutils.iter_find_files-m12": [],
+   "fileutils.iter_find_files-m4": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m1": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ],
+   "fileutils.iter_find_files-m11": [
+    "tests/test_fileutils.py::test_iter_find_files",
+    "tests/test_fileutils.py::test_iter_find_files_pathlike"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "fileutils.rotate_file",
+  "passing": [
+   "tests/test_fileutils.py::test_rotate_file_full_rotation",
+   "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+   "tests/test_fileutils.py::test_rotate_file_no_rotation",
+   "tests/test_fileutils.py::test_rotate_file_one_rotation"
+  ],
+  "not_passing": [],
+  "lines": [
+   704,
+   706,
+   707,
+   708,
+   711,
+   712,
+   713,
+   714,
+   715,
+   717,
+   719,
+   720,
+   721,
+   722,
+   723,
+   725,
+   726,
+   728
+  ],
+  "every": [
+   704,
+   705,
+   706,
+   707,
+   708,
+   709,
+   711,
+   712,
+   713,
+   714,
+   715,
+   717,
+   719,
+   720,
+   721,
+   722,
+   723,
+   725,
+   726,
+   728
+  ],
+  "mutants": [
+   {
+    "id": "fileutils.rotate_file-m3",
+    "change": "condition negated",
+    "line": 725,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m7",
+    "change": "Add to Sub",
+    "line": 719,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m11",
+    "change": "Add to Sub",
+    "line": 713,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m13",
+    "change": "1 to 2",
+    "line": 725,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m6",
+    "change": "condition negated",
+    "line": 714,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m2",
+    "change": "condition negated",
+    "line": 708,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m14",
+    "change": "1 to 2",
+    "line": 726,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m5",
+    "change": "Lt to GtE",
+    "line": 704,
+    "set": "filter"
+   },
+   {
+    "id": "fileutils.rotate_file-m15",
+    "change": "1 to 2",
+    "line": 720,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m8",
+    "change": "condition negated",
+    "line": 721,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m10",
+    "change": "1 to 2",
+    "line": 713,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m1",
+    "change": "condition negated",
+    "line": 706,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m9",
+    "change": "1 to 2",
+    "line": 704,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m4",
+    "change": "5 to 6",
+    "line": 695,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m0",
+    "change": "condition negated",
+    "line": 704,
+    "set": "held_out"
+   },
+   {
+    "id": "fileutils.rotate_file-m12",
+    "change": "1 to 2",
+    "line": 713,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "fileutils.rotate_file-m3": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m7": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m11": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext"
+   ],
+   "fileutils.rotate_file-m13": [],
+   "fileutils.rotate_file-m6": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m2": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m14": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext"
+   ],
+   "fileutils.rotate_file-m5": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_no_rotation",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m15": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m8": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m10": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m1": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_no_rotation",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m9": [],
+   "fileutils.rotate_file-m4": [],
+   "fileutils.rotate_file-m0": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_no_rotation",
+    "tests/test_fileutils.py::test_rotate_file_one_rotation"
+   ],
+   "fileutils.rotate_file-m12": [
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "formatutils.get_format_args",
+  "passing": [
+   "tests/test_formatutils.py::test_get_fstr_args"
+  ],
+  "not_passing": [],
+  "lines": [
+   164,
+   165,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   176,
+   177,
+   178,
+   179,
+   180,
+   182,
+   183,
+   184,
+   187,
+   188,
+   190,
+   191,
+   192
+  ],
+  "every": [
+   164,
+   165,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   190,
+   191,
+   192
+  ],
+  "mutants": [
+   {
+    "id": "formatutils.get_format_args-m7",
+    "change": "condition negated",
+    "line": 190,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m2",
+    "change": "condition negated",
+    "line": 177,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m3",
+    "change": "NotIn to In",
+    "line": 168,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m4",
+    "change": "IsNot to Is",
+    "line": 177,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m0",
+    "change": "return None",
+    "line": 192,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m1",
+    "change": "condition negated",
+    "line": 168,
+    "set": "filter"
+   },
+   {
+    "id": "formatutils.get_format_args-m8",
+    "change": "1 to 2",
+    "line": 180,
+    "set": "held_out"
+   },
+   {
+    "id": "formatutils.get_format_args-m10",
+    "change": "0 to 1",
+    "line": 183,
+    "set": "held_out"
+   },
+   {
+    "id": "formatutils.get_format_args-m11",
+    "change": "1 to 2",
+    "line": 178,
+    "set": "held_out"
+   },
+   {
+    "id": "formatutils.get_format_args-m6",
+    "change": "Gt to LtE",
+    "line": 180,
+    "set": "held_out"
+   },
+   {
+    "id": "formatutils.get_format_args-m5",
+    "change": "condition negated",
+    "line": 180,
+    "set": "held_out"
+   },
+   {
+    "id": "formatutils.get_format_args-m9",
+    "change": "IsNot to Is",
+    "line": 190,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "formatutils.get_format_args-m7": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m2": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m3": [],
+   "formatutils.get_format_args-m4": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m0": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m1": [],
+   "formatutils.get_format_args-m8": [],
+   "formatutils.get_format_args-m10": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m11": [],
+   "formatutils.get_format_args-m6": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m5": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ],
+   "formatutils.get_format_args-m9": [
+    "tests/test_formatutils.py::test_get_fstr_args"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "funcutils.format_invocation",
+  "passing": [
+   "tests/test_funcutils.py::test_format_invocation"
+  ],
+  "not_passing": [],
+  "lines": [
+   322,
+   323,
+   325,
+   326,
+   327,
+   328,
+   331,
+   333,
+   334,
+   335,
+   336,
+   338
+  ],
+  "every": [
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   330,
+   331,
+   333,
+   334,
+   335,
+   336,
+   338
+  ],
+  "mutants": [
+   {
+    "id": "funcutils.format_invocation-m4",
+    "change": "or to and",
+    "line": 325,
+    "set": "filter"
+   },
+   {
+    "id": "funcutils.format_invocation-m5",
+    "change": "and to or",
+    "line": 334,
+    "set": "filter"
+   },
+   {
+    "id": "funcutils.format_invocation-m1",
+    "change": "condition negated",
+    "line": 327,
+    "set": "filter"
+   },
+   {
+    "id": "funcutils.format_invocation-m0",
+    "change": "condition negated",
+    "line": 323,
+    "set": "held_out"
+   },
+   {
+    "id": "funcutils.format_invocation-m2",
+    "change": "condition negated",
+    "line": 334,
+    "set": "held_out"
+   },
+   {
+    "id": "funcutils.format_invocation-m3",
+    "change": "return None",
+    "line": 338,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "funcutils.format_invocation-m4": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ],
+   "funcutils.format_invocation-m5": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ],
+   "funcutils.format_invocation-m1": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ],
+   "funcutils.format_invocation-m0": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ],
+   "funcutils.format_invocation-m2": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ],
+   "funcutils.format_invocation-m3": [
+    "tests/test_funcutils.py::test_format_invocation"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.backoff_iter",
+  "passing": [
+   "tests/test_iterutils.py::test_backoff_repeat"
+  ],
+  "not_passing": [],
+  "lines": [
+   639,
+   640,
+   641,
+   642,
+   644,
+   646,
+   648,
+   650,
+   660,
+   662,
+   667,
+   668,
+   669,
+   670,
+   673,
+   674,
+   675,
+   677,
+   679
+  ],
+  "every": [
+   639,
+   640,
+   641,
+   642,
+   643,
+   644,
+   645,
+   646,
+   647,
+   648,
+   649,
+   650,
+   651,
+   652,
+   653,
+   654,
+   656,
+   658,
+   659,
+   660,
+   661,
+   662,
+   663,
+   664,
+   665,
+   667,
+   668,
+   669,
+   670,
+   671,
+   672,
+   673,
+   674,
+   675,
+   676,
+   677,
+   678,
+   679,
+   680,
+   681
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.backoff_iter-m36",
+    "change": "Add to Sub",
+    "line": 658,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m5",
+    "change": "condition negated",
+    "line": 660,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m45",
+    "change": "Sub to Add",
+    "line": 672,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m1",
+    "change": "condition negated",
+    "line": 644,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m31",
+    "change": "condition negated",
+    "line": 677,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m39",
+    "change": "LtE to Gt",
+    "line": 664,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m3",
+    "change": "condition negated",
+    "line": 648,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m38",
+    "change": "LtE to Gt",
+    "line": 664,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m29",
+    "change": "1 to 2",
+    "line": 674,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m44",
+    "change": "Add to Sub",
+    "line": 659,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m24",
+    "change": "Lt to GtE",
+    "line": 660,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m12",
+    "change": "Lt to GtE",
+    "line": 648,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.backoff_iter-m27",
+    "change": "Lt to GtE",
+    "line": 668,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m10",
+    "change": "Lt to GtE",
+    "line": 644,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m4",
+    "change": "condition negated",
+    "line": 650,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m25",
+    "change": "0 to 1",
+    "line": 667,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m14",
+    "change": "condition negated",
+    "line": 652,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m46",
+    "change": "1 to 2",
+    "line": 659,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m21",
+    "change": "Eq to NotEq",
+    "line": 652,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m7",
+    "change": "condition negated",
+    "line": 668,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m33",
+    "change": "1 to 2",
+    "line": 651,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m22",
+    "change": "condition negated",
+    "line": 653,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m32",
+    "change": "Gt to LtE",
+    "line": 679,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.backoff_iter-m42",
+    "change": "Lt to GtE",
+    "line": 677,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.backoff_iter-m36": [],
+   "iterutils.backoff_iter-m5": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m45": [],
+   "iterutils.backoff_iter-m1": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m31": [],
+   "iterutils.backoff_iter-m39": [],
+   "iterutils.backoff_iter-m3": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m38": [],
+   "iterutils.backoff_iter-m29": [],
+   "iterutils.backoff_iter-m44": [],
+   "iterutils.backoff_iter-m24": [],
+   "iterutils.backoff_iter-m12": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m27": [],
+   "iterutils.backoff_iter-m10": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m4": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m25": [],
+   "iterutils.backoff_iter-m14": [],
+   "iterutils.backoff_iter-m46": [],
+   "iterutils.backoff_iter-m21": [],
+   "iterutils.backoff_iter-m7": [
+    "tests/test_iterutils.py::test_backoff_repeat"
+   ],
+   "iterutils.backoff_iter-m33": [],
+   "iterutils.backoff_iter-m22": [],
+   "iterutils.backoff_iter-m32": [],
+   "iterutils.backoff_iter-m42": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.chunk_ranges",
+  "passing": [
+   "tests/test_iterutils.py::test_chunk_ranges"
+  ],
+  "not_passing": [],
+  "lines": [
+   389,
+   391,
+   392,
+   394,
+   397,
+   399,
+   400,
+   402,
+   403,
+   404,
+   405,
+   406,
+   408,
+   409,
+   411,
+   412
+  ],
+  "every": [
+   389,
+   391,
+   392,
+   394,
+   397,
+   399,
+   400,
+   402,
+   403,
+   404,
+   405,
+   406,
+   408,
+   409,
+   411,
+   412
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.chunk_ranges-m18",
+    "change": "Sub to Add",
+    "line": 401,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m5",
+    "change": "condition negated",
+    "line": 402,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m7",
+    "change": "Sub to Add",
+    "line": 400,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m22",
+    "change": "Add to Sub",
+    "line": 403,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m11",
+    "change": "GtE to Lt",
+    "line": 411,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m6",
+    "change": "condition negated",
+    "line": 411,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m13",
+    "change": "False to True",
+    "line": 393,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m20",
+    "change": "Add to Sub",
+    "line": 406,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m12",
+    "change": "False to True",
+    "line": 390,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m8",
+    "change": "NotEq to Eq",
+    "line": 402,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m10",
+    "change": "Sub to Add",
+    "line": 408,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m3",
+    "change": "False to True",
+    "line": 361,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m14",
+    "change": "False to True",
+    "line": 395,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m17",
+    "change": "Add to Sub",
+    "line": 411,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m16",
+    "change": "Sub to Add",
+    "line": 406,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m2",
+    "change": "0 to 1",
+    "line": 361,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m21",
+    "change": "Add to Sub",
+    "line": 409,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m1",
+    "change": "0 to 1",
+    "line": 361,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m15",
+    "change": "GtE to Lt",
+    "line": 404,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m0",
+    "change": "condition negated",
+    "line": 399,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m19",
+    "change": "Add to Sub",
+    "line": 404,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m9",
+    "change": "condition negated",
+    "line": 404,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.chunk_ranges-m4",
+    "change": "Add to Sub",
+    "line": 397,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.chunk_ranges-m18": [],
+   "iterutils.chunk_ranges-m5": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m7": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m22": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m11": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m6": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m13": [],
+   "iterutils.chunk_ranges-m20": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m12": [],
+   "iterutils.chunk_ranges-m8": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m10": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m3": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m14": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m17": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m16": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m2": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m21": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m1": [],
+   "iterutils.chunk_ranges-m15": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m0": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m19": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m9": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ],
+   "iterutils.chunk_ranges-m4": [
+    "tests/test_iterutils.py::test_chunk_ranges"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.default_exit",
+  "passing": [
+   "tests/test_iterutils.py::TestRemap::test_add_length",
+   "tests/test_iterutils.py::TestRemap::test_path",
+   "tests/test_iterutils.py::TestRemap::test_sort_all_lists"
+  ],
+  "not_passing": [],
+  "lines": [
+   1078,
+   1079,
+   1080,
+   1081,
+   1082,
+   1083,
+   1084,
+   1087,
+   1088,
+   1089,
+   1090,
+   1091,
+   1092,
+   1095
+  ],
+  "every": [
+   1078,
+   1079,
+   1080,
+   1081,
+   1082,
+   1083,
+   1084,
+   1085,
+   1086,
+   1087,
+   1088,
+   1089,
+   1090,
+   1091,
+   1092,
+   1094,
+   1095
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.default_exit-m2",
+    "change": "condition negated",
+    "line": 1081,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.default_exit-m0",
+    "change": "condition negated",
+    "line": 1079,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.default_exit-m1",
+    "change": "return None",
+    "line": 1095,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.default_exit-m3",
+    "change": "condition negated",
+    "line": 1087,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.default_exit-m2": [
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists"
+   ],
+   "iterutils.default_exit-m0": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists"
+   ],
+   "iterutils.default_exit-m1": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists"
+   ],
+   "iterutils.default_exit-m3": [
+    "tests/test_iterutils.py::TestRemap::test_path"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.get_path",
+  "passing": [
+   "tests/test_iterutils.py::TestGetPath::test_depth_one",
+   "tests/test_iterutils.py::TestGetPath::test_depth_two"
+  ],
+  "not_passing": [],
+  "lines": [
+   1358,
+   1359,
+   1360,
+   1361,
+   1362,
+   1363,
+   1364,
+   1365,
+   1367,
+   1370,
+   1371,
+   1372,
+   1382
+  ],
+  "every": [
+   1358,
+   1359,
+   1360,
+   1361,
+   1362,
+   1363,
+   1364,
+   1365,
+   1366,
+   1367,
+   1370,
+   1371,
+   1372,
+   1373,
+   1374,
+   1375,
+   1377,
+   1378,
+   1379,
+   1380,
+   1381,
+   1382
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.get_path-m1",
+    "change": "return None",
+    "line": 1382,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.get_path-m0",
+    "change": "condition negated",
+    "line": 1358,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.get_path-m4",
+    "change": "Is to IsNot",
+    "line": 1379,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.get_path-m5",
+    "change": "condition negated",
+    "line": 1374,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.get_path-m3",
+    "change": "return None",
+    "line": 1381,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.get_path-m2",
+    "change": "condition negated",
+    "line": 1379,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.get_path-m1": [
+    "tests/test_iterutils.py::TestGetPath::test_depth_one",
+    "tests/test_iterutils.py::TestGetPath::test_depth_two"
+   ],
+   "iterutils.get_path-m0": [
+    "tests/test_iterutils.py::TestGetPath::test_depth_one",
+    "tests/test_iterutils.py::TestGetPath::test_depth_two"
+   ],
+   "iterutils.get_path-m4": [],
+   "iterutils.get_path-m5": [],
+   "iterutils.get_path-m3": [],
+   "iterutils.get_path-m2": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.partition",
+  "passing": [
+   "tests/test_iterutils.py::test_partition_default",
+   "tests/test_iterutils.py::test_partition_multiple"
+  ],
+  "not_passing": [],
+  "lines": [
+   796,
+   799,
+   800,
+   802,
+   803,
+   806,
+   807,
+   809,
+   810,
+   811,
+   812,
+   813,
+   815,
+   817
+  ],
+  "every": [
+   796,
+   797,
+   799,
+   800,
+   801,
+   802,
+   803,
+   804,
+   806,
+   807,
+   809,
+   810,
+   811,
+   812,
+   813,
+   815,
+   817
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.partition-m11",
+    "change": "1 to 2",
+    "line": 815,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m1",
+    "change": "return None",
+    "line": 817,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m10",
+    "change": "1 to 2",
+    "line": 807,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m7",
+    "change": "condition negated",
+    "line": 811,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m2",
+    "change": "condition negated",
+    "line": 800,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m5",
+    "change": "return None",
+    "line": 801,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.partition-m9",
+    "change": "False to True",
+    "line": 801,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.partition-m4",
+    "change": "Add to Sub",
+    "line": 806,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.partition-m6",
+    "change": "return None",
+    "line": 803,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.partition-m0",
+    "change": "condition negated",
+    "line": 796,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.partition-m3",
+    "change": "condition negated",
+    "line": 802,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.partition-m8",
+    "change": "Add to Sub",
+    "line": 807,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.partition-m11": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m1": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m10": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m7": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m2": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m5": [],
+   "iterutils.partition-m9": [],
+   "iterutils.partition-m4": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m6": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m0": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m3": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ],
+   "iterutils.partition-m8": [
+    "tests/test_iterutils.py::test_partition_default",
+    "tests/test_iterutils.py::test_partition_multiple"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.remap",
+  "passing": [
+   "tests/test_iterutils.py::TestRemap::test_add_length",
+   "tests/test_iterutils.py::TestRemap::test_basic_clone",
+   "tests/test_iterutils.py::TestRemap::test_basic_upper",
+   "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+   "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+   "tests/test_iterutils.py::TestRemap::test_drop_nones",
+   "tests/test_iterutils.py::TestRemap::test_duperef",
+   "tests/test_iterutils.py::TestRemap::test_empty",
+   "tests/test_iterutils.py::TestRemap::test_item_drop",
+   "tests/test_iterutils.py::TestRemap::test_namedtuple",
+   "tests/test_iterutils.py::TestRemap::test_noncallables",
+   "tests/test_iterutils.py::TestRemap::test_path",
+   "tests/test_iterutils.py::TestRemap::test_prepop",
+   "tests/test_iterutils.py::TestRemap::test_remap_file",
+   "tests/test_iterutils.py::TestRemap::test_remap_set",
+   "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+   "tests/test_iterutils.py::TestRemap::test_root_selfref",
+   "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+   "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+   "tests/test_iterutils.py::TestRemap::test_unremappable"
+  ],
+  "not_passing": [],
+  "lines": [
+   1211,
+   1212,
+   1213,
+   1214,
+   1215,
+   1216,
+   1217,
+   1218,
+   1219,
+   1221,
+   1223,
+   1225,
+   1227,
+   1230,
+   1231,
+   1232,
+   1233,
+   1234,
+   1235,
+   1236,
+   1237,
+   1238,
+   1239,
+   1242,
+   1243,
+   1245,
+   1246,
+   1247,
+   1248,
+   1249,
+   1251,
+   1253,
+   1254,
+   1256,
+   1257,
+   1262,
+   1264,
+   1265,
+   1266,
+   1267,
+   1268,
+   1269,
+   1270,
+   1271,
+   1273,
+   1274,
+   1276,
+   1278,
+   1279,
+   1281,
+   1282,
+   1283,
+   1284,
+   1285,
+   1286,
+   1287,
+   1289,
+   1290,
+   1291,
+   1292,
+   1297,
+   1298,
+   1299,
+   1300,
+   1301
+  ],
+  "every": [
+   1211,
+   1212,
+   1213,
+   1214,
+   1215,
+   1216,
+   1217,
+   1218,
+   1219,
+   1220,
+   1221,
+   1222,
+   1223,
+   1224,
+   1225,
+   1227,
+   1228,
+   1230,
+   1231,
+   1232,
+   1233,
+   1234,
+   1235,
+   1236,
+   1237,
+   1238,
+   1239,
+   1240,
+   1242,
+   1243,
+   1244,
+   1245,
+   1246,
+   1247,
+   1248,
+   1249,
+   1251,
+   1252,
+   1253,
+   1254,
+   1255,
+   1256,
+   1257,
+   1258,
+   1260,
+   1262,
+   1264,
+   1265,
+   1266,
+   1267,
+   1268,
+   1269,
+   1270,
+   1271,
+   1272,
+   1273,
+   1274,
+   1276,
+   1278,
+   1279,
+   1280,
+   1281,
+   1282,
+   1283,
+   1284,
+   1285,
+   1286,
+   1287,
+   1288,
+   1289,
+   1290,
+   1291,
+   1292,
+   1293,
+   1297,
+   1298,
+   1299,
+   1300,
+   1301
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.remap-m19",
+    "change": "condition negated",
+    "line": 1239,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m41",
+    "change": "Is to IsNot",
+    "line": 1290,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m29",
+    "change": "condition negated",
+    "line": 1262,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m28",
+    "change": "condition negated",
+    "line": 1254,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m36",
+    "change": "condition negated",
+    "line": 1266,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m23",
+    "change": "Is to IsNot",
+    "line": 1274,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m25",
+    "change": "condition negated",
+    "line": 1292,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m12",
+    "change": "condition negated",
+    "line": 1274,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m24",
+    "change": "condition negated",
+    "line": 1286,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m2",
+    "change": "condition negated",
+    "line": 1215,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m18",
+    "change": "Is to IsNot",
+    "line": 1235,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m27",
+    "change": "condition negated",
+    "line": 1251,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.remap-m44",
+    "change": "True to False",
+    "line": 1285,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m47",
+    "change": "1 to 2",
+    "line": 1298,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m31",
+    "change": "Is to IsNot",
+    "line": 1286,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m4",
+    "change": "condition negated",
+    "line": 1223,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m6",
+    "change": "condition negated",
+    "line": 1232,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m7",
+    "change": "return None",
+    "line": 1301,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m11",
+    "change": "condition negated",
+    "line": 1235,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m45",
+    "change": "True to False",
+    "line": 1290,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m22",
+    "change": "condition negated",
+    "line": 1248,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m10",
+    "change": "condition negated",
+    "line": 1221,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m30",
+    "change": "condition negated",
+    "line": 1279,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.remap-m40",
+    "change": "False to True",
+    "line": 1286,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.remap-m19": [],
+   "iterutils.remap-m41": [
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m29": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+    "tests/test_iterutils.py::TestRemap::test_unremappable"
+   ],
+   "iterutils.remap-m28": [],
+   "iterutils.remap-m36": [
+    "tests/test_iterutils.py::TestRemap::test_path"
+   ],
+   "iterutils.remap-m23": [
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m25": [],
+   "iterutils.remap-m12": [
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m24": [
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m2": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m18": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_namedtuple",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m27": [],
+   "iterutils.remap-m44": [
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m47": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m31": [
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m4": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m6": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_namedtuple",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+    "tests/test_iterutils.py::TestRemap::test_unremappable"
+   ],
+   "iterutils.remap-m7": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m11": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_namedtuple",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref"
+   ],
+   "iterutils.remap-m45": [
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ],
+   "iterutils.remap-m22": [
+    "tests/test_iterutils.py::TestRemap::test_add_length",
+    "tests/test_iterutils.py::TestRemap::test_basic_clone",
+    "tests/test_iterutils.py::TestRemap::test_basic_upper",
+    "tests/test_iterutils.py::TestRemap::test_collector_pattern",
+    "tests/test_iterutils.py::TestRemap::test_dict_to_omd",
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_duperef",
+    "tests/test_iterutils.py::TestRemap::test_empty",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_namedtuple",
+    "tests/test_iterutils.py::TestRemap::test_path",
+    "tests/test_iterutils.py::TestRemap::test_prepop",
+    "tests/test_iterutils.py::TestRemap::test_remap_file",
+    "tests/test_iterutils.py::TestRemap::test_remap_set",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit",
+    "tests/test_iterutils.py::TestRemap::test_root_selfref",
+    "tests/test_iterutils.py::TestRemap::test_sort_all_lists",
+    "tests/test_iterutils.py::TestRemap::test_sub_selfref",
+    "tests/test_iterutils.py::TestRemap::test_unremappable"
+   ],
+   "iterutils.remap-m10": [],
+   "iterutils.remap-m30": [],
+   "iterutils.remap-m40": [
+    "tests/test_iterutils.py::TestRemap::test_drop_nones",
+    "tests/test_iterutils.py::TestRemap::test_item_drop",
+    "tests/test_iterutils.py::TestRemap::test_reraise_visit"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "iterutils.windowed_iter",
+  "passing": [
+   "tests/test_iterutils.py::test_windowed_filled"
+  ],
+  "not_passing": [],
+  "lines": [
+   494,
+   495,
+   496,
+   497,
+   498,
+   499,
+   500,
+   501,
+   502,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509,
+   510
+  ],
+  "every": [
+   494,
+   495,
+   496,
+   497,
+   498,
+   499,
+   500,
+   501,
+   502,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509,
+   510
+  ],
+  "mutants": [
+   {
+    "id": "iterutils.windowed_iter-m2",
+    "change": "Is to IsNot",
+    "line": 495,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.windowed_iter-m0",
+    "change": "condition negated",
+    "line": 495,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.windowed_iter-m3",
+    "change": "return None",
+    "line": 502,
+    "set": "filter"
+   },
+   {
+    "id": "iterutils.windowed_iter-m4",
+    "change": "return None",
+    "line": 501,
+    "set": "held_out"
+   },
+   {
+    "id": "iterutils.windowed_iter-m1",
+    "change": "return None",
+    "line": 510,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "iterutils.windowed_iter-m2": [
+    "tests/test_iterutils.py::test_windowed_filled"
+   ],
+   "iterutils.windowed_iter-m0": [
+    "tests/test_iterutils.py::test_windowed_filled"
+   ],
+   "iterutils.windowed_iter-m3": [
+    "tests/test_iterutils.py::test_windowed_filled"
+   ],
+   "iterutils.windowed_iter-m4": [
+    "tests/test_iterutils.py::test_windowed_filled"
+   ],
+   "iterutils.windowed_iter-m1": [
+    "tests/test_iterutils.py::test_windowed_filled"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "jsonutils.reverse_iter_lines",
+  "passing": [
+   "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+   "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+   "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+  ],
+  "not_passing": [],
+  "lines": [
+   77,
+   80,
+   81,
+   82,
+   83,
+   84,
+   86,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   100,
+   102,
+   104,
+   105,
+   106,
+   107,
+   108
+  ],
+  "every": [
+   77,
+   80,
+   81,
+   82,
+   83,
+   84,
+   86,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108
+  ],
+  "mutants": [
+   {
+    "id": "jsonutils.reverse_iter_lines-m16",
+    "change": "2 to 3",
+    "line": 100,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m17",
+    "change": "0 to 1",
+    "line": 104,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m5",
+    "change": "Lt to GtE",
+    "line": 92,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m14",
+    "change": "Eq to NotEq",
+    "line": 100,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m8",
+    "change": "0 to 1",
+    "line": 92,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m19",
+    "change": "1 to 2",
+    "line": 104,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m9",
+    "change": "Add to Sub",
+    "line": 97,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m7",
+    "change": "condition negated",
+    "line": 102,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m0",
+    "change": "condition negated",
+    "line": 88,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m12",
+    "change": "0 to 1",
+    "line": 89,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m11",
+    "change": "Eq to NotEq",
+    "line": 102,
+    "set": "filter"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m1",
+    "change": "condition negated",
+    "line": 92,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m15",
+    "change": "0 to 1",
+    "line": 106,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m18",
+    "change": "0 to 1",
+    "line": 100,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m6",
+    "change": "condition negated",
+    "line": 100,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m2",
+    "change": "condition negated",
+    "line": 107,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m20",
+    "change": "1 to 2",
+    "line": 102,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m3",
+    "change": "True to False",
+    "line": 51,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m4",
+    "change": "or to and",
+    "line": 77,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m13",
+    "change": "Lt to GtE",
+    "line": 100,
+    "set": "held_out"
+   },
+   {
+    "id": "jsonutils.reverse_iter_lines-m10",
+    "change": "or to and",
+    "line": 100,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "jsonutils.reverse_iter_lines-m16": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m17": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m5": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m14": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m8": [],
+   "jsonutils.reverse_iter_lines-m19": [],
+   "jsonutils.reverse_iter_lines-m9": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m7": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m0": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m12": [],
+   "jsonutils.reverse_iter_lines-m11": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m1": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m15": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m18": [],
+   "jsonutils.reverse_iter_lines-m6": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m2": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m20": [],
+   "jsonutils.reverse_iter_lines-m3": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m4": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m13": [
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding"
+   ],
+   "jsonutils.reverse_iter_lines-m10": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "namedutils.namedlist",
+  "passing": [
+   "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+   "tests/test_namedutils.py::test_empty_type_name_raises_value_error",
+   "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+  ],
+  "not_passing": [],
+  "lines": [
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   320,
+   321,
+   322,
+   323,
+   326,
+   329,
+   332,
+   333,
+   334,
+   337,
+   339,
+   342,
+   343,
+   344,
+   345,
+   346,
+   348,
+   350,
+   352,
+   355,
+   356,
+   358,
+   362,
+   368,
+   369,
+   372,
+   379,
+   380,
+   381,
+   385
+  ],
+  "every": [
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   319,
+   320,
+   321,
+   322,
+   323,
+   326,
+   327,
+   329,
+   330,
+   332,
+   333,
+   334,
+   335,
+   337,
+   338,
+   339,
+   342,
+   343,
+   344,
+   345,
+   346,
+   348,
+   350,
+   352,
+   353,
+   355,
+   356,
+   357,
+   358,
+   362,
+   368,
+   369,
+   370,
+   371,
+   372,
+   379,
+   380,
+   381,
+   382,
+   383,
+   385
+  ],
+  "mutants": [
+   {
+    "id": "namedutils.namedlist-m23",
+    "change": "0 to 1",
+    "line": 329,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m16",
+    "change": "In to NotIn",
+    "line": 337,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m15",
+    "change": "and to or",
+    "line": 334,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m10",
+    "change": "condition negated",
+    "line": 334,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m17",
+    "change": "or to and",
+    "line": 313,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m24",
+    "change": "Add to Sub",
+    "line": 371,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m6",
+    "change": "Add to Sub",
+    "line": 321,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m28",
+    "change": "Eq to NotEq",
+    "line": 322,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m14",
+    "change": "or to and",
+    "line": 322,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m5",
+    "change": "False to True",
+    "line": 282,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m22",
+    "change": "Add to Sub",
+    "line": 371,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m26",
+    "change": "or to and",
+    "line": 313,
+    "set": "filter"
+   },
+   {
+    "id": "namedutils.namedlist-m12",
+    "change": "return None",
+    "line": 358,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m0",
+    "change": "condition negated",
+    "line": 307,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m27",
+    "change": "0 to 1",
+    "line": 316,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m19",
+    "change": "1 to 2",
+    "line": 380,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m18",
+    "change": "1 to 2",
+    "line": 345,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m2",
+    "change": "condition negated",
+    "line": 352,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m25",
+    "change": "or to and",
+    "line": 322,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m7",
+    "change": "condition negated",
+    "line": 322,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m4",
+    "change": "False to True",
+    "line": 282,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m13",
+    "change": "condition negated",
+    "line": 313,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m8",
+    "change": "condition negated",
+    "line": 326,
+    "set": "held_out"
+   },
+   {
+    "id": "namedutils.namedlist-m20",
+    "change": "In to NotIn",
+    "line": 318,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "namedutils.namedlist-m23": [],
+   "namedutils.namedlist-m16": [],
+   "namedutils.namedlist-m15": [],
+   "namedutils.namedlist-m10": [],
+   "namedutils.namedlist-m17": [],
+   "namedutils.namedlist-m24": [],
+   "namedutils.namedlist-m6": [],
+   "namedutils.namedlist-m28": [
+    "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+   ],
+   "namedutils.namedlist-m14": [
+    "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+    "tests/test_namedutils.py::test_empty_type_name_raises_value_error",
+    "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+   ],
+   "namedutils.namedlist-m5": [
+    "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+    "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+   ],
+   "namedutils.namedlist-m22": [],
+   "namedutils.namedlist-m26": [],
+   "namedutils.namedlist-m12": [],
+   "namedutils.namedlist-m0": [
+    "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+    "tests/test_namedutils.py::test_empty_type_name_raises_value_error",
+    "tests/test_namedutils.py::test_invalid_character_still_raises_value_error"
+   ],
+   "namedutils.namedlist-m27": [],
+   "namedutils.namedlist-m19": [],
+   "namedutils.namedlist-m18": [],
+   "namedutils.namedlist-m2": [],
+   "namedutils.namedlist-m25": [],
+   "namedutils.namedlist-m7": [],
+   "namedutils.namedlist-m4": [],
+   "namedutils.namedlist-m13": [],
+   "namedutils.namedlist-m8": [],
+   "namedutils.namedlist-m20": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "pathutils.augpath",
+  "passing": [
+   "tests/test_pathutils.py::test_augpath",
+   "tests/test_pathutils.py::test_augpath_multidot"
+  ],
+  "not_passing": [],
+  "lines": [
+   112,
+   113,
+   115,
+   116,
+   117,
+   120,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   129,
+   130,
+   131
+  ],
+  "every": [
+   112,
+   113,
+   115,
+   116,
+   117,
+   120,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   129,
+   130,
+   131
+  ],
+  "mutants": [
+   {
+    "id": "pathutils.augpath-m8",
+    "change": "Is to IsNot",
+    "line": 126,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m14",
+    "change": "1 to 2",
+    "line": 117,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m1",
+    "change": "condition negated",
+    "line": 122,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m11",
+    "change": "Eq to NotEq",
+    "line": 117,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m13",
+    "change": "1 to 2",
+    "line": 117,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m4",
+    "change": "return None",
+    "line": 131,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m9",
+    "change": "1 to 2",
+    "line": 115,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m10",
+    "change": "0 to 1",
+    "line": 116,
+    "set": "filter"
+   },
+   {
+    "id": "pathutils.augpath-m2",
+    "change": "condition negated",
+    "line": 124,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m3",
+    "change": "condition negated",
+    "line": 126,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m0",
+    "change": "condition negated",
+    "line": 113,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m7",
+    "change": "Is to IsNot",
+    "line": 124,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m6",
+    "change": "Is to IsNot",
+    "line": 122,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m12",
+    "change": "Add to Sub",
+    "line": 117,
+    "set": "held_out"
+   },
+   {
+    "id": "pathutils.augpath-m5",
+    "change": "False to True",
+    "line": 54,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "pathutils.augpath-m8": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m14": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m1": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m11": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m13": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m4": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m9": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m10": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m2": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m3": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m0": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m7": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m6": [
+    "tests/test_pathutils.py::test_augpath",
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m12": [
+    "tests/test_pathutils.py::test_augpath_multidot"
+   ],
+   "pathutils.augpath-m5": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "strutils.args2cmd",
+  "passing": [
+   "tests/test_strutils.py::test_args2cmd_sep"
+  ],
+  "not_passing": [],
+  "lines": [
+   821,
+   846,
+   847,
+   848,
+   849,
+   852,
+   853,
+   855,
+   856,
+   857,
+   859,
+   860,
+   863,
+   870,
+   873,
+   876,
+   879,
+   880,
+   881,
+   883
+  ],
+  "every": [
+   821,
+   846,
+   847,
+   848,
+   849,
+   852,
+   853,
+   855,
+   856,
+   857,
+   859,
+   860,
+   862,
+   863,
+   865,
+   866,
+   867,
+   870,
+   871,
+   872,
+   873,
+   876,
+   877,
+   879,
+   880,
+   881,
+   883
+  ],
+  "mutants": [
+   {
+    "id": "strutils.args2cmd-m15",
+    "change": "Mult to FloorDiv",
+    "line": 865,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m2",
+    "change": "condition negated",
+    "line": 852,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m13",
+    "change": "condition negated",
+    "line": 870,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m9",
+    "change": "In to NotIn",
+    "line": 855,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m14",
+    "change": "Mult to FloorDiv",
+    "line": 865,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m5",
+    "change": "condition negated",
+    "line": 879,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m12",
+    "change": "Eq to NotEq",
+    "line": 863,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m7",
+    "change": "condition negated",
+    "line": 860,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m3",
+    "change": "condition negated",
+    "line": 856,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.args2cmd-m1",
+    "change": "False to True",
+    "line": 847,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m0",
+    "change": "return None",
+    "line": 883,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m16",
+    "change": "2 to 3",
+    "line": 865,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m8",
+    "change": "In to NotIn",
+    "line": 855,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m4",
+    "change": "condition negated",
+    "line": 876,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m6",
+    "change": "or to and",
+    "line": 855,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m11",
+    "change": "condition negated",
+    "line": 863,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.args2cmd-m10",
+    "change": "Eq to NotEq",
+    "line": 860,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "strutils.args2cmd-m15": [],
+   "strutils.args2cmd-m2": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m13": [],
+   "strutils.args2cmd-m9": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m14": [],
+   "strutils.args2cmd-m5": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m12": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m7": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m3": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m1": [],
+   "strutils.args2cmd-m0": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m16": [],
+   "strutils.args2cmd-m8": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m4": [],
+   "strutils.args2cmd-m6": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m11": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "strutils.args2cmd-m10": [
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "strutils.ellipsize",
+  "passing": [
+   "tests/test_strutils.py::test_ellipsize"
+  ],
+  "not_passing": [],
+  "lines": [
+   1367,
+   1368,
+   1370,
+   1371,
+   1372,
+   1373,
+   1374,
+   1376,
+   1377,
+   1378,
+   1379,
+   1380,
+   1382,
+   1386,
+   1388,
+   1389,
+   1391
+  ],
+  "every": [
+   1367,
+   1368,
+   1370,
+   1371,
+   1372,
+   1373,
+   1374,
+   1376,
+   1377,
+   1378,
+   1379,
+   1380,
+   1381,
+   1382,
+   1386,
+   1388,
+   1389,
+   1390,
+   1391
+  ],
+  "mutants": [
+   {
+    "id": "strutils.ellipsize-m2",
+    "change": "condition negated",
+    "line": 1374,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m7",
+    "change": "LtE to Gt",
+    "line": 1367,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m11",
+    "change": "LtE to Gt",
+    "line": 1374,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m30",
+    "change": "1 to 2",
+    "line": 1379,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m24",
+    "change": "Add to Sub",
+    "line": 1390,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m25",
+    "change": "1 to 2",
+    "line": 1373,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m31",
+    "change": "Eq to NotEq",
+    "line": 1382,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m27",
+    "change": "In to NotIn",
+    "line": 1380,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m22",
+    "change": "or to and",
+    "line": 1380,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m21",
+    "change": "0 to 1",
+    "line": 1378,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m9",
+    "change": "return None",
+    "line": 1371,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m26",
+    "change": "Sub to Add",
+    "line": 1379,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.ellipsize-m10",
+    "change": "Sub to Add",
+    "line": 1372,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m20",
+    "change": "Add to Sub",
+    "line": 1376,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m29",
+    "change": "and to or",
+    "line": 1382,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m28",
+    "change": "1 to 2",
+    "line": 1381,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m23",
+    "change": "condition negated",
+    "line": 1382,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m37",
+    "change": "2 to 3",
+    "line": 1382,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m34",
+    "change": "Gt to LtE",
+    "line": 1382,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m4",
+    "change": "condition negated",
+    "line": 1389,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m14",
+    "change": "condition negated",
+    "line": 1380,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m19",
+    "change": "0 to 1",
+    "line": 1374,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m8",
+    "change": "LtE to Gt",
+    "line": 1370,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.ellipsize-m0",
+    "change": "condition negated",
+    "line": 1367,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "strutils.ellipsize-m2": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m7": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m11": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m30": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m24": [],
+   "strutils.ellipsize-m25": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m31": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m27": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m22": [],
+   "strutils.ellipsize-m21": [],
+   "strutils.ellipsize-m9": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m26": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m10": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m20": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m29": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m28": [],
+   "strutils.ellipsize-m23": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m37": [],
+   "strutils.ellipsize-m34": [],
+   "strutils.ellipsize-m4": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m14": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m19": [],
+   "strutils.ellipsize-m8": [
+    "tests/test_strutils.py::test_ellipsize"
+   ],
+   "strutils.ellipsize-m0": [
+    "tests/test_strutils.py::test_ellipsize"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "strutils.format_int_list",
+  "passing": [
+   "tests/test_strutils.py::test_format_int_list"
+  ],
+  "not_passing": [],
+  "lines": [
+   942,
+   943,
+   945,
+   948,
+   949,
+   952,
+   953,
+   956,
+   957,
+   960,
+   961,
+   964,
+   965,
+   966,
+   974,
+   977,
+   978,
+   981,
+   982,
+   983,
+   993,
+   994,
+   995,
+   998,
+   999,
+   1002,
+   1003,
+   1005,
+   1006,
+   1008,
+   1010
+  ],
+  "every": [
+   942,
+   943,
+   945,
+   948,
+   949,
+   952,
+   953,
+   956,
+   957,
+   960,
+   961,
+   964,
+   965,
+   966,
+   970,
+   974,
+   977,
+   978,
+   981,
+   982,
+   983,
+   987,
+   993,
+   994,
+   995,
+   998,
+   999,
+   1002,
+   1003,
+   1005,
+   1006,
+   1008,
+   1010
+  ],
+  "mutants": [
+   {
+    "id": "strutils.format_int_list-m16",
+    "change": "Sub to Add",
+    "line": 953,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m20",
+    "change": "Eq to NotEq",
+    "line": 977,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m14",
+    "change": "Gt to LtE",
+    "line": 998,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m6",
+    "change": "condition negated",
+    "line": 952,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m17",
+    "change": "Eq to NotEq",
+    "line": 956,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m29",
+    "change": "0 to 1",
+    "line": 974,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m8",
+    "change": "condition negated",
+    "line": 998,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m7",
+    "change": "Eq to NotEq",
+    "line": 993,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m30",
+    "change": "1 to 2",
+    "line": 981,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m27",
+    "change": "Gt to LtE",
+    "line": 981,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m10",
+    "change": "Gt to LtE",
+    "line": 952,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m5",
+    "change": "Lt to GtE",
+    "line": 948,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.format_int_list-m15",
+    "change": "1 to 2",
+    "line": 952,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m23",
+    "change": "Add to Sub",
+    "line": 1006,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m21",
+    "change": "condition negated",
+    "line": 981,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m0",
+    "change": "condition negated",
+    "line": 1005,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m3",
+    "change": "condition negated",
+    "line": 948,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m13",
+    "change": "1 to 2",
+    "line": 993,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m1",
+    "change": "return None",
+    "line": 1010,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m22",
+    "change": "1 to 2",
+    "line": 998,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m28",
+    "change": "1 to 2",
+    "line": 960,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m19",
+    "change": "Sub to Add",
+    "line": 974,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m4",
+    "change": "condition negated",
+    "line": 993,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.format_int_list-m31",
+    "change": "1 to 2",
+    "line": 953,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "strutils.format_int_list-m16": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m20": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m14": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m6": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m17": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m29": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m8": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m7": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m30": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m27": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m10": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m5": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m15": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m23": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m21": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m0": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m3": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m13": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m1": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m22": [],
+   "strutils.format_int_list-m28": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m19": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m4": [
+    "tests/test_strutils.py::test_format_int_list"
+   ],
+   "strutils.format_int_list-m31": [
+    "tests/test_strutils.py::test_format_int_list"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "strutils.singularize",
+  "passing": [
+   "tests/test_strutils.py::test_singularize_double_s"
+  ],
+  "not_passing": [],
+  "lines": [
+   215,
+   216,
+   219,
+   220,
+   222,
+   224,
+   226,
+   228,
+   229,
+   230,
+   236,
+   239
+  ],
+  "every": [
+   215,
+   216,
+   217,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   236,
+   238,
+   239
+  ],
+  "mutants": [
+   {
+    "id": "strutils.singularize-m19",
+    "change": "return None",
+    "line": 236,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m18",
+    "change": "Eq to NotEq",
+    "line": 228,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m14",
+    "change": "NotIn to In",
+    "line": 226,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m25",
+    "change": "2 to 3",
+    "line": 229,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m17",
+    "change": "condition negated",
+    "line": 230,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m16",
+    "change": "and to or",
+    "line": 228,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m15",
+    "change": "Add to Sub",
+    "line": 227,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m12",
+    "change": "and to or",
+    "line": 226,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m21",
+    "change": "4 to 5",
+    "line": 226,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m5",
+    "change": "condition negated",
+    "line": 222,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m8",
+    "change": "condition negated",
+    "line": 224,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m4",
+    "change": "return None",
+    "line": 217,
+    "set": "filter"
+   },
+   {
+    "id": "strutils.singularize-m9",
+    "change": "Eq to NotEq",
+    "line": 224,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m6",
+    "change": "In to NotIn",
+    "line": 216,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m3",
+    "change": "or to and",
+    "line": 216,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m20",
+    "change": "1 to 2",
+    "line": 225,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m11",
+    "change": "2 to 3",
+    "line": 224,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m0",
+    "change": "condition negated",
+    "line": 216,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m13",
+    "change": "condition negated",
+    "line": 228,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m23",
+    "change": "3 to 4",
+    "line": 227,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m10",
+    "change": "condition negated",
+    "line": 226,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m24",
+    "change": "3 to 4",
+    "line": 228,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m7",
+    "change": "return None",
+    "line": 223,
+    "set": "held_out"
+   },
+   {
+    "id": "strutils.singularize-m26",
+    "change": "1 to 2",
+    "line": 238,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "strutils.singularize-m19": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m18": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m14": [],
+   "strutils.singularize-m25": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m17": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m16": [],
+   "strutils.singularize-m15": [],
+   "strutils.singularize-m12": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m21": [],
+   "strutils.singularize-m5": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m8": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m4": [],
+   "strutils.singularize-m9": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m6": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m3": [],
+   "strutils.singularize-m20": [],
+   "strutils.singularize-m11": [],
+   "strutils.singularize-m0": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m13": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m23": [],
+   "strutils.singularize-m10": [
+    "tests/test_strutils.py::test_singularize_double_s"
+   ],
+   "strutils.singularize-m24": [],
+   "strutils.singularize-m7": [],
+   "strutils.singularize-m26": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "timeutils.daterange",
+  "passing": [
+   "tests/test_timeutils.py::test_daterange_datetime_hourly",
+   "tests/test_timeutils.py::test_daterange_infinite",
+   "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+   "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+   "tests/test_timeutils.py::test_daterange_wrong_direction",
+   "tests/test_timeutils.py::test_daterange_years",
+   "tests/test_timeutils.py::test_daterange_years_step"
+  ],
+  "not_passing": [],
+  "lines": [
+   364,
+   366,
+   368,
+   369,
+   370,
+   371,
+   373,
+   374,
+   375,
+   376,
+   377,
+   382,
+   384,
+   385,
+   386,
+   387,
+   389,
+   391,
+   392,
+   393,
+   394,
+   396,
+   397,
+   404,
+   405,
+   406,
+   407,
+   408,
+   410,
+   411,
+   412,
+   413,
+   415,
+   420,
+   421
+  ],
+  "every": [
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   373,
+   374,
+   375,
+   376,
+   377,
+   379,
+   382,
+   384,
+   385,
+   386,
+   387,
+   389,
+   391,
+   392,
+   393,
+   394,
+   396,
+   397,
+   404,
+   405,
+   406,
+   407,
+   408,
+   410,
+   411,
+   412,
+   413,
+   414,
+   415,
+   420,
+   421
+  ],
+  "mutants": [
+   {
+    "id": "timeutils.daterange-m10",
+    "change": "condition negated",
+    "line": 376,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m2",
+    "change": "condition negated",
+    "line": 374,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m18",
+    "change": "condition negated",
+    "line": 413,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m27",
+    "change": "and to or",
+    "line": 415,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m31",
+    "change": "IsNot to Is",
+    "line": 415,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m32",
+    "change": "GtE to Lt",
+    "line": 415,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m11",
+    "change": "Mult to FloorDiv",
+    "line": 382,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m3",
+    "change": "condition negated",
+    "line": 391,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m12",
+    "change": "condition negated",
+    "line": 385,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m17",
+    "change": "and to or",
+    "line": 407,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m19",
+    "change": "condition negated",
+    "line": 415,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m26",
+    "change": "Eq to NotEq",
+    "line": 413,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.daterange-m40",
+    "change": "Sub to Add",
+    "line": 415,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m14",
+    "change": "Is to IsNot",
+    "line": 391,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m25",
+    "change": "NotEq to Eq",
+    "line": 407,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m4",
+    "change": "condition negated",
+    "line": 405,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m35",
+    "change": "Add to Sub",
+    "line": 386,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m23",
+    "change": "IsNot to Is",
+    "line": 407,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m30",
+    "change": "Gt to LtE",
+    "line": 407,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m20",
+    "change": "12 to 13",
+    "line": 382,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m21",
+    "change": "Add to Sub",
+    "line": 389,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m43",
+    "change": "1 to 2",
+    "line": 388,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m8",
+    "change": "False to True",
+    "line": 310,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.daterange-m22",
+    "change": "LtE to Gt",
+    "line": 393,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "timeutils.daterange-m10": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly"
+   ],
+   "timeutils.daterange-m2": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m18": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m27": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m31": [
+    "tests/test_timeutils.py::test_daterange_infinite"
+   ],
+   "timeutils.daterange-m32": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m11": [
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m3": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m12": [
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m17": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m19": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m26": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m40": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m14": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m25": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m4": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m35": [
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m23": [
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_wrong_direction"
+   ],
+   "timeutils.daterange-m30": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m20": [
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m21": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_infinite",
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_wrong_direction"
+   ],
+   "timeutils.daterange-m43": [
+    "tests/test_timeutils.py::test_daterange_step_does_not_advance",
+    "tests/test_timeutils.py::test_daterange_wrong_direction",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ],
+   "timeutils.daterange-m8": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_with_same_start_stop"
+   ],
+   "timeutils.daterange-m22": [
+    "tests/test_timeutils.py::test_daterange_datetime_hourly",
+    "tests/test_timeutils.py::test_daterange_years",
+    "tests/test_timeutils.py::test_daterange_years_step"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "timeutils.decimal_relative_time",
+  "passing": [
+   "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+  ],
+  "not_passing": [],
+  "lines": [
+   234,
+   235,
+   236,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247
+  ],
+  "every": [
+   234,
+   235,
+   236,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248
+  ],
+  "mutants": [
+   {
+    "id": "timeutils.decimal_relative_time-m5",
+    "change": "Is to IsNot",
+    "line": 234,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m11",
+    "change": "1 to 2",
+    "line": 242,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m4",
+    "change": "True to False",
+    "line": 202,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m0",
+    "change": "condition negated",
+    "line": 234,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m3",
+    "change": "0 to 1",
+    "line": 202,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m2",
+    "change": "return None",
+    "line": 248,
+    "set": "filter"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m9",
+    "change": "return None",
+    "line": 247,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m6",
+    "change": "condition negated",
+    "line": 235,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m7",
+    "change": "Sub to Add",
+    "line": 239,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m10",
+    "change": "Is to IsNot",
+    "line": 235,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m8",
+    "change": "Sub to Add",
+    "line": 242,
+    "set": "held_out"
+   },
+   {
+    "id": "timeutils.decimal_relative_time-m1",
+    "change": "condition negated",
+    "line": 246,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "timeutils.decimal_relative_time-m5": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m11": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m4": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m0": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m3": [],
+   "timeutils.decimal_relative_time-m2": [],
+   "timeutils.decimal_relative_time-m9": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m6": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m7": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m10": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m8": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "timeutils.decimal_relative_time-m1": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "typeutils.make_sentinel",
+  "passing": [
+   "tests/test_typeutils.py::test_sentinel_copy"
+  ],
+  "not_passing": [],
+  "lines": [
+   74,
+   75,
+   76,
+   77,
+   79,
+   84,
+   85,
+   88,
+   91,
+   92,
+   94,
+   95,
+   97,
+   98,
+   99,
+   100,
+   103,
+   105
+  ],
+  "every": [
+   74,
+   75,
+   76,
+   77,
+   79,
+   80,
+   81,
+   82,
+   84,
+   85,
+   86,
+   88,
+   89,
+   91,
+   92,
+   94,
+   95,
+   97,
+   98,
+   99,
+   100,
+   101,
+   103,
+   105
+  ],
+  "mutants": [
+   {
+    "id": "typeutils.make_sentinel-m14",
+    "change": "NotIn to In",
+    "line": 100,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m5",
+    "change": "return None",
+    "line": 82,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m0",
+    "change": "condition negated",
+    "line": 97,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m9",
+    "change": "or to and",
+    "line": 100,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m11",
+    "change": "return None",
+    "line": 86,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m12",
+    "change": "False to True",
+    "line": 89,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m7",
+    "change": "return None",
+    "line": 92,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m3",
+    "change": "condition negated",
+    "line": 100,
+    "set": "filter"
+   },
+   {
+    "id": "typeutils.make_sentinel-m1",
+    "change": "return None",
+    "line": 105,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m4",
+    "change": "condition negated",
+    "line": 80,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m10",
+    "change": "return None",
+    "line": 81,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m8",
+    "change": "return None",
+    "line": 95,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m2",
+    "change": "condition negated",
+    "line": 84,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m6",
+    "change": "return None",
+    "line": 89,
+    "set": "held_out"
+   },
+   {
+    "id": "typeutils.make_sentinel-m13",
+    "change": "1 to 2",
+    "line": 98,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "typeutils.make_sentinel-m14": [],
+   "typeutils.make_sentinel-m5": [],
+   "typeutils.make_sentinel-m0": [],
+   "typeutils.make_sentinel-m9": [],
+   "typeutils.make_sentinel-m11": [],
+   "typeutils.make_sentinel-m12": [],
+   "typeutils.make_sentinel-m7": [
+    "tests/test_typeutils.py::test_sentinel_copy"
+   ],
+   "typeutils.make_sentinel-m3": [],
+   "typeutils.make_sentinel-m1": [],
+   "typeutils.make_sentinel-m4": [],
+   "typeutils.make_sentinel-m10": [],
+   "typeutils.make_sentinel-m8": [
+    "tests/test_typeutils.py::test_sentinel_copy"
+   ],
+   "typeutils.make_sentinel-m2": [],
+   "typeutils.make_sentinel-m6": [],
+   "typeutils.make_sentinel-m13": []
+  },
+  "stopped": []
+ },
+ {
+  "id": "urlutils.find_all_links",
+  "passing": [
+   "tests/test_urlutils.py::test_find_all_links",
+   "tests/test_urlutils.py::test_find_all_links_basic"
+  ],
+  "not_passing": [],
+  "lines": [
+   169,
+   170,
+   171,
+   172,
+   174,
+   175,
+   178,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   194,
+   197,
+   198,
+   201,
+   204,
+   205,
+   206,
+   207,
+   209
+  ],
+  "every": [
+   169,
+   170,
+   171,
+   172,
+   174,
+   175,
+   176,
+   178,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   192,
+   193,
+   194,
+   195,
+   197,
+   198,
+   201,
+   202,
+   204,
+   205,
+   206,
+   207,
+   209
+  ],
+  "mutants": [
+   {
+    "id": "urlutils.find_all_links-m16",
+    "change": "1 to 2",
+    "line": 181,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m20",
+    "change": "1 to 2",
+    "line": 175,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m7",
+    "change": "and to or",
+    "line": 175,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m0",
+    "change": "condition negated",
+    "line": 204,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m11",
+    "change": "Lt to GtE",
+    "line": 182,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m12",
+    "change": "condition negated",
+    "line": 189,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m1",
+    "change": "return None",
+    "line": 209,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m18",
+    "change": "NotIn to In",
+    "line": 194,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m15",
+    "change": "1 to 2",
+    "line": 181,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m17",
+    "change": "0 to 1",
+    "line": 186,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m13",
+    "change": "and to or",
+    "line": 194,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m19",
+    "change": "1 to 2",
+    "line": 176,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.find_all_links-m4",
+    "change": "condition negated",
+    "line": 182,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m10",
+    "change": "condition negated",
+    "line": 194,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m9",
+    "change": "condition negated",
+    "line": 188,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m2",
+    "change": "False to True",
+    "line": 136,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m8",
+    "change": "and to or",
+    "line": 182,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m14",
+    "change": "condition negated",
+    "line": 201,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m5",
+    "change": "condition negated",
+    "line": 206,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m6",
+    "change": "0 to 1",
+    "line": 170,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m21",
+    "change": "Add to Sub",
+    "line": 190,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m3",
+    "change": "condition negated",
+    "line": 175,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.find_all_links-m22",
+    "change": "Add to Sub",
+    "line": 190,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "urlutils.find_all_links-m16": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m20": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m7": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m0": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m11": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m12": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m1": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m18": [],
+   "urlutils.find_all_links-m15": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m17": [],
+   "urlutils.find_all_links-m13": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m19": [],
+   "urlutils.find_all_links-m4": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m10": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m9": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m2": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m8": [
+    "tests/test_urlutils.py::test_find_all_links",
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m14": [
+    "tests/test_urlutils.py::test_find_all_links_basic"
+   ],
+   "urlutils.find_all_links-m5": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m6": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m21": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m3": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ],
+   "urlutils.find_all_links-m22": [
+    "tests/test_urlutils.py::test_find_all_links"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "urlutils.parse_qsl",
+  "passing": [
+   "tests/test_urlutils.py::test_parse_qsl_encoding"
+  ],
+  "not_passing": [],
+  "lines": [
+   956,
+   957,
+   958,
+   959,
+   961,
+   962,
+   967,
+   968,
+   969,
+   970,
+   971
+  ],
+  "every": [
+   956,
+   957,
+   958,
+   959,
+   960,
+   961,
+   962,
+   963,
+   964,
+   966,
+   967,
+   968,
+   969,
+   970,
+   971
+  ],
+  "mutants": [
+   {
+    "id": "urlutils.parse_qsl-m5",
+    "change": "condition negated",
+    "line": 963,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_qsl-m3",
+    "change": "condition negated",
+    "line": 962,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_qsl-m1",
+    "change": "True to False",
+    "line": 952,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_qsl-m4",
+    "change": "condition negated",
+    "line": 968,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_qsl-m0",
+    "change": "return None",
+    "line": 971,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_qsl-m2",
+    "change": "condition negated",
+    "line": 959,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "urlutils.parse_qsl-m5": [],
+   "urlutils.parse_qsl-m3": [
+    "tests/test_urlutils.py::test_parse_qsl_encoding"
+   ],
+   "urlutils.parse_qsl-m1": [],
+   "urlutils.parse_qsl-m4": [
+    "tests/test_urlutils.py::test_parse_qsl_encoding"
+   ],
+   "urlutils.parse_qsl-m0": [
+    "tests/test_urlutils.py::test_parse_qsl_encoding"
+   ],
+   "urlutils.parse_qsl-m2": [
+    "tests/test_urlutils.py::test_parse_qsl_encoding"
+   ]
+  },
+  "stopped": []
+ },
+ {
+  "id": "urlutils.parse_url",
+  "passing": [
+   "tests/test_urlutils.py::test_parse_url"
+  ],
+  "not_passing": [],
+  "lines": [
+   904,
+   906,
+   907,
+   908,
+   912,
+   913,
+   915,
+   916,
+   917,
+   921,
+   922,
+   923,
+   924,
+   925,
+   931,
+   932,
+   939,
+   941,
+   942,
+   943,
+   944,
+   945,
+   946
+  ],
+  "every": [
+   904,
+   906,
+   907,
+   908,
+   909,
+   910,
+   912,
+   913,
+   915,
+   916,
+   917,
+   919,
+   921,
+   922,
+   923,
+   924,
+   925,
+   926,
+   927,
+   928,
+   929,
+   931,
+   932,
+   933,
+   934,
+   935,
+   937,
+   939,
+   941,
+   942,
+   943,
+   944,
+   945,
+   946
+  ],
+  "mutants": [
+   {
+    "id": "urlutils.parse_url-m5",
+    "change": "condition negated",
+    "line": 925,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m18",
+    "change": "1 to 2",
+    "line": 929,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m1",
+    "change": "condition negated",
+    "line": 922,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m7",
+    "change": "condition negated",
+    "line": 928,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m6",
+    "change": "and to or",
+    "line": 925,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m12",
+    "change": "condition negated",
+    "line": 934,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m8",
+    "change": "Eq to NotEq",
+    "line": 925,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m13",
+    "change": "Add to Sub",
+    "line": 927,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m3",
+    "change": "condition negated",
+    "line": 917,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m2",
+    "change": "return None",
+    "line": 946,
+    "set": "filter"
+   },
+   {
+    "id": "urlutils.parse_url-m0",
+    "change": "condition negated",
+    "line": 915,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m17",
+    "change": "0 to 1",
+    "line": 928,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m15",
+    "change": "0 to 1",
+    "line": 925,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m14",
+    "change": "Eq to NotEq",
+    "line": 928,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m16",
+    "change": "Add to Sub",
+    "line": 927,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m9",
+    "change": "In to NotIn",
+    "line": 925,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m11",
+    "change": "and to or",
+    "line": 928,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m4",
+    "change": "condition negated",
+    "line": 924,
+    "set": "held_out"
+   },
+   {
+    "id": "urlutils.parse_url-m10",
+    "change": "Add to Sub",
+    "line": 927,
+    "set": "held_out"
+   }
+  ],
+  "killed": {
+   "urlutils.parse_url-m5": [
+    "tests/test_urlutils.py::test_parse_url"
+   ],
+   "urlutils.parse_url-m18": [],
+   "urlutils.parse_url-m1": [],
+   "urlutils.parse_url-m7": [],
+   "urlutils.parse_url-m6": [
+    "tests/test_urlutils.py::test_parse_url"
+   ],
+   "urlutils.parse_url-m12": [],
+   "urlutils.parse_url-m8": [],
+   "urlutils.parse_url-m13": [],
+   "urlutils.parse_url-m3": [
+    "tests/test_urlutils.py::test_parse_url"
+   ],
+   "urlutils.parse_url-m2": [
+    "tests/test_urlutils.py::test_parse_url"
+   ],
+   "urlutils.parse_url-m0": [],
+   "urlutils.parse_url-m17": [],
+   "urlutils.parse_url-m15": [],
+   "urlutils.parse_url-m14": [],
+   "urlutils.parse_url-m16": [],
+   "urlutils.parse_url-m9": [],
+   "urlutils.parse_url-m11": [],
+   "urlutils.parse_url-m4": [
+    "tests/test_urlutils.py::test_parse_url"
+   ],
+   "urlutils.parse_url-m10": []
+  },
+  "stopped": []
+ }
+]

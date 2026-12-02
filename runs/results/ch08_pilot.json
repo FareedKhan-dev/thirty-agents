@@ -1,0 +1,506 @@
+{
+ "rows": [
+  {
+   "id": "simple_python_348",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     9327
+    ],
+    "input_tokens": 9327,
+    "cost": 0.0009852,
+    "seconds": 1.61
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     19323
+    ],
+    "input_tokens": 19323,
+    "cost": 0.0019848,
+    "seconds": 2.29
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     97130
+    ],
+    "input_tokens": 97130,
+    "cost": 0.012190875,
+    "seconds": 2.64
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1652
+    ],
+    "input_tokens": 2284,
+    "cost": 0.0003064,
+    "seconds": 3.31
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1772
+    ],
+    "input_tokens": 2404,
+    "cost": 0.00031840000000000004,
+    "seconds": 2.97
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 2,
+    "prompts": [
+     632,
+     1773
+    ],
+    "input_tokens": 2405,
+    "cost": 0.0003185,
+    "seconds": 3.19
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "create_player_profile",
+    "arguments": {
+     "player_name": "StarPlayer",
+     "_class": "Mage",
+     "starting_level": 5
+    },
+    "searches": [
+     "create new player profile"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp4\", \"tool\": \"create_player_profile\"}",
+    "requests": 1,
+    "prompts": [
+     2635
+    ],
+    "input_tokens": 2635,
+    "cost": 0.0003455,
+    "seconds": 2.68
+   }
+  },
+  {
+   "id": "simple_python_175",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     10531
+    ],
+    "input_tokens": 10531,
+    "cost": 0.0010956000000000002,
+    "seconds": 0.81
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     20159
+    ],
+    "input_tokens": 20159,
+    "cost": 0.0020584,
+    "seconds": 1.14
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     97121
+    ],
+    "input_tokens": 97121,
+    "cost": 0.00102325,
+    "seconds": 3.18
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 3,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1294
+    ],
+    "input_tokens": 1917,
+    "cost": 0.00026520000000000005,
+    "seconds": 1.61
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1465
+    ],
+    "input_tokens": 2088,
+    "cost": 0.00028230000000000003,
+    "seconds": 1.55
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience bankruptcy cases months"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 2,
+    "prompts": [
+     623,
+     1566
+    ],
+    "input_tokens": 2189,
+    "cost": 0.00029240000000000006,
+    "seconds": 1.84
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "lawyer.get_experience",
+    "arguments": {
+     "name": "John Doe",
+     "law_type": "Bankruptcy"
+    },
+    "searches": [
+     "lawyer experience months bankruptcy cases"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"lawyer.get_experience\"}",
+    "requests": 1,
+    "prompts": [
+     2514
+    ],
+    "input_tokens": 2514,
+    "cost": 0.0003449,
+    "seconds": 1.59
+   }
+  },
+  {
+   "id": "simple_python_320",
+   "file": "BFCL_v4_simple_python.json",
+   "all_tools_50": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     10054
+    ],
+    "input_tokens": 10054,
+    "cost": 0.0010609,
+    "seconds": 1.53
+   },
+   "all_tools_100": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     19474
+    ],
+    "input_tokens": 19474,
+    "cost": 0.0020029,
+    "seconds": 0.9
+   },
+   "all_tools_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [],
+    "found_gold": false,
+    "loaded": 0,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     97126
+    ],
+    "input_tokens": 97126,
+    "cost": 0.00106475,
+    "seconds": 1.76
+   },
+   "search_50": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 2,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1113
+    ],
+    "input_tokens": 1741,
+    "cost": 0.00025610000000000005,
+    "seconds": 1.94
+   },
+   "search_100": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 4,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1431
+    ],
+    "input_tokens": 2059,
+    "cost": 0.0002879,
+    "seconds": 2.12
+   },
+   "search_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 2,
+    "prompts": [
+     628,
+     1489
+    ],
+    "input_tokens": 2117,
+    "cost": 0.00029370000000000004,
+    "seconds": 2.41
+   },
+   "hosted_all": {
+    "right": true,
+    "why": "",
+    "called": "sports_ranking.get_team_position",
+    "arguments": {
+     "team": "Golden State Warriors",
+     "season": "2022-2023",
+     "detailed": true
+    },
+    "searches": [
+     "basketball league standings 2022-2023 season"
+    ],
+    "found_gold": true,
+    "loaded": 5,
+    "stop": "called",
+    "mcp": "{\"status\": \"received\", \"server\": \"mcp5\", \"tool\": \"sports_ranking.get_team_position\"}",
+    "requests": 1,
+    "prompts": [
+     2592
+    ],
+    "input_tokens": 2592,
+    "cost": 0.0004132,
+    "seconds": 2.24
+   }
+  }
+ ],
+ "spent_usd": 0.027191175,
+ "wall_s": 33.3
+}

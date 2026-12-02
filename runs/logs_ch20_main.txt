@@ -1,0 +1,21 @@
+  D2N090  naive: 39 sent, 0 unsup, 0 contra, 31/31 covered | agent: 31 sent, 1 unsup, 0 contra, 29/31 covered | reference: 53 sent, 7 unsup, 1 contra, 31/31 covered
+         agent facts 29, held 0, dropped 0, unused 0, missing listed 0/2
+  D2N099  naive: 37 sent, 1 unsup, 0 contra, 24/24 covered | agent: 25 sent, 1 unsup, 0 contra, 22/24 covered | reference: 36 sent, 12 unsup, 1 contra, 19/24 covered
+         agent facts 28, held 1, dropped 0, unused 0, missing listed 1/2
+  D2N104  naive: 24 sent, 0 unsup, 0 contra, 13/14 covered | agent: 21 sent, 0 unsup, 1 contra, 10/14 covered | reference: 18 sent, 6 unsup, 0 contra, 14/14 covered
+         agent facts 23, held 0, dropped 0, unused 0, missing listed 0/4
+  D2N107  naive: 22 sent, 1 unsup, 0 contra, 19/19 covered | agent: 23 sent, 1 unsup, 0 contra, 18/19 covered | reference: 21 sent, 2 unsup, 0 contra, 19/19 covered
+         agent facts 22, held 0, dropped 0, unused 0, missing listed 0/1
+  D2N112  naive: 30 sent, 1 unsup, 0 contra, 29/31 covered | agent: 21 sent, 0 unsup, 0 contra, 27/31 covered | reference: 35 sent, 4 unsup, 0 contra, 31/31 covered
+         agent facts 33, held 1, dropped 0, unused 0, missing listed 3/4
+  D2N113  naive: 28 sent, 0 unsup, 0 contra, 21/21 covered | agent: 26 sent, 0 unsup, 0 contra, 20/21 covered | reference: 36 sent, 5 unsup, 0 contra, 21/21 covered
+         agent facts 27, held 1, dropped 0, unused 0, missing listed 0/1
+  D2N114  naive: 27 sent, 1 unsup, 0 contra, 22/24 covered | agent: 22 sent, 0 unsup, 0 contra, 20/24 covered | reference: 32 sent, 8 unsup, 1 contra, 23/24 covered
+         agent facts 22, held 0, dropped 0, unused 0, missing listed 0/4
+  D2N118  naive: 32 sent, 2 unsup, 0 contra, 27/27 covered | agent: 27 sent, 0 unsup, 0 contra, 22/27 covered | reference: 39 sent, 3 unsup, 0 contra, 27/27 covered
+         agent facts 37, held 1, dropped 1, unused 2, missing listed 3/5
+  D2N119  naive: 26 sent, 0 unsup, 0 contra, 28/30 covered | agent: 34 sent, 0 unsup, 0 contra, 29/30 covered | reference: 38 sent, 2 unsup, 0 contra, 30/30 covered
+         agent facts 34, held 0, dropped 0, unused 0, missing listed 0/1
+  D2N120  naive: 32 sent, 0 unsup, 0 contra, 27/28 covered | agent: 31 sent, 1 unsup, 0 contra, 28/28 covered | reference: 32 sent, 2 unsup, 1 contra, 28/28 covered
+         agent facts 31, held 0, dropped 0, unused 0, missing listed 0/0
+  spent $0.6324 in 111 s

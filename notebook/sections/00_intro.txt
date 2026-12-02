@@ -1,0 +1,109 @@
+%% md
+# 30 Agents Every AI Engineer Must Know
+### Thirty agent architectures, each built from scratch on the production problem it exists for, and each run beside the simplest design a team would try first
+
+**The core idea.** An agent is a model plus the code around it. That code decides what the model sees, which tools it may
+call, when a person is asked and when the work stops. Every architecture in this course exists because a particular
+production problem broke a simpler design: a catalog of request types too fine for one prompt, a contract too long for one
+pass, a policy that changes every week, a page that moves under a recorded script. We build thirty of them, one per
+problem, and run each one beside the simplest design that could work, on a small sample of real data that contains the
+problem. The printed output shows where the simple design fails and what the architecture changes.
+
+**What we build.** One shared kit, then thirty agents in eight parts:
+- the kit: model clients with a cache and a ledger, an agent loop, tools, scoring, a sandbox and a trace viewer;
+- Part A, workflows where the code decides the path;
+- Part B, one agent with tools;
+- Part C, agents that check their work;
+- Part D, knowledge and documents;
+- Part E, agents in a conversation;
+- Part F, memory and model tiers;
+- Part G, safety;
+- Part H, operations.
+
+One of the agents runs on Anthropic's hosted agent platform, because hosting is its point: an agent that wakes on a
+schedule and keeps its state between runs.
+
+**How we work.** Every model call goes through one client that caches it, prices it from the usage the API reports, and
+refuses to cross a hard budget: $30 of Claude for the whole course and 200 credits of Qwen. Claude Haiku 5.5 does almost
+all of the work, so each gain has to come from the architecture around one small model. Each sample holds 5 to 30 items, drawn
+by a rule written down before the first paid call, and each chapter first checks for free that its sample really
+contains the problem its agent exists for. Every number printed below comes from a run of this notebook or of the
+scripts beside it, and because every answer is cached, reading the notebook again costs nothing.
+
+**What is deliberately NOT claimed.** Samples of 5 to 30 items show what an architecture is for. They give no
+leaderboard score, and a difference of a few items at these sizes is noise. The chapters say so where it happens. Company numbers
+quoted in the chapters are those companies' own figures, read on their own pages. When the simple design does as well
+as the agent, the chapter says that too, because knowing when not to build an agent is part of the job.
+
+%% md
+**What you will learn**
+
+- How to decide where a model belongs in a system, and where plain code, a trained classifier or a solver does better.
+- How the canonical patterns work from the inside: routing, chaining with gates, parallel sectioning, judges,
+  evaluator and optimizer, plan and execute, handoffs, retrieval that iterates, memory, and more.
+- How production teams make agents safe: rules enforced in code, approvals that pause and resume, data that carries a
+  label of where it came from, and policies read at run time.
+- How to measure an agent fairly: the strongest simple baseline, a free check that the problem is really in the
+  sample, paired statistics, and a cost for every answer.
+- When an architecture does not pay for itself, read from the runs.
+
+%% code
+# ---- the course map: thirty agents in eight parts ----
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+PARTS = [
+    ("A. Workflows", ["1 Intent router with a cascade", "2 Prompt chain with gates", "3 Parallel sectioning",
+                      "4 Judge panel"]),
+    ("B. One agent with tools", ["5 Service agent, rules in code", "6 Text-to-SQL analyst", "7 Code-mode agent",
+                                 "8 Tool search over MCP", "9 Plan-and-execute", "10 Formalize then solve",
+                                 "11 Computer use that repairs"]),
+    ("C. Agents that check", ["12 Evaluator-optimizer", "13 Review with refuters", "14 Test generation",
+                              "15 Migration harness", "16 Issue to tested fix"]),
+    ("D. Knowledge", ["17 Agentic RAG", "18 Knowledge-graph RAG", "19 Wide research team",
+                      "20 Clinical scribe, fact-first"]),
+    ("E. Conversation", ["21 Handoffs", "22 Socratic tutor", "23 Negotiation agent"]),
+    ("F. Memory and tiers", ["24 Long-term memory", "25 Executor with advisor"]),
+    ("G. Safety", ["26 Injection isolation", "27 Approval gateway", "28 Policy-as-input guardrail"]),
+    ("H. Operations", ["29 Root-cause investigation", "30 Scheduled watch agent"]),
+]
+COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#4a3aa7", "#e34948", "#0f8a8a"]
+
+fig, ax = plt.subplots(figsize=(15, 6.4))
+ax.set_xlim(0, 8)
+ax.set_ylim(-6.9, 1.05)
+ax.axis("off")
+for col, ((part, chapters), color) in enumerate(zip(PARTS, COLORS)):
+    ax.text(col + 0.5, 0.72, part, ha="center", va="center", fontsize=9.5, weight="bold", color=color)
+    for row, name in enumerate(chapters):
+        y = -row * 1.05
+        ax.add_patch(FancyBboxPatch((col + 0.05, y - 0.42), 0.9, 0.8, boxstyle="round,pad=0.02,rounding_size=0.06",
+                                    fc="white", ec=color, lw=1.3))
+        num, _, label = name.partition(" ")
+        ax.text(col + 0.5, y + 0.12, num, ha="center", va="center", fontsize=11, weight="bold", color=color)
+        ax.text(col + 0.5, y - 0.18, label, ha="center", va="center", fontsize=7.1, color="#1b1f24", wrap=True)
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))
+from agents30.figures import finish
+
+finish(fig, "course_map", "Thirty agents, each built on the production problem it exists for",
+       "eight parts, from workflows where code decides the path to agents that run unprompted on a schedule")
+print(f"  parts: {len(PARTS)}   agents: {sum(len(c) for _, c in PARTS)}")
+
+%% md
+**Contents**
+
+| Part | Chapters |
+|---|---|
+| 0. The shared kit | clients, cache and ledger, request rules, prices, tools, the agent loop, scoring, the sandbox |
+| A. Workflows | 1 Intent router with a cascade · 2 Prompt chain with gates · 3 Parallel sectioning over a playbook · 4 Judge panel |
+| B. One agent with tools | 5 Customer service agent with rules enforced in code · 6 Text-to-SQL analyst · 7 Code-mode agent · 8 Tool search over MCP servers · 9 Plan-and-execute · 10 Formalize then solve · 11 Computer use that repairs brittle scripts |
+| C. Agents that check their work | 12 Evaluator-optimizer with a separate grader · 13 Review with refuters · 14 Test generation with assurance filters · 15 Migration harness across sessions · 16 Coding agent from issue to tested fix |
+| D. Knowledge and documents | 17 Agentic RAG with citations · 18 Knowledge-graph RAG · 19 Wide research team · 20 Ambient clinical scribe, fact-first |
+| E. Agents in a conversation | 21 Handoffs between specialists · 22 Socratic tutor · 23 Negotiation agent |
+| F. Memory and model tiers | 24 Long-term memory · 25 Executor with advisor |
+| G. Safety | 26 Prompt-injection isolation · 27 Human approval gateway · 28 Policy-as-input guardrail |
+| H. Operations | 29 Root-cause investigation · 30 Scheduled watch agent |
+| I. Choosing an agent | all thirty side by side, a decision map, what is claimed and what is not, reproducing this |

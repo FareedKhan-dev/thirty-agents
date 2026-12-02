@@ -1,0 +1,6 @@
+%% md
+# Part F. Memory and model tiers
+
+The two agents in this part manage what a model knows and what its work costs. One remembers a user across months of
+conversations without rereading them, and one does most of a job with a cheap model and asks a stronger model for
+advice only at the moments that need it.

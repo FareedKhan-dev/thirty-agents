@@ -1,0 +1,6885 @@
+{
+ "code,name|12|abdominal distension": {
+  "items": [
+   [
+    "R14.0",
+    "Abdominal distension (gaseous)"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|abdominal obesity": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|abdominal pain": {
+  "items": [
+   [
+    "R10.84",
+    "Generalized abdominal pain"
+   ],
+   [
+    "R10.9",
+    "Unspecified abdominal pain"
+   ],
+   [
+    "R10.10",
+    "Upper abdominal pain, unspecified"
+   ],
+   [
+    "R10.30",
+    "Lower abdominal pain, unspecified"
+   ],
+   [
+    "R10.85",
+    "Abdominal pain of multiple sites"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|abdominal pain epigastric": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|abdominal pain unspecified": {
+  "items": [
+   [
+    "R10.9",
+    "Unspecified abdominal pain"
+   ],
+   [
+    "R10.10",
+    "Upper abdominal pain, unspecified"
+   ],
+   [
+    "R10.30",
+    "Lower abdominal pain, unspecified"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|abnormal blood chemistry": {
+  "items": [
+   [
+    "R79.9",
+    "Abnormal finding of blood chemistry, unspecified"
+   ],
+   [
+    "R79.89",
+    "Other specified abnormal findings of blood chemistry"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|abnormal c-reactive protein": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|abnormal reflex hyporeflexia": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|abnormal tuberculin test reaction": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|acute lymphoblastic leukemia not achieved remission": {
+  "items": [
+   [
+    "C91.00",
+    "Acute lymphoblastic leukemia not having achieved remission"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|acute lymphoblastic leukemia remission": {
+  "items": [
+   [
+    "C91.01",
+    "Acute lymphoblastic leukemia, in remission"
+   ],
+   [
+    "C91.00",
+    "Acute lymphoblastic leukemia not having achieved remission"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|acute pancreatitis gallstones": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|adverse effect antineoplastic": {
+  "items": [
+   [
+    "T45.1X5S",
+    "Adverse effect of antineoplastic and immunosuppressive drugs, sequela"
+   ],
+   [
+    "T45.1X5A",
+    "Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter"
+   ],
+   [
+    "T45.1X5D",
+    "Adverse effect of antineoplastic and immunosuppressive drugs, subsequent encounter"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|angiofibroma skin": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|anxiety": {
+  "items": [
+   [
+    "F41.1",
+    "Generalized anxiety disorder"
+   ],
+   [
+    "F41.9",
+    "Anxiety disorder, unspecified"
+   ],
+   [
+    "F40.8",
+    "Other phobic anxiety disorders"
+   ],
+   [
+    "F40.9",
+    "Phobic anxiety disorder, unspecified"
+   ],
+   [
+    "F41.3",
+    "Other mixed anxiety disorders"
+   ],
+   [
+    "F41.8",
+    "Other specified anxiety disorders"
+   ],
+   [
+    "F43.22",
+    "Adjustment disorder with anxiety"
+   ],
+   [
+    "F01.A4",
+    "Vascular dementia, mild, with anxiety"
+   ],
+   [
+    "F01.B4",
+    "Vascular dementia, moderate, with anxiety"
+   ],
+   [
+    "F01.C4",
+    "Vascular dementia, severe, with anxiety"
+   ],
+   [
+    "F03.A4",
+    "Unspecified dementia, mild, with anxiety"
+   ],
+   [
+    "F03.B4",
+    "Unspecified dementia, moderate, with anxiety"
+   ]
+  ],
+  "total": 59
+ },
+ "code,name|12|anxiety unspecified": {
+  "items": [
+   [
+    "F41.9",
+    "Anxiety disorder, unspecified"
+   ],
+   [
+    "F40.9",
+    "Phobic anxiety disorder, unspecified"
+   ],
+   [
+    "F03.A4",
+    "Unspecified dementia, mild, with anxiety"
+   ],
+   [
+    "F03.B4",
+    "Unspecified dementia, moderate, with anxiety"
+   ],
+   [
+    "F03.C4",
+    "Unspecified dementia, severe, with anxiety"
+   ],
+   [
+    "F03.94",
+    "Unspecified dementia, unspecified severity, with anxiety"
+   ],
+   [
+    "F01.54",
+    "Vascular dementia, unspecified severity, with anxiety"
+   ],
+   [
+    "F12.980",
+    "Cannabis use, unspecified with anxiety disorder"
+   ],
+   [
+    "F10.980",
+    "Alcohol use, unspecified with alcohol-induced anxiety disorder"
+   ],
+   [
+    "F14.980",
+    "Cocaine use, unspecified with cocaine-induced anxiety disorder"
+   ],
+   [
+    "F16.980",
+    "Hallucinogen use, unspecified with hallucinogen-induced anxiety disorder"
+   ],
+   [
+    "F18.980",
+    "Inhalant use, unspecified with inhalant-induced anxiety disorder"
+   ]
+  ],
+  "total": 22
+ },
+ "code,name|12|assault unarmed brawl": {
+  "items": [
+   [
+    "Y04.0XXS",
+    "Assault by unarmed brawl or fight, sequela"
+   ],
+   [
+    "Y04.0XXA",
+    "Assault by unarmed brawl or fight, initial encounter"
+   ],
+   [
+    "Y04.0XXD",
+    "Assault by unarmed brawl or fight, subsequent encounter"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|asthenia": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|asthenia malaise fatigue": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|atelectasis": {
+  "items": [
+   [
+    "J98.11",
+    "Atelectasis"
+   ],
+   [
+    "P28.0",
+    "Primary atelectasis of newborn"
+   ],
+   [
+    "P28.10",
+    "Unspecified atelectasis of newborn"
+   ],
+   [
+    "P28.19",
+    "Other atelectasis of newborn"
+   ],
+   [
+    "P28.11",
+    "Resorption atelectasis without respiratory distress syndrome"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|atelectasis lower lobe": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|atelectasis lung": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|attention concentration deficit": {
+  "items": [
+   [
+    "R41.840",
+    "Attention and concentration deficit"
+   ],
+   [
+    "I69.310",
+    "Attention and concentration deficit following cerebral infarction"
+   ],
+   [
+    "I69.010",
+    "Attention and concentration deficit following nontraumatic subarachnoid hemorrhage"
+   ],
+   [
+    "I69.110",
+    "Attention and concentration deficit following nontraumatic intracerebral hemorrhage"
+   ],
+   [
+    "I69.810",
+    "Attention and concentration deficit following other cerebrovascular disease"
+   ],
+   [
+    "I69.910",
+    "Attention and concentration deficit following unspecified cerebrovascular disease"
+   ],
+   [
+    "I69.210",
+    "Attention and concentration deficit following other nontraumatic intracranial hemorrhage"
+   ]
+  ],
+  "total": 7
+ },
+ "code,name|12|attention deficit disorder": {
+  "items": [
+   [
+    "F90.2",
+    "Attention-deficit hyperactivity disorder, combined type"
+   ],
+   [
+    "F90.8",
+    "Attention-deficit hyperactivity disorder, other type"
+   ],
+   [
+    "F90.9",
+    "Attention-deficit hyperactivity disorder, unspecified type"
+   ],
+   [
+    "F90.0",
+    "Attention-deficit hyperactivity disorder, predominantly inattentive type"
+   ],
+   [
+    "F90.1",
+    "Attention-deficit hyperactivity disorder, predominantly hyperactive type"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|autism spectrum disorder": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|autistic disorder": {
+  "items": [
+   [
+    "F84.0",
+    "Autistic disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|autistic spectrum": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|avoidant personality disorder": {
+  "items": [
+   [
+    "F60.6",
+    "Avoidant personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|behavior disorder child": {
+  "items": [
+   [
+    "F98.8",
+    "Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ],
+   [
+    "F98.9",
+    "Unspecified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|benign neoplasm eyelid skin": {
+  "items": [
+   [
+    "D23.10",
+    "Other benign neoplasm of skin of unspecified eyelid, including canthus"
+   ],
+   [
+    "D23.111",
+    "Other benign neoplasm of skin of right upper eyelid, including canthus"
+   ],
+   [
+    "D23.112",
+    "Other benign neoplasm of skin of right lower eyelid, including canthus"
+   ],
+   [
+    "D23.121",
+    "Other benign neoplasm of skin of left upper eyelid, including canthus"
+   ],
+   [
+    "D23.122",
+    "Other benign neoplasm of skin of left lower eyelid, including canthus"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|benign neoplasm skin": {
+  "items": [
+   [
+    "D23.9",
+    "Other benign neoplasm of skin, unspecified"
+   ],
+   [
+    "D23.0",
+    "Other benign neoplasm of skin of lip"
+   ],
+   [
+    "D23.5",
+    "Other benign neoplasm of skin of trunk"
+   ],
+   [
+    "D23.4",
+    "Other benign neoplasm of skin of scalp and neck"
+   ],
+   [
+    "D17.1",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of trunk"
+   ],
+   [
+    "D23.10",
+    "Other benign neoplasm of skin of unspecified eyelid, including canthus"
+   ],
+   [
+    "D23.30",
+    "Other benign neoplasm of skin of unspecified part of face"
+   ],
+   [
+    "D23.39",
+    "Other benign neoplasm of skin of other parts of face"
+   ],
+   [
+    "D17.20",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of unspecified limb"
+   ],
+   [
+    "D17.21",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of right arm"
+   ],
+   [
+    "D17.22",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of left arm"
+   ],
+   [
+    "D17.23",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of right leg"
+   ]
+  ],
+  "total": 29
+ },
+ "code,name|12|benign neoplasm skin toe": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|benign neoplasm skin unspecified": {
+  "items": [
+   [
+    "D23.9",
+    "Other benign neoplasm of skin, unspecified"
+   ],
+   [
+    "D23.10",
+    "Other benign neoplasm of skin of unspecified eyelid, including canthus"
+   ],
+   [
+    "D23.30",
+    "Other benign neoplasm of skin of unspecified part of face"
+   ],
+   [
+    "D17.20",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of unspecified limb"
+   ],
+   [
+    "D17.30",
+    "Benign lipomatous neoplasm of skin and subcutaneous tissue of unspecified sites"
+   ],
+   [
+    "D23.60",
+    "Other benign neoplasm of skin of unspecified upper limb, including shoulder"
+   ],
+   [
+    "D23.70",
+    "Other benign neoplasm of skin of unspecified lower limb, including hip"
+   ],
+   [
+    "D23.20",
+    "Other benign neoplasm of skin of unspecified ear and external auricular canal"
+   ]
+  ],
+  "total": 8
+ },
+ "code,name|12|benign prostatic hyperplasia": {
+  "items": [
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ],
+   [
+    "N40.1",
+    "Benign prostatic hyperplasia with lower urinary tract symptoms"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|benign prostatic hyperplasia enlarged prostate": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|benign prostatic hyperplasia lower urinary tract": {
+  "items": [
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ],
+   [
+    "N40.1",
+    "Benign prostatic hyperplasia with lower urinary tract symptoms"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|benign prostatic hyperplasia with lower urinary tract symptoms": {
+  "items": [
+   [
+    "N40.1",
+    "Benign prostatic hyperplasia with lower urinary tract symptoms"
+   ],
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|biliary acute pancreatitis": {
+  "items": [
+   [
+    "K85.11",
+    "Biliary acute pancreatitis with uninfected necrosis"
+   ],
+   [
+    "K85.12",
+    "Biliary acute pancreatitis with infected necrosis"
+   ],
+   [
+    "K85.10",
+    "Biliary acute pancreatitis without necrosis or infection"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|blindness both eyes": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|breast cyst": {
+  "items": [
+   [
+    "N60.01",
+    "Solitary cyst of right breast"
+   ],
+   [
+    "N60.02",
+    "Solitary cyst of left breast"
+   ],
+   [
+    "N60.09",
+    "Solitary cyst of unspecified breast"
+   ],
+   [
+    "N60.11",
+    "Diffuse cystic mastopathy of right breast"
+   ],
+   [
+    "N60.12",
+    "Diffuse cystic mastopathy of left breast"
+   ],
+   [
+    "N60.19",
+    "Diffuse cystic mastopathy of unspecified breast"
+   ]
+  ],
+  "total": 6
+ },
+ "code,name|12|breast cystic mastopathy": {
+  "items": [
+   [
+    "N60.11",
+    "Diffuse cystic mastopathy of right breast"
+   ],
+   [
+    "N60.12",
+    "Diffuse cystic mastopathy of left breast"
+   ],
+   [
+    "N60.19",
+    "Diffuse cystic mastopathy of unspecified breast"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|bruxism": {
+  "items": [
+   [
+    "G47.63",
+    "Sleep related bruxism"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|bruxism sleep": {
+  "items": [
+   [
+    "G47.63",
+    "Sleep related bruxism"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|c-reactive protein": {
+  "items": [
+   [
+    "R79.82",
+    "Elevated C-reactive protein (CRP)"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|c-reactive protein elevated": {
+  "items": [
+   [
+    "R79.82",
+    "Elevated C-reactive protein (CRP)"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|calcification of prostate": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|calculus gallbladder cholecystitis": {
+  "items": [
+   [
+    "K80.20",
+    "Calculus of gallbladder without cholecystitis without obstruction"
+   ],
+   [
+    "K80.21",
+    "Calculus of gallbladder without cholecystitis with obstruction"
+   ],
+   [
+    "K80.00",
+    "Calculus of gallbladder with acute cholecystitis without obstruction"
+   ],
+   [
+    "K80.01",
+    "Calculus of gallbladder with acute cholecystitis with obstruction"
+   ],
+   [
+    "K80.10",
+    "Calculus of gallbladder with chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.11",
+    "Calculus of gallbladder with chronic cholecystitis with obstruction"
+   ],
+   [
+    "K80.18",
+    "Calculus of gallbladder with other cholecystitis without obstruction"
+   ],
+   [
+    "K80.19",
+    "Calculus of gallbladder with other cholecystitis with obstruction"
+   ],
+   [
+    "K80.12",
+    "Calculus of gallbladder with acute and chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.13",
+    "Calculus of gallbladder with acute and chronic cholecystitis with obstruction"
+   ],
+   [
+    "K80.70",
+    "Calculus of gallbladder and bile duct without cholecystitis without obstruction"
+   ],
+   [
+    "K80.71",
+    "Calculus of gallbladder and bile duct without cholecystitis with obstruction"
+   ]
+  ],
+  "total": 20
+ },
+ "code,name|12|calculus gallbladder without cholecystitis": {
+  "items": [
+   [
+    "K80.20",
+    "Calculus of gallbladder without cholecystitis without obstruction"
+   ],
+   [
+    "K80.21",
+    "Calculus of gallbladder without cholecystitis with obstruction"
+   ],
+   [
+    "K80.00",
+    "Calculus of gallbladder with acute cholecystitis without obstruction"
+   ],
+   [
+    "K80.10",
+    "Calculus of gallbladder with chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.18",
+    "Calculus of gallbladder with other cholecystitis without obstruction"
+   ],
+   [
+    "K80.70",
+    "Calculus of gallbladder and bile duct without cholecystitis without obstruction"
+   ],
+   [
+    "K80.12",
+    "Calculus of gallbladder with acute and chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.71",
+    "Calculus of gallbladder and bile duct without cholecystitis with obstruction"
+   ],
+   [
+    "K80.60",
+    "Calculus of gallbladder and bile duct with cholecystitis, unspecified, without obstruction"
+   ],
+   [
+    "K80.62",
+    "Calculus of gallbladder and bile duct with acute cholecystitis without obstruction"
+   ],
+   [
+    "K80.64",
+    "Calculus of gallbladder and bile duct with chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.66",
+    "Calculus of gallbladder and bile duct with acute and chronic cholecystitis without obstruction"
+   ]
+  ],
+  "total": 12
+ },
+ "code,name|12|calculus prostate": {
+  "items": [
+   [
+    "N42.0",
+    "Calculus of prostate"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|central obesity": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|chest pain": {
+  "items": [
+   [
+    "R07.89",
+    "Other chest pain"
+   ],
+   [
+    "R07.9",
+    "Chest pain, unspecified"
+   ],
+   [
+    "R07.1",
+    "Chest pain on breathing"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|child behavior disorder": {
+  "items": [
+   [
+    "F98.8",
+    "Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ],
+   [
+    "F98.9",
+    "Unspecified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|choroidal detachment": {
+  "items": [
+   [
+    "H31.403",
+    "Unspecified choroidal detachment, bilateral"
+   ],
+   [
+    "H31.413",
+    "Hemorrhagic choroidal detachment, bilateral"
+   ],
+   [
+    "H31.423",
+    "Serous choroidal detachment, bilateral"
+   ],
+   [
+    "H31.401",
+    "Unspecified choroidal detachment, right eye"
+   ],
+   [
+    "H31.402",
+    "Unspecified choroidal detachment, left eye"
+   ],
+   [
+    "H31.409",
+    "Unspecified choroidal detachment, unspecified eye"
+   ],
+   [
+    "H31.411",
+    "Hemorrhagic choroidal detachment, right eye"
+   ],
+   [
+    "H31.412",
+    "Hemorrhagic choroidal detachment, left eye"
+   ],
+   [
+    "H31.419",
+    "Hemorrhagic choroidal detachment, unspecified eye"
+   ],
+   [
+    "H31.421",
+    "Serous choroidal detachment, right eye"
+   ],
+   [
+    "H31.422",
+    "Serous choroidal detachment, left eye"
+   ],
+   [
+    "H31.429",
+    "Serous choroidal detachment, unspecified eye"
+   ]
+  ],
+  "total": 12
+ },
+ "code,name|12|chronic prostatitis": {
+  "items": [
+   [
+    "N41.1",
+    "Chronic prostatitis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|clavicle fracture middle third": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|clavicle fracture unspecified displacement": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|colloid goiter": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|commotio retinae": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|constipation": {
+  "items": [
+   [
+    "K59.00",
+    "Constipation, unspecified"
+   ],
+   [
+    "K59.09",
+    "Other constipation"
+   ],
+   [
+    "K59.01",
+    "Slow transit constipation"
+   ],
+   [
+    "K59.02",
+    "Outlet dysfunction constipation"
+   ],
+   [
+    "K59.03",
+    "Drug induced constipation"
+   ],
+   [
+    "K59.04",
+    "Chronic idiopathic constipation"
+   ],
+   [
+    "K58.1",
+    "Irritable bowel syndrome with constipation"
+   ]
+  ],
+  "total": 7
+ },
+ "code,name|12|contusion eyeball": {
+  "items": [
+   [
+    "S05.10XS",
+    "Contusion of eyeball and orbital tissues, unspecified eye, sequela"
+   ],
+   [
+    "S05.11XS",
+    "Contusion of eyeball and orbital tissues, right eye, sequela"
+   ],
+   [
+    "S05.12XS",
+    "Contusion of eyeball and orbital tissues, left eye, sequela"
+   ],
+   [
+    "S05.10XA",
+    "Contusion of eyeball and orbital tissues, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.10XD",
+    "Contusion of eyeball and orbital tissues, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.11XA",
+    "Contusion of eyeball and orbital tissues, right eye, initial encounter"
+   ],
+   [
+    "S05.11XD",
+    "Contusion of eyeball and orbital tissues, right eye, subsequent encounter"
+   ],
+   [
+    "S05.12XA",
+    "Contusion of eyeball and orbital tissues, left eye, initial encounter"
+   ],
+   [
+    "S05.12XD",
+    "Contusion of eyeball and orbital tissues, left eye, subsequent encounter"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|conversion disorder sensory": {
+  "items": [
+   [
+    "F44.6",
+    "Conversion disorder with sensory symptom or deficit"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|conversion disorder sensory loss": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|convulsions unspecified": {
+  "items": [
+   [
+    "R56.9",
+    "Unspecified convulsions"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|cutaneous nerve compression": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|cutaneous nerve upper limb": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|cyclodialysis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|cyclodialysis cleft": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|cyst skin eyelid": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|cystoid macular edema": {
+  "items": [
+   [
+    "H59.033",
+    "Cystoid macular edema following cataract surgery, bilateral"
+   ],
+   [
+    "H59.031",
+    "Cystoid macular edema following cataract surgery, right eye"
+   ],
+   [
+    "H59.032",
+    "Cystoid macular edema following cataract surgery, left eye"
+   ],
+   [
+    "H59.039",
+    "Cystoid macular edema following cataract surgery, unspecified eye"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|deep veins upper extremity acute": {
+  "items": [
+   [
+    "I82.621",
+    "Acute embolism and thrombosis of deep veins of right upper extremity"
+   ],
+   [
+    "I82.622",
+    "Acute embolism and thrombosis of deep veins of left upper extremity"
+   ],
+   [
+    "I82.623",
+    "Acute embolism and thrombosis of deep veins of upper extremity, bilateral"
+   ],
+   [
+    "I82.629",
+    "Acute embolism and thrombosis of deep veins of unspecified upper extremity"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|dependence family": {
+  "items": [
+   [
+    "Z81.1",
+    "Family history of alcohol abuse and dependence"
+   ],
+   [
+    "Z81.2",
+    "Family history of tobacco abuse and dependence"
+   ],
+   [
+    "Z81.4",
+    "Family history of other substance abuse and dependence"
+   ],
+   [
+    "Z81.3",
+    "Family history of other psychoactive substance abuse and dependence"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|dependent personality": {
+  "items": [
+   [
+    "F60.7",
+    "Dependent personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|dependent personality disorder": {
+  "items": [
+   [
+    "F60.7",
+    "Dependent personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|discitis": {
+  "items": [
+   [
+    "M46.40",
+    "Discitis, unspecified, site unspecified"
+   ],
+   [
+    "M46.42",
+    "Discitis, unspecified, cervical region"
+   ],
+   [
+    "M46.43",
+    "Discitis, unspecified, cervicothoracic region"
+   ],
+   [
+    "M46.44",
+    "Discitis, unspecified, thoracic region"
+   ],
+   [
+    "M46.45",
+    "Discitis, unspecified, thoracolumbar region"
+   ],
+   [
+    "M46.46",
+    "Discitis, unspecified, lumbar region"
+   ],
+   [
+    "M46.47",
+    "Discitis, unspecified, lumbosacral region"
+   ],
+   [
+    "M46.41",
+    "Discitis, unspecified, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.48",
+    "Discitis, unspecified, sacral and sacrococcygeal region"
+   ],
+   [
+    "M46.49",
+    "Discitis, unspecified, multiple sites in spine"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|12|discitis thoracic region": {
+  "items": [
+   [
+    "M46.44",
+    "Discitis, unspecified, thoracic region"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|displaced fracture shaft clavicle right": {
+  "items": [
+   [
+    "S42.021S",
+    "Displaced fracture of shaft of right clavicle, sequela"
+   ],
+   [
+    "S42.021A",
+    "Displaced fracture of shaft of right clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.021B",
+    "Displaced fracture of shaft of right clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.021K",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.021P",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.021D",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.021G",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with delayed healing"
+   ]
+  ],
+  "total": 7
+ },
+ "code,name|12|dorsalgia thoracic back pain": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|dysuria": {
+  "items": [
+   [
+    "R30.0",
+    "Dysuria"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|education literacy problems": {
+  "items": [
+   [
+    "Z55.8",
+    "Other problems related to education and literacy"
+   ],
+   [
+    "Z55.9",
+    "Problems related to education and literacy, unspecified"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|elevated c-reactive protein": {
+  "items": [
+   [
+    "R79.82",
+    "Elevated C-reactive protein (CRP)"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|elevated erythrocyte sedimentation rate": {
+  "items": [
+   [
+    "R70.0",
+    "Elevated erythrocyte sedimentation rate"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|elevated fibrinogen": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|elevated prostate specific antigen": {
+  "items": [
+   [
+    "R97.20",
+    "Elevated prostate specific antigen [PSA]"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|elevated psa": {
+  "items": [
+   [
+    "R97.20",
+    "Elevated prostate specific antigen [PSA]"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|elevated sedimentation rate": {
+  "items": [
+   [
+    "R70.0",
+    "Elevated erythrocyte sedimentation rate"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|epidermal inclusion cyst eyelid": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|epigastric pain": {
+  "items": [
+   [
+    "R10.13",
+    "Epigastric pain"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|epilepsy unspecified": {
+  "items": [
+   [
+    "G40.911",
+    "Epilepsy, unspecified, intractable, with status epilepticus"
+   ],
+   [
+    "G40.919",
+    "Epilepsy, unspecified, intractable, without status epilepticus"
+   ],
+   [
+    "G40.901",
+    "Epilepsy, unspecified, not intractable, with status epilepticus"
+   ],
+   [
+    "G40.909",
+    "Epilepsy, unspecified, not intractable, without status epilepticus"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|essential hypertension": {
+  "items": [
+   [
+    "I10",
+    "Essential (primary) hypertension"
+   ],
+   [
+    "O10.02",
+    "Pre-existing essential hypertension complicating childbirth"
+   ],
+   [
+    "O10.03",
+    "Pre-existing essential hypertension complicating the puerperium"
+   ],
+   [
+    "O10.011",
+    "Pre-existing essential hypertension complicating pregnancy, first trimester"
+   ],
+   [
+    "O10.012",
+    "Pre-existing essential hypertension complicating pregnancy, second trimester"
+   ],
+   [
+    "O10.013",
+    "Pre-existing essential hypertension complicating pregnancy, third trimester"
+   ],
+   [
+    "O10.019",
+    "Pre-existing essential hypertension complicating pregnancy, unspecified trimester"
+   ]
+  ],
+  "total": 7
+ },
+ "code,name|12|eyelid benign neoplasm": {
+  "items": [
+   [
+    "D23.10",
+    "Other benign neoplasm of skin of unspecified eyelid, including canthus"
+   ],
+   [
+    "D23.111",
+    "Other benign neoplasm of skin of right upper eyelid, including canthus"
+   ],
+   [
+    "D23.112",
+    "Other benign neoplasm of skin of right lower eyelid, including canthus"
+   ],
+   [
+    "D23.121",
+    "Other benign neoplasm of skin of left upper eyelid, including canthus"
+   ],
+   [
+    "D23.122",
+    "Other benign neoplasm of skin of left lower eyelid, including canthus"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|f98.8 other behavioral emotional disorders": {
+  "items": [
+   [
+    "F98.8",
+    "Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|family discord child": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|family history mental": {
+  "items": [
+   [
+    "Z81.8",
+    "Family history of other mental and behavioral disorders"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|family history mental disorder": {
+  "items": [
+   [
+    "Z81.8",
+    "Family history of other mental and behavioral disorders"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|fatigue": {
+  "items": [
+   [
+    "R53.83",
+    "Other fatigue"
+   ],
+   [
+    "G93.31",
+    "Postviral fatigue syndrome"
+   ],
+   [
+    "R53.82",
+    "Chronic fatigue, unspecified"
+   ],
+   [
+    "R53.0",
+    "Neoplastic (malignant) related fatigue"
+   ],
+   [
+    "T67.6XXS",
+    "Heat fatigue, transient, sequela"
+   ],
+   [
+    "G93.32",
+    "Myalgic encephalomyelitis/chronic fatigue syndrome"
+   ],
+   [
+    "T67.6XXA",
+    "Heat fatigue, transient, initial encounter"
+   ],
+   [
+    "T67.6XXD",
+    "Heat fatigue, transient, subsequent encounter"
+   ],
+   [
+    "G93.39",
+    "Other post infection and related fatigue syndromes"
+   ],
+   [
+    "O26.811",
+    "Pregnancy related exhaustion and fatigue, first trimester"
+   ],
+   [
+    "O26.812",
+    "Pregnancy related exhaustion and fatigue, second trimester"
+   ],
+   [
+    "O26.813",
+    "Pregnancy related exhaustion and fatigue, third trimester"
+   ]
+  ],
+  "total": 49
+ },
+ "code,name|12|fecal impaction": {
+  "items": [
+   [
+    "K56.41",
+    "Fecal impaction"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|fever unspecified": {
+  "items": [
+   [
+    "R50.9",
+    "Fever, unspecified"
+   ],
+   [
+    "A01.00",
+    "Typhoid fever, unspecified"
+   ],
+   [
+    "A01.4",
+    "Paratyphoid fever, unspecified"
+   ],
+   [
+    "A68.9",
+    "Relapsing fever, unspecified"
+   ],
+   [
+    "A75.9",
+    "Typhus fever, unspecified"
+   ],
+   [
+    "A77.9",
+    "Spotted fever, unspecified"
+   ],
+   [
+    "A95.9",
+    "Yellow fever, unspecified"
+   ],
+   [
+    "A25.9",
+    "Rat-bite fever, unspecified"
+   ],
+   [
+    "A96.9",
+    "Arenaviral hemorrhagic fever, unspecified"
+   ],
+   [
+    "A99",
+    "Unspecified viral hemorrhagic fever"
+   ],
+   [
+    "A92.9",
+    "Mosquito-borne viral fever, unspecified"
+   ],
+   [
+    "A94",
+    "Unspecified arthropod-borne viral fever"
+   ]
+  ],
+  "total": 12
+ },
+ "code,name|12|fibrocystic breast": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|fibroma skin": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|foreign body granuloma": {
+  "items": [
+   [
+    "L92.3",
+    "Foreign body granuloma of the skin and subcutaneous tissue"
+   ],
+   [
+    "M60.20",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, unspecified site"
+   ],
+   [
+    "M60.211",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, right shoulder"
+   ],
+   [
+    "M60.212",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, left shoulder"
+   ],
+   [
+    "M60.219",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, unspecified shoulder"
+   ],
+   [
+    "M60.231",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, right forearm"
+   ],
+   [
+    "M60.232",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, left forearm"
+   ],
+   [
+    "M60.239",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, unspecified forearm"
+   ],
+   [
+    "M60.241",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, right hand"
+   ],
+   [
+    "M60.242",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, left hand"
+   ],
+   [
+    "M60.249",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, unspecified hand"
+   ],
+   [
+    "M60.251",
+    "Foreign body granuloma of soft tissue, not elsewhere classified, right thigh"
+   ]
+  ],
+  "total": 24
+ },
+ "code,name|12|foreign body reaction": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|functional visual loss": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|generalized abdominal pain": {
+  "items": [
+   [
+    "R10.84",
+    "Generalized abdominal pain"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|glaucoma secondary trauma": {
+  "items": [
+   [
+    "H40.33X0",
+    "Glaucoma secondary to eye trauma, bilateral, stage unspecified"
+   ],
+   [
+    "H40.33X1",
+    "Glaucoma secondary to eye trauma, bilateral, mild stage"
+   ],
+   [
+    "H40.33X2",
+    "Glaucoma secondary to eye trauma, bilateral, moderate stage"
+   ],
+   [
+    "H40.33X3",
+    "Glaucoma secondary to eye trauma, bilateral, severe stage"
+   ],
+   [
+    "H40.33X4",
+    "Glaucoma secondary to eye trauma, bilateral, indeterminate stage"
+   ],
+   [
+    "H40.30X0",
+    "Glaucoma secondary to eye trauma, unspecified eye, stage unspecified"
+   ],
+   [
+    "H40.30X1",
+    "Glaucoma secondary to eye trauma, unspecified eye, mild stage"
+   ],
+   [
+    "H40.30X2",
+    "Glaucoma secondary to eye trauma, unspecified eye, moderate stage"
+   ],
+   [
+    "H40.30X3",
+    "Glaucoma secondary to eye trauma, unspecified eye, severe stage"
+   ],
+   [
+    "H40.30X4",
+    "Glaucoma secondary to eye trauma, unspecified eye, indeterminate stage"
+   ],
+   [
+    "H40.31X0",
+    "Glaucoma secondary to eye trauma, right eye, stage unspecified"
+   ],
+   [
+    "H40.31X1",
+    "Glaucoma secondary to eye trauma, right eye, mild stage"
+   ]
+  ],
+  "total": 20
+ },
+ "code,name|12|goiter nontoxic": {
+  "items": [
+   [
+    "E04.0",
+    "Nontoxic diffuse goiter"
+   ],
+   [
+    "E04.2",
+    "Nontoxic multinodular goiter"
+   ],
+   [
+    "E04.9",
+    "Nontoxic goiter, unspecified"
+   ],
+   [
+    "E04.8",
+    "Other specified nontoxic goiter"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|granulomatous prostatitis": {
+  "items": [
+   [
+    "N41.4",
+    "Granulomatous prostatitis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|granulomatous prostatitis foreign body": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|granulomatous prostatitis foreign body granuloma prostate": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|growth hormone": {
+  "items": [
+   [
+    "Z17.410",
+    "Hormone receptor positive with human epidermal growth factor receptor 2 positive status"
+   ],
+   [
+    "Z17.411",
+    "Hormone receptor positive with human epidermal growth factor receptor 2 negative status"
+   ],
+   [
+    "Z17.420",
+    "Hormone receptor negative with human epidermal growth factor receptor 2 positive status"
+   ],
+   [
+    "Z17.421",
+    "Hormone receptor negative with human epidermal growth factor receptor 2 negative status"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|growth hormone deficiency": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|growth hormone treatment": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hematoma complicating procedure nervous system": {
+  "items": [
+   [
+    "G97.31",
+    "Intraoperative hemorrhage and hematoma of a nervous system organ or structure complicating a nervous system procedure"
+   ],
+   [
+    "G97.32",
+    "Intraoperative hemorrhage and hematoma of a nervous system organ or structure complicating other procedure"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|hyperglycemia": {
+  "items": [
+   [
+    "R73.9",
+    "Hyperglycemia, unspecified"
+   ],
+   [
+    "E10.65",
+    "Type 1 diabetes mellitus with hyperglycemia"
+   ],
+   [
+    "E11.65",
+    "Type 2 diabetes mellitus with hyperglycemia"
+   ],
+   [
+    "E13.65",
+    "Other specified diabetes mellitus with hyperglycemia"
+   ],
+   [
+    "E08.65",
+    "Diabetes mellitus due to underlying condition with hyperglycemia"
+   ],
+   [
+    "E09.65",
+    "Drug or chemical induced diabetes mellitus with hyperglycemia"
+   ]
+  ],
+  "total": 6
+ },
+ "code,name|12|hyperplasia of prostate": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hyphema": {
+  "items": [
+   [
+    "H21.03",
+    "Hyphema, bilateral"
+   ],
+   [
+    "H21.00",
+    "Hyphema, unspecified eye"
+   ],
+   [
+    "H21.01",
+    "Hyphema, right eye"
+   ],
+   [
+    "H21.02",
+    "Hyphema, left eye"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|hyphema traumatic eyeball": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hypochondriacal": {
+  "items": [
+   [
+    "F45.20",
+    "Hypochondriacal disorder, unspecified"
+   ],
+   [
+    "F45.29",
+    "Other hypochondriacal disorders"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|hypochondriasis": {
+  "items": [
+   [
+    "F45.21",
+    "Hypochondriasis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|hypomelanotic macule": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hypopigmentation": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hypopigmented skin": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hypopigmented skin lesion": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|hypotony eye": {
+  "items": [
+   [
+    "H44.40",
+    "Unspecified hypotony of eye"
+   ],
+   [
+    "H44.441",
+    "Primary hypotony of right eye"
+   ],
+   [
+    "H44.442",
+    "Primary hypotony of left eye"
+   ],
+   [
+    "H44.443",
+    "Primary hypotony of eye, bilateral"
+   ],
+   [
+    "H44.449",
+    "Primary hypotony of unspecified eye"
+   ],
+   [
+    "H44.411",
+    "Flat anterior chamber hypotony of right eye"
+   ],
+   [
+    "H44.412",
+    "Flat anterior chamber hypotony of left eye"
+   ],
+   [
+    "H44.413",
+    "Flat anterior chamber hypotony of eye, bilateral"
+   ],
+   [
+    "H44.419",
+    "Flat anterior chamber hypotony of unspecified eye"
+   ],
+   [
+    "H44.431",
+    "Hypotony of eye due to other ocular disorders, right eye"
+   ],
+   [
+    "H44.432",
+    "Hypotony of eye due to other ocular disorders, left eye"
+   ],
+   [
+    "H44.439",
+    "Hypotony of eye due to other ocular disorders, unspecified eye"
+   ]
+  ],
+  "total": 17
+ },
+ "code,name|12|infective spondylopathy thoracic": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|intraspinal hemorrhage": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|iridodialysis": {
+  "items": [
+   [
+    "H21.533",
+    "Iridodialysis, bilateral"
+   ],
+   [
+    "H21.531",
+    "Iridodialysis, right eye"
+   ],
+   [
+    "H21.532",
+    "Iridodialysis, left eye"
+   ],
+   [
+    "H21.539",
+    "Iridodialysis, unspecified eye"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|iris tear trauma": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|koenen tumor periungual": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|lactose intolerance": {
+  "items": [
+   [
+    "E73.8",
+    "Other lactose intolerance"
+   ],
+   [
+    "E73.9",
+    "Lactose intolerance, unspecified"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|lateral cutaneous nerve": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|lesion cutaneous nerve upper limb": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|limb swelling edema": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|localized edema": {
+  "items": [
+   [
+    "R60.0",
+    "Localized edema"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|localized edema right upper limb": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|localized swelling limb": {
+  "items": [
+   [
+    "R22.30",
+    "Localized swelling, mass and lump, unspecified upper limb"
+   ],
+   [
+    "R22.31",
+    "Localized swelling, mass and lump, right upper limb"
+   ],
+   [
+    "R22.32",
+    "Localized swelling, mass and lump, left upper limb"
+   ],
+   [
+    "R22.33",
+    "Localized swelling, mass and lump, upper limb, bilateral"
+   ],
+   [
+    "R22.40",
+    "Localized swelling, mass and lump, unspecified lower limb"
+   ],
+   [
+    "R22.41",
+    "Localized swelling, mass and lump, right lower limb"
+   ],
+   [
+    "R22.42",
+    "Localized swelling, mass and lump, left lower limb"
+   ],
+   [
+    "R22.43",
+    "Localized swelling, mass and lump, lower limb, bilateral"
+   ]
+  ],
+  "total": 8
+ },
+ "code,name|12|low back pain": {
+  "items": [
+   [
+    "M54.50",
+    "Low back pain, unspecified"
+   ],
+   [
+    "M54.51",
+    "Vertebrogenic low back pain"
+   ],
+   [
+    "M54.59",
+    "Other low back pain"
+   ],
+   [
+    "M51.362",
+    "Other intervertebral disc degeneration, lumbar region with discogenic back pain and lower extremity pain"
+   ],
+   [
+    "M51.369",
+    "Other intervertebral disc degeneration, lumbar region without mention of lumbar back pain or lower extremity pain"
+   ],
+   [
+    "M51.372",
+    "Other intervertebral disc degeneration, lumbosacral region with discogenic back pain and lower extremity pain"
+   ],
+   [
+    "M51.379",
+    "Other intervertebral disc degeneration, lumbosacral region without mention of lumbar back pain or lower extremity pain"
+   ]
+  ],
+  "total": 7
+ },
+ "code,name|12|low grades school": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|low vision both eyes": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|lower limb weakness": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|lumbar puncture complication": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|macular edema": {
+  "items": [
+   [
+    "H59.033",
+    "Cystoid macular edema following cataract surgery, bilateral"
+   ],
+   [
+    "H34.8130",
+    "Central retinal vein occlusion, bilateral, with macular edema"
+   ],
+   [
+    "H59.031",
+    "Cystoid macular edema following cataract surgery, right eye"
+   ],
+   [
+    "H59.032",
+    "Cystoid macular edema following cataract surgery, left eye"
+   ],
+   [
+    "H59.039",
+    "Cystoid macular edema following cataract surgery, unspecified eye"
+   ],
+   [
+    "H34.8110",
+    "Central retinal vein occlusion, right eye, with macular edema"
+   ],
+   [
+    "H34.8120",
+    "Central retinal vein occlusion, left eye, with macular edema"
+   ],
+   [
+    "H34.8190",
+    "Central retinal vein occlusion, unspecified eye, with macular edema"
+   ],
+   [
+    "H34.8330",
+    "Tributary (branch) retinal vein occlusion, bilateral, with macular edema"
+   ],
+   [
+    "H34.8310",
+    "Tributary (branch) retinal vein occlusion, right eye, with macular edema"
+   ],
+   [
+    "H34.8320",
+    "Tributary (branch) retinal vein occlusion, left eye, with macular edema"
+   ],
+   [
+    "H34.8390",
+    "Tributary (branch) retinal vein occlusion, unspecified eye, with macular edema"
+   ]
+  ],
+  "total": 202
+ },
+ "code,name|12|malingerer feigning": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|malingerer simulation": {
+  "items": [
+   [
+    "Z76.5",
+    "Malingerer [conscious simulation]"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|malingering": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|meningismus": {
+  "items": [
+   [
+    "R29.1",
+    "Meningismus"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|mononeuropathy upper limb": {
+  "items": [
+   [
+    "G56.90",
+    "Unspecified mononeuropathy of unspecified upper limb"
+   ],
+   [
+    "G56.91",
+    "Unspecified mononeuropathy of right upper limb"
+   ],
+   [
+    "G56.92",
+    "Unspecified mononeuropathy of left upper limb"
+   ],
+   [
+    "G56.93",
+    "Unspecified mononeuropathy of bilateral upper limbs"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|multiple fractures ribs right": {
+  "items": [
+   [
+    "S22.41XS",
+    "Multiple fractures of ribs, right side, sequela"
+   ],
+   [
+    "S22.41XA",
+    "Multiple fractures of ribs, right side, initial encounter for closed fracture"
+   ],
+   [
+    "S22.41XB",
+    "Multiple fractures of ribs, right side, initial encounter for open fracture"
+   ],
+   [
+    "S22.41XK",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S22.41XD",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S22.41XG",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with delayed healing"
+   ]
+  ],
+  "total": 6
+ },
+ "code,name|12|multiple rib fractures right": {
+  "items": [
+   [
+    "S22.41XA",
+    "Multiple fractures of ribs, right side, initial encounter for closed fracture"
+   ],
+   [
+    "S22.41XB",
+    "Multiple fractures of ribs, right side, initial encounter for open fracture"
+   ],
+   [
+    "S22.41XD",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S22.41XG",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S22.41XK",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S22.41XS",
+    "Multiple fractures of ribs, right side, sequela"
+   ]
+  ],
+  "total": 6
+ },
+ "code,name|12|myelitis": {
+  "items": [
+   [
+    "B01.12",
+    "Varicella myelitis"
+   ],
+   [
+    "B02.24",
+    "Postherpetic myelitis"
+   ],
+   [
+    "G04.89",
+    "Other myelitis"
+   ],
+   [
+    "G04.91",
+    "Myelitis, unspecified"
+   ],
+   [
+    "B00.82",
+    "Herpes simplex myelitis"
+   ],
+   [
+    "G04.82",
+    "Acute flaccid myelitis"
+   ],
+   [
+    "G05.4",
+    "Myelitis in diseases classified elsewhere"
+   ],
+   [
+    "G04.02",
+    "Postimmunization acute disseminated encephalitis, myelitis and encephalomyelitis"
+   ],
+   [
+    "G37.4",
+    "Subacute necrotizing myelitis of central nervous system"
+   ],
+   [
+    "G37.3",
+    "Acute transverse myelitis in demyelinating disease of central nervous system"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|12|myelitis varicella": {
+  "items": [
+   [
+    "B01.12",
+    "Varicella myelitis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|myelitis viral": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|nail biting": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|neck rigidity": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|nerve compression upper limb": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|nerve injury upper arm": {
+  "items": [
+   [
+    "S44.00XS",
+    "Injury of ulnar nerve at upper arm level, unspecified arm, sequela"
+   ],
+   [
+    "S44.01XS",
+    "Injury of ulnar nerve at upper arm level, right arm, sequela"
+   ],
+   [
+    "S44.02XS",
+    "Injury of ulnar nerve at upper arm level, left arm, sequela"
+   ],
+   [
+    "S44.10XS",
+    "Injury of median nerve at upper arm level, unspecified arm, sequela"
+   ],
+   [
+    "S44.11XS",
+    "Injury of median nerve at upper arm level, right arm, sequela"
+   ],
+   [
+    "S44.12XS",
+    "Injury of median nerve at upper arm level, left arm, sequela"
+   ],
+   [
+    "S44.20XS",
+    "Injury of radial nerve at upper arm level, unspecified arm, sequela"
+   ],
+   [
+    "S44.21XS",
+    "Injury of radial nerve at upper arm level, right arm, sequela"
+   ],
+   [
+    "S44.22XS",
+    "Injury of radial nerve at upper arm level, left arm, sequela"
+   ],
+   [
+    "S44.00XA",
+    "Injury of ulnar nerve at upper arm level, unspecified arm, initial encounter"
+   ],
+   [
+    "S44.00XD",
+    "Injury of ulnar nerve at upper arm level, unspecified arm, subsequent encounter"
+   ],
+   [
+    "S44.01XA",
+    "Injury of ulnar nerve at upper arm level, right arm, initial encounter"
+   ]
+  ],
+  "total": 54
+ },
+ "code,name|12|noncompliance medication regimen": {
+  "items": [
+   [
+    "Z91.148",
+    "Patient's other noncompliance with medication regimen for other reason"
+   ],
+   [
+    "Z91.141",
+    "Patient's other noncompliance with medication regimen due to financial hardship"
+   ],
+   [
+    "Z91.A48",
+    "Caregiver's other noncompliance with patient's medication regimen for other reason"
+   ],
+   [
+    "Z91.A41",
+    "Caregiver's other noncompliance with patient's medication regimen due to financial hardship"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|noncompliance treatment": {
+  "items": [
+   [
+    "Z91.198",
+    "Patient's noncompliance with other medical treatment and regimen for other reason"
+   ],
+   [
+    "Z91.190",
+    "Patient's noncompliance with other medical treatment and regimen due to financial hardship"
+   ],
+   [
+    "Z91.199",
+    "Patient's noncompliance with other medical treatment and regimen due to unspecified reason"
+   ],
+   [
+    "Z91.A98",
+    "Caregiver's noncompliance with patient's other medical treatment and regimen for other reason"
+   ],
+   [
+    "Z91.A91",
+    "Caregiver's noncompliance with patient's other medical treatment and regimen due to financial hardship"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|nonspecific reaction tuberculin": {
+  "items": [
+   [
+    "R76.11",
+    "Nonspecific reaction to tuberculin skin test without active tuberculosis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|nonspecific reaction tuberculin test": {
+  "items": [
+   [
+    "R76.11",
+    "Nonspecific reaction to tuberculin skin test without active tuberculosis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|nontoxic goiter": {
+  "items": [
+   [
+    "E04.0",
+    "Nontoxic diffuse goiter"
+   ],
+   [
+    "E04.2",
+    "Nontoxic multinodular goiter"
+   ],
+   [
+    "E04.9",
+    "Nontoxic goiter, unspecified"
+   ],
+   [
+    "E04.8",
+    "Other specified nontoxic goiter"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|obesity abdominal": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|obesity e66": {
+  "items": [
+   [
+    "E66.01",
+    "Morbid (severe) obesity due to excess calories"
+   ],
+   [
+    "E66.09",
+    "Other obesity due to excess calories"
+   ],
+   [
+    "E66.1",
+    "Drug-induced obesity"
+   ],
+   [
+    "E66.2",
+    "Morbid (severe) obesity with alveolar hypoventilation"
+   ],
+   [
+    "E66.811",
+    "Obesity, class 1"
+   ],
+   [
+    "E66.812",
+    "Obesity, class 2"
+   ],
+   [
+    "E66.813",
+    "Obesity, class 3"
+   ],
+   [
+    "E66.89",
+    "Other obesity not elsewhere classified"
+   ],
+   [
+    "E66.9",
+    "Obesity, unspecified"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|obesity unspecified": {
+  "items": [
+   [
+    "E66.9",
+    "Obesity, unspecified"
+   ],
+   [
+    "O99.210",
+    "Obesity complicating pregnancy, unspecified trimester"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|obsessive compulsive": {
+  "items": [
+   [
+    "R46.81",
+    "Obsessive-compulsive behavior"
+   ],
+   [
+    "F42.8",
+    "Other obsessive-compulsive disorder"
+   ],
+   [
+    "F42.9",
+    "Obsessive-compulsive disorder, unspecified"
+   ],
+   [
+    "F60.5",
+    "Obsessive-compulsive personality disorder"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|obsessive-compulsive personality": {
+  "items": [
+   [
+    "F60.5",
+    "Obsessive-compulsive personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|onychophagia": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|onychophagia nail biting": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|osteoarthritis": {
+  "items": [
+   [
+    "M15.4",
+    "Erosive (osteo)arthritis"
+   ],
+   [
+    "M15.0",
+    "Primary generalized (osteo)arthritis"
+   ],
+   [
+    "M16.9",
+    "Osteoarthritis of hip, unspecified"
+   ],
+   [
+    "M17.9",
+    "Osteoarthritis of knee, unspecified"
+   ],
+   [
+    "M19.011",
+    "Primary osteoarthritis, right shoulder"
+   ],
+   [
+    "M19.012",
+    "Primary osteoarthritis, left shoulder"
+   ],
+   [
+    "M19.019",
+    "Primary osteoarthritis, unspecified shoulder"
+   ],
+   [
+    "M19.021",
+    "Primary osteoarthritis, right elbow"
+   ],
+   [
+    "M19.022",
+    "Primary osteoarthritis, left elbow"
+   ],
+   [
+    "M19.029",
+    "Primary osteoarthritis, unspecified elbow"
+   ],
+   [
+    "M19.031",
+    "Primary osteoarthritis, right wrist"
+   ],
+   [
+    "M19.032",
+    "Primary osteoarthritis, left wrist"
+   ]
+  ],
+  "total": 93
+ },
+ "code,name|12|osteoarthritis polyarticular": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|osteomyelitis vertebra": {
+  "items": [
+   [
+    "M46.20",
+    "Osteomyelitis of vertebra, site unspecified"
+   ],
+   [
+    "M46.22",
+    "Osteomyelitis of vertebra, cervical region"
+   ],
+   [
+    "M46.23",
+    "Osteomyelitis of vertebra, cervicothoracic region"
+   ],
+   [
+    "M46.24",
+    "Osteomyelitis of vertebra, thoracic region"
+   ],
+   [
+    "M46.25",
+    "Osteomyelitis of vertebra, thoracolumbar region"
+   ],
+   [
+    "M46.26",
+    "Osteomyelitis of vertebra, lumbar region"
+   ],
+   [
+    "M46.27",
+    "Osteomyelitis of vertebra, lumbosacral region"
+   ],
+   [
+    "M46.21",
+    "Osteomyelitis of vertebra, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.28",
+    "Osteomyelitis of vertebra, sacral and sacrococcygeal region"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|osteomyelitis vertebra thoracic": {
+  "items": [
+   [
+    "M46.24",
+    "Osteomyelitis of vertebra, thoracic region"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|other disorders pigmentation": {
+  "items": [
+   [
+    "L81.8",
+    "Other specified disorders of pigmentation"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|paraparesis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|paraparesis paraplegia incomplete": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|paraparesis weakness": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|paraplegia": {
+  "items": [
+   [
+    "G82.20",
+    "Paraplegia, unspecified"
+   ],
+   [
+    "G82.21",
+    "Paraplegia, complete"
+   ],
+   [
+    "G82.22",
+    "Paraplegia, incomplete"
+   ],
+   [
+    "G04.1",
+    "Tropical spastic paraplegia"
+   ],
+   [
+    "G11.4",
+    "Hereditary spastic paraplegia"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|paraplegia paraparesis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|paraplegia unspecified": {
+  "items": [
+   [
+    "G82.20",
+    "Paraplegia, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|peripheral anterior synechiae": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|periungual fibroma": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|personality disorder unspecified": {
+  "items": [
+   [
+    "F60.9",
+    "Personality disorder, unspecified"
+   ],
+   [
+    "F69",
+    "Unspecified disorder of adult personality and behavior"
+   ],
+   [
+    "F07.9",
+    "Unspecified personality and behavioral disorder due to known physiological condition"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|pervasive developmental disorder": {
+  "items": [
+   [
+    "F84.9",
+    "Pervasive developmental disorder, unspecified"
+   ],
+   [
+    "F84.8",
+    "Other pervasive developmental disorders"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|pleural effusion": {
+  "items": [
+   [
+    "J91.0",
+    "Malignant pleural effusion"
+   ],
+   [
+    "J90",
+    "Pleural effusion, not elsewhere classified"
+   ],
+   [
+    "J91.8",
+    "Pleural effusion in other conditions classified elsewhere"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|pleural effusion classified elsewhere": {
+  "items": [
+   [
+    "J90",
+    "Pleural effusion, not elsewhere classified"
+   ],
+   [
+    "J91.8",
+    "Pleural effusion in other conditions classified elsewhere"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|polyarthrosis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|polyarthrosis osteoarthritis generalized": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|polyosteoarthritis": {
+  "items": [
+   [
+    "M15.8",
+    "Other polyosteoarthritis"
+   ],
+   [
+    "M15.9",
+    "Polyosteoarthritis, unspecified"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|poor academic performance": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|postprocedural hemorrhage nervous system": {
+  "items": [
+   [
+    "G97.51",
+    "Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure"
+   ],
+   [
+    "G97.52",
+    "Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|problem relationship peers": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|problems related education": {
+  "items": [
+   [
+    "Z55.8",
+    "Other problems related to education and literacy"
+   ],
+   [
+    "Z55.9",
+    "Problems related to education and literacy, unspecified"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|prostate calcification": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostate calcification calculus": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostate calcified": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostate calculi concretions": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostate calculus": {
+  "items": [
+   [
+    "N42.0",
+    "Calculus of prostate"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|prostate hyperplasia lower urinary tract symptoms": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostatic calcification": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostatic calculus": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostatism lower urinary tract symptoms": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|prostatitis": {
+  "items": [
+   [
+    "A54.22",
+    "Gonococcal prostatitis"
+   ],
+   [
+    "A59.02",
+    "Trichomonal prostatitis"
+   ],
+   [
+    "N41.0",
+    "Acute prostatitis"
+   ],
+   [
+    "N41.1",
+    "Chronic prostatitis"
+   ],
+   [
+    "N41.4",
+    "Granulomatous prostatitis"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|pyogenic spondylitis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|recurrent pancreatitis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|reflex": {
+  "items": [
+   [
+    "R29.2",
+    "Abnormal reflex"
+   ],
+   [
+    "N31.1",
+    "Reflex neuropathic bladder, not elsewhere classified"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|retention urine": {
+  "items": [
+   [
+    "R33.8",
+    "Other retention of urine"
+   ],
+   [
+    "R33.9",
+    "Retention of urine, unspecified"
+   ],
+   [
+    "R33.0",
+    "Drug induced retention of urine"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|12|retinal detachment disorders": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|retinal edema": {
+  "items": [
+   [
+    "H35.81",
+    "Retinal edema"
+   ],
+   [
+    "H34.8130",
+    "Central retinal vein occlusion, bilateral, with macular edema"
+   ],
+   [
+    "H34.8110",
+    "Central retinal vein occlusion, right eye, with macular edema"
+   ],
+   [
+    "H34.8120",
+    "Central retinal vein occlusion, left eye, with macular edema"
+   ],
+   [
+    "H34.8190",
+    "Central retinal vein occlusion, unspecified eye, with macular edema"
+   ],
+   [
+    "H34.8330",
+    "Tributary (branch) retinal vein occlusion, bilateral, with macular edema"
+   ],
+   [
+    "H34.8310",
+    "Tributary (branch) retinal vein occlusion, right eye, with macular edema"
+   ],
+   [
+    "H34.8320",
+    "Tributary (branch) retinal vein occlusion, left eye, with macular edema"
+   ],
+   [
+    "H34.8390",
+    "Tributary (branch) retinal vein occlusion, unspecified eye, with macular edema"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|rib fractures right side closed": {
+  "items": [
+   [
+    "S22.41XA",
+    "Multiple fractures of ribs, right side, initial encounter for closed fracture"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|schizoid personality": {
+  "items": [
+   [
+    "F60.1",
+    "Schizoid personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|schizoid personality disorder": {
+  "items": [
+   [
+    "F60.1",
+    "Schizoid personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|school absenteeism": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|school problem": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|sciatica right": {
+  "items": [
+   [
+    "M54.31",
+    "Sciatica, right side"
+   ],
+   [
+    "M54.41",
+    "Lumbago with sciatica, right side"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|sebaceous adenoma": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|secondary thrombocytopenia": {
+  "items": [
+   [
+    "D69.59",
+    "Other secondary thrombocytopenia"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|seizure": {
+  "items": [
+   [
+    "F44.5",
+    "Conversion disorder with seizures or convulsions"
+   ],
+   [
+    "G40.001",
+    "Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset, not intractable, with status epilepticus"
+   ],
+   [
+    "G40.009",
+    "Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset, not intractable, without status epilepticus"
+   ],
+   [
+    "G40.011",
+    "Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset, intractable, with status epilepticus"
+   ],
+   [
+    "G40.019",
+    "Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset, intractable, without status epilepticus"
+   ],
+   [
+    "G40.101",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, not intractable, with status epilepticus"
+   ],
+   [
+    "G40.109",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, not intractable, without status epilepticus"
+   ],
+   [
+    "G40.111",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, intractable, with status epilepticus"
+   ],
+   [
+    "G40.119",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, intractable, without status epilepticus"
+   ],
+   [
+    "G40.201",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, not intractable, with status epilepticus"
+   ],
+   [
+    "G40.209",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, not intractable, without status epilepticus"
+   ],
+   [
+    "G40.211",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, intractable, with status epilepticus"
+   ]
+  ],
+  "total": 17
+ },
+ "code,name|12|seizures convulsions": {
+  "items": [
+   [
+    "F44.5",
+    "Conversion disorder with seizures or convulsions"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|self-harm habit": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|short stature": {
+  "items": [
+   [
+    "E34.31",
+    "Constitutional short stature"
+   ],
+   [
+    "Q77.1",
+    "Thanatophoric short stature"
+   ],
+   [
+    "R62.52",
+    "Short stature (child)"
+   ],
+   [
+    "D82.2",
+    "Immunodeficiency with short-limbed stature"
+   ],
+   [
+    "E34.328",
+    "Other genetic causes of short stature"
+   ],
+   [
+    "E34.329",
+    "Unspecified genetic causes of short stature"
+   ],
+   [
+    "E34.30",
+    "Short stature due to endocrine disorder, unspecified"
+   ],
+   [
+    "E34.39",
+    "Other short stature due to endocrine disorder"
+   ],
+   [
+    "Q87.19",
+    "Other congenital malformation syndromes predominantly associated with short stature"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|short stature growth": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|sibling problems family": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|sleep bruxism": {
+  "items": [
+   [
+    "G47.63",
+    "Sleep related bruxism"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|social phobia": {
+  "items": [
+   [
+    "F40.10",
+    "Social phobia, unspecified"
+   ],
+   [
+    "F40.11",
+    "Social phobia, generalized"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|12|spinal cord hemorrhage": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|spinal epidural hematoma": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|spinal hematoma": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|spondylitis thoracic infection": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|spondylodiscitis": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|spondylosis lumbar region": {
+  "items": [
+   [
+    "M47.896",
+    "Other spondylosis, lumbar region"
+   ],
+   [
+    "M47.16",
+    "Other spondylosis with myelopathy, lumbar region"
+   ],
+   [
+    "M47.26",
+    "Other spondylosis with radiculopathy, lumbar region"
+   ],
+   [
+    "M47.816",
+    "Spondylosis without myelopathy or radiculopathy, lumbar region"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|12|streptococcus pneumoniae cause": {
+  "items": [
+   [
+    "B95.3",
+    "Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|streptococcus pneumoniae cause classified": {
+  "items": [
+   [
+    "B95.3",
+    "Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|superficial veins upper extremity thrombosis": {
+  "items": [
+   [
+    "I82.611",
+    "Acute embolism and thrombosis of superficial veins of right upper extremity"
+   ],
+   [
+    "I82.612",
+    "Acute embolism and thrombosis of superficial veins of left upper extremity"
+   ],
+   [
+    "I82.613",
+    "Acute embolism and thrombosis of superficial veins of upper extremity, bilateral"
+   ],
+   [
+    "I82.619",
+    "Acute embolism and thrombosis of superficial veins of unspecified upper extremity"
+   ],
+   [
+    "I82.711",
+    "Chronic embolism and thrombosis of superficial veins of right upper extremity"
+   ],
+   [
+    "I82.712",
+    "Chronic embolism and thrombosis of superficial veins of left upper extremity"
+   ],
+   [
+    "I82.713",
+    "Chronic embolism and thrombosis of superficial veins of upper extremity, bilateral"
+   ],
+   [
+    "I82.719",
+    "Chronic embolism and thrombosis of superficial veins of unspecified upper extremity"
+   ]
+  ],
+  "total": 8
+ },
+ "code,name|12|thrombosis axillary vein": {
+  "items": [
+   [
+    "I82.A11",
+    "Acute embolism and thrombosis of right axillary vein"
+   ],
+   [
+    "I82.A12",
+    "Acute embolism and thrombosis of left axillary vein"
+   ],
+   [
+    "I82.A13",
+    "Acute embolism and thrombosis of axillary vein, bilateral"
+   ],
+   [
+    "I82.A19",
+    "Acute embolism and thrombosis of unspecified axillary vein"
+   ],
+   [
+    "I82.A21",
+    "Chronic embolism and thrombosis of right axillary vein"
+   ],
+   [
+    "I82.A22",
+    "Chronic embolism and thrombosis of left axillary vein"
+   ],
+   [
+    "I82.A23",
+    "Chronic embolism and thrombosis of axillary vein, bilateral"
+   ],
+   [
+    "I82.A29",
+    "Chronic embolism and thrombosis of unspecified axillary vein"
+   ]
+  ],
+  "total": 8
+ },
+ "code,name|12|tic habit disorder": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|traumatic hyphema": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|tuberculin skin test reaction": {
+  "items": [
+   [
+    "R76.11",
+    "Nonspecific reaction to tuberculin skin test without active tuberculosis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|tuberous sclerosis": {
+  "items": [
+   [
+    "Q85.1",
+    "Tuberous sclerosis"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|unspecified convulsions": {
+  "items": [
+   [
+    "R56.9",
+    "Unspecified convulsions"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|urinary retention": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|urinary retention acute": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|urinary retention hesitancy": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|varicella complications": {
+  "items": [
+   [
+    "B01.89",
+    "Other varicella complications"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|12|vertebra osteomyelitis": {
+  "items": [
+   [
+    "M46.20",
+    "Osteomyelitis of vertebra, site unspecified"
+   ],
+   [
+    "M46.22",
+    "Osteomyelitis of vertebra, cervical region"
+   ],
+   [
+    "M46.23",
+    "Osteomyelitis of vertebra, cervicothoracic region"
+   ],
+   [
+    "M46.24",
+    "Osteomyelitis of vertebra, thoracic region"
+   ],
+   [
+    "M46.25",
+    "Osteomyelitis of vertebra, thoracolumbar region"
+   ],
+   [
+    "M46.26",
+    "Osteomyelitis of vertebra, lumbar region"
+   ],
+   [
+    "M46.27",
+    "Osteomyelitis of vertebra, lumbosacral region"
+   ],
+   [
+    "M46.21",
+    "Osteomyelitis of vertebra, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.28",
+    "Osteomyelitis of vertebra, sacral and sacrococcygeal region"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|visual disturbance": {
+  "items": [
+   [
+    "H53.9",
+    "Unspecified visual disturbance"
+   ],
+   [
+    "H53.10",
+    "Unspecified subjective visual disturbances"
+   ],
+   [
+    "H53.16",
+    "Psychophysical visual disturbances"
+   ],
+   [
+    "H53.19",
+    "Other subjective visual disturbances"
+   ],
+   [
+    "H53.8",
+    "Other visual disturbances"
+   ]
+  ],
+  "total": 5
+ },
+ "code,name|12|visual loss": {
+  "items": [
+   [
+    "H54.7",
+    "Unspecified visual loss"
+   ],
+   [
+    "H53.123",
+    "Transient visual loss, bilateral"
+   ],
+   [
+    "H53.133",
+    "Sudden visual loss, bilateral"
+   ],
+   [
+    "H53.121",
+    "Transient visual loss, right eye"
+   ],
+   [
+    "H53.122",
+    "Transient visual loss, left eye"
+   ],
+   [
+    "H53.129",
+    "Transient visual loss, unspecified eye"
+   ],
+   [
+    "H53.131",
+    "Sudden visual loss, right eye"
+   ],
+   [
+    "H53.132",
+    "Sudden visual loss, left eye"
+   ],
+   [
+    "H53.139",
+    "Sudden visual loss, unspecified eye"
+   ],
+   [
+    "H54.3",
+    "Unqualified visual loss, both eyes"
+   ],
+   [
+    "H54.60",
+    "Unqualified visual loss, one eye, unspecified"
+   ],
+   [
+    "Z82.1",
+    "Family history of blindness and visual loss"
+   ]
+  ],
+  "total": 14
+ },
+ "code,name|12|vitreous hemorrhage traumatic": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|vomiting": {
+  "items": [
+   [
+    "R11.10",
+    "Vomiting, unspecified"
+   ],
+   [
+    "R11.12",
+    "Projectile vomiting"
+   ],
+   [
+    "R11.14",
+    "Bilious vomiting"
+   ],
+   [
+    "R11.11",
+    "Vomiting without nausea"
+   ],
+   [
+    "K91.0",
+    "Vomiting following gastrointestinal surgery"
+   ],
+   [
+    "O21.2",
+    "Late vomiting of pregnancy"
+   ],
+   [
+    "O21.8",
+    "Other vomiting complicating pregnancy"
+   ],
+   [
+    "O21.9",
+    "Vomiting of pregnancy, unspecified"
+   ],
+   [
+    "P92.01",
+    "Bilious vomiting of newborn"
+   ],
+   [
+    "P92.09",
+    "Other vomiting of newborn"
+   ],
+   [
+    "R11.13",
+    "Vomiting of fecal matter"
+   ],
+   [
+    "R11.2",
+    "Nausea with vomiting, unspecified"
+   ]
+  ],
+  "total": 15
+ },
+ "code,name|12|weakness": {
+  "items": [
+   [
+    "R53.1",
+    "Weakness"
+   ],
+   [
+    "R29.810",
+    "Facial weakness"
+   ],
+   [
+    "M62.81",
+    "Muscle weakness (generalized)"
+   ],
+   [
+    "I69.392",
+    "Facial weakness following cerebral infarction"
+   ],
+   [
+    "I69.092",
+    "Facial weakness following nontraumatic subarachnoid hemorrhage"
+   ],
+   [
+    "I69.192",
+    "Facial weakness following nontraumatic intracerebral hemorrhage"
+   ],
+   [
+    "I69.892",
+    "Facial weakness following other cerebrovascular disease"
+   ],
+   [
+    "I69.992",
+    "Facial weakness following unspecified cerebrovascular disease"
+   ],
+   [
+    "I69.292",
+    "Facial weakness following other nontraumatic intracranial hemorrhage"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|12|weakness lower limbs": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|12|z87 endocrine disease history": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|40|d23.3": {
+  "items": [
+   [
+    "D23.30",
+    "Other benign neoplasm of skin of unspecified part of face"
+   ],
+   [
+    "D23.39",
+    "Other benign neoplasm of skin of other parts of face"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|40|d23.6": {
+  "items": [
+   [
+    "D23.60",
+    "Other benign neoplasm of skin of unspecified upper limb, including shoulder"
+   ],
+   [
+    "D23.61",
+    "Other benign neoplasm of skin of right upper limb, including shoulder"
+   ],
+   [
+    "D23.62",
+    "Other benign neoplasm of skin of left upper limb, including shoulder"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|40|d23.7": {
+  "items": [
+   [
+    "D23.70",
+    "Other benign neoplasm of skin of unspecified lower limb, including hip"
+   ],
+   [
+    "D23.71",
+    "Other benign neoplasm of skin of right lower limb, including hip"
+   ],
+   [
+    "D23.72",
+    "Other benign neoplasm of skin of left lower limb, including hip"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|40|f44.6": {
+  "items": [
+   [
+    "F44.6",
+    "Conversion disorder with sensory symptom or deficit"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|40|f84": {
+  "items": [
+   [
+    "F84.0",
+    "Autistic disorder"
+   ],
+   [
+    "F84.2",
+    "Rett's syndrome"
+   ],
+   [
+    "F84.3",
+    "Other childhood disintegrative disorder"
+   ],
+   [
+    "F84.5",
+    "Asperger's syndrome"
+   ],
+   [
+    "F84.8",
+    "Other pervasive developmental disorders"
+   ],
+   [
+    "F84.9",
+    "Pervasive developmental disorder, unspecified"
+   ]
+  ],
+  "total": 6
+ },
+ "code,name|40|f98.8": {
+  "items": [
+   [
+    "F98.8",
+    "Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|40|g56.8": {
+  "items": [
+   [
+    "G56.80",
+    "Other specified mononeuropathies of unspecified upper limb"
+   ],
+   [
+    "G56.81",
+    "Other specified mononeuropathies of right upper limb"
+   ],
+   [
+    "G56.82",
+    "Other specified mononeuropathies of left upper limb"
+   ],
+   [
+    "G56.83",
+    "Other specified mononeuropathies of bilateral upper limbs"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|40|g57": {
+  "items": [
+   [
+    "G57.00",
+    "Lesion of sciatic nerve, unspecified lower limb"
+   ],
+   [
+    "G57.01",
+    "Lesion of sciatic nerve, right lower limb"
+   ],
+   [
+    "G57.02",
+    "Lesion of sciatic nerve, left lower limb"
+   ],
+   [
+    "G57.03",
+    "Lesion of sciatic nerve, bilateral lower limbs"
+   ],
+   [
+    "G57.10",
+    "Meralgia paresthetica, unspecified lower limb"
+   ],
+   [
+    "G57.11",
+    "Meralgia paresthetica, right lower limb"
+   ],
+   [
+    "G57.12",
+    "Meralgia paresthetica, left lower limb"
+   ],
+   [
+    "G57.13",
+    "Meralgia paresthetica, bilateral lower limbs"
+   ],
+   [
+    "G57.20",
+    "Lesion of femoral nerve, unspecified lower limb"
+   ],
+   [
+    "G57.21",
+    "Lesion of femoral nerve, right lower limb"
+   ],
+   [
+    "G57.22",
+    "Lesion of femoral nerve, left lower limb"
+   ],
+   [
+    "G57.23",
+    "Lesion of femoral nerve, bilateral lower limbs"
+   ],
+   [
+    "G57.30",
+    "Lesion of lateral popliteal nerve, unspecified lower limb"
+   ],
+   [
+    "G57.31",
+    "Lesion of lateral popliteal nerve, right lower limb"
+   ],
+   [
+    "G57.32",
+    "Lesion of lateral popliteal nerve, left lower limb"
+   ],
+   [
+    "G57.33",
+    "Lesion of lateral popliteal nerve, bilateral lower limbs"
+   ],
+   [
+    "G57.40",
+    "Lesion of medial popliteal nerve, unspecified lower limb"
+   ],
+   [
+    "G57.41",
+    "Lesion of medial popliteal nerve, right lower limb"
+   ],
+   [
+    "G57.42",
+    "Lesion of medial popliteal nerve, left lower limb"
+   ],
+   [
+    "G57.43",
+    "Lesion of medial popliteal nerve, bilateral lower limbs"
+   ],
+   [
+    "G57.50",
+    "Tarsal tunnel syndrome, unspecified lower limb"
+   ],
+   [
+    "G57.51",
+    "Tarsal tunnel syndrome, right lower limb"
+   ],
+   [
+    "G57.52",
+    "Tarsal tunnel syndrome, left lower limb"
+   ],
+   [
+    "G57.53",
+    "Tarsal tunnel syndrome, bilateral lower limbs"
+   ],
+   [
+    "G57.60",
+    "Lesion of plantar nerve, unspecified lower limb"
+   ],
+   [
+    "G57.61",
+    "Lesion of plantar nerve, right lower limb"
+   ],
+   [
+    "G57.62",
+    "Lesion of plantar nerve, left lower limb"
+   ],
+   [
+    "G57.63",
+    "Lesion of plantar nerve, bilateral lower limbs"
+   ],
+   [
+    "G57.70",
+    "Causalgia of unspecified lower limb"
+   ],
+   [
+    "G57.71",
+    "Causalgia of right lower limb"
+   ],
+   [
+    "G57.72",
+    "Causalgia of left lower limb"
+   ],
+   [
+    "G57.73",
+    "Causalgia of bilateral lower limbs"
+   ],
+   [
+    "G57.80",
+    "Other specified mononeuropathies of unspecified lower limb"
+   ],
+   [
+    "G57.81",
+    "Other specified mononeuropathies of right lower limb"
+   ],
+   [
+    "G57.82",
+    "Other specified mononeuropathies of left lower limb"
+   ],
+   [
+    "G57.83",
+    "Other specified mononeuropathies of bilateral lower limbs"
+   ],
+   [
+    "G57.90",
+    "Unspecified mononeuropathy of unspecified lower limb"
+   ],
+   [
+    "G57.91",
+    "Unspecified mononeuropathy of right lower limb"
+   ],
+   [
+    "G57.92",
+    "Unspecified mononeuropathy of left lower limb"
+   ],
+   [
+    "G57.93",
+    "Unspecified mononeuropathy of bilateral lower limbs"
+   ]
+  ],
+  "total": 40
+ },
+ "code,name|40|g82.2": {
+  "items": [
+   [
+    "G82.20",
+    "Paraplegia, unspecified"
+   ],
+   [
+    "G82.21",
+    "Paraplegia, complete"
+   ],
+   [
+    "G82.22",
+    "Paraplegia, incomplete"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|40|g95.1": {
+  "items": [
+   [
+    "G95.11",
+    "Acute infarction of spinal cord (embolic) (nonembolic)"
+   ],
+   [
+    "G95.19",
+    "Other vascular myelopathies"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|40|g95.2": {
+  "items": [
+   [
+    "G95.20",
+    "Unspecified cord compression"
+   ],
+   [
+    "G95.29",
+    "Other cord compression"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|40|g97.5": {
+  "items": [
+   [
+    "G97.51",
+    "Postprocedural hemorrhage of a nervous system organ or structure following a nervous system procedure"
+   ],
+   [
+    "G97.52",
+    "Postprocedural hemorrhage of a nervous system organ or structure following other procedure"
+   ]
+  ],
+  "total": 2
+ },
+ "code,name|40|h21.5": {
+  "items": [
+   [
+    "H21.501",
+    "Unspecified adhesions of iris, right eye"
+   ],
+   [
+    "H21.502",
+    "Unspecified adhesions of iris, left eye"
+   ],
+   [
+    "H21.503",
+    "Unspecified adhesions of iris, bilateral"
+   ],
+   [
+    "H21.509",
+    "Unspecified adhesions of iris and ciliary body, unspecified eye"
+   ],
+   [
+    "H21.511",
+    "Anterior synechiae (iris), right eye"
+   ],
+   [
+    "H21.512",
+    "Anterior synechiae (iris), left eye"
+   ],
+   [
+    "H21.513",
+    "Anterior synechiae (iris), bilateral"
+   ],
+   [
+    "H21.519",
+    "Anterior synechiae (iris), unspecified eye"
+   ],
+   [
+    "H21.521",
+    "Goniosynechiae, right eye"
+   ],
+   [
+    "H21.522",
+    "Goniosynechiae, left eye"
+   ],
+   [
+    "H21.523",
+    "Goniosynechiae, bilateral"
+   ],
+   [
+    "H21.529",
+    "Goniosynechiae, unspecified eye"
+   ],
+   [
+    "H21.531",
+    "Iridodialysis, right eye"
+   ],
+   [
+    "H21.532",
+    "Iridodialysis, left eye"
+   ],
+   [
+    "H21.533",
+    "Iridodialysis, bilateral"
+   ],
+   [
+    "H21.539",
+    "Iridodialysis, unspecified eye"
+   ],
+   [
+    "H21.541",
+    "Posterior synechiae (iris), right eye"
+   ],
+   [
+    "H21.542",
+    "Posterior synechiae (iris), left eye"
+   ],
+   [
+    "H21.543",
+    "Posterior synechiae (iris), bilateral"
+   ],
+   [
+    "H21.549",
+    "Posterior synechiae (iris), unspecified eye"
+   ],
+   [
+    "H21.551",
+    "Recession of chamber angle, right eye"
+   ],
+   [
+    "H21.552",
+    "Recession of chamber angle, left eye"
+   ],
+   [
+    "H21.553",
+    "Recession of chamber angle, bilateral"
+   ],
+   [
+    "H21.559",
+    "Recession of chamber angle, unspecified eye"
+   ],
+   [
+    "H21.561",
+    "Pupillary abnormality, right eye"
+   ],
+   [
+    "H21.562",
+    "Pupillary abnormality, left eye"
+   ],
+   [
+    "H21.563",
+    "Pupillary abnormality, bilateral"
+   ],
+   [
+    "H21.569",
+    "Pupillary abnormality, unspecified eye"
+   ]
+  ],
+  "total": 28
+ },
+ "code,name|40|h21.8": {
+  "items": [
+   [
+    "H21.81",
+    "Floppy iris syndrome"
+   ],
+   [
+    "H21.82",
+    "Plateau iris syndrome (post-iridectomy) (postprocedural)"
+   ],
+   [
+    "H21.89",
+    "Other specified disorders of iris and ciliary body"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|40|h35.8": {
+  "items": [
+   [
+    "H35.81",
+    "Retinal edema"
+   ],
+   [
+    "H35.82",
+    "Retinal ischemia"
+   ],
+   [
+    "H35.89",
+    "Other specified retinal disorders"
+   ]
+  ],
+  "total": 3
+ },
+ "code,name|40|h35.81": {
+  "items": [
+   [
+    "H35.81",
+    "Retinal edema"
+   ]
+  ],
+  "total": 1
+ },
+ "code,name|40|h54": {
+  "items": [
+   [
+    "H54.0X33",
+    "Blindness right eye category 3, blindness left eye category 3"
+   ],
+   [
+    "H54.0X34",
+    "Blindness right eye category 3, blindness left eye category 4"
+   ],
+   [
+    "H54.0X35",
+    "Blindness right eye category 3, blindness left eye category 5"
+   ],
+   [
+    "H54.0X43",
+    "Blindness right eye category 4, blindness left eye category 3"
+   ],
+   [
+    "H54.0X44",
+    "Blindness right eye category 4, blindness left eye category 4"
+   ],
+   [
+    "H54.0X45",
+    "Blindness right eye category 4, blindness left eye category 5"
+   ],
+   [
+    "H54.0X53",
+    "Blindness right eye category 5, blindness left eye category 3"
+   ],
+   [
+    "H54.0X54",
+    "Blindness right eye category 5, blindness left eye category 4"
+   ],
+   [
+    "H54.0X55",
+    "Blindness right eye category 5, blindness left eye category 5"
+   ],
+   [
+    "H54.10",
+    "Blindness, one eye, low vision other eye, unspecified eyes"
+   ],
+   [
+    "H54.1131",
+    "Blindness right eye category 3, low vision left eye category 1"
+   ],
+   [
+    "H54.1132",
+    "Blindness right eye category 3, low vision left eye category 2"
+   ],
+   [
+    "H54.1141",
+    "Blindness right eye category 4, low vision left eye category 1"
+   ],
+   [
+    "H54.1142",
+    "Blindness right eye category 4, low vision left eye category 2"
+   ],
+   [
+    "H54.1151",
+    "Blindness right eye category 5, low vision left eye category 1"
+   ],
+   [
+    "H54.1152",
+    "Blindness right eye category 5, low vision left eye category 2"
+   ],
+   [
+    "H54.1213",
+    "Low vision right eye category 1, blindness left eye category 3"
+   ],
+   [
+    "H54.1214",
+    "Low vision right eye category 1, blindness left eye category 4"
+   ],
+   [
+    "H54.1215",
+    "Low vision right eye category 1, blindness left eye category 5"
+   ],
+   [
+    "H54.1223",
+    "Low vision right eye category 2, blindness left eye category 3"
+   ],
+   [
+    "H54.1224",
+    "Low vision right eye category 2, blindness left eye category 4"
+   ],
+   [
+    "H54.1225",
+    "Low vision right eye category 2, blindness left eye category 5"
+   ],
+   [
+    "H54.2X11",
+    "Low vision right eye category 1, low vision left eye category 1"
+   ],
+   [
+    "H54.2X12",
+    "Low vision right eye category 1, low vision left eye category 2"
+   ],
+   [
+    "H54.2X21",
+    "Low vision right eye category 2, low vision left eye category 1"
+   ],
+   [
+    "H54.2X22",
+    "Low vision right eye category 2, low vision left eye category 2"
+   ],
+   [
+    "H54.3",
+    "Unqualified visual loss, both eyes"
+   ],
+   [
+    "H54.40",
+    "Blindness, one eye, unspecified eye"
+   ],
+   [
+    "H54.413A",
+    "Blindness right eye category 3, normal vision left eye"
+   ],
+   [
+    "H54.414A",
+    "Blindness right eye category 4, normal vision left eye"
+   ],
+   [
+    "H54.415A",
+    "Blindness right eye category 5, normal vision left eye"
+   ],
+   [
+    "H54.42A3",
+    "Blindness left eye category 3, normal vision right eye"
+   ],
+   [
+    "H54.42A4",
+    "Blindness left eye category 4, normal vision right eye"
+   ],
+   [
+    "H54.42A5",
+    "Blindness left eye category 5, normal vision right eye"
+   ],
+   [
+    "H54.50",
+    "Low vision, one eye, unspecified eye"
+   ],
+   [
+    "H54.511A",
+    "Low vision right eye category 1, normal vision left eye"
+   ],
+   [
+    "H54.512A",
+    "Low vision right eye category 2, normal vision left eye"
+   ],
+   [
+    "H54.52A1",
+    "Low vision left eye category 1, normal vision right eye"
+   ],
+   [
+    "H54.52A2",
+    "Low vision left eye category 2, normal vision right eye"
+   ],
+   [
+    "H54.60",
+    "Unqualified visual loss, one eye, unspecified"
+   ]
+  ],
+  "total": 44
+ },
+ "code,name|40|k80.4": {
+  "items": [
+   [
+    "K80.40",
+    "Calculus of bile duct with cholecystitis, unspecified, without obstruction"
+   ],
+   [
+    "K80.41",
+    "Calculus of bile duct with cholecystitis, unspecified, with obstruction"
+   ],
+   [
+    "K80.42",
+    "Calculus of bile duct with acute cholecystitis without obstruction"
+   ],
+   [
+    "K80.43",
+    "Calculus of bile duct with acute cholecystitis with obstruction"
+   ],
+   [
+    "K80.44",
+    "Calculus of bile duct with chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.45",
+    "Calculus of bile duct with chronic cholecystitis with obstruction"
+   ],
+   [
+    "K80.46",
+    "Calculus of bile duct with acute and chronic cholecystitis without obstruction"
+   ],
+   [
+    "K80.47",
+    "Calculus of bile duct with acute and chronic cholecystitis with obstruction"
+   ]
+  ],
+  "total": 8
+ },
+ "code,name|40|m46.2": {
+  "items": [
+   [
+    "M46.20",
+    "Osteomyelitis of vertebra, site unspecified"
+   ],
+   [
+    "M46.21",
+    "Osteomyelitis of vertebra, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.22",
+    "Osteomyelitis of vertebra, cervical region"
+   ],
+   [
+    "M46.23",
+    "Osteomyelitis of vertebra, cervicothoracic region"
+   ],
+   [
+    "M46.24",
+    "Osteomyelitis of vertebra, thoracic region"
+   ],
+   [
+    "M46.25",
+    "Osteomyelitis of vertebra, thoracolumbar region"
+   ],
+   [
+    "M46.26",
+    "Osteomyelitis of vertebra, lumbar region"
+   ],
+   [
+    "M46.27",
+    "Osteomyelitis of vertebra, lumbosacral region"
+   ],
+   [
+    "M46.28",
+    "Osteomyelitis of vertebra, sacral and sacrococcygeal region"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|40|m46.3": {
+  "items": [
+   [
+    "M46.30",
+    "Infection of intervertebral disc (pyogenic), site unspecified"
+   ],
+   [
+    "M46.31",
+    "Infection of intervertebral disc (pyogenic), occipito-atlanto-axial region"
+   ],
+   [
+    "M46.32",
+    "Infection of intervertebral disc (pyogenic), cervical region"
+   ],
+   [
+    "M46.33",
+    "Infection of intervertebral disc (pyogenic), cervicothoracic region"
+   ],
+   [
+    "M46.34",
+    "Infection of intervertebral disc (pyogenic), thoracic region"
+   ],
+   [
+    "M46.35",
+    "Infection of intervertebral disc (pyogenic), thoracolumbar region"
+   ],
+   [
+    "M46.36",
+    "Infection of intervertebral disc (pyogenic), lumbar region"
+   ],
+   [
+    "M46.37",
+    "Infection of intervertebral disc (pyogenic), lumbosacral region"
+   ],
+   [
+    "M46.38",
+    "Infection of intervertebral disc (pyogenic), sacral and sacrococcygeal region"
+   ],
+   [
+    "M46.39",
+    "Infection of intervertebral disc (pyogenic), multiple sites in spine"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|40|m46.4": {
+  "items": [
+   [
+    "M46.40",
+    "Discitis, unspecified, site unspecified"
+   ],
+   [
+    "M46.41",
+    "Discitis, unspecified, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.42",
+    "Discitis, unspecified, cervical region"
+   ],
+   [
+    "M46.43",
+    "Discitis, unspecified, cervicothoracic region"
+   ],
+   [
+    "M46.44",
+    "Discitis, unspecified, thoracic region"
+   ],
+   [
+    "M46.45",
+    "Discitis, unspecified, thoracolumbar region"
+   ],
+   [
+    "M46.46",
+    "Discitis, unspecified, lumbar region"
+   ],
+   [
+    "M46.47",
+    "Discitis, unspecified, lumbosacral region"
+   ],
+   [
+    "M46.48",
+    "Discitis, unspecified, sacral and sacrococcygeal region"
+   ],
+   [
+    "M46.49",
+    "Discitis, unspecified, multiple sites in spine"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|40|m46.5": {
+  "items": [
+   [
+    "M46.50",
+    "Other infective spondylopathies, site unspecified"
+   ],
+   [
+    "M46.51",
+    "Other infective spondylopathies, occipito-atlanto-axial region"
+   ],
+   [
+    "M46.52",
+    "Other infective spondylopathies, cervical region"
+   ],
+   [
+    "M46.53",
+    "Other infective spondylopathies, cervicothoracic region"
+   ],
+   [
+    "M46.54",
+    "Other infective spondylopathies, thoracic region"
+   ],
+   [
+    "M46.55",
+    "Other infective spondylopathies, thoracolumbar region"
+   ],
+   [
+    "M46.56",
+    "Other infective spondylopathies, lumbar region"
+   ],
+   [
+    "M46.57",
+    "Other infective spondylopathies, lumbosacral region"
+   ],
+   [
+    "M46.58",
+    "Other infective spondylopathies, sacral and sacrococcygeal region"
+   ],
+   [
+    "M46.59",
+    "Other infective spondylopathies, multiple sites in spine"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|40|m49.3": {
+  "items": [],
+  "total": 0
+ },
+ "code,name|40|n40": {
+  "items": [
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ],
+   [
+    "N40.1",
+    "Benign prostatic hyperplasia with lower urinary tract symptoms"
+   ],
+   [
+    "N40.2",
+    "Nodular prostate without lower urinary tract symptoms"
+   ],
+   [
+    "N40.3",
+    "Nodular prostate with lower urinary tract symptoms"
+   ]
+  ],
+  "total": 4
+ },
+ "code,name|40|n42": {
+  "items": [
+   [
+    "N42.0",
+    "Calculus of prostate"
+   ],
+   [
+    "N42.1",
+    "Congestion and hemorrhage of prostate"
+   ],
+   [
+    "N42.30",
+    "Unspecified dysplasia of prostate"
+   ],
+   [
+    "N42.31",
+    "Prostatic intraepithelial neoplasia"
+   ],
+   [
+    "N42.32",
+    "Atypical small acinar proliferation of prostate"
+   ],
+   [
+    "N42.39",
+    "Other dysplasia of prostate"
+   ],
+   [
+    "N42.81",
+    "Prostatodynia syndrome"
+   ],
+   [
+    "N42.82",
+    "Prostatosis syndrome"
+   ],
+   [
+    "N42.83",
+    "Cyst of prostate"
+   ],
+   [
+    "N42.89",
+    "Other specified disorders of prostate"
+   ],
+   [
+    "N42.9",
+    "Disorder of prostate, unspecified"
+   ]
+  ],
+  "total": 11
+ },
+ "code,name|40|r45.8": {
+  "items": [
+   [
+    "R45.81",
+    "Low self-esteem"
+   ],
+   [
+    "R45.82",
+    "Worries"
+   ],
+   [
+    "R45.83",
+    "Excessive crying of child, adolescent or adult"
+   ],
+   [
+    "R45.84",
+    "Anhedonia"
+   ],
+   [
+    "R45.850",
+    "Homicidal ideations"
+   ],
+   [
+    "R45.851",
+    "Suicidal ideations"
+   ],
+   [
+    "R45.86",
+    "Emotional lability"
+   ],
+   [
+    "R45.87",
+    "Impulsiveness"
+   ],
+   [
+    "R45.88",
+    "Nonsuicidal self-harm"
+   ],
+   [
+    "R45.89",
+    "Other symptoms and signs involving emotional state"
+   ]
+  ],
+  "total": 10
+ },
+ "code,name|40|s05.": {
+  "items": [
+   [
+    "S05.00XA",
+    "Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.00XD",
+    "Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.00XS",
+    "Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, sequela"
+   ],
+   [
+    "S05.01XA",
+    "Injury of conjunctiva and corneal abrasion without foreign body, right eye, initial encounter"
+   ],
+   [
+    "S05.01XD",
+    "Injury of conjunctiva and corneal abrasion without foreign body, right eye, subsequent encounter"
+   ],
+   [
+    "S05.01XS",
+    "Injury of conjunctiva and corneal abrasion without foreign body, right eye, sequela"
+   ],
+   [
+    "S05.02XA",
+    "Injury of conjunctiva and corneal abrasion without foreign body, left eye, initial encounter"
+   ],
+   [
+    "S05.02XD",
+    "Injury of conjunctiva and corneal abrasion without foreign body, left eye, subsequent encounter"
+   ],
+   [
+    "S05.02XS",
+    "Injury of conjunctiva and corneal abrasion without foreign body, left eye, sequela"
+   ],
+   [
+    "S05.10XA",
+    "Contusion of eyeball and orbital tissues, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.10XD",
+    "Contusion of eyeball and orbital tissues, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.10XS",
+    "Contusion of eyeball and orbital tissues, unspecified eye, sequela"
+   ],
+   [
+    "S05.11XA",
+    "Contusion of eyeball and orbital tissues, right eye, initial encounter"
+   ],
+   [
+    "S05.11XD",
+    "Contusion of eyeball and orbital tissues, right eye, subsequent encounter"
+   ],
+   [
+    "S05.11XS",
+    "Contusion of eyeball and orbital tissues, right eye, sequela"
+   ],
+   [
+    "S05.12XA",
+    "Contusion of eyeball and orbital tissues, left eye, initial encounter"
+   ],
+   [
+    "S05.12XD",
+    "Contusion of eyeball and orbital tissues, left eye, subsequent encounter"
+   ],
+   [
+    "S05.12XS",
+    "Contusion of eyeball and orbital tissues, left eye, sequela"
+   ],
+   [
+    "S05.20XA",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.20XD",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.20XS",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, unspecified eye, sequela"
+   ],
+   [
+    "S05.21XA",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, right eye, initial encounter"
+   ],
+   [
+    "S05.21XD",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, right eye, subsequent encounter"
+   ],
+   [
+    "S05.21XS",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, right eye, sequela"
+   ],
+   [
+    "S05.22XA",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, left eye, initial encounter"
+   ],
+   [
+    "S05.22XD",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, left eye, subsequent encounter"
+   ],
+   [
+    "S05.22XS",
+    "Ocular laceration and rupture with prolapse or loss of intraocular tissue, left eye, sequela"
+   ],
+   [
+    "S05.30XA",
+    "Ocular laceration without prolapse or loss of intraocular tissue, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.30XD",
+    "Ocular laceration without prolapse or loss of intraocular tissue, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.30XS",
+    "Ocular laceration without prolapse or loss of intraocular tissue, unspecified eye, sequela"
+   ],
+   [
+    "S05.31XA",
+    "Ocular laceration without prolapse or loss of intraocular tissue, right eye, initial encounter"
+   ],
+   [
+    "S05.31XD",
+    "Ocular laceration without prolapse or loss of intraocular tissue, right eye, subsequent encounter"
+   ],
+   [
+    "S05.31XS",
+    "Ocular laceration without prolapse or loss of intraocular tissue, right eye, sequela"
+   ],
+   [
+    "S05.32XA",
+    "Ocular laceration without prolapse or loss of intraocular tissue, left eye, initial encounter"
+   ],
+   [
+    "S05.32XD",
+    "Ocular laceration without prolapse or loss of intraocular tissue, left eye, subsequent encounter"
+   ],
+   [
+    "S05.32XS",
+    "Ocular laceration without prolapse or loss of intraocular tissue, left eye, sequela"
+   ],
+   [
+    "S05.40XA",
+    "Penetrating wound of orbit with or without foreign body, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.40XD",
+    "Penetrating wound of orbit with or without foreign body, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.40XS",
+    "Penetrating wound of orbit with or without foreign body, unspecified eye, sequela"
+   ],
+   [
+    "S05.41XA",
+    "Penetrating wound of orbit with or without foreign body, right eye, initial encounter"
+   ]
+  ],
+  "total": 90
+ },
+ "code,name|40|s05.1": {
+  "items": [
+   [
+    "S05.10XA",
+    "Contusion of eyeball and orbital tissues, unspecified eye, initial encounter"
+   ],
+   [
+    "S05.10XD",
+    "Contusion of eyeball and orbital tissues, unspecified eye, subsequent encounter"
+   ],
+   [
+    "S05.10XS",
+    "Contusion of eyeball and orbital tissues, unspecified eye, sequela"
+   ],
+   [
+    "S05.11XA",
+    "Contusion of eyeball and orbital tissues, right eye, initial encounter"
+   ],
+   [
+    "S05.11XD",
+    "Contusion of eyeball and orbital tissues, right eye, subsequent encounter"
+   ],
+   [
+    "S05.11XS",
+    "Contusion of eyeball and orbital tissues, right eye, sequela"
+   ],
+   [
+    "S05.12XA",
+    "Contusion of eyeball and orbital tissues, left eye, initial encounter"
+   ],
+   [
+    "S05.12XD",
+    "Contusion of eyeball and orbital tissues, left eye, subsequent encounter"
+   ],
+   [
+    "S05.12XS",
+    "Contusion of eyeball and orbital tissues, left eye, sequela"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|40|s42.02": {
+  "items": [
+   [
+    "S42.021A",
+    "Displaced fracture of shaft of right clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.021B",
+    "Displaced fracture of shaft of right clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.021D",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.021G",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.021K",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.021P",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.021S",
+    "Displaced fracture of shaft of right clavicle, sequela"
+   ],
+   [
+    "S42.022A",
+    "Displaced fracture of shaft of left clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.022B",
+    "Displaced fracture of shaft of left clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.022D",
+    "Displaced fracture of shaft of left clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.022G",
+    "Displaced fracture of shaft of left clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.022K",
+    "Displaced fracture of shaft of left clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.022P",
+    "Displaced fracture of shaft of left clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.022S",
+    "Displaced fracture of shaft of left clavicle, sequela"
+   ],
+   [
+    "S42.023A",
+    "Displaced fracture of shaft of unspecified clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.023B",
+    "Displaced fracture of shaft of unspecified clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.023D",
+    "Displaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.023G",
+    "Displaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.023K",
+    "Displaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.023P",
+    "Displaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.023S",
+    "Displaced fracture of shaft of unspecified clavicle, sequela"
+   ],
+   [
+    "S42.024A",
+    "Nondisplaced fracture of shaft of right clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.024B",
+    "Nondisplaced fracture of shaft of right clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.024D",
+    "Nondisplaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.024G",
+    "Nondisplaced fracture of shaft of right clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.024K",
+    "Nondisplaced fracture of shaft of right clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.024P",
+    "Nondisplaced fracture of shaft of right clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.024S",
+    "Nondisplaced fracture of shaft of right clavicle, sequela"
+   ],
+   [
+    "S42.025A",
+    "Nondisplaced fracture of shaft of left clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.025B",
+    "Nondisplaced fracture of shaft of left clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.025D",
+    "Nondisplaced fracture of shaft of left clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.025G",
+    "Nondisplaced fracture of shaft of left clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.025K",
+    "Nondisplaced fracture of shaft of left clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.025P",
+    "Nondisplaced fracture of shaft of left clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.025S",
+    "Nondisplaced fracture of shaft of left clavicle, sequela"
+   ],
+   [
+    "S42.026A",
+    "Nondisplaced fracture of shaft of unspecified clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.026B",
+    "Nondisplaced fracture of shaft of unspecified clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.026D",
+    "Nondisplaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.026G",
+    "Nondisplaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.026K",
+    "Nondisplaced fracture of shaft of unspecified clavicle, subsequent encounter for fracture with nonunion"
+   ]
+  ],
+  "total": 42
+ },
+ "code,name|40|z55": {
+  "items": [
+   [
+    "Z55.0",
+    "Illiteracy and low-level literacy"
+   ],
+   [
+    "Z55.1",
+    "Schooling unavailable and unattainable"
+   ],
+   [
+    "Z55.2",
+    "Failed school examinations"
+   ],
+   [
+    "Z55.3",
+    "Underachievement in school"
+   ],
+   [
+    "Z55.4",
+    "Educational maladjustment and discord with teachers and classmates"
+   ],
+   [
+    "Z55.5",
+    "Less than a high school diploma"
+   ],
+   [
+    "Z55.6",
+    "Problems related to health literacy"
+   ],
+   [
+    "Z55.8",
+    "Other problems related to education and literacy"
+   ],
+   [
+    "Z55.9",
+    "Problems related to education and literacy, unspecified"
+   ]
+  ],
+  "total": 9
+ },
+ "code,name|40|z63": {
+  "items": [
+   [
+    "Z63.0",
+    "Problems in relationship with spouse or partner"
+   ],
+   [
+    "Z63.1",
+    "Problems in relationship with in-laws"
+   ],
+   [
+    "Z63.31",
+    "Absence of family member due to military deployment"
+   ],
+   [
+    "Z63.32",
+    "Other absence of family member"
+   ],
+   [
+    "Z63.4",
+    "Disappearance and death of family member"
+   ],
+   [
+    "Z63.5",
+    "Disruption of family by separation and divorce"
+   ],
+   [
+    "Z63.6",
+    "Dependent relative needing care at home"
+   ],
+   [
+    "Z63.71",
+    "Stress on family due to return of family member from military deployment"
+   ],
+   [
+    "Z63.72",
+    "Alcoholism and drug addiction in family"
+   ],
+   [
+    "Z63.79",
+    "Other stressful life events affecting family and household"
+   ],
+   [
+    "Z63.8",
+    "Other specified problems related to primary support group"
+   ],
+   [
+    "Z63.9",
+    "Problem related to primary support group, unspecified"
+   ]
+  ],
+  "total": 12
+ },
+ "code,name|40|z76": {
+  "items": [
+   [
+    "Z76.0",
+    "Encounter for issue of repeat prescription"
+   ],
+   [
+    "Z76.1",
+    "Encounter for health supervision and care of foundling"
+   ],
+   [
+    "Z76.2",
+    "Encounter for health supervision and care of other healthy infant and child"
+   ],
+   [
+    "Z76.3",
+    "Healthy person accompanying sick person"
+   ],
+   [
+    "Z76.4",
+    "Other boarder to healthcare facility"
+   ],
+   [
+    "Z76.5",
+    "Malingerer [conscious simulation]"
+   ],
+   [
+    "Z76.81",
+    "Expectant parent(s) prebirth pediatrician visit"
+   ],
+   [
+    "Z76.82",
+    "Awaiting organ transplant status"
+   ],
+   [
+    "Z76.89",
+    "Persons encountering health services in other specified circumstances"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|a23": {
+  "items": [
+   [
+    "A23.0",
+    "Brucellosis due to Brucella melitensis"
+   ]
+  ],
+  "total": 6
+ },
+ "code|1|a53": {
+  "items": [
+   [
+    "A53.0",
+    "Latent syphilis, unspecified as early or late"
+   ]
+  ],
+  "total": 2
+ },
+ "code|1|a69": {
+  "items": [
+   [
+    "A69.0",
+    "Necrotizing ulcerative stomatitis"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|b00": {
+  "items": [
+   [
+    "B00.0",
+    "Eczema herpeticum"
+   ]
+  ],
+  "total": 15
+ },
+ "code|1|b01": {
+  "items": [
+   [
+    "B01.0",
+    "Varicella meningitis"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|b20": {
+  "items": [
+   [
+    "B20",
+    "Human immunodeficiency virus [HIV] disease"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|b25": {
+  "items": [
+   [
+    "B25.0",
+    "Cytomegaloviral pneumonitis"
+   ]
+  ],
+  "total": 5
+ },
+ "code|1|b95": {
+  "items": [
+   [
+    "B95.0",
+    "Streptococcus, group A, as the cause of diseases classified elsewhere"
+   ]
+  ],
+  "total": 10
+ },
+ "code|1|b99": {
+  "items": [
+   [
+    "B99.8",
+    "Other infectious disease"
+   ]
+  ],
+  "total": 2
+ },
+ "code|1|c91": {
+  "items": [
+   [
+    "C91.00",
+    "Acute lymphoblastic leukemia not having achieved remission"
+   ]
+  ],
+  "total": 27
+ },
+ "code|1|d21": {
+  "items": [
+   [
+    "D21.0",
+    "Benign neoplasm of connective and other soft tissue of head, face and neck"
+   ]
+  ],
+  "total": 12
+ },
+ "code|1|d23": {
+  "items": [
+   [
+    "D23.0",
+    "Other benign neoplasm of skin of lip"
+   ]
+  ],
+  "total": 20
+ },
+ "code|1|d29": {
+  "items": [
+   [
+    "D29.0",
+    "Benign neoplasm of penis"
+   ]
+  ],
+  "total": 11
+ },
+ "code|1|d69": {
+  "items": [
+   [
+    "D69.0",
+    "Allergic purpura"
+   ]
+  ],
+  "total": 13
+ },
+ "code|1|d84": {
+  "items": [
+   [
+    "D84.0",
+    "Lymphocyte function antigen-1 [LFA-1] defect"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|e04": {
+  "items": [
+   [
+    "E04.0",
+    "Nontoxic diffuse goiter"
+   ]
+  ],
+  "total": 5
+ },
+ "code|1|e66": {
+  "items": [
+   [
+    "E66.01",
+    "Morbid (severe) obesity due to excess calories"
+   ]
+  ],
+  "total": 10
+ },
+ "code|1|e73": {
+  "items": [
+   [
+    "E73.0",
+    "Congenital lactase deficiency"
+   ]
+  ],
+  "total": 4
+ },
+ "code|1|e80": {
+  "items": [
+   [
+    "E80.0",
+    "Hereditary erythropoietic porphyria"
+   ]
+  ],
+  "total": 10
+ },
+ "code|1|f40": {
+  "items": [
+   [
+    "F40.00",
+    "Agoraphobia, unspecified"
+   ]
+  ],
+  "total": 23
+ },
+ "code|1|f41": {
+  "items": [
+   [
+    "F41.0",
+    "Panic disorder [episodic paroxysmal anxiety]"
+   ]
+  ],
+  "total": 5
+ },
+ "code|1|f45": {
+  "items": [
+   [
+    "F45.0",
+    "Somatization disorder"
+   ]
+  ],
+  "total": 10
+ },
+ "code|1|f60": {
+  "items": [
+   [
+    "F60.0",
+    "Paranoid personality disorder"
+   ]
+  ],
+  "total": 11
+ },
+ "code|1|f84": {
+  "items": [
+   [
+    "F84.0",
+    "Autistic disorder"
+   ]
+  ],
+  "total": 6
+ },
+ "code|1|f98": {
+  "items": [
+   [
+    "F98.0",
+    "Enuresis not due to a substance or known physiological condition"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|g04": {
+  "items": [
+   [
+    "G04.00",
+    "Acute disseminated encephalitis and encephalomyelitis, unspecified"
+   ]
+  ],
+  "total": 14
+ },
+ "code|1|g37": {
+  "items": [
+   [
+    "G37.0",
+    "Diffuse sclerosis of central nervous system"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|g47": {
+  "items": [
+   [
+    "G47.00",
+    "Insomnia, unspecified"
+   ]
+  ],
+  "total": 43
+ },
+ "code|1|g58": {
+  "items": [
+   [
+    "G58.0",
+    "Intercostal neuropathy"
+   ]
+  ],
+  "total": 4
+ },
+ "code|1|g82": {
+  "items": [
+   [
+    "G82.20",
+    "Paraplegia, unspecified"
+   ]
+  ],
+  "total": 8
+ },
+ "code|1|h02": {
+  "items": [
+   [
+    "H02.001",
+    "Unspecified entropion of right upper eyelid"
+   ]
+  ],
+  "total": 259
+ },
+ "code|1|h04": {
+  "items": [
+   [
+    "H04.001",
+    "Unspecified dacryoadenitis, right lacrimal gland"
+   ]
+  ],
+  "total": 120
+ },
+ "code|1|h21": {
+  "items": [
+   [
+    "H21.00",
+    "Hyphema, unspecified eye"
+   ]
+  ],
+  "total": 97
+ },
+ "code|1|h44": {
+  "items": [
+   [
+    "H44.001",
+    "Unspecified purulent endophthalmitis, right eye"
+   ]
+  ],
+  "total": 158
+ },
+ "code|1|h47": {
+  "items": [
+   [
+    "H47.011",
+    "Ischemic optic neuropathy, right eye"
+   ]
+  ],
+  "total": 80
+ },
+ "code|1|h53": {
+  "items": [
+   [
+    "H53.001",
+    "Unspecified amblyopia, right eye"
+   ]
+  ],
+  "total": 84
+ },
+ "code|1|h54": {
+  "items": [
+   [
+    "H54.0X33",
+    "Blindness right eye category 3, blindness left eye category 3"
+   ]
+  ],
+  "total": 44
+ },
+ "code|1|i10": {
+  "items": [
+   [
+    "I10",
+    "Essential (primary) hypertension"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|i60": {
+  "items": [
+   [
+    "I60.00",
+    "Nontraumatic subarachnoid hemorrhage from unspecified carotid siphon and bifurcation"
+   ]
+  ],
+  "total": 18
+ },
+ "code|1|i61": {
+  "items": [
+   [
+    "I61.0",
+    "Nontraumatic intracerebral hemorrhage in hemisphere, subcortical"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|i82": {
+  "items": [
+   [
+    "I82.0",
+    "Budd-Chiari syndrome"
+   ]
+  ],
+  "total": 145
+ },
+ "code|1|j90": {
+  "items": [
+   [
+    "J90",
+    "Pleural effusion, not elsewhere classified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|j93": {
+  "items": [
+   [
+    "J93.0",
+    "Spontaneous tension pneumothorax"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|j94": {
+  "items": [
+   [
+    "J94.0",
+    "Chylous effusion"
+   ]
+  ],
+  "total": 5
+ },
+ "code|1|j98": {
+  "items": [
+   [
+    "J98.01",
+    "Acute bronchospasm"
+   ]
+  ],
+  "total": 12
+ },
+ "code|1|k59": {
+  "items": [
+   [
+    "K59.00",
+    "Constipation, unspecified"
+   ]
+  ],
+  "total": 14
+ },
+ "code|1|k80": {
+  "items": [
+   [
+    "K80.00",
+    "Calculus of gallbladder with acute cholecystitis without obstruction"
+   ]
+  ],
+  "total": 40
+ },
+ "code|1|k85": {
+  "items": [
+   [
+    "K85.00",
+    "Idiopathic acute pancreatitis without necrosis or infection"
+   ]
+  ],
+  "total": 18
+ },
+ "code|1|l29": {
+  "items": [
+   [
+    "L29.0",
+    "Pruritus ani"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|l50": {
+  "items": [
+   [
+    "L50.0",
+    "Allergic urticaria"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|l72": {
+  "items": [
+   [
+    "L72.0",
+    "Epidermal cyst"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|m15": {
+  "items": [
+   [
+    "M15.0",
+    "Primary generalized (osteo)arthritis"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|m25": {
+  "items": [
+   [
+    "M25.00",
+    "Hemarthrosis, unspecified joint"
+   ]
+  ],
+  "total": 225
+ },
+ "code|1|m46": {
+  "items": [
+   [
+    "M46.00",
+    "Spinal enthesopathy, site unspecified"
+   ]
+  ],
+  "total": 70
+ },
+ "code|1|m54": {
+  "items": [
+   [
+    "M54.00",
+    "Panniculitis affecting regions of neck and back, site unspecified"
+   ]
+  ],
+  "total": 33
+ },
+ "code|1|m79": {
+  "items": [
+   [
+    "M79.0",
+    "Rheumatism, unspecified"
+   ]
+  ],
+  "total": 52
+ },
+ "code|1|n40": {
+  "items": [
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ]
+  ],
+  "total": 4
+ },
+ "code|1|n41": {
+  "items": [
+   [
+    "N41.0",
+    "Acute prostatitis"
+   ]
+  ],
+  "total": 7
+ },
+ "code|1|n60": {
+  "items": [
+   [
+    "N60.01",
+    "Solitary cyst of right breast"
+   ]
+  ],
+  "total": 21
+ },
+ "code|1|q85": {
+  "items": [
+   [
+    "Q85.00",
+    "Neurofibromatosis, unspecified"
+   ]
+  ],
+  "total": 11
+ },
+ "code|1|r01": {
+  "items": [
+   [
+    "R01.0",
+    "Benign and innocent cardiac murmurs"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|r06": {
+  "items": [
+   [
+    "R06.00",
+    "Dyspnea, unspecified"
+   ]
+  ],
+  "total": 17
+ },
+ "code|1|r10": {
+  "items": [
+   [
+    "R10.0",
+    "Acute abdomen"
+   ]
+  ],
+  "total": 42
+ },
+ "code|1|r11": {
+  "items": [
+   [
+    "R11.0",
+    "Nausea"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|r14": {
+  "items": [
+   [
+    "R14.0",
+    "Abdominal distension (gaseous)"
+   ]
+  ],
+  "total": 4
+ },
+ "code|1|r29": {
+  "items": [
+   [
+    "R29.0",
+    "Tetany"
+   ]
+  ],
+  "total": 57
+ },
+ "code|1|r30": {
+  "items": [
+   [
+    "R30.0",
+    "Dysuria"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|r33": {
+  "items": [
+   [
+    "R33.0",
+    "Drug induced retention of urine"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|r34": {
+  "items": [
+   [
+    "R34",
+    "Anuria and oliguria"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|r41": {
+  "items": [
+   [
+    "R41.0",
+    "Disorientation, unspecified"
+   ]
+  ],
+  "total": 16
+ },
+ "code|1|r44": {
+  "items": [
+   [
+    "R44.0",
+    "Auditory hallucinations"
+   ]
+  ],
+  "total": 6
+ },
+ "code|1|r50": {
+  "items": [
+   [
+    "R50.2",
+    "Drug induced fever"
+   ]
+  ],
+  "total": 6
+ },
+ "code|1|r52": {
+  "items": [
+   [
+    "R52",
+    "Pain, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|r53": {
+  "items": [
+   [
+    "R53.0",
+    "Neoplastic (malignant) related fatigue"
+   ]
+  ],
+  "total": 6
+ },
+ "code|1|r59": {
+  "items": [
+   [
+    "R59.0",
+    "Localized enlarged lymph nodes"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|r60": {
+  "items": [
+   [
+    "R60.0",
+    "Localized edema"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|r69": {
+  "items": [
+   [
+    "R69",
+    "Illness, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|1|r97": {
+  "items": [
+   [
+    "R97.0",
+    "Elevated carcinoembryonic antigen [CEA]"
+   ]
+  ],
+  "total": 5
+ },
+ "code|1|s05": {
+  "items": [
+   [
+    "S05.00XA",
+    "Injury of conjunctiva and corneal abrasion without foreign body, unspecified eye, initial encounter"
+   ]
+  ],
+  "total": 90
+ },
+ "code|1|s22": {
+  "items": [
+   [
+    "S22.000A",
+    "Wedge compression fracture of unspecified thoracic vertebra, initial encounter for closed fracture"
+   ]
+  ],
+  "total": 354
+ },
+ "code|1|s42": {
+  "items": [
+   [
+    "S42.001A",
+    "Fracture of unspecified part of right clavicle, initial encounter for closed fracture"
+   ]
+  ],
+  "total": 1398
+ },
+ "code|1|t14": {
+  "items": [
+   [
+    "T14.8XXA",
+    "Other injury of unspecified body region, initial encounter"
+   ]
+  ],
+  "total": 9
+ },
+ "code|1|v19": {
+  "items": [
+   [
+    "V19.00XA",
+    "Pedal cycle driver injured in collision with unspecified motor vehicles in nontraffic accident, initial encounter"
+   ]
+  ],
+  "total": 48
+ },
+ "code|1|w19": {
+  "items": [
+   [
+    "W19.XXXA",
+    "Unspecified fall, initial encounter"
+   ]
+  ],
+  "total": 3
+ },
+ "code|1|y09": {
+  "items": [
+   [
+    "Y09",
+    "Assault by unspecified means"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|a23.9": {
+  "items": [
+   [
+    "A23.9",
+    "Brucellosis, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|a53.9": {
+  "items": [
+   [
+    "A53.9",
+    "Syphilis, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|a69.20": {
+  "items": [
+   [
+    "A69.20",
+    "Lyme disease, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b00.9": {
+  "items": [
+   [
+    "B00.9",
+    "Herpesviral infection, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b01.12": {
+  "items": [
+   [
+    "B01.12",
+    "Varicella myelitis"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b01.9": {
+  "items": [
+   [
+    "B01.9",
+    "Varicella without complication"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b20": {
+  "items": [
+   [
+    "B20",
+    "Human immunodeficiency virus [HIV] disease"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b25.9": {
+  "items": [
+   [
+    "B25.9",
+    "Cytomegaloviral disease, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b95.3": {
+  "items": [
+   [
+    "B95.3",
+    "Streptococcus pneumoniae as the cause of diseases classified elsewhere"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|b99.9": {
+  "items": [
+   [
+    "B99.9",
+    "Unspecified infectious disease"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|c91.00": {
+  "items": [
+   [
+    "C91.00",
+    "Acute lymphoblastic leukemia not having achieved remission"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d21.10": {
+  "items": [
+   [
+    "D21.10",
+    "Benign neoplasm of connective and other soft tissue of unspecified upper limb, including shoulder"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d21.20": {
+  "items": [
+   [
+    "D21.20",
+    "Benign neoplasm of connective and other soft tissue of unspecified lower limb, including hip"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d23.10": {
+  "items": [
+   [
+    "D23.10",
+    "Other benign neoplasm of skin of unspecified eyelid, including canthus"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d23.30": {
+  "items": [
+   [
+    "D23.30",
+    "Other benign neoplasm of skin of unspecified part of face"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d29.1": {
+  "items": [
+   [
+    "D29.1",
+    "Benign neoplasm of prostate"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d69.6": {
+  "items": [
+   [
+    "D69.6",
+    "Thrombocytopenia, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|d84.9": {
+  "items": [
+   [
+    "D84.9",
+    "Immunodeficiency, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|e04.9": {
+  "items": [
+   [
+    "E04.9",
+    "Nontoxic goiter, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|e66.9": {
+  "items": [
+   [
+    "E66.9",
+    "Obesity, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|e73.9": {
+  "items": [
+   [
+    "E73.9",
+    "Lactose intolerance, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|e80.7": {
+  "items": [
+   [
+    "E80.7",
+    "Disorder of bilirubin metabolism, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f40.10": {
+  "items": [
+   [
+    "F40.10",
+    "Social phobia, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f41.9": {
+  "items": [
+   [
+    "F41.9",
+    "Anxiety disorder, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f45.21": {
+  "items": [
+   [
+    "F45.21",
+    "Hypochondriasis"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f60.1": {
+  "items": [
+   [
+    "F60.1",
+    "Schizoid personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f60.6": {
+  "items": [
+   [
+    "F60.6",
+    "Avoidant personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f60.7": {
+  "items": [
+   [
+    "F60.7",
+    "Dependent personality disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f60.9": {
+  "items": [
+   [
+    "F60.9",
+    "Personality disorder, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f84.0": {
+  "items": [
+   [
+    "F84.0",
+    "Autistic disorder"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|f98.8": {
+  "items": [
+   [
+    "F98.8",
+    "Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g04.02": {
+  "items": [
+   [
+    "G04.02",
+    "Postimmunization acute disseminated encephalitis, myelitis and encephalomyelitis"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g04.90": {
+  "items": [
+   [
+    "G04.90",
+    "Encephalitis and encephalomyelitis, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g37.3": {
+  "items": [
+   [
+    "G37.3",
+    "Acute transverse myelitis in demyelinating disease of central nervous system"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g47.63": {
+  "items": [
+   [
+    "G47.63",
+    "Sleep related bruxism"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g58.9": {
+  "items": [
+   [
+    "G58.9",
+    "Mononeuropathy, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|g82.20": {
+  "items": [
+   [
+    "G82.20",
+    "Paraplegia, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|h02.9": {
+  "items": [
+   [
+    "H02.9",
+    "Unspecified disorder of eyelid"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|h04.20": {
+  "items": [
+   [
+    "H04.201",
+    "Unspecified epiphora, right side"
+   ],
+   [
+    "H04.202",
+    "Unspecified epiphora, left side"
+   ],
+   [
+    "H04.203",
+    "Unspecified epiphora, bilateral"
+   ],
+   [
+    "H04.209",
+    "Unspecified epiphora, unspecified side"
+   ]
+  ],
+  "total": 4
+ },
+ "code|40|h21.50": {
+  "items": [
+   [
+    "H21.501",
+    "Unspecified adhesions of iris, right eye"
+   ],
+   [
+    "H21.502",
+    "Unspecified adhesions of iris, left eye"
+   ],
+   [
+    "H21.503",
+    "Unspecified adhesions of iris, bilateral"
+   ],
+   [
+    "H21.509",
+    "Unspecified adhesions of iris and ciliary body, unspecified eye"
+   ]
+  ],
+  "total": 4
+ },
+ "code|40|h21.519": {
+  "items": [
+   [
+    "H21.519",
+    "Anterior synechiae (iris), unspecified eye"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|h44.40": {
+  "items": [
+   [
+    "H44.40",
+    "Unspecified hypotony of eye"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|h47.10": {
+  "items": [
+   [
+    "H47.10",
+    "Unspecified papilledema"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|h53.7": {
+  "items": [
+   [
+    "H53.71",
+    "Glare sensitivity"
+   ],
+   [
+    "H53.72",
+    "Impaired contrast sensitivity"
+   ]
+  ],
+  "total": 2
+ },
+ "code|40|h54.2": {
+  "items": [
+   [
+    "H54.2X11",
+    "Low vision right eye category 1, low vision left eye category 1"
+   ],
+   [
+    "H54.2X12",
+    "Low vision right eye category 1, low vision left eye category 2"
+   ],
+   [
+    "H54.2X21",
+    "Low vision right eye category 2, low vision left eye category 1"
+   ],
+   [
+    "H54.2X22",
+    "Low vision right eye category 2, low vision left eye category 2"
+   ]
+  ],
+  "total": 4
+ },
+ "code|40|i10": {
+  "items": [
+   [
+    "I10",
+    "Essential (primary) hypertension"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|i60.9": {
+  "items": [
+   [
+    "I60.9",
+    "Nontraumatic subarachnoid hemorrhage, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|i61.3": {
+  "items": [
+   [
+    "I61.3",
+    "Nontraumatic intracerebral hemorrhage in brain stem"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|i82.619": {
+  "items": [
+   [
+    "I82.619",
+    "Acute embolism and thrombosis of superficial veins of unspecified upper extremity"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|i82.90": {
+  "items": [
+   [
+    "I82.90",
+    "Acute embolism and thrombosis of unspecified vein"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|i82.a19": {
+  "items": [
+   [
+    "I82.A19",
+    "Acute embolism and thrombosis of unspecified axillary vein"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|j90": {
+  "items": [
+   [
+    "J90",
+    "Pleural effusion, not elsewhere classified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|j93.9": {
+  "items": [
+   [
+    "J93.9",
+    "Pneumothorax, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|j94.2": {
+  "items": [
+   [
+    "J94.2",
+    "Hemothorax"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|j98.11": {
+  "items": [
+   [
+    "J98.11",
+    "Atelectasis"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|k59.00": {
+  "items": [
+   [
+    "K59.00",
+    "Constipation, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|k80.20": {
+  "items": [
+   [
+    "K80.20",
+    "Calculus of gallbladder without cholecystitis without obstruction"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|k80.50": {
+  "items": [
+   [
+    "K80.50",
+    "Calculus of bile duct without cholangitis or cholecystitis without obstruction"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|k85.10": {
+  "items": [
+   [
+    "K85.10",
+    "Biliary acute pancreatitis without necrosis or infection"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|k85.90": {
+  "items": [
+   [
+    "K85.90",
+    "Acute pancreatitis without necrosis or infection, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|l29.9": {
+  "items": [
+   [
+    "L29.9",
+    "Pruritus, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|l50.9": {
+  "items": [
+   [
+    "L50.9",
+    "Urticaria, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|l72.0": {
+  "items": [
+   [
+    "L72.0",
+    "Epidermal cyst"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m15.9": {
+  "items": [
+   [
+    "M15.9",
+    "Polyosteoarthritis, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m25.60": {
+  "items": [
+   [
+    "M25.60",
+    "Stiffness of unspecified joint, not elsewhere classified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m46.34": {
+  "items": [
+   [
+    "M46.34",
+    "Infection of intervertebral disc (pyogenic), thoracic region"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m46.40": {
+  "items": [
+   [
+    "M46.40",
+    "Discitis, unspecified, site unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m54.31": {
+  "items": [
+   [
+    "M54.31",
+    "Sciatica, right side"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m79.604": {
+  "items": [
+   [
+    "M79.604",
+    "Pain in right leg"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|m79.605": {
+  "items": [
+   [
+    "M79.605",
+    "Pain in left leg"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|n40.0": {
+  "items": [
+   [
+    "N40.0",
+    "Benign prostatic hyperplasia without lower urinary tract symptoms"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|n41.9": {
+  "items": [
+   [
+    "N41.9",
+    "Inflammatory disease of prostate, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|n60.1": {
+  "items": [
+   [
+    "N60.11",
+    "Diffuse cystic mastopathy of right breast"
+   ],
+   [
+    "N60.12",
+    "Diffuse cystic mastopathy of left breast"
+   ],
+   [
+    "N60.19",
+    "Diffuse cystic mastopathy of unspecified breast"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|q85.1": {
+  "items": [
+   [
+    "Q85.1",
+    "Tuberous sclerosis"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r01.1": {
+  "items": [
+   [
+    "R01.1",
+    "Cardiac murmur, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r06.00": {
+  "items": [
+   [
+    "R06.00",
+    "Dyspnea, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r10.13": {
+  "items": [
+   [
+    "R10.13",
+    "Epigastric pain"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r10.819": {
+  "items": [
+   [
+    "R10.819",
+    "Abdominal tenderness, unspecified site"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r10.84": {
+  "items": [
+   [
+    "R10.84",
+    "Generalized abdominal pain"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r10.9": {
+  "items": [
+   [
+    "R10.9",
+    "Unspecified abdominal pain"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r11.10": {
+  "items": [
+   [
+    "R11.10",
+    "Vomiting, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r14.0": {
+  "items": [
+   [
+    "R14.0",
+    "Abdominal distension (gaseous)"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r29.2": {
+  "items": [
+   [
+    "R29.2",
+    "Abnormal reflex"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r30.0": {
+  "items": [
+   [
+    "R30.0",
+    "Dysuria"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r33.9": {
+  "items": [
+   [
+    "R33.9",
+    "Retention of urine, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r34": {
+  "items": [
+   [
+    "R34",
+    "Anuria and oliguria"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r41.0": {
+  "items": [
+   [
+    "R41.0",
+    "Disorientation, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r41.840": {
+  "items": [
+   [
+    "R41.840",
+    "Attention and concentration deficit"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r44.9": {
+  "items": [
+   [
+    "R44.9",
+    "Unspecified symptoms and signs involving general sensations and perceptions"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r50.9": {
+  "items": [
+   [
+    "R50.9",
+    "Fever, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r52": {
+  "items": [
+   [
+    "R52",
+    "Pain, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r53.1": {
+  "items": [
+   [
+    "R53.1",
+    "Weakness"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r59.9": {
+  "items": [
+   [
+    "R59.9",
+    "Enlarged lymph nodes, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r60.9": {
+  "items": [
+   [
+    "R60.9",
+    "Edema, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r69": {
+  "items": [
+   [
+    "R69",
+    "Illness, unspecified"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|r97.20": {
+  "items": [
+   [
+    "R97.20",
+    "Elevated prostate specific antigen [PSA]"
+   ]
+  ],
+  "total": 1
+ },
+ "code|40|s05.8x2": {
+  "items": [
+   [
+    "S05.8X2A",
+    "Other injuries of left eye and orbit, initial encounter"
+   ],
+   [
+    "S05.8X2D",
+    "Other injuries of left eye and orbit, subsequent encounter"
+   ],
+   [
+    "S05.8X2S",
+    "Other injuries of left eye and orbit, sequela"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|s22.41x": {
+  "items": [
+   [
+    "S22.41XA",
+    "Multiple fractures of ribs, right side, initial encounter for closed fracture"
+   ],
+   [
+    "S22.41XB",
+    "Multiple fractures of ribs, right side, initial encounter for open fracture"
+   ],
+   [
+    "S22.41XD",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S22.41XG",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S22.41XK",
+    "Multiple fractures of ribs, right side, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S22.41XS",
+    "Multiple fractures of ribs, right side, sequela"
+   ]
+  ],
+  "total": 6
+ },
+ "code|40|s42.009": {
+  "items": [
+   [
+    "S42.009A",
+    "Fracture of unspecified part of unspecified clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.009B",
+    "Fracture of unspecified part of unspecified clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.009D",
+    "Fracture of unspecified part of unspecified clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.009G",
+    "Fracture of unspecified part of unspecified clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.009K",
+    "Fracture of unspecified part of unspecified clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.009P",
+    "Fracture of unspecified part of unspecified clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.009S",
+    "Fracture of unspecified part of unspecified clavicle, sequela"
+   ]
+  ],
+  "total": 7
+ },
+ "code|40|s42.021": {
+  "items": [
+   [
+    "S42.021A",
+    "Displaced fracture of shaft of right clavicle, initial encounter for closed fracture"
+   ],
+   [
+    "S42.021B",
+    "Displaced fracture of shaft of right clavicle, initial encounter for open fracture"
+   ],
+   [
+    "S42.021D",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with routine healing"
+   ],
+   [
+    "S42.021G",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with delayed healing"
+   ],
+   [
+    "S42.021K",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with nonunion"
+   ],
+   [
+    "S42.021P",
+    "Displaced fracture of shaft of right clavicle, subsequent encounter for fracture with malunion"
+   ],
+   [
+    "S42.021S",
+    "Displaced fracture of shaft of right clavicle, sequela"
+   ]
+  ],
+  "total": 7
+ },
+ "code|40|t14.8": {
+  "items": [
+   [
+    "T14.8XXA",
+    "Other injury of unspecified body region, initial encounter"
+   ],
+   [
+    "T14.8XXD",
+    "Other injury of unspecified body region, subsequent encounter"
+   ],
+   [
+    "T14.8XXS",
+    "Other injury of unspecified body region, sequela"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|t14.90": {
+  "items": [
+   [
+    "T14.90XA",
+    "Injury, unspecified, initial encounter"
+   ],
+   [
+    "T14.90XD",
+    "Injury, unspecified, subsequent encounter"
+   ],
+   [
+    "T14.90XS",
+    "Injury, unspecified, sequela"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|v19.3xx": {
+  "items": [
+   [
+    "V19.3XXA",
+    "Pedal cyclist (driver) (passenger) injured in unspecified nontraffic accident, initial encounter"
+   ],
+   [
+    "V19.3XXD",
+    "Pedal cyclist (driver) (passenger) injured in unspecified nontraffic accident, subsequent encounter"
+   ],
+   [
+    "V19.3XXS",
+    "Pedal cyclist (driver) (passenger) injured in unspecified nontraffic accident, sequela"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|w19.xxx": {
+  "items": [
+   [
+    "W19.XXXA",
+    "Unspecified fall, initial encounter"
+   ],
+   [
+    "W19.XXXD",
+    "Unspecified fall, subsequent encounter"
+   ],
+   [
+    "W19.XXXS",
+    "Unspecified fall, sequela"
+   ]
+  ],
+  "total": 3
+ },
+ "code|40|y09": {
+  "items": [
+   [
+    "Y09",
+    "Assault by unspecified means"
+   ]
+  ],
+  "total": 1
+ }
+}

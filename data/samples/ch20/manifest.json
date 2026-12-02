@@ -1,0 +1,20 @@
+{
+ "files": {
+  "README_aci.md": {
+   "url": "https://raw.githubusercontent.com/wyim/aci-bench/main/README.md",
+   "bytes": 2363,
+   "sha256": "5f46940cd96205df2f57af683aa018e728fd6503108d64eeb28f5ee2bd34b1ee",
+   "license": "CC BY 4.0 (data, per the README)",
+   "fetched_utc": "2026-11-30T18:42:36+00:00",
+   "note": "the dataset README: splits, the speaker-tag caveat and the licence"
+  },
+  "clinicalnlp_taskB_test1.csv": {
+   "url": "https://raw.githubusercontent.com/wyim/aci-bench/main/data/challenge_data/clinicalnlp_taskB_test1.csv",
+   "bytes": 349998,
+   "sha256": "5cc4008e68545f84913744a8e493a58bdf17ba7e1b7a0be46d6943d6bfca9471",
+   "license": "CC BY 4.0",
+   "fetched_utc": "2026-11-30T18:42:36+00:00",
+   "note": "ACI-Bench TEST1 (MEDIQA-CHAT 2023 Task B test): 40 role-played encounters, dialogue and reference note"
+  }
+ }
+}

@@ -1,0 +1,193 @@
+%% md
+## 30 · Scheduled watch agent: act on each new event exactly once, with nobody asking
+
+**Theory.** Some agents are not asked anything. They wake on a schedule, look at what changed, and act. A security team
+that watches the catalog of known exploited vulnerabilities (KEV) kept by CISA, the US Cybersecurity and Infrastructure
+Security Agency, is a clear case: "CISA maintains the authoritative
+source of vulnerabilities that have been exploited in the wild", and CISA advises that "Organizations should use the KEV
+catalog as an input to their vulnerability management prioritization framework"
+([CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)). The hard part of a watch is the schedule. A run
+gets skipped, a run gets retried, a run fires at a different hour, and a job that only looks at "the last 24 hours"
+then misses entries or alerts twice. Our watch runs on Managed Agents, Anthropic's hosted agent service, and keeps its state between runs: a file of
+every catalog ID it has processed and one file per alert, so each run handles exactly what is new since the last good
+one. The baseline is the stateless daily job, run in code on the same schedule.
+
+%% code
+# ---- the design as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "cron": (1.7, 4.4, "schedule wakes\nthe hosted agent", "hosted"),
+    "helper": (5.0, 4.4, "code: catalog IDs not\nin seen.txt yet", "code"),
+    "judge": (8.4, 4.4, "agent: does an entry touch\na watched product?", "llm"),
+    "state": (5.0, 1.7, "state store: seen.txt,\nalerts/, runs.log", "data"),
+    "alert": (8.4, 1.7, "one alert file per\nmatching entry, once", "output"),
+}
+edges = [("cron", "helper", None), ("helper", "judge", "only new entries"), ("judge", "alert", "a match"),
+         ("judge", "state", "every ID marked seen"), ("state", "helper", "read next run", "curved")]
+draw_flow(nodes, edges, "ch30_flow", "The watch keeps what it has processed, so every run handles only what is new",
+          "a helper lists the catalog entries missing from seen.txt, however many runs were skipped; the agent "
+          "judges matches against the watchlist, writes an alert once and marks every ID seen", size=(10.6, 5.0),
+          box=(2.7, 0.85))
+
+%% md
+## The sample: thirty days of the catalog
+
+The catalog's history comes from CISA's public mirror of the feed (CC0), release by release, with each release's own
+time. Our window covers the 30 days from October 31, 2026, with one run a day at 13:00 UTC, and two skipped runs and
+two retries drawn with seed 0 before any run. A live run on the real December schedule was set up and then stopped
+before its first run, so this chapter reports the replayed month. For the watchlist we drew 40 products from endoflife.date (MIT) among
+those that appeared in the catalog in the 12 months before the window. The product identifiers that NVD, the US National Vulnerability
+Database, lists for each new entry give the reference matches. No model is needed for the free check: it replays a stateless "last 24 hours" job and a
+stateful one over every possible skipped day, every run hour, and a retry after every run:
+
+%% code
+# ---- the window, the watchlist, and the free check over every schedule ----
+import datetime as dt
+import json
+
+from agents30 import config, fetch, hosted
+from agents30.agents import a30_watch as ch30
+from agents30.agents.a30_watch import (ALLOWED_HOSTS, HELPER, RUN_HOUR, SYSTEM, WINDOW_DAYS, _CVE, build_data, cpe_pairs,
+                                       draw_disruptions, family_match, free_check, release_time, run_message,
+                                       run_times, score_agent, stateful, stateless, tally, visible_at)
+
+data30 = build_data()
+rel30 = fetch.load_json(ch30.CHAPTER, "kev_releases.json")
+fc30 = free_check(data30, rel30["releases"])
+print(f"  {fc30['window_entries']} new catalog entries in the window, {len(data30['watchlist'])} watched products, "
+      f"{fc30['gold_matches']} reference matches ({fc30['gold_unknown']} entries NVD had not yet described)")
+print(f"  watched products, drawn from catalog entries added from {data30['watch_from']} on; the first eight: "
+      f"{', '.join(w['label'] for w in data30['watchlist'][:8])}")
+bad_skip = [s for s in fc30["by_skip"] if s["stateless"]["missed"]]
+bad_hour = [h for h in fc30["by_hour"] if h["stateless"]["missed"] or h["stateless"]["duplicates"]]
+print(f"\n  stateless job: misses entries when the run skipped falls on {len(bad_skip)} of {len(fc30['by_skip'])} days; "
+      f"misses or repeats at {len(bad_hour)} of 24 run hours; with a retry after every run it repeats "
+      f"{fc30['retry']['stateless']['duplicates']} of {fc30['window_entries']}")
+print(f"  stateful job: missed {max(s['stateful']['missed'] for s in fc30['by_skip'])} and repeated "
+      f"{max(s['stateful']['duplicates'] for s in fc30['by_skip'] + fc30['by_hour'])} under every skip and hour; "
+      f"with retries repeated {fc30['retry']['stateful']['duplicates']}")
+print(f"  disruptions drawn for the replay: {draw_disruptions(WINDOW_DAYS, 2, 2)}")
+print(f"  the agent's environment can reach only: {ALLOWED_HOSTS}")
+
+%% md
+## The build
+
+The agent is Claude Haiku 5.5 at effort medium on a Managed Agents environment that can reach only the two hosts
+printed above. Code works out what is new: a small helper in a read-only store prints the catalog entries missing
+from `seen.txt`, however many runs were missed. The model then judges whether each entry touches a watched product,
+writes each alert file once, and appends every new ID to `seen.txt`, following the steps in its instructions, which
+are written for a run that nobody reads:
+
+%% code @source agents30.agents.a30_watch:HELPER,SYSTEM,run_message
+# ---- the replayed runs, and the run after a skipped day and its retry, read from the saved sessions ----
+runs30 = json.loads((config.RUNS / "ch30" / "backtest_runs.json").read_text(encoding="utf-8"))
+sess30 = {s["session"]["id"]: s for s in hosted.saved_sessions(ch30.CHAPTER)}
+print(f"  {len(runs30)} replayed runs, {sum(r['retry'] for r in runs30)} of them retries, "
+      f"${sum(r['cost'] for r in runs30):.4f} in all")
+for t in ("2026-11-14T13:00:00Z", "2026-11-14T15:00:00Z"):
+    r = next(x for x in runs30 if x["time"] == t)
+    print(f"\n  {t}{' (retry)' if r['retry'] else ''}, catalog {r['release']}:")
+    print(f"    {hosted.final_text(sess30[r['session']])[:220]}")
+
+%% md
+The run on November 14 came after the skipped run of November 13, and the helper listed the two entries released in
+between. The retry two hours later found nothing new and only logged the run. That is the point of keeping state: the
+second run had nothing left to repeat.
+
+## The run and the score
+
+The score reads the history of the agent's state store, and the agent's own report plays no part. An entry counts as processed when its ID is
+in `seen.txt`, an alert is a file the agent created under `alerts/`, and a second write to an alert is a duplicate. The two
+entries NVD had not yet described are left out of the match counts. The stateless job runs in code at the same run
+times:
+
+%% code @source agents30.agents.a30_watch:stateless,stateful,score_agent
+# ---- the hosted agent against the stateless job, on the same thirty replayed runs ----
+versions30 = json.loads((config.RUNS / "ch30" / "backtest_versions.json").read_text(encoding="utf-8"))
+mems30 = json.loads((config.RUNS / "ch30" / "backtest_memories.json").read_text(encoding="utf-8"))
+seen30 = next(m["content"] for m in mems30 if m["path"] == "/seen.txt")
+score30 = score_agent(data30["window"], rel30["releases"], [{"session": r["session"], "time": r["time"]} for r in runs30],
+                      versions30, seen30)
+times30 = [dt.datetime.fromisoformat(r["time"].replace("Z", "+00:00")) for r in runs30]
+win30 = [e for e in data30["window"] if e["cveID"] in visible_at(rel30["releases"], max(times30))]
+gold30 = {e["cveID"] for e in win30 if e["gold"]}
+naive30 = tally(stateless(win30, rel30["releases"], times30))
+naive_gold30 = tally(stateless(win30, rel30["releases"], times30), gold30)
+print(f"  hosted agent:  processed once {score30['processed_once']} of {score30['entries']}, not processed "
+      f"{score30['not_processed']}, twice {score30['processed_twice']}; alerts {score30['alerts']}, duplicate writes "
+      f"{score30['duplicate_writes']}")
+print(f"                 against the {score30['gold']} reference matches: right {score30['true_alerts']}, extra "
+      f"{score30['false_alerts']}, missed {score30['missed_alerts']}; hours from release to alert "
+      f"{score30['hours_to_alert']}")
+print(f"  stateless job: of {naive30['entries']} entries missed {naive30['missed']} and repeated "
+      f"{naive30['duplicates']}; of the {naive_gold30['entries']} matches missed {naive_gold30['missed']} and repeated "
+      f"{naive_gold30['duplicates']}")
+
+%% md
+The hosted agent processed every one of the 42 new entries exactly once across 30 runs, two skips and two retries, and
+never wrote an alert twice. The stateless job on the same run times missed 3 entries and handled 5 twice. Counted
+in alerts, the month came out level: given perfect matching, the stateless job would have lost one match and sent
+another twice, while the agent's own matching gave one extra alert and missed one. The gain from state is in
+processing every entry exactly once. The whole month of runs cost under four cents.
+
+%% code
+# ---- what each design did with the month ----
+import matplotlib.pyplot as plt
+import numpy as np
+
+from agents30.figures import C1, C2, INK2, finish
+
+fig, ax = plt.subplots(figsize=(9.4, 3.3))
+labels30 = ["entries missed", "entries repeated", "matches missed", "matches repeated"]
+vals30 = {"stateless job": [naive30["missed"], naive30["duplicates"], naive_gold30["missed"], naive_gold30["duplicates"]],
+          "hosted agent with state": [score30["not_processed"], score30["processed_twice"], score30["missed_alerts"],
+                                      score30["duplicate_writes"]]}
+for j, (name, vals) in enumerate(vals30.items()):
+    ax.bar(np.arange(4) + (j - 0.5) * 0.36, vals, 0.34, color=(C1, C2)[j], label=name)
+    for k, v in enumerate(vals):
+        ax.text(k + (j - 0.5) * 0.36, v + 0.08, str(v), ha="center", fontsize=8, color=INK2)
+ax.set_xticks(range(4), labels30)
+ax.set_ylabel("count over 30 days")
+ax.set_ylim(0, 6.5)
+ax.legend(loc="upper right", fontsize=8)
+finish(fig, "ch30_results", f"With state, all {score30['entries']} entries were handled once; the stateless job "
+                            f"missed {naive30['missed']} and repeated {naive30['duplicates']}",
+       "30 replayed daily runs over CISA's catalog, Oct 31 to Nov 29 2026, two skipped and two retried; the agent's "
+       "one missed match is a matching error, not a lost entry")
+
+%% md
+The agent's two differences from the reference are of two kinds. One alert went to OpenSSH, which the watchlist does
+not hold, and one match was missed, an entry for LiteLLM that NVD ties to a watched platform:
+
+%% code
+# ---- the extra alert and the missed match ----
+nvd30 = {c["id"]: c for c in fetch.load_json(ch30.CHAPTER, "nvd_kev_cves.json")}
+for row in score30["rows"]:
+    if row["alerted"] != bool(row["gold"]) and row["gold"] is not None:
+        pairs = cpe_pairs(nvd30[row["cveID"]])
+        hits = [w["label"] for w in data30["watchlist"]
+                if family_match(pairs, {tuple(p.split(":")) for p in w["cpe"]})]
+        print(f"  {row['cveID']} ({row['product']}): reference match {row['gold']}, alerted {row['alerted']}")
+        print(f"      NVD's products: {sorted(pairs)}; watched products among them: {hits}")
+alert30 = next(m["content"] for m in mems30 if m["path"] == "/alerts/CVE-2026-123158.md")
+print("\n  the extra alert, as the agent wrote it:\n    " + alert30.strip()[:400].replace("\n", "\n    "))
+
+%% md
+The OpenSSH alert reasons that the watched Linux distributions ship OpenSSH, a link the reference does not count, and
+it is a judgment call a person would review. The LiteLLM miss is outside what the agent could know: the catalog entry
+names only BerriAI's product, and only NVD, which the agent cannot reach, ties it to Red Hat's Ansible Automation
+Platform on the watchlist. No mistake turned up in the bookkeeping, the helper's list and the model's file writes.
+
+## When to use it, and when not
+
+Give a scheduled agent state whenever missing an event or repeating one costs something: alerts, tickets, payments,
+messages. Let code work out what is new and keep the record in storage, and let the model judge only what needs reading. A run then
+handles exactly what is new, whatever the scheduler did. For a feed that already marks what each reader has consumed,
+such as a queue with acknowledgements, the queue keeps that state and a stateless job is enough.
+
+**Recap.** Over 30 replayed days of CISA's catalog, with two runs skipped and two retried, the hosted watch with state
+processed all 42 new entries exactly once and never wrote an alert twice. A stateless daily job on the same runs missed
+3 entries and repeated 5. On alerts the two came out level: the agent found 6 of the 7 reference matches, with one
+extra alert, for under four cents.
+Last comes the closing part, which puts all thirty agents side by side.

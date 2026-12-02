@@ -1,0 +1,709 @@
+[
+ {
+  "id": "simple_python_348",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Create a new player profile for the game with name 'StarPlayer' and character class 'Mage', set the starting level to 5.",
+  "gold": {
+   "create_player_profile": {
+    "player_name": [
+     "StarPlayer"
+    ],
+    "_class": [
+     "Mage"
+    ],
+    "starting_level": [
+     5
+    ]
+   }
+  },
+  "own": [
+   "create_player_profile"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_175",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "How many months of experience a Lawyer John Doe has on handling Bankruptcy cases.",
+  "gold": {
+   "lawyer.get_experience": {
+    "name": [
+     "John Doe"
+    ],
+    "law_type": [
+     "Bankruptcy"
+    ]
+   }
+  },
+  "own": [
+   "lawyer.get_experience"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_320",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Fetch the basketball league standings, where Golden State Warriors stand in current 2022-2023 season with details",
+  "gold": {
+   "sports_ranking.get_team_position": {
+    "team": [
+     "Golden State Warriors",
+     "GSW"
+    ],
+    "season": [
+     "2022-2023"
+    ],
+    "detailed": [
+     true
+    ]
+   }
+  },
+  "own": [
+   "sports_ranking.get_team_position"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_370",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Order three bottles of olive oil and a five pound bag of rice from Safeway in Palo Alto.",
+  "gold": {
+   "safeway.order": {
+    "location": [
+     "Palo Alto",
+     "Palo Alto, CA"
+    ],
+    "items": [
+     [
+      "olive oil",
+      "rice"
+     ],
+     [
+      "olive oil",
+      "bag of rice"
+     ]
+    ],
+    "quantity": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  "own": [
+   "safeway.order"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_193",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Find the best local nurseries in Toronto with a good variety of annual plants.",
+  "gold": {
+   "local_nursery.find": {
+    "location": [
+     "Toronto"
+    ],
+    "plant_types": [
+     [
+      "Annual"
+     ]
+    ]
+   }
+  },
+  "own": [
+   "local_nursery.find"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_21",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Find the Greatest Common Divisor (GCD) of two numbers, say 36 and 48.",
+  "gold": {
+   "number_theory.gcd": {
+    "number1": [
+     36
+    ],
+    "number2": [
+     48
+    ]
+   }
+  },
+  "own": [
+   "number_theory.gcd"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_120",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Run a two sample T-test to compare the average of Group A [3, 4, 5, 6, 4] and Group B [7, 8, 9, 8, 7] assuming equal variance.",
+  "gold": {
+   "run_two_sample_ttest": {
+    "group1": [
+     [
+      3,
+      4,
+      5,
+      6,
+      4
+     ]
+    ],
+    "group2": [
+     [
+      7,
+      8,
+      9,
+      8,
+      7
+     ]
+    ],
+    "equal_variance": [
+     true
+    ]
+   }
+  },
+  "own": [
+   "run_two_sample_ttest"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_229",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "What's my Big Five Personality trait scores given that I am efficient, organized, easy going and compassionate?",
+  "gold": {
+   "get_bigfive_scores": {
+    "characteristics": [
+     [
+      "efficient",
+      "organized",
+      "easy going",
+      "compassionate"
+     ]
+    ],
+    "scale": [
+     "medium",
+     ""
+    ]
+   }
+  },
+  "own": [
+   "get_bigfive_scores"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_218",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "Given patient with id 546382, retrieve their brain MRI report with the status 'concluded'.",
+  "gold": {
+   "patient.get_mri_report": {
+    "patient_id": [
+     "546382"
+    ],
+    "mri_type": [
+     "brain",
+     ""
+    ],
+    "status": [
+     "concluded"
+    ]
+   }
+  },
+  "own": [
+   "patient.get_mri_report"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "simple_python_186",
+  "file": "BFCL_v4_simple_python.json",
+  "question": "What is the temperature in celsius and humidity level of Tokyo, Japan right now?",
+  "gold": {
+   "current_weather_condition": {
+    "city": [
+     "Tokyo"
+    ],
+    "country": [
+     "Japan"
+    ],
+    "measurement": [
+     "c",
+     ""
+    ]
+   }
+  },
+  "own": [
+   "current_weather_condition"
+  ],
+  "eligible_in_file": 243
+ },
+ {
+  "id": "multiple_64",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Give me the UV index for Tokyo for tomorrow, June01 2023.",
+  "gold": {
+   "uv_index.get_future": {
+    "location": [
+     "Tokyo"
+    ],
+    "date": [
+     "06-01-2023"
+    ]
+   }
+  },
+  "own": [
+   "uv_index.get_future",
+   "rainfall_prediction",
+   "snowfall_prediction"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_70",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Who were the kings of France during the 18th century?",
+  "gold": {
+   "european_history.get_monarchs": {
+    "country": [
+     "France"
+    ],
+    "century": [
+     18
+    ]
+   }
+  },
+  "own": [
+   "european_history.get_events",
+   "european_history.get_culture",
+   "european_history.get_monarchs"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_5",
+  "file": "BFCL_v4_multiple.json",
+  "question": "What is the wind speed and temperature in location given by coordinates 46.603354,1.8883340 on December 13, 2019?",
+  "gold": {
+   "weather.get_by_coordinates_date": {
+    "coordinates": [
+     [
+      46.603354,
+      1.888334
+     ]
+    ],
+    "date": [
+     "2019-12-13"
+    ]
+   }
+  },
+  "own": [
+   "weather.get_by_city_date",
+   "weather.get_forecast_by_coordinates",
+   "weather.get_by_coordinates_date"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_39",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Find a ride from New York to Philadelphia with maximum cost of $50",
+  "gold": {
+   "ride_hailing.get_rides": {
+    "source": [
+     "New York",
+     "New York, NY",
+     "New York City",
+     "NYC",
+     "NY"
+    ],
+    "destination": [
+     "Philadelphia"
+    ],
+    "max_cost": [
+     50
+    ]
+   }
+  },
+  "own": [
+   "grocery_delivery.order",
+   "ride_hailing.get_rides"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_85",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Get the soccer scores for Real Madrid games in La Liga for the last 5 rounds.",
+  "gold": {
+   "soccer_scores.get_scores": {
+    "team": [
+     "Real Madrid"
+    ],
+    "league": [
+     "La Liga"
+    ],
+    "rounds": [
+     5
+    ]
+   }
+  },
+  "own": [
+   "basketball_scores.get_scores",
+   "soccer_scores.get_scores"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_82",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Play a song in C Major key at tempo 120 bpm.",
+  "gold": {
+   "music.generate": {
+    "key": [
+     "C Major"
+    ],
+    "tempo": [
+     120
+    ],
+    "time_signature": [
+     "",
+     "4/4"
+    ]
+   }
+  },
+  "own": [
+   "music.generate",
+   "audio.generate"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_68",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Can I find a historical fiction book at the New York public library?",
+  "gold": {
+   "library.search_books": {
+    "location": [
+     "New York",
+     "New York, NY",
+     "New York City",
+     "New York City, NY",
+     "NYC",
+     "New York public library"
+    ],
+    "genre": [
+     "Historical Fiction",
+     "historical fiction"
+    ],
+    "title": [
+     ""
+    ]
+   }
+  },
+  "own": [
+   "library.search_books",
+   "google.books_search",
+   "openlibrary.books_search"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_47",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Calculate the cosine similarity between vector A [3, 2, 1] and vector B [1, 2, 3].",
+  "gold": {
+   "cosine_similarity.calculate": {
+    "vector1": [
+     [
+      3,
+      2,
+      1
+     ]
+    ],
+    "vector2": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "rounding": [
+     "",
+     0
+    ]
+   }
+  },
+  "own": [
+   "cosine_similarity.calculate",
+   "correlation.calculate"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_81",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Book a ticket for the upcoming Eminem concert in New York City, I would like to get the one with backstage access.",
+  "gold": {
+   "concert.book_ticket": {
+    "artist": [
+     "Eminem"
+    ],
+    "location": [
+     "New York City",
+     "NYC"
+    ],
+    "add_ons": [
+     [
+      "Backstage Pass"
+     ]
+    ]
+   }
+  },
+  "own": [
+   "concert.book_ticket",
+   "festival.book_ticket"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "multiple_57",
+  "file": "BFCL_v4_multiple.json",
+  "question": "Can you please calculate the compound interest for a principle of $1000, annual rate of 5% over 10 years with 4 compound per year.",
+  "gold": {
+   "financial.compound_interest": {
+    "principle": [
+     1000
+    ],
+    "rate": [
+     0.05
+    ],
+    "time": [
+     10
+    ],
+    "n": [
+     4
+    ]
+   }
+  },
+  "own": [
+   "financial.compound_interest",
+   "financial.simple_interest"
+  ],
+  "eligible_in_file": 80
+ },
+ {
+  "id": "live_simple_117-73-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Reverse say hi",
+  "gold": {
+   "reverse_input": {
+    "input_value": [
+     "say hi"
+    ]
+   }
+  },
+  "own": [
+   "reverse_input"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_123-79-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Could you analyze the image at http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg and provide a detailed description based on the question, 'How does the arrangement of furniture contribute to the minimalist design of the interior?'",
+  "gold": {
+   "pipeline": {
+    "image_path": [
+     "http://www.thewowstyle.com/wp-content/uploads/2015/01/Home-Interior-Design-Hd-Wallpaper-Hd-Background-With-Simple-Staircase-And-Plasma-TV-Also-Nice-Laminate-Flooring-Ideas-With-Modern-Furniture-Interior-Minimalist-Design.jpg"
+    ],
+    "question": [
+     "How does the arrangement of furniture contribute to the minimalist design of the interior?"
+    ]
+   }
+  },
+  "own": [
+   "pipeline"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_23-5-1",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Order me pizza",
+  "gold": {
+   "ChaFod": {
+    "TheFod": [
+     "PIZZA"
+    ]
+   }
+  },
+  "own": [
+   "ChaFod"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_88-49-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "I just enjoyed a large cup of chai tea with half and half for my morning snack. Could you record that I drank 16 ounces of chai tea as a snack?",
+  "gold": {
+   "log_food": {
+    "food_name": [
+     "chai tea"
+    ],
+    "portion_amount": [
+     16.0
+    ],
+    "portion_unit": [
+     "ounces"
+    ],
+    "meal_name": [
+     "snack"
+    ]
+   }
+  },
+  "own": [
+   "log_food"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_192-116-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Can you tell me the forecast for Pacifica on April 11th, 2023?",
+  "gold": {
+   "Weather_1_GetWeather": {
+    "city": [
+     "Pacifica"
+    ],
+    "date": [
+     "2023-04-11"
+    ]
+   }
+  },
+  "own": [
+   "Weather_1_GetWeather"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_164-97-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "The image contains the Coca-Cola logo, which is a registered trademark of The Coca-Cola Company. The Coca-Cola Company is a multinational beverage corporation headquartered in Atlanta, Georgia, United States. The company is the world's largest beverage company, refreshing consumers with more than 500 sparkling and still brands. Led by Coca-Cola, one of the world's most valuable brands, our company's portfolio features 20 billion-dollar brands, 19 of which are available in more than 200 countries. These brands include Diet Coke, Fanta, Sprite, Coca-Cola Zero, vitaminwater, Powerade, Minute Maid, Simply, Dasani, FUZE TEA and Del Valle.\\n\\nI am 100% confident that the image contains copyrighted content.",
+  "gold": {
+   "get_copyright_info": {
+    "copyright_content": [
+     "Coca-Cola logo"
+    ],
+    "copyright_holder": [
+     "The Coca-Cola Company"
+    ],
+    "confidence_score": [
+     100.0
+    ]
+   }
+  },
+  "own": [
+   "get_copyright_info"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_119-75-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Could you tell me the names of the current prime ministers of Australia, Canada, and India?",
+  "gold": {
+   "GetPrimeMinisters": {
+    "countries": [
+     [
+      "Australia",
+      "Canada",
+      "India"
+     ]
+    ]
+   }
+  },
+  "own": [
+   "GetPrimeMinisters"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_99-59-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "Can you establish a connection to my Bluetooth speaker named 'ue boom'?",
+  "gold": {
+   "connectBluetooth": {
+    "device_name": [
+     "ue boom"
+    ],
+    "timeout": [
+     "",
+     30
+    ],
+    "auto_reconnect": [
+     "",
+     false
+    ]
+   }
+  },
+  "own": [
+   "connectBluetooth"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_163-96-2",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "The image is a poster for The Lego Movie. It features the Lego logo, which is a red and yellow rectangle with the word \"LEGO\" written in white. The poster also features several Lego characters, including Emmet, Wyldstyle, Batman, and Gandalf. Other objects that could contain copyrighted material include the movie's title, the release date, and the names of the actors who voiced the characters.\n\nred logo\nyellow rectangle\nwhite text\nLego characters\nmovie title\nrelease date\nactor names",
+  "gold": {
+   "get_items": {
+    "items": [
+     [
+      "red logo",
+      "yellow rectangle",
+      "white text",
+      "Lego characters",
+      "movie title",
+      "release date",
+      "actor names"
+     ]
+    ]
+   }
+  },
+  "own": [
+   "get_items"
+  ],
+  "eligible_in_file": 91
+ },
+ {
+  "id": "live_simple_113-69-0",
+  "file": "BFCL_v4_live_simple.json",
+  "question": "I'm trying to set up pricing for my SaaS product that offers a one-time form filing service and an annual subscription for unlimited updates and filings. Given that my competitor charges $99 for a one-time filing and $149 for an annual subscription, while another competitor charges $149 and $249 respectively, help me determine a competitive price for a customer located at 34.0522, -118.2437? Let's use a base price of $100 and ensure we don't go below $90.",
+  "gold": {
+   "calculate_dynamic_pricing": {
+    "geolocation": [
+     "34.0522, -118.2437"
+    ],
+    "base_price": [
+     100.0
+    ],
+    "minimum_price": [
+     90.0
+    ],
+    "location_multiplier": [
+     "",
+     1.0
+    ]
+   }
+  },
+  "own": [
+   "calculate_dynamic_pricing"
+  ],
+  "eligible_in_file": 91
+ }
+]

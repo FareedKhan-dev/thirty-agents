@@ -1,0 +1,5 @@
+joined-1 ['purchase_dispute', 'product_defect'] one 6 5 | handoffs 5 4 of 6 | switches 1
+joined-2 ['subscription_inquiry', 'product_defect'] one 5 4 | handoffs 4 2 of 8 | switches 1
+joined-3 ['single_item_query', 'storewide_query'] one 3 3 | handoffs 2 0 of 5 | switches 1
+joined-4 ['shipping_issue', 'subscription_inquiry'] one 6 5 | handoffs 4 4 of 8 | switches 5
+joined-5 ['shipping_issue', 'account_access'] one 4 3 | handoffs 4 3 of 7 | switches 2

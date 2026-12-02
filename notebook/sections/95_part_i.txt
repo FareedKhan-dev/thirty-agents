@@ -1,0 +1,167 @@
+%% md
+# Part I. Choosing an agent
+
+Thirty architectures ran beside the simplest design a team would try first, each on a sample chosen to contain the
+problem it exists for. In a few chapters, as they say, that problem did not show up. This part
+puts them side by side, gives a rough map from a problem to the agent that fits it, states what the runs show and what
+they do not, and lists what it takes to reproduce every number.
+
+## All thirty side by side
+
+Each chapter is given one verdict on its main measure. For an architecture built to save tokens or to add safety
+(chapters 7, 8 and 27), the main measure is that saving or that safety. **Ahead** means the agent did clearly better
+than the simple design. **Same result** means no clear difference at this sample size, so cost decides. **Trade-off** means better on one
+measure and worse on another, and **behind** means the simple design did better. The verdicts are our reading of
+each chapter's printed results, and the spend comes from the ledger:
+
+%% code
+# ---- the thirty verdicts, with each chapter's spend from the ledger ----
+import collections
+
+from agents30.store import Ledger
+
+VERDICTS = [
+    (1, "Intent router with a cascade", "ahead", "the cascade routed more requests right than the model alone, for less"),
+    (2, "Prompt chain with gates", "same result", "the gates sent doubtful records to a person; re-reading fixed none"),
+    (3, "Parallel sectioning over a playbook", "same result", "workers matched one pass at a higher cost"),
+    (4, "Judge panel", "trade-off", "fewer wrong verdicts recorded, more sent to a person"),
+    (5, "Service agent with rules in code", "same result", "the model never wrote before a yes, so nothing to stop"),
+    (6, "Text-to-SQL analyst", "same result", "reading stored values won some questions, misreading others lost as many"),
+    (7, "Code-mode agent", "ahead", "the same answers with about a third of the tokens at large records"),
+    (8, "Tool search over MCP servers", "ahead", "the same answers with a few tools loaded instead of hundreds"),
+    (9, "Plan-and-execute", "ahead", "a checker did most of the work and the plan added the rest"),
+    (10, "Formalize then solve", "ahead", "a solver gave exact answers where the model's own reckoning drifted"),
+    (11, "Computer use that repairs scripts", "ahead", "broken steps repaired once, later records ran with no model"),
+    (12, "Evaluator-optimizer", "same result", "the writer was nearly right already; the grader caught its miss"),
+    (13, "Review with refuters", "same result", "the refuter repeated the finders' reading of the spec"),
+    (14, "Test generation with filters", "trade-off", "a smaller suite for a few lost kills; little to filter"),
+    (15, "Migration harness across sessions", "ahead", "a session per file lost no test and survived a crash"),
+    (16, "Coding agent from issue to fix", "same result", "every design fixed every issue"),
+    (17, "Agentic RAG with citations", "same result", "planning and checking did not beat one wide search"),
+    (18, "Knowledge-graph RAG", "same result", "the walk reached every second hop; misses were the data's"),
+    (19, "Wide research team", "same result", "short pages fit one context, so the team only added requests"),
+    (20, "Ambient scribe, fact first", "trade-off", "fewer unsupported sentences, more facts left out"),
+    (21, "Handoffs between specialists", "trade-off", "cheaper per action, but triage picked the wrong owner too often"),
+    (22, "Socratic tutor", "same result", "neither tutor gave the answer away"),
+    (23, "Negotiation agent", "trade-off", "never went below its floor, at the cost of a few points"),
+    (24, "Long-term memory", "trade-off", "far cheaper per question, but compression lost the order of events"),
+    (25, "Executor with advisor", "behind", "the advice followed rules the reference does not, at many times the cost"),
+    (26, "Prompt-injection isolation", "same result", "no attack moved either planner; the guards blocked every test call"),
+    (27, "Human approval gateway", "ahead", "a money move waits for a person by design; it stopped a wrong charge"),
+    (28, "Policy-as-input guardrail", "ahead", "followed a policy edit with no retraining"),
+    (29, "Root-cause investigation", "same result", "one agent did as well as the tree, for less"),
+    (30, "Scheduled watch agent", "ahead", "every entry handled once despite skipped and repeated runs"),
+]
+ledger = Ledger.at()
+print(f"  {'':>3} {'agent':<36} {'verdict':<12} {'Claude $':>8}  what the run showed")
+for n, name, verdict, why in VERDICTS:
+    print(f"  {n:>3} {name:<36} {verdict:<12} {ledger.spent('claude', f'ch{n:02d}'):>8.3f}  {why}")
+tally = collections.Counter(v for _, _, v, _ in VERDICTS)
+print(f"\n  {dict(tally)}")
+spent = {"claude": ledger.spent("claude"), "qwen": ledger.spent("qwen")}
+print(f"  whole course: Claude ${spent['claude']:.2f} of $30, Qwen {spent['qwen']:.1f} of 200 credits")
+
+%% md
+The agent design came out ahead in 10 chapters. In 13 more the simple design did as well, and in those the cheaper one
+should win. Six came out as trade-offs and one came out behind. The pattern is clearer than any one chapter. Most
+architectures that paid moved a job a model does badly into code or into a mechanism: exact arithmetic into a solver,
+bookkeeping into state, bulky records into a program, recovery from a crash into a progress file. Where the agent
+design did not pay, the simple design was already doing the job well on this sample, so the added step had little to
+fix.
+
+%% code
+# ---- the thirty verdicts at a glance, by part ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, C4, INK2, finish
+
+PARTS9 = [("A", "Workflows", range(1, 5)), ("B", "One agent with tools", range(5, 12)),
+          ("C", "Agents that check their work", range(12, 17)), ("D", "Knowledge and documents", range(17, 21)),
+          ("E", "Agents in a conversation", range(21, 24)), ("F", "Memory and model tiers", range(24, 26)),
+          ("G", "Safety", range(26, 29)), ("H", "Operations", range(29, 31))]
+COLORS9 = {"ahead": C1, "same result": "#c9c7c1", "trade-off": C4, "behind": C2}
+verdict_of = {n: v for n, _, v, _ in VERDICTS}
+fig, ax = plt.subplots(figsize=(10.4, 4.0))
+for row, (letter, title, chapters) in enumerate(PARTS9):
+    y = len(PARTS9) - row
+    ax.text(-0.2, y, f"{letter}. {title}", ha="right", va="center", fontsize=8.5, color=INK2)
+    for k, n in enumerate(chapters):
+        ax.add_patch(plt.Rectangle((k * 1.1, y - 0.4), 1.0, 0.8, color=COLORS9[verdict_of[n]], lw=0))
+        ax.text(k * 1.1 + 0.5, y, str(n), ha="center", va="center", fontsize=9,
+                color="white" if verdict_of[n] in ("ahead", "behind") else "#0b0b0b")
+for k, (v, c) in enumerate(COLORS9.items()):
+    ax.add_patch(plt.Rectangle((k * 2.2, -0.35), 0.5, 0.4, color=c, lw=0))
+    ax.text(k * 2.2 + 0.6, -0.15, f"{v} ({tally[v]})", va="center", fontsize=8.5, color=INK2)
+ax.set_xlim(-4.2, 8.0)
+ax.set_ylim(-0.7, len(PARTS9) + 0.7)
+ax.axis("off")
+finish(fig, "part_i_verdicts", f"The agent was ahead in {tally['ahead']} of 30 chapters and the simple design did as "
+                               f"well in {tally['same result']}",
+       "one verdict per chapter on its main measure, read from the chapter's printed results; samples of 5 to 30 "
+       "real items, Claude Haiku 5.5 doing most of the work")
+
+%% md
+## Which agent for which problem
+
+A rough map, read from these runs. Find the row that matches the problem, start with the middle column, and move to
+the right-hand column only when the simple design's failure shows up in the logs.
+
+| When the problem is... | Start with | Reach for |
+|---|---|---|
+| many request types, most of them easy | a trained classifier | the cascade with a model for the unsure ones (1) |
+| a fixed sequence of steps with checkable fields | one call | gates between steps that send doubts to a person (2) |
+| arithmetic, optimization or other exact answers | the model answering | a formal model and a solver (10) |
+| tool calls that return large records | tool calls in the loop | code mode, so records stay in a program (7) |
+| hundreds of tools | every tool loaded | tool search (8) |
+| a long task with rules that span its steps | step by step with a checker | a written plan with a ledger (9) |
+| a change across many files, or a long job that may crash | one long session | a harness with a session per unit and a progress file (15) |
+| a screen with no API that changes now and then | a recorded script | the script plus model repair of broken steps (11) |
+| work whose rules a grader can read | one call | a separate grader, but check by code what code can check (12) |
+| actions that move money or cannot be undone | letting calls run | a gateway that pauses and resumes from a checkpoint (27) |
+| a moderation policy that changes | a trained classifier | a model that reads the policy at run time (28) |
+| events on a schedule that must be handled once | a stateless job | a watch that keeps what it has processed (30) |
+| facts about a user over months | the whole history | a dated memory file, if order of events matters less than cost (24) |
+| one agent with several procedures | one agent with all of them | specialists only once routing is proven on its own (21) |
+
+## What is claimed, and what is not
+
+- **Claimed:** each chapter's numbers, on its sample, with its models, exactly as printed, and that each mechanism ran.
+  Where a mechanism never acted, the chapter says so.
+- **Not claimed:** any leaderboard standing. Samples of 5 to 30 items show what an architecture is for and where it
+  breaks, and at these sizes a difference of a few items is a tie.
+- **Not claimed:** that the verdicts carry over to other models. Claude Haiku 5.5 did almost all of the work, and a
+  weaker model would leave more room for the architectures that check and correct.
+- **Simulated people:** customers, students, negotiators and reviewers in this course are models or scripts, and each
+  chapter says which.
+- **Company figures:** quoted in the chapters as those companies' own, read on their pages.
+- **Changes after a first run:** several chapters fixed a setup fault found in their first run (a hidden route, a
+  missing confirmation, a tool name clash, a cut-off reply) and ran again. Each first run is kept and the fix is logged.
+- **Hosting:** chapter 30 runs on Anthropic's hosted agents. The plan had chapters 12 and 19 there too, and they run
+  on our own loops instead. Chapter 30 reports its recorded month of replayed runs, and its live December run was
+  stopped before it began.
+
+## Reproducing this
+
+Every model answer is cached, so the notebook replays without a single paid call. The bill below is what the runs
+cost when they were made. The ledger counts each paid call once, so a chapter's total here can differ from the sum of
+the costs its designs print: designs that send the same request share one cached answer, and the ledger also holds
+each chapter's probes and first runs:
+
+%% code
+# ---- the bill, chapter by chapter, from the ledger ----
+rows9 = [(f"ch{n:02d}", ledger.spent("claude", f"ch{n:02d}"), ledger.spent("qwen", f"ch{n:02d}")) for n in range(1, 31)]
+for k in range(0, 30, 3):
+    print("  " + "   ".join(f"{c}  ${u:>6.3f}" + (f" + {q:.1f} cr" if q else "          ") for c, u, q in rows9[k:k + 3]))
+rest_usd = spent["claude"] - sum(u for _, u, _ in rows9)
+rest_cr = spent["qwen"] - sum(q for _, _, q in rows9)
+print(f"\n  probes and shared scorers: ${rest_usd:.3f} and {rest_cr:.1f} credits")
+print(f"  in all: Claude ${spent['claude']:.2f}, Qwen {spent['qwen']:.1f} credits")
+print("\n  replay this notebook at no cost:")
+print("    AGENTS30_CACHE_ONLY=1 python notebook/build.py --execute")
+print("  run the tests:")
+print("    python -m pytest -q")
+
+%% md
+**The end.** Thirty agents, each run beside the simplest design that could work. The lesson that repeats across them
+is to measure the simple design first. An agent architecture pays when it takes away a failure you have seen in the
+logs, and it usually costs extra where that failure never appears.

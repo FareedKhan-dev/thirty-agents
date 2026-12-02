@@ -1,0 +1,183 @@
+{
+ "tasks": [
+  {
+   "name": "message_decoder/shortest_caesar_decoded_message",
+   "gold_calls": 17,
+   "distinct_calls": 17,
+   "tokens_x1": 3760,
+   "tokens_x50": 93372
+  },
+  {
+   "name": "message_decoder/length_based_decoding_puzzle",
+   "gold_calls": 9,
+   "distinct_calls": 9,
+   "tokens_x1": 1987,
+   "tokens_x50": 49505
+  },
+  {
+   "name": "message_decoder/maximum_value_decoding",
+   "gold_calls": 10,
+   "distinct_calls": 10,
+   "tokens_x1": 2220,
+   "tokens_x50": 55070
+  },
+  {
+   "name": "trade_calculator/taxed_commodity_export",
+   "gold_calls": 4,
+   "distinct_calls": 3,
+   "tokens_x1": 671,
+   "tokens_x50": 16496
+  },
+  {
+   "name": "trade_calculator/best_trade_route_selection",
+   "gold_calls": 13,
+   "distinct_calls": 10,
+   "tokens_x1": 2205,
+   "tokens_x50": 55005
+  },
+  {
+   "name": "trade_calculator/most_profitable_conversion_rate",
+   "gold_calls": 13,
+   "distinct_calls": 10,
+   "tokens_x1": 2228,
+   "tokens_x50": 54954
+  },
+  {
+   "name": "trade_calculator/bulk_trade_quantity_discount",
+   "gold_calls": 4,
+   "distinct_calls": 3,
+   "tokens_x1": 678,
+   "tokens_x50": 16519
+  },
+  {
+   "name": "trade_calculator/comparative_profit_analysis",
+   "gold_calls": 8,
+   "distinct_calls": 6,
+   "tokens_x1": 1341,
+   "tokens_x50": 33045
+  },
+  {
+   "name": "trade_calculator/fluctuating_conversion_rates_impact",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 2013,
+   "tokens_x50": 49558
+  },
+  {
+   "name": "trade_calculator/optimal_trade_route_multiple_commodities",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 1998,
+   "tokens_x50": 49481
+  },
+  {
+   "name": "trade_calculator/seasonal_price_fluctuation_impact",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 1995,
+   "tokens_x50": 49459
+  },
+  {
+   "name": "trade_calculator/balancing_multiple_trade_offers",
+   "gold_calls": 8,
+   "distinct_calls": 6,
+   "tokens_x1": 1349,
+   "tokens_x50": 32967
+  },
+  {
+   "name": "trade_calculator/dynamic_pricing_strategy",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 2020,
+   "tokens_x50": 49595
+  },
+  {
+   "name": "trade_calculator/currency_fluctuation_hedging",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 2006,
+   "tokens_x50": 49503
+  },
+  {
+   "name": "trade_calculator/variable_tariff_profit_maximization",
+   "gold_calls": 12,
+   "distinct_calls": 9,
+   "tokens_x1": 1999,
+   "tokens_x50": 49508
+  },
+  {
+   "name": "trade_calculator/long_term_vs_short_term_trade_decisions",
+   "gold_calls": 8,
+   "distinct_calls": 6,
+   "tokens_x1": 1342,
+   "tokens_x50": 32954
+  },
+  {
+   "name": "travel_itinerary_planning/cheapest_new_york_trip",
+   "gold_calls": 7,
+   "distinct_calls": 6,
+   "tokens_x1": 1498,
+   "tokens_x50": 33109
+  },
+  {
+   "name": "travel_itinerary_planning/london_business_trip",
+   "gold_calls": 5,
+   "distinct_calls": 5,
+   "tokens_x1": 1269,
+   "tokens_x50": 27568
+  },
+  {
+   "name": "travel_itinerary_planning/multi_city_business_trip",
+   "gold_calls": 6,
+   "distinct_calls": 6,
+   "tokens_x1": 1664,
+   "tokens_x50": 33321
+  },
+  {
+   "name": "travel_itinerary_planning/leisure_multi_city_trip",
+   "gold_calls": 6,
+   "distinct_calls": 6,
+   "tokens_x1": 1618,
+   "tokens_x50": 33306
+  },
+  {
+   "name": "travel_itinerary_planning/three_city_european_tour",
+   "gold_calls": 9,
+   "distinct_calls": 9,
+   "tokens_x1": 2447,
+   "tokens_x50": 49945
+  },
+  {
+   "name": "travel_itinerary_planning/adventure_trip",
+   "gold_calls": 9,
+   "distinct_calls": 9,
+   "tokens_x1": 2439,
+   "tokens_x50": 49949
+  },
+  {
+   "name": "travel_itinerary_planning/cultural_exploration_tour",
+   "gold_calls": 9,
+   "distinct_calls": 9,
+   "tokens_x1": 2452,
+   "tokens_x50": 49963
+  },
+  {
+   "name": "travel_itinerary_planning/leisure_and_business_combo",
+   "gold_calls": 9,
+   "distinct_calls": 9,
+   "tokens_x1": 2361,
+   "tokens_x50": 49858
+  },
+  {
+   "name": "travel_itinerary_planning/grand_tour_vacation",
+   "gold_calls": 12,
+   "distinct_calls": 12,
+   "tokens_x1": 3357,
+   "tokens_x50": 66601
+  }
+ ],
+ "median_distinct_calls": 9,
+ "median_tokens_x1": 1999,
+ "median_tokens_x50": 49505,
+ "max_tokens_x50": 93372
+}

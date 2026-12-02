@@ -1,0 +1,387 @@
+%% md
+# Part A. Workflows: the code decides the path
+
+In a workflow the code fixes the order of the steps and the model fills in one step at a time. Most systems that reach
+production are workflows, because a fixed path is cheaper to run, easier to test and easier to explain than an
+open-ended agent. Part A builds four of them: a router that sends each request to the right place, a chain whose steps are checked
+by code, a playbook split into parallel checks, and a panel of judges that grades other systems.
+
+## 1 · Intent router with a cascade: many request types, a few that look alike
+
+**Theory.** A support line receives many kinds of requests, and each one must reach the team or flow that handles it. A
+wrong route costs a handoff and a frustrated customer. Sending every message to an LLM costs money and adds seconds at
+a volume where both add up. Wells Fargo's assistant, Fargo, "handled 245.4 million interactions in 2024", and the bank
+calls an LLM only "to extract the user's intent and relevant entities", after its own systems have removed personal data
+from the text ([VentureBeat, April 2025](https://www.venturebeat.com/ai/wells-fargos-ai-assistant-just-crossed-245-million-interactions-with-zero-humans-in-the-loop-and-zero-pii-to-the-llm)).
+The bank's CIO describes their role in one line: "We're the filters in front and behind." An industry study of intent
+detection (Arora, Jain and Merugu, [EMNLP 2024 Industry Track](https://arxiv.org/abs/2410.01627)) measured the same idea
+as a cascade: a cheap classifier answers the queries it is sure about and only the uncertain ones reach an LLM, which came
+"within 2% of native LLM accuracy with 50% less latency". You need this design when the volume is high, the catalog of
+intents is fixed, and you have past queries with their labels to train on.
+
+%% md
+## The architecture
+
+Every message is masked first, so no card number, email or phone number reaches a model. A classifier trained on past
+queries scores all 77 intents. When its best score clears a threshold, the message is routed without an LLM. Otherwise
+the LLM reads the message and the classifier's five best candidates, each with a one-line meaning, and either picks one,
+says it is unsure, or says none fits. An unsure answer becomes one clarifying question to the customer, and a message that
+fits no intent goes to a person.
+
+%% code
+# ---- the cascade as a diagram ----
+from agents30.figures import draw_flow
+
+nodes = {
+    "msg": (1.0, 2.7, "customer\nmessage", "data"),
+    "mask": (3.1, 2.7, "mask card numbers,\nemails, phones", "guard"),
+    "clf": (5.2, 2.7, "classifier scores\n77 intents", "code"),
+    "route": (7.4, 4.0, "route to the\nintent's handler", "output"),
+    "llm": (7.4, 1.5, "LLM picks among\nthe top 5", "llm"),
+    "ask": (9.7, 2.4, "one clarifying\nquestion", "human"),
+    "person": (9.7, 0.95, "human queue", "human"),
+}
+edges = [("msg", "mask", None), ("mask", "clf", None), ("clf", "route", "confident"),
+         ("clf", "llm", "unsure"), ("llm", "route", "picks one"), ("llm", "ask", "unsure"),
+         ("llm", "person", "none fits")]
+draw_flow(nodes, edges, "ch01_flow", "Only the messages the classifier is unsure about reach the LLM",
+          "a trained classifier routes what it is sure of; the LLM chooses among its top five; an unsure answer "
+          "becomes a question, and a message that fits nothing goes to a person", size=(10.8, 4.7))
+
+%% md
+## The sample: BANKING77
+
+BANKING77 (Casanueva and others, 2020) holds 13,083 messages that customers sent to a bank, each labelled with one of 77
+intents, under a CC BY 4.0 license. Many intents differ by one detail: a top-up that is still pending against one that
+failed, a refund that has not shown up against a request for one. That fine-grained catalog is the problem a router has
+to solve, so this dataset contains it. We read the dataset's own train and test files, nothing else.
+
+%% code
+# ---- the data: BANKING77's own train and test files ----
+import time
+from collections import Counter
+
+from agents30 import fetch
+from agents30.agents import a01_router as ch
+
+ch.fetch_data()
+train, test = ch.load("train"), ch.load("test")
+files = fetch.manifest(ch.CHAPTER)["files"]
+for name in ("train.csv", "test.csv"):
+    f = files[name]
+    print(f"  {name:<10} {f['bytes']:>9,} bytes   sha256 {f['sha256'][:12]}   {f['license']}")
+per_intent = Counter(lab for _, lab in train)
+print(f"\n  train {len(train):,} queries, test {len(test):,} queries, {len(per_intent)} intents")
+print(f"  training queries per intent: from {min(per_intent.values())} to {max(per_intent.values())}")
+print("\n  two test messages:")
+for text, label in test[:2]:
+    print(f"    {label:<24} {text}")
+
+%% md
+## Tier 1: a classifier trained on past queries
+
+The first tier is deliberately plain: word and word-pair frequencies (TF-IDF) fed to a logistic regression. It trains in
+seconds on a laptop and scores a message in about a millisecond. We train it on 90% of the training queries and keep the
+other 10% aside, because the threshold in the next step must be set on queries the classifier has never seen.
+
+%% code @source agents30.agents.a01_router:IntentClassifier,split_train
+# ---- train on 90% of the training queries, keep 10% aside ----
+import random
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+from agents30 import config
+
+fit_rows, held = split_train(train)
+t0 = time.perf_counter()
+clf = IntentClassifier().fit([t for t, _ in fit_rows], [lab for _, lab in fit_rows])
+print(f"  trained on {len(fit_rows):,} queries in {time.perf_counter() - t0:.1f} s; {len(held):,} held out")
+held_pred = [clf.labels[i] for i in clf.proba([t for t, _ in held]).argmax(axis=1)]
+print(f"  accuracy on the held-out queries: {np.mean([p == g for p, (_, g) in zip(held_pred, held)]):.3f}")
+for text, gold in (test[0], test[5]):
+    print(f"\n  message: {text}   (label: {gold})")
+    for intent, p in clf.top(text, 5):
+        print(f"    {p:6.3f}  {intent}")
+
+%% md
+## Setting the threshold
+
+The threshold decides how much work the classifier keeps. Set it low and the classifier routes almost everything,
+including its mistakes. Set it high and the LLM sees almost everything, which is the cost we are trying to avoid. We
+choose the lowest threshold at which the messages the classifier keeps are still right 95% of the time on the held-out
+slice, and we plot the whole trade-off to see where that point sits.
+
+%% code @source agents30.agents.a01_router:calibrate
+# ---- the threshold, and the trade-off it sits on ----
+import matplotlib.pyplot as plt
+
+from agents30.figures import C1, C2, INK2, finish
+
+threshold = calibrate(clf, held)
+probs = clf.proba([t for t, _ in held])
+conf = probs.max(axis=1)
+right = np.array([clf.labels[i] == g for i, (_, g) in zip(probs.argmax(axis=1), held)])
+grid = np.linspace(0, 0.99, 100)
+coverage = [(conf >= t).mean() for t in grid]
+precision = [right[conf >= t].mean() if (conf >= t).any() else 1.0 for t in grid]
+kept = (conf >= threshold).mean()
+print(f"  threshold {threshold:.4f}: the classifier keeps {kept:.1%} of held-out messages, "
+      f"right {right[conf >= threshold].mean():.1%} of the time")
+
+fig, ax = plt.subplots(figsize=(7.5, 3.8))
+ax.plot(coverage, precision, color=C1, lw=2)
+ax.scatter([kept], [right[conf >= threshold].mean()], color=C2, zorder=3, s=40)
+ax.annotate(f"chosen: keeps {kept:.0%}, right {right[conf >= threshold].mean():.0%}",
+            (kept, right[conf >= threshold].mean()), xytext=(0.3, 0.2), textcoords="axes fraction",
+            color=INK2, fontsize=8.5, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+ax.set_xlabel("share of messages the classifier routes alone")
+ax.set_ylabel("share of those it routes correctly")
+ax.set_ylim(0.85, 1.005)
+finish(fig, "ch01_threshold", "The classifier can keep most messages and still be right 95% of the time",
+       f"held-out training messages (n={len(held)}); each point is one threshold; the rest go to the LLM")
+
+%% md
+## The free check: is the problem in this data?
+
+Before any paid call, we check that the cascade has something to do. It only pays if the classifier settles a large
+share of real messages alone at the precision we asked for, and still leaves some it is unsure about. We run that check
+on all 3,080 test messages, which costs nothing because the classifier runs on the laptop.
+
+%% code @source agents30.agents.a01_router:purpose_check
+# ---- the free check on every test message ----
+check = purpose_check(clf, threshold, test)
+for k, v in check.items():
+    print(f"  {k:<26} {v}")
+
+%% md
+## The samples
+
+We draw 30 test messages uniformly with seed 0. The paid comparison runs on them, and they are the result. A second
+set of 30 comes from the five pairs of intents the classifier confuses most on its held-out slice, three messages per
+intent. It is a stress test, chosen to be hard, so it is reported apart and never mixed into the result. The pairs come
+from training data only, so the test messages play no part in choosing them. A last message, written by us, carries a
+well-known test card number to show the masking.
+
+%% code @source agents30.agents.a01_router:confusable_pairs,draw_samples
+# ---- the stress pairs, and the three samples ----
+from agents30.agents.a01_router import PLANTED
+
+pairs = confusable_pairs(clf, held)
+samples = draw_samples(test, pairs)
+print("  pairs the classifier confuses most on its held-out slice:")
+for a, b, n in pairs:
+    print(f"    {n} confusions   {a}  |  {b}")
+for name in ("uniform", "stress", "planted"):
+    first = samples[name][0]
+    print(f"\n  {name:<8} {len(samples[name])} messages, for example {first['id']}: {first['text']}  ({first['gold']})")
+
+%% md
+## The naive way: the LLM labels every message
+
+The simple design sends every message to Claude Haiku 5.5 with the whole catalog: 77 intents, each with the one-line
+meaning we wrote for it. Its answer must be one intent, given through a structured output, so it cannot invent a label.
+Because the catalog sits in a cached system block, repeated calls read it at a tenth of the price.
+
+%% code @source agents30.agents.a01_router:SYSTEM_ALL,catalog_text,llm_params,llm_label_all
+# ---- the LLM labels each of the 30 uniform messages ----
+from agents30.agents.a01_router import MEANING
+from agents30.clients import ClaudeClient
+
+client = ClaudeClient(ch.CHAPTER)
+print("  the first lines of the catalog the model reads:")
+print("\n".join("    " + line for line in catalog_text(sorted(MEANING)).splitlines()[:4]))
+naive = {}
+for item in samples["uniform"]:
+    naive[item["id"]] = llm_label_all(client, item["text"], run="main")
+wrong = [it for it in samples["uniform"] if naive[it["id"]][0] != it["gold"]]
+print(f"\n  right {30 - len(wrong)} of 30, cost when made ${sum(r.list_cost for _, r in naive.values()):.5f}")
+for it in wrong[:2]:
+    print(f"\n  {it['id']}  {it['text']}")
+    print(f"       gold   {it['gold']}")
+    print(f"       LLM    {naive[it['id']][0]}   <- WRONG   ({naive[it['id']][1].json()['reason']})")
+
+%% md
+The misses are not random. In u01 the customer says "debit", and the model reads a card payment where the bank's
+label is a direct debit. In u04 the customer asks whether a physical card costs anything, and the model picks the intent
+for getting a card instead of ordering one. Both answers are reasonable to a reader who has never seen this bank's
+labels, and that is the point: the catalog's fine distinctions live in past labelled queries, and the intent names alone do not carry them.
+
+## Masking before any model sees the text
+
+Card numbers, emails and phone numbers are replaced by a tag before a message reaches any model. The masked text is
+also what the classifier scores, so the tag looks the same to every tier.
+
+%% code @source agents30.sanitize:redact
+# ---- the message we wrote, before and after masking ----
+import re
+from dataclasses import dataclass, field  # used by the router's Decision record below
+
+from agents30.sanitize import _CARD, _EMAIL, _PHONE
+
+masked, counts = redact(PLANTED[0])
+print(f"  before  {PLANTED[0]}")
+print(f"  after   {masked}")
+print(f"  masked  {counts}")
+
+%% md
+## Tier 2: the LLM chooses among the classifier's candidates
+
+When the classifier is unsure, the LLM does not read all 77 intents. It reads the message and the classifier's five best
+candidates, and it may also answer `unsure` or `none`. A short list is easier to choose from than a long one, and the
+classifier almost always has the right intent somewhere in its top five.
+
+%% code @source agents30.agents.a01_router:SYSTEM_RESOLVE,llm_resolve
+# ---- how often the right intent is in the top five, and one resolved message ----
+in_top5 = np.mean([g in [i for i, _ in clf.top(t, 5)] for t, g in test])
+print(f"  the right intent is among the classifier's top five for {in_top5:.1%} of all test messages")
+unsure = next(it for it in samples["uniform"] if clf.top(it["text"], 1)[0][1] < threshold)
+top5 = clf.top(redact(unsure["text"])[0], 5)
+pick, r = llm_resolve(client, redact(unsure["text"])[0], top5, run="main")
+print(f"\n  message  {unsure['id']}: {unsure['text']}   (label: {unsure['gold']})")
+for intent, p in top5:
+    print(f"    {p:6.3f}  {intent}")
+print(f"  LLM picked {pick}: {r.json()['reason']}")
+
+%% md
+## The router
+
+The router joins the tiers. It returns where the message went, the intent if one was chosen, the classifier's
+confidence, what was masked, and the question to ask when the LLM was unsure.
+
+%% code @source agents30.agents.a01_router:Decision,route
+# ---- one message through each path the router took ----
+from agents30 import sanitize
+
+d = route(PLANTED[0], clf, threshold, client, run="main")
+print(f"  the message we wrote  tier {d.tier}, intent {d.intent}, confidence {d.confidence:.3f}, masked {d.masked}")
+d = route(unsure["text"], clf, threshold, client, run="main")
+print(f"  {unsure['id']}                   tier {d.tier}, intent {d.intent}, confidence {d.confidence:.3f}")
+
+%% md
+## The run
+
+Both designs now run on all three samples. Every answer was paid for once when the chapter was first run and is read
+back from the cache here, so the costs printed are the costs when each call was made.
+
+%% code
+# ---- both designs on the three samples ----
+rows = {name: [ch.run_item(it, clf, threshold, client, "main", thinking_ref=(name == "uniform"))
+               for it in items] for name, items in samples.items() if name != "pairs"}
+print(f"  {'id':<5}{'gold':<34}{'naive':<34}{'cascade tier':<14}cascade")
+for r in rows["uniform"]:
+    mark_n = "" if r["naive"] == r["gold"] else " x"
+    mark_a = "" if r["agent"] == r["gold"] else (" ?" if r["agent"] is None else " x")
+    print(f"  {r['id']:<5}{r['gold'][:32]:<34}{(r['naive'][:30] + mark_n):<34}{r['tier']:<14}{(r['agent'] or '-')[:30]}{mark_a}")
+print("\n  x marks a wrong intent")
+
+%% md
+## What changed
+
+%% code
+# ---- the scoreboard, with intervals and paired tests ----
+from agents30.evals import mcnemar_exact, rate_line
+
+scores = {name: ch.score(r) for name, r in rows.items() if name != "planted"}
+for name in ("uniform", "stress"):
+    sc = scores[name]
+    print(f"\n  {name} ({sc['n']} messages; right, and its 95% interval)")
+    print(rate_line("the LLM labels every message", sc["naive"]["right"], sc["n"], width=37))
+    if "naive_thinking" in sc:
+        print(rate_line("the same, thinking at medium effort", sc["naive_thinking"]["right"], sc["n"], width=37))
+    print(rate_line("the classifier alone (free)", sc["classifier_alone"]["right"], sc["n"], width=37))
+    print(rate_line("the cascade", sc["agent"]["right"], sc["n"], width=37))
+    print(f"    cascade escalations {sc['agent']['escalated']}, LLM calls {sc['agent']['llm_calls']} of {sc['n']}, "
+          f"tiers {sc['agent']['tiers']}")
+u = rows["uniform"]
+b = sum(r["agent"] == r["gold"] and r["naive"] != r["gold"] for r in u)
+c = sum(r["agent"] != r["gold"] and r["naive"] == r["gold"] for r in u)
+print(f"\n  uniform, cascade against the LLM alone: {b} messages only the cascade got right, {c} only the LLM, "
+      f"exact McNemar p = {mcnemar_exact(b, c):.3f}")
+b2 = sum(r["agent"] == r["gold"] and r["top"][0][0] != r["gold"] for r in u)
+c2 = sum(r["agent"] != r["gold"] and r["top"][0][0] == r["gold"] for r in u)
+print(f"  uniform, cascade against the classifier alone: {b2} only the cascade, {c2} only the classifier, "
+      f"p = {mcnemar_exact(b2, c2):.3f}")
+for arm, label in (("naive", "LLM on every message"), ("agent", "cascade")):
+    x = scores["uniform"][arm]
+    print(f"  {label:<21} ${x['usd_per_1000']:.4f} per 1,000 messages, {x['mean_latency_s']:.2f} s per message on average")
+
+%% code
+# ---- the same comparison as one picture ----
+from agents30.figures import C3, C8, GRID, MUTED
+
+sc = scores["uniform"]
+arms = [("LLM on every\nmessage", sc["naive"]), ("LLM, thinking\nat medium", sc["naive_thinking"]),
+        ("classifier\nalone", sc["classifier_alone"]), ("cascade", sc["agent"])]
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), gridspec_kw={"width_ratios": [1.7, 1, 1]})
+ax = axes[0]
+for i, (name, x) in enumerate(arms):
+    ax.barh(i, x["right"], color=C3)
+    ax.barh(i, x["wrong"], left=x["right"], color=C8)
+    ax.barh(i, x.get("escalated", 0), left=x["right"] + x["wrong"], color=MUTED)
+    ax.text(x["right"] - 0.6, i, str(x["right"]), va="center", ha="right", color="white", fontsize=8.5, weight="bold")
+ax.set_yticks(range(len(arms)), [a for a, _ in arms])
+ax.invert_yaxis()
+ax.set_xlim(0, 30)
+ax.set_xlabel("messages (green right, red wrong, grey escalated)")
+ax.set_title("routes on the 30 uniform messages", loc="left", fontsize=9, color=INK2)
+paid = [("LLM on every\nmessage", sc["naive"]), ("cascade", sc["agent"])]
+axes[1].bar([a for a, _ in paid], [x["usd_per_1000"] for _, x in paid], color=[C2, C1])
+axes[1].set_ylabel("USD per 1,000 messages")
+axes[1].set_title("cost", loc="left", fontsize=9, color=INK2)
+axes[2].bar([a for a, _ in paid], [x["mean_latency_s"] for _, x in paid], color=[C2, C1])
+axes[2].set_ylabel("seconds per message, mean")
+axes[2].set_title("time", loc="left", fontsize=9, color=INK2)
+finish(fig, "ch01_results", f"The cascade got {sc['agent']['right']} of 30 right with {sc['agent']['llm_calls']} LLM calls; "
+       f"the LLM alone got {sc['naive']['right']} with 30",
+       "30 BANKING77 test messages drawn uniformly; Claude Haiku 5.5 in both LLM roles; costs as billed when the calls were made")
+
+%% md
+On the 30 uniform messages the cascade routed 28 correctly and called the LLM for 8 of them. The LLM labelling every
+message routed 21, and turning its thinking on at medium effort did not change that number, so the gap is not a matter
+of settings. Where the two disagreed, the cascade was right 8 times and the LLM once, which chance alone would rarely
+produce (p = 0.039). The cascade also cost about a third as much per message and answered in under half the time,
+because 22 of the 30 messages never left the laptop.
+
+The classifier alone is the harder baseline: it got 27 of 30 for free, one fewer than the cascade, and 30 messages
+cannot tell those two apart (p = 1.000). Both of the cascade's mistakes on this sample came from the classifier's
+confident tier, the 5% error the threshold allows, while the LLM was right on all 8 messages it saw.
+
+## One message, end to end
+
+%% code
+# ---- the first message the LLM alone got wrong and the cascade got right ----
+import html as _html
+
+from IPython.display import HTML, display
+
+ex_id = ch.exhibit(rows["uniform"])
+ex = next(r for r in rows["uniform"] if r["id"] == ex_id)
+reason = llm_label_all(client, ex["text"], run="main")[1].json()["reason"]
+cand = "".join(f"<tr><td>{p:.3f}</td><td>{_html.escape(i)}</td></tr>" for i, p in ex["top"])
+display(HTML(f"""<div style="font:13px/1.45 Segoe UI,sans-serif;max-width:760px">
+<b>{ex_id}</b>: {_html.escape(ex['text'])}<br>label in the data: <b>{ex['gold']}</b><br><br>
+<b>LLM alone</b> picked <span style="color:#e34948">{ex['naive']}</span>: {_html.escape(reason)}<br><br>
+<b>Cascade</b>: classifier confidence {ex['confidence']:.3f} against a threshold of {threshold:.3f}, so it went to
+tier <b>{ex['tier']}</b> and was routed to <span style="color:#1baf7a">{ex['agent']}</span>.
+<table style="margin-top:6px">{cand}</table></div>"""))
+print(f"  exhibit rule: the first uniform message the LLM alone got wrong and the cascade got right -> {ex_id}")
+
+%% md
+## When to use it, and when not
+
+The stress slice shows the limit. On the 30 messages from the five most confused pairs, the classifier alone got 29
+right and the cascade 27, with one more sent to a person. Two of those losses came from the LLM tier: in s02 it overruled
+a correct but unsure first choice, and in s13 it answered "none" and escalated a message the classifier had right. When
+the candidates are near twins, the LLM has no extra knowledge to add, and a second opinion can only move a right answer.
+
+Use the cascade when the catalog is large and fine-grained, past queries come with labels, the volume makes every LLM
+call count, and messages carry personal data you do not want to send to a model. Skip it when there is no labelled
+history to train the first tier on, or when the catalog is small enough for a well-written prompt. And treat the
+threshold as a business setting that each team tunes: at 95% precision the classifier kept 84% of real traffic here, and a
+team that can live with 90% would send even fewer messages to the LLM.
+
+**Recap.** A trained classifier routes what it is sure of, and the LLM only sees the rest, chosen among five candidates.
+On BANKING77 that beat an LLM labelling every message by 7 of 30 at a third of the cost, and matched a classifier on
+its own while settling the messages it was unsure about. Next, a chain whose steps are checked by code.

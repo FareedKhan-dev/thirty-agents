@@ -1,0 +1,240 @@
+%% md
+# Part 0. The shared kit
+
+Every chapter stands on the same few pieces: a client for each model that caches and prices every call, one agent loop,
+typed tools, scoring helpers, and a sandbox for model-written code. We build each piece once here and show it working, so
+the chapters can spend their space on the architectures.
+
+**Theory.** Thirty experiments on real models need three guarantees before the first one runs. Money must stop at a hard
+limit, which means every paid call is priced before it is sent and recorded after it returns. A rerun must cost nothing
+and reproduce the same output, which means every answer is cached under a key built from the exact request. And the
+model must be called the way its makers say: Claude Haiku 5.5 rejects sampling parameters and prefilled answers, and it
+thinks by default, so every request states its effort. The kit enforces all three in code, so no chapter can forget one.
+
+%% code
+from __future__ import annotations  # lets later cells show the package's code exactly as written
+
+# ---- run parameters ----
+SEED = 0           # every sample in the course is drawn with this seed
+SPEND_OK = False   # False: every model answer must come from the cache, so reading this notebook costs nothing
+
+import os
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path.cwd().parent
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache" / "matplotlib"))
+
+from agents30 import clients, config
+
+clients.set_spend_ok(SPEND_OK or os.environ.get("AGENTS30_SPEND_OK") == "1")
+clients.set_cache_only(not config.SPEND_OK)
+NB_T0 = time.time()
+print(f"  spend switch    {config.SPEND_OK}")
+print(f"  cache-only      {config.CACHE_ONLY}")
+print(f"  seed            {SEED}")
+
+%% code
+# ---- versions and the machine, measured rather than assumed ----
+import importlib.metadata as md
+import platform
+
+print(f"  {'python':<14}{platform.python_version()}")
+for pkg in ("anthropic", "httpx", "numpy", "pandas", "scikit-learn", "matplotlib"):
+    print(f"  {pkg:<14}{md.version(pkg)}")
+print(f"  {'machine':<14}{platform.system()} {platform.release()}, {os.cpu_count()} cores")
+print(f"  {'project':<14}{ROOT.name}/")
+
+%% code
+# ---- the hard limits, and what has been spent so far ----
+from agents30.store import Ledger
+
+ledger = Ledger.at()
+print(f"  {'limit':<30}{'cap':>8}{'spent so far':>16}")
+print(f"  {'-' * 54}")
+print(f"  {'Claude, whole course (USD)':<30}{config.CLAUDE_USD:>8.2f}{ledger.spent('claude'):>16.4f}")
+print(f"  {'Qwen, whole course (credits)':<30}{config.QWEN_CREDITS:>8.1f}{ledger.spent('qwen'):>16.1f}")
+print(f"\n  each chapter also has its own sub-cap, about twice its forecast, for example:")
+for ch in ("ch01", "ch05", "ch12", "ch25"):
+    print(f"    {ch}   ${config.SUBCAP_USD[ch]:.2f}")
+
+%% md
+## The rules a request must pass before it is sent
+
+The Claude client checks every request against the rules of the models we use before anything leaves the machine. A
+request that breaks one fails here, on the laptop, instead of costing a round trip and an error. These are the rules for
+the Claude 5.5 models: no sampling parameters, no prefilled assistant turn, no server-side fallback to another model, and
+an explicit effort on every call, because these models think by default.
+
+%% code @source agents30.clients:check_claude_params
+# ---- three requests that break a rule, refused before sending ----
+from agents30.clients import FIVE, SAMPLING  # the module-level names the checker reads
+
+bad = {
+    "sets a temperature": {"model": config.HAIKU, "max_tokens": 50, "temperature": 0.2,
+                           "output_config": {"effort": "low"}, "messages": [{"role": "user", "content": "hi"}]},
+    "states no effort": {"model": config.HAIKU, "max_tokens": 50, "messages": [{"role": "user", "content": "hi"}]},
+    "prefills the answer": {"model": config.HAIKU, "max_tokens": 50, "output_config": {"effort": "low"},
+                            "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "Sure"}]},
+}
+for name, params in bad.items():
+    try:
+        check_claude_params(params)
+        print(f"  {name:<22} accepted")
+    except ValueError as e:
+        print(f"  {name:<22} refused: {e}")
+
+%% md
+## One call, cached and priced
+
+The first real call of the course was a probe: one arithmetic question to Claude Haiku 5.5. The client stored the answer
+under a digest of the exact request, priced it from the usage the API returned, and wrote a row to the ledger. Asking the
+same question again returns the stored answer, priced at what it cost when it was made, and spends nothing.
+
+%% code
+# ---- the probe question, replayed from the cache ----
+from agents30.clients import ClaudeClient
+
+probe = ClaudeClient("probes")
+question = ("A shop sells pens at 3 for 2 dollars. How many dollars do 12 pens cost? Answer with the number only.")
+params = {"model": config.HAIKU, "max_tokens": 2000, "output_config": {"effort": "low"},
+          "thinking": {"type": "disabled"}, "messages": [{"role": "user", "content": question}]}
+r = probe.create(params, role="probe-thinking")
+print(f"  answer          {r.text.strip()}")
+print(f"  from the cache  {r.cached}")
+print(f"  spent now       ${r.cost:.6f}")
+print(f"  cost when made  ${r.list_cost:.7f}")
+print(f"  usage           input {r.usage['input_tokens']}, output {r.usage['output_tokens']}")
+print(f"  first answered  in {r.latency_s:.2f} s")
+
+%% md
+## Prices, read from the usage the API reports
+
+The ledger prices each call from the usage the API reports. Two rules matter for this course. Claude Haiku 5.5 bills a
+whole request at five times the rate once its prompt passes 100,000 tokens, cached tokens included. And a response that
+ran server-side steps, such as an advisor's consult, lists every step under `usage.iterations`, each at its own model's
+price.
+
+%% code @source agents30.costs:_rates,_one_step,claude_usd
+# ---- the same request priced just under and just over Haiku's 100K step ----
+from agents30 import costs
+
+for prompt in (99_000, 101_000):
+    usd = costs.claude_usd(config.HAIKU, {"input_tokens": prompt, "output_tokens": 500})
+    print(f"  prompt {prompt:>7,} tokens, 500 out   ${usd:.4f}")
+
+%% md
+## Tools from typed Python functions
+
+A tool is a plain function with type hints and a docstring. The `tool` decorator reads the signature for the input schema
+and the docstring for the descriptions, so the code the model calls and the description the model reads can never drift
+apart.
+
+%% code @source agents30.tools:tool
+# ---- two small tools, and the definition the model will read ----
+import inspect
+import json
+import typing
+
+from agents30.tools import Tool, _doc_parts, _schema  # the helpers the decorator calls
+
+
+@tool
+def multiply(a: float, b: float) -> float:
+    """Multiply two numbers.
+
+    a: the first number
+    b: the second number
+    """
+    return a * b
+
+
+@tool
+def add(a: float, b: float) -> float:
+    """Add two numbers.
+
+    a: the first number
+    b: the second number
+    """
+    return a + b
+
+
+print(json.dumps(multiply.claude(), indent=1))
+
+%% md
+## One agent loop
+
+The loop sends the conversation, runs any tool calls the model makes, appends the results, and repeats until the model
+stops asking for tools. The conversation only grows: each reply goes back exactly as it came, thinking blocks included,
+because Haiku 5.5 rejects an earlier thinking block once anything before it has changed. A hook can answer a tool call
+instead of the tool, which several chapters use for gates and approvals.
+
+%% code @source agents30.loop:run_claude_agent
+# ---- a real run: the model must use the tools for every arithmetic step ----
+from agents30.loop import Episode, ToolEvent
+from agents30.tools import Toolset
+
+kit = ClaudeClient("kit")
+ep = run_claude_agent(kit, model=config.HAIKU,
+                      system="Use the tools for every arithmetic step. End with the final number only.",
+                      user="A box holds 12 eggs. A shop sold 37 boxes on Monday and 58 on Tuesday. "
+                           "How many eggs did it sell?",
+                      tools=Toolset([add, multiply]), effort="low", role="kit-demo", max_turns=8)
+for e in ep.events:
+    print(f"  turn {e.turn}  {e.name}({e.arguments}) -> {e.result}")
+print(f"  final answer    {ep.final_text.strip()}")
+print(f"  stop            {ep.stop} after {ep.turns} model calls")
+print(f"  cost when made  ${ep.list_cost:.6f}")
+
+%% code
+# ---- the same run as a trace a person can read ----
+from IPython.display import HTML, display
+
+from agents30 import trace
+
+display(HTML(trace.render(ep, "The arithmetic agent, step by step")))
+
+%% md
+## Scoring with small samples
+
+With 5 to 30 items per agent, every rate needs an interval, and every comparison between two designs on the same items
+needs a paired test. The Wilson interval stays sound at small counts and at 0 or 100 percent. McNemar's exact test looks
+only at the items where the two designs disagree: if neither is better, each of those items is a fair coin.
+
+%% code @source agents30.evals:wilson,mcnemar_exact
+# ---- what 30 items can and cannot tell apart ----
+import math
+for k in (21, 27, 28):
+    lo, hi = wilson(k, 30)
+    print(f"  {k} of 30 right   rate {k / 30:.3f}   95% interval [{lo:.3f}, {hi:.3f}]")
+for b, c in ((8, 1), (3, 2)):
+    print(f"  {b} items only the new design got right, {c} only the old one: p = {mcnemar_exact(b, c):.3f}")
+
+%% md
+## A sandbox for model-written code
+
+Some agents write code that we then run on this laptop. Each run gets a fresh temporary folder, Python in isolated
+mode, a timeout, an environment with every key removed, and an import allowlist checked on the syntax tree before
+anything runs. What the program prints comes back without the folder's random name, so the same code reads the same
+on every run, and an error sent back to a model replays exactly from the cache.
+
+%% code @source agents30.sandbox:_strip,run_python
+# ---- one harmless program, one that tries to open a network socket ----
+import os
+import subprocess
+import tempfile
+
+from agents30.sandbox import OUTPUT_CAP, RunResult, clean_env, imports_of
+ok = run_python("print(sum(i * i for i in range(10)))", allow={"math"})
+print(f"  harmless   exit {ok.returncode}, printed {ok.stdout.strip()}")
+blocked = run_python("import socket\nprint('connected')", allow={"math"})
+print(f"  socket     blocked before running: {blocked.blocked}, {blocked.stderr}")
+slow = run_python("while True:\n    pass", timeout=2)
+print(f"  endless    timed out: {slow.timed_out}")
+
+%% md
+**Recap of Part 0.** One client per model family caches, prices and guards every call, one loop runs every tool agent,
+tools come from typed functions, small samples get Wilson intervals and paired tests, and model-written code runs in a
+sandbox. The thirty chapters below use these pieces and nothing hidden.

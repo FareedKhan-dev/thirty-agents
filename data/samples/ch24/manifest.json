@@ -1,0 +1,12 @@
+{
+ "files": {
+  "window_items.json": {
+   "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
+   "bytes": 11560447,
+   "sha256": "2e915eb14bf991f651958085ddc7f96c43d7f3407a13cd57e572b132157ecca6",
+   "license": "MIT",
+   "fetched_utc": "2026-12-01T04:43:44+00:00",
+   "note": "whole items from five 3 MB range reads of longmemeval_s_cleaned.json (offsets 0 to 240 MB)"
+  }
+ }
+}
