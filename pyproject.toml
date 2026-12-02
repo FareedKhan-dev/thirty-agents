@@ -17,7 +17,7 @@ classifiers = [
 ]
 # τ²-bench is installed from vendor/tau2-bench, the copy at the commit every run used; agents30 points it at that
 # copy's data. The notebook packages come with the course, since replaying it is the first thing to do.
-dependencies = ["tau2 @ {root:uri}/vendor/tau2-bench", "anthropic>=2.14", "httpx>=0.29", "loguru>=0.8", "matplotlib>=3.11", "mcp>=2.3", "numpy>=2.5", "pandas>=3.1", "pillow>=13.0", "playwright>=1.65", "pyarrow>=26.0", "scikit-learn>=1.9", "scipy>=1.18", "nbformat>=5.11", "nbclient>=0.11", "ipykernel>=7.4", "pytest>=9.2"]
+dependencies = ["tau2 @ {root:uri}/vendor/tau2-bench", "anthropic>=2.14", "httpx>=0.29", "loguru>=0.8", "matplotlib>=3.11", "mcp>=2.3", "numpy>=2.5", "pandas>=3.1", "pillow>=13.0", "playwright>=1.65", "pyarrow>=26.0", "scikit-learn>=1.9", "scipy>=1.18", "nbformat>=5.11", "nbclient>=0.11", "ipykernel>=7.4", "pytest>=9.2", "coverage>=7.18"]
 
 [project.urls]
 Repository = "https://github.com/FareedKhan-dev/thirty-agents"

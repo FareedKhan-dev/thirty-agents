@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,6 +13,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+# the Qwen tests answer through a fake transport, so any address will do; a live run sets its own (README)
+os.environ.setdefault("QWEN_BASE_URL", "https://qwen.example/v1")
 
 from agents30 import config  # noqa: E402
 from agents30.store import Ledger  # noqa: E402
