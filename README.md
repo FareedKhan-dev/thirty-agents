@@ -373,7 +373,7 @@ Conversations wander, and the next problem may belong to a different team. A han
 
 ![Socratic Tutor That Withholds the Answer: the simplest design across the top, the agent design below, run on a real item](assets/agents/22-tutor.gif)
 
-Teaching well often means asking more questions than we answer. Socratic tutors answer a stuck learner with a question about the learner's own work, and we want the learner to find the next step alone.
+Teaching well often means asking more questions than we answer. Socratic tutors answer a stuck learner with a question about their own work, and we want them to find the next step alone.
 
 - **Simplest design:** The same Socratic tutor, with no hint ladder in code.
 - **Result:** Both solved 10 of 10, told 0.
@@ -397,7 +397,7 @@ Deals go wrong when a negotiator forgets its limits halfway through a long chat.
 
 ![Long-Term Memory in One File: the simplest design across the top, the agent design below, run on a real item](assets/agents/24-memory.gif)
 
-Chat assistants forget everything when a conversation ends, unless we give them a way to carry it over. A **memory file** keeps what a user said in a short, dated document the assistant rewrites as facts change.
+Chat assistants forget everything when a conversation ends, unless we give them a memory. A **memory file** keeps what a user said in a short, dated document the assistant rewrites as facts change.
 
 - **Simplest design:** Every past conversation in the prompt.
 - **Result:** 3 of 5 right, on under a twentieth.
@@ -456,7 +456,7 @@ Platforms that take user content need a filter for what may pass. A guardrail th
 
 ![Root Cause Hypothesis Tree: the simplest design across the top, the agent design below, run on a real item](assets/agents/29-rca.gif)
 
-Finding why something broke usually means we guess a cause and then test it. Hypothesis trees check each guess in its own context, and a guess that survives its check branches into narrower ones.
+Finding why something broke usually means we guess a cause and then test it. Hypothesis trees check each guess in its own context, and one that survives its check branches into narrower ones.
 
 - **Simplest design:** One agent reads all the telemetry.
 - **Result:** First right: one agent 9, the tree 7.
